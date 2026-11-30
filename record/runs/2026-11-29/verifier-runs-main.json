@@ -1,0 +1,2497 @@
+{
+ "date": "2026-11-29",
+ "commit": "ccac4239f0eb84446f5649e93dbb2e46035f6b79",
+ "python": "3.13.18",
+ "timeout_s": 240,
+ "note": "exit-0 means the script ran without error. It does not by itself mean its numbers were compared with a record, or that any theorem is certified.",
+ "results": [
+  {
+   "script": "research/experiments/pf_i16_nilpotent_gluing_checks.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS: two-link gluing, 3-row path, 4-row path, and Rademacher kappa_8=-272",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/experiments/pf_i16_three_hyperedge_attachment.py",
+   "exit": 0,
+   "seconds": 14.3,
+   "tail": "PASS: three-link activation, all overlapping two-link covers and third-link attachments (7649 cases), mixed-log derivative",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/experiments/pf_i16_two_hyperedge_interpolation.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS: two-hyperedge log interpolation; 25 overlap-size/nonzero-mean cases; G2; disjoint factorization",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/assemble_global_whitney_11face.py",
+   "exit": 0,
+   "seconds": 0.7,
+   "tail": "PASS SPD global matrix 0.14317414869400802 1.1046593441618966",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/assemble_pf_i10_evidence.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'research/scripts/PF_I10_MULTIMASS_FIRST4.json'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/assemble_pf_i11_evidence.py",
+   "exit": 1,
+   "seconds": 0.5,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'research/scripts/PF_I11_EIGHT_SIZE_SOURCE_GAUGE_COMPLEX.json'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/audit_anisotropic_radial_ward.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS nonclosed anisotropic SU2 radial diffusion at fixed trace",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/audit_chord_sector_sobolev_cap.py",
+   "exit": 1,
+   "seconds": 0.2,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'research/scripts/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/audit_fundamental_radial_heat_kernel_bound.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS radial spectral kernel inequality and product spectator test",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/audit_inverse_whitney_local_blocks.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/audit_local_conditional_capacity.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/audit_local_fiber_oscillation.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS: local comparison insensitive to noninteracting spectator concentration",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/audit_local_wilson_poisson_response.py",
+   "exit": 1,
+   "seconds": 0.2,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/tsb_recovery/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/audit_m5_inverse_metric_locality.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/audit_m5_root_tree_transport_exposure.py",
+   "exit": 1,
+   "seconds": 0.3,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "missing-input"
+  },
+  {
+   "script": "research/scripts/audit_m5_tree_choice.py",
+   "exit": 0,
+   "seconds": 0.7,
+   "tail": "PASS actual M5 root tree edge4 -> edge13 exchange",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/audit_m5_wilson_center_parity.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "ModuleNotFoundError: No module named 'actual_m5_two_tree_forms'",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "missing-module"
+  },
+  {
+   "script": "research/scripts/audit_penrose_conditional_fisher.py",
+   "exit": 1,
+   "seconds": 0.3,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'research/scripts/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/audit_poisson_spacetime_localization.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/audit_prism_gauge_covariance.py",
+   "exit": 1,
+   "seconds": 0.0,
+   "tail": "FileNotFoundError: Restore audit_prism_gauge_covariance.py from Library into the current directory",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/audit_relative_cap_refinement.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'research/scripts/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/audit_whitney_normalization.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'research/scripts/m5_whitney_candidate_2026-10-30.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/build_pf_i14_public_evidence.py",
+   "exit": 1,
+   "seconds": 0.0,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'research/scripts/evidence/PF_I14_EIGHT_SIZE_SOURCE_COVARIANCE.js",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/build_pf_i15_public_evidence.py",
+   "exit": 1,
+   "seconds": 0.0,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'PF_I15_SOURCE_EIGHT_SIZE_ELECTRIC_GAP_EVIDENCE.json'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/build_pf_i6_title_crosswalk.py",
+   "exit": 1,
+   "seconds": 0.0,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/Archive(1).zip'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/check_hilbert_fiber_metric.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/check_sector_compression.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/check_ten_forest_subset_counts.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS 1022 proper subsets induce forests; largest cut basis 256",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/construct_prism_plaquette_incidence.py",
+   "exit": 0,
+   "seconds": 1.1,
+   "tail": "PASS all six candidate prism incidence checks",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/reconstruct_m5_quadrilateral_whitney_candidate.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "eigen min/max 0.19615504439522732 2.2775167062708723 edge13 0.6947414267815504",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/ten_proper_forest_exact.py",
+   "exit": 0,
+   "seconds": 16.9,
+   "tail": "PASS 1022 proper-subset recurrences",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_ambient_semigroup_cap.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS finite model kernel domination and SU2 rotor electric heat contrasts",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_bridge_time_window.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS bridge time-window audit",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_cap_capacity_obstruction.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS cap mass zero while electric energy tends to zero",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_center_targeted_moment.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS exact rational rotor trial / Markov center-cap inequalities",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_complete_tenth_projection.py",
+   "exit": 0,
+   "seconds": 16.1,
+   "tail": "projected L2 norm 1.6691108527084225e-13",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_conditional_haar_oscillation_cap.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS exact Haar cap formula, lower area exponent and oscillation-weighted comparison",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_conditional_refinement_cap.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS conditional refinement criterion across N and delta examples",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_covariant_hodge_form.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS positive four-link frame quadratic form and 100 common-adjoint-rotation tests",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_equal_coupling_obstruction.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS exact analytic counterexample and diagonal upper bound 2.2114547106437612e-08",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_equal_sign_orbit.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS ten independent outer-edge center flips, exact remainder, positive equal-coupling bound 3/32000000000 8.24555426354211247005939112967384375167548249046752114322573220177574166388391941209321455E-",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_exponential_plaquette_trial.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS SU2 Haar exponential variational response checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_fiber_elliptic_cross_flux.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_fiberwise_haar_energy.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_finite_center_cap.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS finite center cap lower bound 0.037386064916592047182448528953780096043361931907078",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_finite_coupling_cube.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS r= 3/320  t= 3/3200000000000000000  L= 1.6691108527084225050118782259347731503350964980949342286451464408E-13  corner bound= 1.6085066920980688525506623300144269046241176739208342076612758211E-17",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_four_neighbor_support_and_gap.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS four mandatory neighboring couplings and finite-volume min-max gap 21/32",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_generic_positive_coupling_witness.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "A nontrivial real analytic zero set has Lebesgue measure zero and empty interior.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_ground_energy_form_bound.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS global-energy Q upper bound 0.05255138780664828",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_hilbert_fiber_diamagnetic_analogue.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS 150 strong-potential unitary-connection discrete model tests",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_inverse_whitney_11face.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "Provide global_whitney_11face.npz beside the script or under /mnt/data",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_inverse_whitney_offblock_energy.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_inverse_whitney_operator.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "global_whitney_11face.npz required",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_local_carre_du_champ.py",
+   "exit": 1,
+   "seconds": 0.4,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "missing-input"
+  },
+  {
+   "script": "research/scripts/validate_local_coupling_response.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS concave local energy response comparison",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_local_gap_state_comparison.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS direct local ground-state comparison without semigroup time",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_local_semigroup_perturbation.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS finite-time local semigroup comparison",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_local_susceptibility.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS two-state spectral identity and missing mean obstruction",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_local_switch_off_bound.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS 23973/32000 2/7989 0.03728932329298795102923328",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_m5_all_pairs.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS: 21 M5 seven-face pair resolvent identities",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_m5_annulus_boundaries.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS M5 ten-face annulus: inner 4 links, outer 16 links",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_m5_connected_triple.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS connected triple exact rational resolvent block",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_m5_deleted_face_protected_link.py",
+   "exit": 1,
+   "seconds": 0.4,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "missing-input"
+  },
+  {
+   "script": "research/scripts/validate_m5_gauge_only_intertwiner.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/validate_actual_m5_two_tree_wilson_forms.py'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_m5_geometric_weights.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS 11 faces, 30 links, 5 area classes, diagonal weights and h scaling",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_m5_metric_cotransport.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/actual_m5_two_tree_forms.py'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_m5_nontree_haar_reduction.py",
+   "exit": 1,
+   "seconds": 0.5,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "missing-input"
+  },
+  {
+   "script": "research/scripts/validate_m5_open_disk.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS: 16-edge simple boundary; deleted face interior; 11 independent face variables",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_m5_orbit_chart_change.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'research/scripts/validate_actual_m5_two_tree_wilson_forms.py'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_m5_seven_tree_exact.py",
+   "exit": 0,
+   "seconds": 0.5,
+   "tail": "PASS: 127 exact subset residuals, 64 final retained Wilson products; squarefree Q coefficient zero",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_m5_strong_background_local_gap.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_m5_ten_face_cycle.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS M5 10-face induced unicycle; path (4, 154, 150, 11, 10) edges [3, 2, 5, 19, 296, 17, 18, 12, 8, 14]",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_m5_ten_face_winding.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS M5 dual cycle contractible winding +1; area 1.8068678794016582",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_m5_whitney_hodge.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS 5-edge Whitney SPD, 4-edge Schur SPD, 12 nonzero off-diagonal entries",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_midpoint_heat_bridge.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS midpoint bridge spectral mixing and local coupling comparison",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_nonreducing_transport_sector.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "offsector squared norm Monte Carlo 0.004226403141458546 exact 0.004218749999999999",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_open_disk_deleted_fierz_fiber.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS fiber invariants and varying S14; exact Schur variance=(1-a^2)(1-b^2)/3",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_open_disk_shifted_resolvent.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS 20 single, 2 double; electric max 19; z=500 lower 1.4402540378443854e-07",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_physical_scaling_exponents.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS dimensional scaling exponents d=2: h^-2; d=3: h^0 at fixed bare coupling",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_radial_current_countermodel.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS rotor Ward-score stress test and exact ground-state potential",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_strictly_positive_cube.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "lower physical L2 Q norm for at least one corner 7.85698658549034379888612415007161889812058836915246205393137877325365396865E-177",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_strong_background_local_gap.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS magnetic-strength-independent local sector gap",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_su2_rotor_harnack_obstruction.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS exact SU2 Beta trial formulas and strong-magnetic Harnack obstruction",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_susceptibility_lower_bound.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_switched_off_gap_perturbation.py",
+   "exit": 1,
+   "seconds": 0.2,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_switched_off_haar_comparison.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/global_whitney_11face.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/validate_ten_complete_source.py",
+   "exit": 0,
+   "seconds": 16.2,
+   "tail": "PASS 2560 source contributions consolidated into 901 exact rational products",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_ten_eleven_node_inverse.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS 11-node exact rational moments for all 901 terms",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_ten_exact_inverse_reduction.py",
+   "exit": 0,
+   "seconds": 15.9,
+   "tail": "PASS: 901 source terms; 58024 exact spin-sector summands",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_ten_projection_bound.py",
+   "exit": 0,
+   "seconds": 16.1,
+   "tail": "PASS exact full-projection upper bound: 1.1449129328324759e-05",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_transport_tree_switch.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS coefficient inequality 0.0 -1.0000000000000002 not spectral inequivalence",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_tree_dependence_refinement.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS conditional h^-2 scaling threshold, cap threshold 0.07345743032171723 denominator threshold 0.013945062101821767",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_tree_gauge_wilson.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS gauge invariant Wilson triangle: two tree forms agree; maximum difference 5.551115123125783e-16",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_tree_principal_symbol.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS root tree principal symbols 2.6 2.0",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_two_cycle_tree_forms.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS two-cycle gauge-invariant tree-form difference: 0.27506847474370666",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_two_link_local_coercivity.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS exact two-link coercivity constants; cap lower bound: 0.0373377437737585826480353715437919919",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_two_state_center_response.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS two-state response bound and Haar SU2 baseline",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_whitney_patch_sweep.py",
+   "exit": 0,
+   "seconds": 0.5,
+   "tail": "PASS tile minimum 0.143159504823",
+   "env": "sympy,mpmath,numba,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/validate_wilson_doeblin_quadratic.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS finite reversible parity regression; Penrose minorization unmeasured",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_zero_coupling_center_parity_obstruction.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS positive even SU2 densities with exponentially small double-center mass",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/validate_zero_shift_inverse_bound.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS zero-shift electric spectral interpolation and positive Q lower bound",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_cartan_physical_flow.py",
+   "exit": 2,
+   "seconds": 0.4,
+   "tail": "verify_cartan_physical_flow.py: error: the following arguments are required: --out",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_center_residence_tube_2026_11_06.py",
+   "exit": 0,
+   "seconds": 5.4,
+   "tail": "PASS 631 signed-Hessian and scalar residence checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_center_saddle_cap_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS 22 exact-incidence and cap checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_cubic_penrose_gate_boundaries_2026_11_05.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "{\"result\": \"PASS\", \"n_tested\": [1, 2, 4, 8, 16, 32, 64], \"critical_g0_n16\": 11.486486844103602, \"countermodel_low_frequency\": 0.125, \"uncertified\": \"continuum interacting gap and Penrose transfer\"}",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_cubic_transverse_shell_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "}",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_fine_plaquette_cluster_2026_11_05.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS:  15 exact Q8-orthogonality cases; 2x2 block coefficient 1/8; all nonempty proper subsets vanish",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_gauge_orbit_center_tube_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS TOTAL 2160",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_growing_support_wilson_geometry_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS 8525 incidence, weights and curvature normalization checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_haar_block_compression_2026_11_05.py",
+   "exit": 0,
+   "seconds": 1.7,
+   "tail": "PASS: n=1,2,3,4,8 exact dyadic 3D incidence; Haar moments={'0': 1, '1': 0, '2': 1}; stochastic conditional max=0.015790; leakage/residual formula certified",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/verify_heat_kernel_p0_2026_11_04.py",
+   "exit": 0,
+   "seconds": 0.6,
+   "tail": "}",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_incidence_wilson_transfer.py",
+   "exit": 0,
+   "seconds": 0.8,
+   "tail": "PASS 200 random noncommuting SU(2) surface configurations, every edge gradient, weighted flow bounds; PF physical regulator OPEN",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_local_bare_curvature_nontightness_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS 5795 deterministic checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_local_center_residence_capacity_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS 5200 Haar-cap and H1 radial-capacity calibrations",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_local_first_borel.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS: orders 1..80; formal Gevrey-1 and local Borel coefficient bounds. Not a SU(2) theorem verification.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_local_link_fisher_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "finite loop marginal Fisher bound independent of box E,F, but grows as g0^-4",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_local_private_pivot_holonomy_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS 5402 geometry/cap/Fisher-contraction checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_marginal_harnack_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.8,
+   "tail": "delta8 upper 0.009916022127575974 mesh first Haar moments [(1, 1.5), (2, 6.0), (4, 24.0), (8, 96.0), (16, 384.0)]",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_nonabelian_curvature_influence.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_nonabelian_curvature_influence.py: error: the following arguments are required: --out",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_nonlinear_energy_flow.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_nonlinear_energy_flow.py: error: the following arguments are required: --out",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_penrose_square_pairing_2026_11_05.py",
+   "exit": 1,
+   "seconds": 0.1,
+   "tail": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/penrose_seed101_sweep10000_multihit.npz'",
+   "outcome": "missing-input",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_conceptual_parastichy_2026_11_07.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS 37 toy golden-angle / rational-pitch / shuffled controls; source-Z5 observer OPEN",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_dihedral_j_orientation_2026_11_07.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS 4 exact D5 and complex-orientation identities",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_five_family_encounter_parity_2026_11_07.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS 4001 symbolic five-family encounter parity checks; authentic Z5 paths not recovered",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_helical_covariance_alias_2026_11_07.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS 1813 exact helical alias / real Euclidean gauge-probe reciprocity calibrations",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_helical_harmonic_triad_2026_11_07.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "K -0.5762850408754576 non-Penrose mixed harmonic Delta -0.016536063366651588",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_helical_observer_geometry_2026_11_07.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS 53 Paper 3 circular observer / rational pitch / Fourier checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i0_quotient_cycles.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "}",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i10_exact_multimass.py",
+   "exit": 2,
+   "seconds": 0.2,
+   "tail": "verify_pf_i10_exact_multimass.py: error: the following arguments are required: --source-script",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i10_multimass.py",
+   "exit": 2,
+   "seconds": 0.2,
+   "tail": "verify_pf_i10_multimass.py: error: the following arguments are required: --source-script, --cache, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i10_source_spectral.py",
+   "exit": 2,
+   "seconds": 0.2,
+   "tail": "verify_pf_i10_source_spectral.py: error: the following arguments are required: --source-script, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i10_tile_cutoff.py",
+   "exit": 2,
+   "seconds": 0.2,
+   "tail": "verify_pf_i10_tile_cutoff.py: error: the following arguments are required: --source-script, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i10_tile_spectral.py",
+   "exit": 2,
+   "seconds": 0.2,
+   "tail": "verify_pf_i10_tile_spectral.py: error: the following arguments are required: --source-script, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i11_auxiliary_transfer.py",
+   "exit": 2,
+   "seconds": 0.1,
+   "tail": "verify_pf_i11_auxiliary_transfer.py: error: the following arguments are required: --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i11_completed_core.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i11_completed_core.py: error: the following arguments are required: --source-script, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i11_intrinsic_su2.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i11_intrinsic_su2.py: error: the following arguments are required: --source-script, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i11_plaquette_factorization.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i11_plaquette_factorization.py: error: the following arguments are required: --source-evidence, --completed-evidence, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i11_reflection_candidates.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i11_reflection_candidates.py: error: the following arguments are required: --source-script, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i12_completed_core.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i12_completed_core.py: error: the following arguments are required: --source-script, --pf-i11-completed-reference, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i12_conditional_heat_gluing.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i12_conditional_heat_gluing.py: error: the following arguments are required: --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i12_two_sector_coupling.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i12_two_sector_coupling.py: error: the following arguments are required: --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i13_completed_core.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i13_completed_core.py: error: the following arguments are required: --source-file, --reference, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i13_global_gluing.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i13_global_gluing.py: error: the following arguments are required: --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i14_completed_core.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i14_completed_core.py: error: the following arguments are required: --source-file, --completed-ref, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i14_decorated_hull.py",
+   "exit": 0,
+   "seconds": 1.9,
+   "tail": "}",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i14_gauge_projected_gluing.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i14_gauge_projected_gluing.py: error: the following arguments are required: --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i15_intrinsic_time_and_electric_gap.py",
+   "exit": 2,
+   "seconds": 0.2,
+   "tail": "verify_pf_i15_intrinsic_time_and_electric_gap.py: error: the following arguments are required: --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_authentic_source_three_face.py",
+   "exit": 0,
+   "seconds": 6.4,
+   "tail": "PASS: all eight original source counts; accepted trivalent witness; incidence at most two",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_conditional_information.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS: SU(2) Haar quadrature, LSI, Pinsker, local variational checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_connected_cycles.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS: face-overlap histories, exact dual distance and degree 28",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_d4_noniterability.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS 6D chart scaling; C=0.15074873005339",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_forest_cycle_information.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS forest/cut/character information checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_four_face_c2222_reduced.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS: exact source shared-edge C22= -1/8424",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_fourth_order_center_duality.py",
+   "exit": 0,
+   "seconds": 1.5,
+   "tail": "PASS: connected fourth order C_fg=-1/8424, disjoint cancellation, one-loop spectral checks",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_high_spin_resolvent.py",
+   "exit": 0,
+   "seconds": 0.6,
+   "tail": "PASS: exact character identity, Haar checks and inverse smoothing",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_infrared_spectral_gate.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS: six SU(2) Haar quadratures and potential checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_one_loop_bilinear.py",
+   "exit": 0,
+   "seconds": 0.9,
+   "tail": "PASS symbolic identity, convergent single loop and divergent two-loop shell",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_sixth_order_two_face.py",
+   "exit": 0,
+   "seconds": 0.9,
+   "tail": "PASS: exact independent b,c coefficients through degree six",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_source_rhombus_spectral.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS: 8 algebraic and 5 interacting one-rhombus checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_theta_resolvent.py",
+   "exit": 1,
+   "seconds": 3.3,
+   "tail": "TypeError: both arguments should be Rational instances",
+   "outcome": "error",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_third_order_low_spin.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS 8 rational orders; low-spin at orders 3/5/7; 4 Jacobi/Haar checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_three_face_schatten.py",
+   "exit": 0,
+   "seconds": 0.8,
+   "tail": "PASS original-Z5 three-square topology, Gauss spin rules, cutoff traces; p>3 by analytic shell count",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i16_two_rhombus_fusion.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS: shared-edge fusion, exact rational amplitudes and SU(2) moments",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i1_internal_topology.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "}",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i2_pentagrid.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "}",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i3_relative_logdet.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i3_relative_logdet.py: error: the following arguments are required: --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i3_spectral_moments.py",
+   "exit": 2,
+   "seconds": 0.2,
+   "tail": "verify_pf_i3_spectral_moments.py: error: the following arguments are required: --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i4_source_selection.py",
+   "exit": 0,
+   "seconds": 0.5,
+   "tail": "}",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_i6_predecessor_scripts.py",
+   "exit": 1,
+   "seconds": 0.3,
+   "tail": "usage: verify_pf_i6_predecessor_scripts.py archive.zip [results.json]",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i7_uploaded_source_models.py",
+   "exit": 2,
+   "seconds": 0.3,
+   "tail": "verify_pf_i7_uploaded_source_models.py: error: the following arguments are required: --tiler, --coupled, --z6, --z6-data, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i9_negative_one_trace.py",
+   "exit": 2,
+   "seconds": 0.1,
+   "tail": "verify_pf_i9_negative_one_trace.py: error: the following arguments are required: --input, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_i9_source_cut_project_bridge.py",
+   "exit": 2,
+   "seconds": 0.2,
+   "tail": "verify_pf_i9_source_cut_project_bridge.py: error: the following arguments are required: --source-script, --output",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_pf_observer_marked_parity_2026_11_07.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS 3019 observer-tag parity and physical winding controls",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_scalar_spectral_control_2026_11_07.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS 18 scalar controls only; PF coupled-Z5 3D operator NOT constructed",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_pf_z5_diagonal_quotient_source_2026_11_07.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "NOT source window/acceptance and NOT physical 3D geometry.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_physical_radius_linearized_flow.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "Nonlinear last coefficients 0.9770956896855777 0.9999334201208594 1.0233730745886627",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_planar_character_block_2026_11_05.py",
+   "exit": 0,
+   "seconds": 1.1,
+   "tail": "PASS: exact SU2 planar block coefficient a_n^F/d_n^(F-1), F=1..4; fundamental F4=t^4/8+...",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "research/scripts/verify_quantum_poincare_ym.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "NOTE: finite conjugation-invariant one-loop SU2 rotor, not 3D PF/cubic YM or physical mass gap.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_research_handoff.py",
+   "exit": 2,
+   "seconds": 0.0,
+   "tail": "verify_research_handoff.py: error: the following arguments are required: bundle",
+   "outcome": "needs-arguments",
+   "env": "see summary"
+  },
+  {
+   "script": "research/scripts/verify_source_z5_c5_identity_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS 27 C5 projector and metric normalization tests",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_spatial_wilson_flow_2026_11_06.py",
+   "exit": 0,
+   "seconds": 1.9,
+   "tail": "{\"result\": \"PASS\", \"H1_countermodel_max\": 0.7460000400313352, \"Rayleigh_min\": 0.0019999880319640007, \"Hessian_max_check\": 0.20868221718551977, \"flow_exact_error\": 4.233329762814986e-05, \"geometry\": [1",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_su2_rotor_observer_chirality_null_2026_11_07.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "NOTE: arbitrary loop powers, not Penrose observer geometry.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_theorem_index.py",
+   "exit": 0,
+   "seconds": 1.2,
+   "tail": "}",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_two_scale_influence_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS gap-vs-memory soft-mode counterexample",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_vacuum_weighted_block_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "Physical continuum, Penrose and gravity gates: OPEN",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_weighted_wilson_locality_geometry_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS 73104 cubic incidence and physical Lipschitz weight checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_whitney_element_integrals.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS independent exact moments versus Gaussian edge mass elements",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_wilson_shell_time_2026_11_06.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "}",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_z5_3d_gauge_skeleton.py",
+   "exit": 0,
+   "seconds": 0.5,
+   "tail": "PASS finite 3+2 orthogonal projection and cubical incidence/\u2202\u00b2 tests; NOT source fidelity or 3D manifold certification",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_z5_delaunay_3d_candidate.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS geometric 3D Delaunay incidence\u22642; physical-source and uniform-mesh claims OPEN",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_z5_delaunay_3d_candidate_nojoggle.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS geometric 3D Delaunay incidence\u22642; physical-source and uniform-mesh claims OPEN",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/scripts/verify_z5_delone_voronoi_candidate.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS: 10,000 rounding-covered sample points; uniform arith separation check; Voronoi cells finite in interior (not source-certified)",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_p0_coupled_z5_internal_quotient.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "CONCLUSION: pi_perp(Z^5) is dense in R^2; its quotient is not a Hausdorff 2-torus",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_p0_h3d_exact_voronoi.py",
+   "exit": 0,
+   "seconds": 15.0,
+   "tail": "SCOPE: geometry of alternative H-3D model set only; no SU(2) dynamics or mass gap",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_p0_h3d_voronoi_sample.py",
+   "exit": 0,
+   "seconds": 2.8,
+   "tail": "SCOPE: finite candidate geometry only; no gauge Hamiltonian or mass gap",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_arbitrary_local_qf_activity.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "SCOPE: the support-sensitive all-orders cumulant tree and quantum KP application remain OPEN.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_bridge_doeblin_minorization.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "SCOPE: finite-state regression of the bridge-minorization algebra",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_character_tail_projective_norm.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "SCOPE: this verifier does not prove the analytic fixed-point theorem, joint support tree, KP convergence, or mass gap.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_coincident_time_support_tree_bound.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "SCOPE: does not establish any noncoincident-time support-tree estimate",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_connected_resolvent_activity.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "SCOPE: all values above are arithmetic only. The joint support-sensitive space-time tree lemma and the actual KP criterion remain OPEN.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_connected_support_bound.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "LIMIT: no Wilson-vacuum activity bound, Taylor radius, or gap proved",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_coordinate_port_completion_obstruction.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS: connected link-labelled support tree; naive interval port subdivision creates a non-support edge",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_corrected_rotor_constants.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "LIMIT: exact-rational arithmetic regression only; analytic estimates remain conditional",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_ctmc_bridge_conditional_hgr_obstruction.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "SCOPE: one finite CTMC numerical witness; no general semigroup theorem",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_degree_eight_ls_constant.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "LIMIT: fixed order-four elementary-tensor envelope only.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_dobrushin_tree_cumulant.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS: tree exponent eta = 0.010422701117 > 0",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_dressing_residual_constants.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "GATE: local-potential stability for the extensive residual sum remains open",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_exact_centering_joint_tree.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "NOTE: q_joint is conditional on the unproved all-orders joint tree/KP counting.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_four_factor_mixed_derivative.py",
+   "exit": 0,
+   "seconds": 3.3,
+   "tail": "LIMIT: group-product sign/trivialization only; no continuum gate closes.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_fourth_order_cut_tree.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS: four-terminal MST conversion ell_MST <= 3 L",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_fourth_order_partition_algebra.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS: recursion and three-channel formula agree on 25 random finite reversible generators",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_graph_sensitive_coincident_cumulant.py",
+   "exit": 0,
+   "seconds": 0.6,
+   "tail": "SCOPE: coincident-time independent-coordinate result only; temporal weighted extension remains open",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_hypocoercive_three_point_bridge_bound.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "SCOPE: finite numerical calibration, not a general semigroup proof",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_incidence_count.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "LIMIT: finite-crop degree-four census is not an all-refinement theorem",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_interlaced_superrow_covariance_obstruction.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "SCOPE: refutes only the coefficient-one min-distance lemma",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_joint_spacetime_activity.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "No KP convergence or physical-vacuum result is certified.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_local_rotor_cluster_margin.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "NOTE: no quantum cluster-expansion criterion is asserted or verified.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_multicut_discrete_time_counterexample.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "does not refute the continuous-time Markov-semigroup version.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_multicut_maximal_correlation.py",
+   "exit": 0,
+   "seconds": 1.4,
+   "tail": "NOT A PROOF: arbitrary stationary or nonreversible Markov kernels",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_pair_incidence_weighted_support_tree.py",
+   "exit": 0,
+   "seconds": 6.6,
+   "tail": "SCOPE: pair-incidence two-state Markov models only; general proof is in the audit",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_product_cumulant_bridge.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "LIMIT: higher quasi-factorization coefficients still need uniform weighted bounds",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_projection_tree_profiles.py",
+   "exit": 0,
+   "seconds": 0.6,
+   "tail": "OPEN: quantum time-ordered connected-resolvent/tree inequality.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_projective_insertion_activity.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "SCOPE: this does not refute a direct L-infinity tensorized cumulant proof.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_radial_character_casimir.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "SCOPE: no character-tail, projective-norm, QF, WDG, KP, or mass-gap claim",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_shared_port_profile_obstruction.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "{'vertices': (0, 1, 2, 4, 7), 'spanning_trees_enumerated': 125, 'trees_containing_spatial_witness': 50, 'profile_preserving_trees_with_witness': 0, 'temporal_cut_profile': (1, 2, 1, 1, 1, 1, 1), 'resu",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_superrow_temporal_port_budget.py",
+   "exit": 0,
+   "seconds": 16.8,
+   "tail": "SCOPE: combinatorial incidence/port accounting only",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_support_temporal_tree_orders_two_three.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "SCOPE: finite-state regression only; analytic proof and general all-orders theorem are in the audit",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_support_tree_maximum_bound_obstruction.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "SCOPE: does not disprove support-tree-sum bounds or the actual face/pair subclass",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_support_tree_qf_obstruction.py",
+   "exit": 0,
+   "seconds": 0.6,
+   "tail": "SCOPE: this refutes cut-QF-only implication, not the independent-link Markov PF-I16 theorem",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_three_support_convolution.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS: second convolution shell sum is finite",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_tree_support_all_orders_temporal_cumulant.py",
+   "exit": 0,
+   "seconds": 24.6,
+   "tail": "SCOPE: finite two-state models only; the general all-orders leaf-contraction proof is in the audit",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "research/verification/verify_pf_i16_two_point_resolvent_decay.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "PASS: residual pair coefficient < 6.307e15 * b0^4/a0^3",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/p2_local_fusion_source_engine.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_direct_face_nested_charge.py",
+   "exit": 0,
+   "seconds": 3.8,
+   "tail": "At kappa=log(4): H_kappa=4, C_same=88/3, C_moment=6",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_four_degree_pw_original_link.py",
+   "exit": 0,
+   "seconds": 0.8,
+   "tail": "PASS 12 actual PW matrix original-link inverse, product, norm checks",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_four_degree_pw_scalar_envelope.py",
+   "exit": 0,
+   "seconds": 2.0,
+   "tail": "PASS all-spin algebraic constant 29/8 + 5/sqrt(6) < 6",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_local_pw_adjacent.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS 98 actual two-face original-link superoperator inverse/nuclear tests",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_local_pw_oneface.py",
+   "exit": 0,
+   "seconds": 1.6,
+   "tail": "PASS 160 dense/rank-one complex CG matrix output blocks",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_noncharacter_overlapping_traces.py",
+   "exit": 0,
+   "seconds": 2.3,
+   "tail": "Source monomials: 24 response monomials: 28",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_observatory_version.py",
+   "exit": 1,
+   "seconds": 0.0,
+   "tail": "AssertionError: (False, False, False)",
+   "outcome": "error",
+   "env": "see summary"
+  },
+  {
+   "script": "scripts/verify_p2_balanced_invariant_twirl.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS all-even-width trace-class Gauss twirl multiplicities through width 200",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_p2_bernstein_schatten_hierarchy.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "The theorem applies to tensor Gram moments tr((AB)^k) and physical Neumann error Delta_q.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_borel_volterra_finite_volume.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "FINITE volume: rho_N=3 exp(-sigma)/[16 N(2+6N)]; no uniform Laplace claim",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_casimir_positive_energy_kernels.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "Nonzero uniform gap, interacting infinite-volume dynamics and generator core remain open.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_casimir_protected_observables.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "Uniform finite-width norm-Lipschitz seed; NOT an invariant infinite-volume C*-algebra",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_central_binomial_schatten.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "Certified analytic error c_n=binom(2n,n)/4^n ~ 1/sqrt(pi*n)",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_chebyshev_electric_depth.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "NOT proof of necessary q or practical N~m\u00b2 nuclear norm",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_collar_source_s1_inverse_certificate.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "P-75: O(m), NOT O(1), conservative actual physical upper at N=m\u00b2; source rank independent of N.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_exact_fusion_physical_source.py",
+   "exit": 0,
+   "seconds": 4.2,
+   "tail": "PASS 8 exact physical source checks up to N=400; complete response OPEN",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_p2_exact_hopf_monomial_gram.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "WARNING: these are basis-pair Gram tests, not actual corrected q-Poisson sources or full inverse",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_exact_physical_q0_schur_sympy.py",
+   "exit": 0,
+   "seconds": 0.5,
+   "tail": "Scope: actual corrected physical q=0 output N=2,m=3; NOT N=m\u00b2 or complete inverse.",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_p2_exact_twoface_complete_schur_inverse.py",
+   "exit": 1,
+   "seconds": 0.4,
+   "tail": "ImportError: cannot import name 'electric' from 'verify_p2_exact_physical_q0_schur_sympy' (scripts/verify_p2_exact_physic",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "error"
+  },
+  {
+   "script": "scripts/verify_p2_extremal_gevrey.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS exact extremal ratio and Borel majorant checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_factorial_borel_algebra.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "LIMIT: scalar-majorant physical evaluation impossible; actual SU2 cancellations remain open",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_finite_graph_energy_propagation.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "Bound sqrt(1+2|lambda|N) is uniform in time, NOT in strip length N.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_finite_real_su2_score.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "NO volume-uniform real-lambda gap or positive-ray Borel summability is proved.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_first_frequency_local_commutator.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "NOT an interacting infinite-volume automorphism or positive mass gap.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_five_state_su2_electric_mpo.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "The MPO has virtual states idle, pending x/y/z, done independent of strip width.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_fixed_collar_jacobi_moments.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "Lim N*HS2 = P(1) at fixed m for each insertion class.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_fourface_invariant_multiplicities.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "These values are floating-point, not interval-certified or joint N~m\u00b2 limits.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_fourth_frequency_interacting_curvature.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "No claim of interacting infinite-volume group, gap or 4D Yang-Mills mass gap.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_free_su2_norm_dynamics_obstruction.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "NO interacting infinite-volume norm dynamics inferred",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_full_inverse_schatten_dual.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "NOTE: actual Gauss-twirled full extensive source regression in companion ZIP.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_full_vs_gauss_oneface_gap.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS rigorous first-excitation ordering: ell=1 in unrestricted L2, ell=0 in class sector",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_fusion_invariant_dimensions.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "Only full invariant algebra dimensions; source-adapted compressed ranks may be smaller",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_gauge_casimir_second_norm_obstruction.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "C2 ground-state correlation kernels (P-70) are compatible with this result.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_gauge_twirl_borel_optimum.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS exact two-face physical gauge twirl and global majorant radius optimum",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_p2_gauss_spectrum_history_borel.py",
+   "exit": 0,
+   "seconds": 1.0,
+   "tail": "NOTE: componentwise entire does NOT establish global anchored continuation.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_gram_dual_bounds.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "Use certified inverse error Delta_q to bracket full physical response.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_haar_hopf_cubature.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS Haar twirl spin spectrum and electric covariance N= 6",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_half_casimir_dynamical_weight.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "higher-spin compression makes beta<1/2 diverge. This is at time t=0 only.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_high_rank_schatten_moments.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "No large N~m\u00b2 asymptotic certified",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_local_fusion_full_fourface.py",
+   "exit": 0,
+   "seconds": 18.9,
+   "tail": "Not a polynomial-width all-fusion-path algorithm or N~m\u00b2 complete inverse.",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_p2_local_positive_energy_core.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "Unbounded infinite-volume C*-dynamics and a spectral gap remain unproved.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_locally_normal_quantum_compactness.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "NOT a proof of the infinite-volume quantum ground-state inequality or gap",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_magnetic_schur_rank.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "All physical q0 source channels and N=2,4 checked independently in archive.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_mpo_projective_residual.py",
+   "exit": 0,
+   "seconds": 0.5,
+   "tail": "Unrestricted nuclear norm of a large MPO is not shown polynomial-time computable.",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_p2_onehaar_original_link.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS physical q0 one-Haar source l= 4 HS squared= 3.9062499999999964",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_p2_physical_chebyshev_inverse.py",
+   "exit": 0,
+   "seconds": 0.5,
+   "tail": "PASS actual corrected original-link physical Chebyshev CG-source tests",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_p2_physical_neumann_depth_envelope.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "NOT a lower bound on actual q; actual high-spin physical Schur overlaps uncomputed",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_positive_hopf_product_twirl.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "Tests are finite numerical diagnostics, not complete high-width inversions.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_positive_kernel_second_time.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "No common infinite-volume interacting dynamics or gap asserted.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_rayleigh_witness_cap.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "WARNING: this upper cap applies only to the LOWER Rayleigh certificate, not the true Schatten response.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_resolvent_borel_frechet.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS 1156 rational Borel-Volterra differentiated convolution identities",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_response_bracket_borel_tail.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "PASS 10000 exact Catalan checks and 400 Laplace truncation tests",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_s1_dimension_free_depth.py",
+   "exit": 0,
+   "seconds": 0.5,
+   "tail": "Dimension-free induced nuclear contraction proven; full N~m\u00b2 Schur sums remain uncomputed.",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_p2_scalar_positive_borel_barrier.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "NOT a theorem about the actual signed SU2 Borel transform",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_schur_multiplicity_gram.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "Extended N=2,3,4 complex weight-pure tests: conversation audit ZIP",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_signed_oneface_score.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "No inference about infinite-volume Borel continuation follows.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_source_order_gaussian.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "CAUTION: source-order evaluation into physical norm is discontinuous.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_strip_energy_density.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "LIMIT: energy density exists; unique state, N-uniform gap, Borel sum not established",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_su2_cylinder_first_frequency.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "These finite tests support the local identity, not an infinite-volume all-time dynamics or gap.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_sum_sector_local_borel.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "GLOBAL sup-anchor finite-volume truncations are non-Cauchy at source order one",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_supergaussian_borel.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "CAUTION: weaker topology; no anchored Borel summability follows",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_tensor_gram_reduction.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS fixed-depth polynomial-rank upper envelope",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_thermodynamic_magnetic_bound.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "WARNING: diagonal translation-invariant measures are not proved to be quantum infinite-volume ground states.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_twoface_norm_topology.py",
+   "exit": 0,
+   "seconds": 0.2,
+   "tail": "WARNING: A belongs to the full local B algebra; no gauge-invariant subalgebra no-go follows.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_weighted_casimir_double_commutator.py",
+   "exit": 0,
+   "seconds": 1.2,
+   "tail": "Graph-weight bound uniform in neighboring spin. No invariant all-time dynamics inferred.",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_weighted_history_poisson_nogo.py",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": "WARNING: valid on unrestricted history-label algebra; not source-generated same-grade no-go",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_p2_wigner_projected_gram.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "NO large-N physical Fourier inverse tail or high-spin asymptotic certified",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_pw_free_electric_schatten.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS 126 random original-link face-sector Fourier inverse and nuclear checks",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_pw_norm_transport.py",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": "PASS 14 matrix/trace/nuclear regressions and 900 exact integer ratios",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_three_independent_spin_family.py",
+   "exit": 0,
+   "seconds": 1.3,
+   "tail": "All-degree claim requires the analytic proof in the corresponding audit, not finite checks.",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_threeface_allspin_bound.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS: exact all-n>=2 positivity and n=1 boundary inequality",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_threeface_two_highspin.py",
+   "exit": 0,
+   "seconds": 0.4,
+   "tail": "PASS: 50 original-link Fourier inverse/Schatten checks; 25 mixed-spin ratios",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_two_extended_history_family.py",
+   "exit": 0,
+   "seconds": 1.0,
+   "tail": "PASS 20736 conservative all-four-spin scalar ratio checks",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_variable_highspin_recoupled.py",
+   "exit": 0,
+   "seconds": 3.5,
+   "tail": "PASS all CG reconstructions, physical Fourier inverse blocks, and zero-middle channels",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_weighted_nested_exception.py",
+   "exit": 0,
+   "seconds": 4.4,
+   "tail": "\u03ba=log4 gives H\u03ba=2, nested constants R and 4C0",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_width2_pw_exact_envelopes.py",
+   "exit": 0,
+   "seconds": 4.1,
+   "tail": "FINAL: nested 8 e^-\u03ba; exterior joining 1/5; self-overlap 12 e^-2\u03ba",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  },
+  {
+   "script": "scripts/verify_width2_pw_original_link.py",
+   "exit": 0,
+   "seconds": 1.0,
+   "tail": "PASS exact prior nested regression P0=43/6, L1=35/2",
+   "env": "sympy,mpmath,PYTHONPATH=Archive_4 causal study",
+   "outcome": "exit-0"
+  },
+  {
+   "script": "scripts/verify_width34_pairwise_charge.py",
+   "exit": 0,
+   "seconds": 0.3,
+   "tail": "PASS nested positive majorant obstruction at widths 10, 100, 1000",
+   "outcome": "exit-0",
+   "env": "numpy, scipy, networkx; sympy and mpmath not installed"
+  }
+ ]
+}

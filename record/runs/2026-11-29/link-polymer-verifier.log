@@ -1,0 +1,7 @@
+m=2 links=3 deg<=2 trials=40: max|direct-formula|=0.00e+00 max|kappa|=0.686 max term/(norm*M)=0.530 max kappa/bound=0.530
+m=3 links=3 deg<=2 trials=40: max|direct-formula|=1.39e-17 max|kappa|=0.103 max term/(norm*M)=0.189 max kappa/bound=0.189
+m=4 links=3 deg<=3 trials=60: max|direct-formula|=2.78e-17 max|kappa|=0.080 max term/(norm*M)=0.059 max kappa/bound=0.006
+m=4 links=4 deg<=3 trials=40: max|direct-formula|=3.47e-18 max|kappa|=0.009 max term/(norm*M)=0.113 max kappa/bound=0.019
+m=5 links=3 deg<=2 trials=20: max|direct-formula|=8.67e-19 max|kappa|=0.002 max term/(norm*M)=0.051 max kappa/bound=0.051
+m=6 links=3 deg<=2 trials=6: max|direct-formula|=6.10e-20 max|kappa|=0.000 max term/(norm*M)=0.004 max kappa/bound=0.000
+N_4 = 129000

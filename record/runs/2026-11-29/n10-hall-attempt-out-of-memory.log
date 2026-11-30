@@ -1,0 +1,28 @@
+  prepared_child_sources=2000 distinct_pi_parents=82
+  prepared_child_sources=4000 distinct_pi_parents=192
+  prepared_child_sources=6000 distinct_pi_parents=286
+  prepared_child_sources=8000 distinct_pi_parents=326
+  prepared_child_sources=10000 distinct_pi_parents=387
+  prepared_child_sources=12000 distinct_pi_parents=427
+  prepared_child_sources=14000 distinct_pi_parents=467
+  prepared_child_sources=16000 distinct_pi_parents=467
+  prepared_child_sources=18000 distinct_pi_parents=467
+  prepared_child_sources=20000 distinct_pi_parents=467
+  prepared_child_sources=22000 distinct_pi_parents=568
+  prepared_child_sources=24000 distinct_pi_parents=608
+  prepared_child_sources=26000 distinct_pi_parents=608
+  prepared_child_sources=28000 distinct_pi_parents=608
+  prepared_child_sources=30000 distinct_pi_parents=608
+  child_sources=2000 raw_leaf_incidences=538021 retained_unique=293508 full_edges=387293
+  child_sources=4000 raw_leaf_incidences=1426715 retained_unique=742604 full_edges=1001268
+  child_sources=6000 raw_leaf_incidences=2493423 retained_unique=1268574 full_edges=1716386
+  child_sources=8000 raw_leaf_incidences=3836949 retained_unique=1951235 full_edges=2637260
+  child_sources=10000 raw_leaf_incidences=5042543 retained_unique=2514542 full_edges=3409596
+  child_sources=12000 raw_leaf_incidences=6778969 retained_unique=3405471 full_edges=4582192
+  child_sources=14000 raw_leaf_incidences=8174007 retained_unique=4079911 full_edges=5497938
+  child_sources=16000 raw_leaf_incidences=9812306 retained_unique=4867687 full_edges=6524094
+  child_sources=18000 raw_leaf_incidences=11916984 retained_unique=5929958 full_edges=7920391
+  child_sources=20000 raw_leaf_incidences=13557412 retained_unique=6726341 full_edges=8991010
+  child_sources=22000 raw_leaf_incidences=15878863 retained_unique=7867955 full_edges=10426984
+Killed
+exit=137 (killed, out of memory) sec=1205 host_memory=8GB
