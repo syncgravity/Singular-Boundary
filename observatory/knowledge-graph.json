@@ -5,7 +5,7 @@
   "scope": "PF-I16 exact finite-source coefficients and corrected isolated-rotor bounds; conditional finite-product Dobrushin tree estimate for the complete third-order six-permutation coefficient; conditional finite-product cut-interpolation tree estimate for the fourth-order coefficient; exact order-four support-sensitive maximum-tree bound for elementary tensors; exact coincident-time vanishing for disconnected support and a complete-graph Cayley-tree envelope; one-link continuous-time cumulant bound; and exact algebraic reconstruction of product cumulants by top-degree extraction and Boolean Möbius inversion. A temporally weighted, summable all-orders bound for the resulting connected expansion, sparse support-tree counts, actual quantum KP convergence, interacting-vacuum Poincare, continuum reconstruction and physical Yang-Mills mass gap remain OPEN. Added source-qualified multivalued-π/Hall and helical-lift action routes, the ordered L1–L8 incidence-lift spine, and the exact canonical-sibling port-tree diamond. Finite, conditional, obstruction, and open statuses remain distinct; no global Hall, geometric L8, physical helical action, or continuum gate is promoted. Source audit: finite L1–L7 candidate and branch provenance; n=10 multivalued-π matching/flow replay; strict L6 versus L6c; superseded L7b candidate versus alternative triple; L8 naming collision; helical source/checksum limitations. No all-orders Hall or geometric L8 promotion. Clean-checkout reproducibility of finite L1–L7 chain established for n=4,6 in two Ngrid=7 target constructions; no all-orders lift or geometric L8 promotion.",
   "canon_status": "OPEN",
   "catalog_baseline": "fd1c1c1c8db078f8ec9d591d182059bd1635b164",
-  "indexed_theorem_paths": 773,
+  "indexed_theorem_paths": 774,
   "existing_proof_paths": 78,
   "git_branch": "main",
   "status_legend": {
@@ -7894,12 +7894,12 @@
     },
     {
       "id": "R-INDEX",
-      "title": "773 current indexed theorem source files (740 historical baseline)",
+      "title": "774 current indexed theorem source files (740 historical baseline)",
       "kind": "result",
       "status": "indexed",
       "stage": "P0",
       "summary": "All tracked research/theorems Markdown source files appear in the searchable index and source-hashed registry. Indexing only; source access does not certify any mathematical result.",
-      "detail": "Current source count 773, historical discovery baseline 740. All P0–P5 and separate Penrose/gravity objectives remain OPEN. The curated Proof Atlas graph has distinct review scopes.",
+      "detail": "Current source count 774, historical discovery baseline 740. All P0–P5 and separate Penrose/gravity objectives remain OPEN. The curated Proof Atlas graph has distinct review scopes.",
       "checks": [],
       "sources": [
         {
@@ -7917,8 +7917,8 @@
         {
           "title": "Complete current theorem source registry",
           "path": "docs/research/THEOREM_INDEX_LIVE.json",
-          "git_blob_sha": "eb84a1622829ae3b20a1a7d98fac293c02ddceb2",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/eb84a1622829ae3b20a1a7d98fac293c02ddceb2/docs/research/THEOREM_INDEX_LIVE.json"
+          "git_blob_sha": "234575d24dd497909eae36ebc96a1e420ea5c3de",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/234575d24dd497909eae36ebc96a1e420ea5c3de/docs/research/THEOREM_INDEX_LIVE.json"
         }
       ],
       "tags": [],
@@ -12128,6 +12128,28 @@
           "title": "Clean-checkout replay bundle · L1–L7",
           "path": "workflow 44679286877",
           "url": "https://github.com/syncgravity/Singular-Boundary/actions/runs/44679286877"
+        }
+      ]
+    },
+    {
+      "id": "PF-I16-LINK-POLYMER-TREE-BOUND",
+      "title": "Link-polymer bound: fixed order and bounded incidence",
+      "kind": "result",
+      "status": "candidate",
+      "stage": "P2",
+      "importance": 4,
+      "tags": [
+        "PF-I16",
+        "reference-process",
+        "unreviewed"
+      ],
+      "summary": "Written proof (2026-11-29), not independently reviewed: the reference-process space-time tree bound at every fixed order, and at all orders under bounded incidence. Unbounded incidence, activity arithmetic and the interacting vacuum remain open.",
+      "detail": "See record/ledger.json rows CUM-LPA, CUM-LPB, CUM-GINC. Novelty not checked.",
+      "sources": [
+        {
+          "title": "Proof record",
+          "path": "research/theorems/PF_I16_LINK_POLYMER_TREE_BOUND_2026_11_29.md",
+          "url": "https://github.com/syncgravity/Singular-Boundary/blob/main/research/theorems/PF_I16_LINK_POLYMER_TREE_BOUND_2026_11_29.md"
         }
       ]
     }
@@ -17144,6 +17166,13 @@
       "kind": "distinct-from",
       "label": "Hall independence is not accepted-face geometric confluence",
       "status": "tracked"
+    },
+    {
+      "from_id": "PF-I16-JOINT-SPACETIME-CLUSTER-TREE",
+      "to_id": "PF-I16-LINK-POLYMER-TREE-BOUND",
+      "label": "unreviewed sub-cases of equation (3.2); the full bound stays open",
+      "kind": "sub-case",
+      "status": "partial"
     }
   ],
   "sources_verified": {
