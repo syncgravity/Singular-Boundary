@@ -1,0 +1,6464 @@
+{
+  "PF_I11_completed_window_core": {
+    "coarse_diagram_comparisons_passed": 30,
+    "edges": 2761,
+    "explicit_two_mark_witnesses": [
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "coarse_diagram_signature": {
+          "each_support_contractible": true,
+          "overlap_graph": [
+            [
+              0,
+              1
+            ]
+          ],
+          "pair_intersections": [
+            {
+              "intersection_contractible": true,
+              "nonempty": true,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "support_count": 2,
+          "union_contractible": true
+        },
+        "deleted_interval_index": 1,
+        "parent_intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "retained_child_intersection_type": "face",
+        "retained_child_support_face_counts": [
+          2,
+          2
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "coarse_diagram_signature": {
+          "each_support_contractible": true,
+          "overlap_graph": [
+            [
+              0,
+              1
+            ]
+          ],
+          "pair_intersections": [
+            {
+              "intersection_contractible": true,
+              "nonempty": true,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "support_count": 2,
+          "union_contractible": true
+        },
+        "deleted_interval_index": 2,
+        "parent_intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "retained_child_intersection_type": "face",
+        "retained_child_support_face_counts": [
+          2,
+          2
+        ]
+      }
+    ],
+    "faces": 1330,
+    "marked_projections_checked": 30,
+    "maximum_relative_collapse_pairs": 7,
+    "parent_coherence_groups": 2,
+    "parent_coherence_groups_passed": 2,
+    "parent_origins_per_group": [
+      15,
+      15
+    ],
+    "relative_collapse_certificates": [
+      {
+        "child_intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              1,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              1,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              1,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              1,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "relative_collapse_length_histogram": {
+      "2": 24,
+      "3": 2,
+      "6": 2,
+      "7": 2
+    },
+    "relative_collapse_pair_counts": {
+      "edge-vertex": 46,
+      "face-edge": 34
+    },
+    "relative_deletion_collapses_passed": 30,
+    "retained_intersection_types": {
+      "edge-or-path": 2,
+      "face": 26,
+      "vertex": 2
+    },
+    "target": "PF-I11 completed-window core",
+    "vertices": 1432
+  },
+  "PF_I16_original_source": {
+    "coarse_diagram_comparisons_passed": 30,
+    "edges": 3017,
+    "explicit_two_mark_witnesses": [
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "coarse_diagram_signature": {
+          "each_support_contractible": true,
+          "overlap_graph": [
+            [
+              0,
+              1
+            ]
+          ],
+          "pair_intersections": [
+            {
+              "intersection_contractible": true,
+              "nonempty": true,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "support_count": 2,
+          "union_contractible": true
+        },
+        "deleted_interval_index": 1,
+        "parent_intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "retained_child_intersection_type": "face",
+        "retained_child_support_face_counts": [
+          2,
+          2
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "coarse_diagram_signature": {
+          "each_support_contractible": true,
+          "overlap_graph": [
+            [
+              0,
+              1
+            ]
+          ],
+          "pair_intersections": [
+            {
+              "intersection_contractible": true,
+              "nonempty": true,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "support_count": 2,
+          "union_contractible": true
+        },
+        "deleted_interval_index": 2,
+        "parent_intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "retained_child_intersection_type": "face",
+        "retained_child_support_face_counts": [
+          2,
+          2
+        ]
+      }
+    ],
+    "faces": 1468,
+    "marked_projections_checked": 30,
+    "maximum_relative_collapse_pairs": 7,
+    "parent_coherence_groups": 2,
+    "parent_coherence_groups_passed": 2,
+    "parent_origins_per_group": [
+      15,
+      15
+    ],
+    "relative_collapse_certificates": [
+      {
+        "child_intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              1,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              1,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              1,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              1,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                1,
+                -1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              -1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                2,
+                1,
+                0,
+                -1
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 2,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              2,
+              3
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "child_intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "child_tree": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "deleted_interval_index": 1,
+        "relative_free_cell_pairs": [
+          {
+            "free_edge": [
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            "pair": "face-edge",
+            "removed_face": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              3,
+              4
+            ]
+          },
+          {
+            "free_vertex": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "pair": "edge-vertex",
+            "removed_edge": [
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "relative_collapse_length_histogram": {
+      "2": 24,
+      "3": 2,
+      "6": 2,
+      "7": 2
+    },
+    "relative_collapse_pair_counts": {
+      "edge-vertex": 46,
+      "face-edge": 34
+    },
+    "relative_deletion_collapses_passed": 30,
+    "retained_intersection_types": {
+      "edge-or-path": 2,
+      "face": 26,
+      "vertex": 2
+    },
+    "target": "PF-I16 original-source replay",
+    "vertices": 1550
+  },
+  "nonclaims": [
+    "does not preserve individual matched-edge identities across deletion",
+    "does not establish L7 ordered-boundary compatibility",
+    "does not establish L8 all-orders construction",
+    "does not prove the all-orders Hall inequality"
+  ],
+  "schema": "PF-I16-HALL-L6C-COARSE-SUPPORT-NATURALITY-v1",
+  "scope": "Ngrid=7 target domains; all n=6 sources and eligible marks; n=4 parents"
+}

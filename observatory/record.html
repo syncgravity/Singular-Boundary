@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>The Singular Boundary · Record Atlas</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1015;--panel:#111a22;--line:#263744;--text:#e8edf0;--muted:#9eafb9;--accent:#9fc5c2;--gold:#d5bd83;--red:#d99c8f;--green:#a9c99a;--blue:#9db4d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,sans-serif}
+a{color:var(--accent)}.wrap{max-width:1040px;margin:auto;padding:24px 16px 80px}
+h1{font:400 40px/1.15 Georgia,serif;margin:18px 0 8px}h2{font:400 27px/1.2 Georgia,serif;margin:42px 0 10px}p.lead{color:#c0cbd0;max-width:760px}
+.warn{border:1px solid #66583a;border-radius:10px;padding:12px 16px;color:var(--gold)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}select,input{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;max-width:100%}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:10px 14px}summary{cursor:pointer}
+.badge{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:1px 8px;margin-right:8px}
+.theorem{color:var(--green)}.finite{color:var(--blue)}.conditional{color:var(--gold)}.obstruction{color:var(--red)}.open{color:var(--text)}.simulation{color:var(--muted)}
+.id{font:13px ui-monospace,monospace;color:var(--muted);margin-right:8px}.statement{white-space:pre-wrap;overflow-wrap:anywhere}.meta{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.meta a.ref{margin-right:8px}code{overflow-wrap:anywhere}li{margin:5px 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">← Research Observatory</a>
+<h1>Record Atlas</h1>
+<p class="lead">Claims on the current proof frontier, what each rests on, and what it does not imply. Source links open the private GitHub repository.</p>
+<p class="warn">The Yang–Mills existence and mass-gap problem is open in this program. All proof gates are open. No row has been independently reviewed.</p>
+
+<h2>Next steps</h2>
+<ul id="next"></ul>
+
+<h2>Claims</h2>
+<div class="filters">
+<select id="track" aria-label="Track"><option value="">All tracks</option></select>
+<select id="cls" aria-label="Class"><option value="">All classes</option></select>
+<input id="q" type="search" placeholder="Search" aria-label="Search claims">
+</div>
+<p class="meta" id="count"></p>
+<div id="claims"></div>
+
+<h2>Numerical evidence</h2>
+<div id="evidence"></div>
+<noscript><p>This page needs JavaScript. The same content is in record/LEDGER.md and record/EVIDENCE.md.</p></noscript>
+</main>
+<script src="record-data.js"></script>
+<script>
+(function(){
+const D=window.SB_RECORD, $=id=>document.getElementById(id);
+if(!D){$('claims').textContent='record-data.js did not load.';return}
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
+const link=(text,href,cls)=>{const a=el('a',text,cls);a.href=href;return a};
+const srcUrl=s=>D.repo+'/blob/'+s.ref.split('@').pop()+'/'+s.path;
+const sources=(label,list)=>{const p=el('p','', 'meta');p.append(label+': ');list.forEach(s=>p.append(link(s.path.split('/').pop()+(s.ref==='main'?'':' [branch]'),srcUrl(s),'ref'),' '));return p};
+function jump(id){$('track').value='';$('cls').value='';$('q').value='';draw();const n=$('c-'+id);if(n){n.open=true;n.scrollIntoView()}}
+const refs=(label,ids,evidence)=>{const p=el('p','','meta');p.append(label+': ');ids.forEach(i=>{const a=link(i,'#'+(evidence?'e-':'c-')+i,'ref');a.addEventListener('click',ev=>{ev.preventDefault();if(evidence){const n=$('e-'+i);n.open=true;n.scrollIntoView()}else jump(i)});p.append(a,' ')});return p};
+[['Archive the GitHub Actions artifacts before 15 February 2027 (see E-ART).'],['Independent review of the link-polymer proof, then the unbounded-incidence test case (CUM-GINC).'],['Hall: parent-fibre path lifting, then capacity transport (HALL-LIFT, HALL-CAP).'],['Geometric L8: explicit collapse maps for the 64 graph-5 rows (L8-GEO).'],['Helical lift: define the source-derived map from reverse marks to Z5 displacements (HELIX-LIFT).']].forEach(x=>$('next').append(el('li',x[0])));
+D.tracks.forEach(([k,t])=>{const o=el('option',t);o.value=k;$('track').append(o)});
+Object.entries(D.classes).forEach(([k,t])=>{const o=el('option',t);o.value=k;$('cls').append(o)});
+function draw(){
+ const t=$('track').value,c=$('cls').value,q=$('q').value.toLowerCase(),box=$('claims');box.textContent='';let n=0;
+ D.ledger.rows.filter(r=>(!t||r.track===t)&&(!c||r.cls===c)&&(!q||(r.id+' '+r.title+' '+r.statement+' '+r.note).toLowerCase().includes(q))).forEach(r=>{
+  n++;const d=el('details');d.id='c-'+r.id;const s=el('summary');s.append(el('span',r.cls,'badge '+r.cls),el('span',r.id,'id'),r.title);d.append(s,el('p',r.statement,'statement'),el('p','Checked: '+r.check,'meta'));
+  if(r.depends_on.length)d.append(refs('Depends on',r.depends_on));
+  if(r.does_not_imply.length)d.append(refs('Does not imply',r.does_not_imply));
+  if(r.evidence.length)d.append(refs('Evidence',r.evidence,true));
+  if(r.note)d.append(el('p','Note: '+r.note,'meta'));
+  d.append(sources('Sources',r.sources));box.append(d)});
+ $('count').textContent=n+' of '+D.ledger.rows.length+' claims · ledger as of '+D.ledger.as_of;
+}
+D.evidence.items.forEach(e=>{const d=el('details');d.id='e-'+e.id;const s=el('summary');s.append(el('span',e.id,'id'),el('span',e.status,'badge'),e.what);d.append(s,el('p',e.how,'statement'));if(e.script.length)d.append(sources('Script',e.script));if(e.data.length)d.append(sources('Data or record',e.data));if(e.note)d.append(el('p','Note: '+e.note,'meta'));$('evidence').append(d)});
+['track','cls','q'].forEach(i=>$(i).addEventListener('input',draw));draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+{
+ "schema": "sb-evidence-v1",
+ "as_of": "2026-11-29",
+ "statuses": {
+  "reproduced": "Re-run on 2026-11-29 and the stated result observed",
+  "script-exit-0": "Script ran without error on 2026-11-29; numbers not separately compared with the record",
+  "recorded": "Result is in a record; not re-run to completion in this review",
+  "needs-private-source": "Cannot be re-run from the repository",
+  "expiring": "Lives in CI artifacts with an expiry date",
+  "stored": "Bytes are in Git LFS; not re-analysed",
+  "local-only": "Not in the repository"
+ },
+ "items": [
+  {
+   "id": "E-LP",
+   "what": "Link-polymer identity against directly computed cumulants (206 random instances, m=2..6); max absolute error 2.8e-17; N_4=129000",
+   "status": "reproduced",
+   "how": "python3 research/verification/verify_pf_i16_link_polymer_tree_bound.py  (numpy, scipy; about 30 s)",
+   "script": [
+    {
+     "path": "research/verification/verify_pf_i16_link_polymer_tree_bound.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "record/runs/2026-11-29/link-polymer-verifier.log",
+     "ref": "main"
+    }
+   ],
+   "note": "Tests of the identity and weight step, not a proof. The negative control (90 further instances) was a separate session check and is not in this script."
+  },
+  {
+   "id": "E-L17",
+   "what": "Incidence lift L1-L7 at n=4,6 on two Ngrid=7 domains",
+   "status": "reproduced",
+   "how": "On the pinned branch: run the four verify_pf_i16_hall_{l123_motif_lift,l45_bounded_support,l6c_coarse_support_naturality,alternative_triple_l6c_l7b}.py scripts with --output. All exit 0; alternative-triple output has 60 true L7b_projection_pass.",
+   "script": [
+    {
+     "path": "research/scripts/verify_pf_i16_hall_alternative_triple_l6c_l7b.py",
+     "ref": "research/pf-i16-z5-incidence-lift-2026-11-18@3ed3706367e24bd943236d9920699370dce13366"
+    },
+    {
+     "path": ".github/workflows/pf-i16-l1-l7-clean-replay.yml",
+     "ref": "research/pf-i16-z5-incidence-lift-2026-11-18@3ed3706367e24bd943236d9920699370dce13366"
+    }
+   ],
+   "data": [
+    {
+     "path": "record/runs/2026-11-29/l1-l7-replay/SHA256SUMS",
+     "ref": "main"
+    }
+   ],
+   "note": "Re-run with numpy 2.5.3 and scipy 1.18.1; the CI run pinned 2.2.6 and 1.15.3. Outputs were not byte-compared with the CI artifact. The source graph is an independent reimplementation of a private script."
+  },
+  {
+   "id": "E-HALL10",
+   "what": "Multivalued-pi saturating matching at n=10 (31,744 sources)",
+   "status": "recorded",
+   "how": "python3 research/verification/verify_pf_i16_n10_multivalued_pi_projection.py on the lift branch (long run)",
+   "script": [
+    {
+     "path": "research/verification/verify_pf_i16_n10_multivalued_pi_projection.py",
+     "ref": "research/pf-i16-z5-incidence-lift-2026-11-18@3ed3706367e24bd943236d9920699370dce13366"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/audits/PF_I16_N10_MULTIVALUED_PI_MATCHING_CERTIFICATE_2026_11_17.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "record/runs/2026-11-29/n10-hall-attempt-out-of-memory.log",
+     "ref": "main"
+    }
+   ],
+   "note": "Certificate file is CI artifact 14309344057 (expires 2027-02-15). A re-run on 2026-11-30 was killed for lack of memory on an 8 GB machine after about 20 minutes, past 22,000 of 31,744 sources in the second pass; use a larger machine, or check the archived certificate from the artifact."
+  },
+  {
+   "id": "E-FLOW10",
+   "what": "Exact split-demand flow at n=10 (flow 380,928 at scale 12)",
+   "status": "recorded",
+   "how": "Builder and replay scripts named in the result record",
+   "script": [
+    {
+     "path": "research/audits/PF_I16_N10_SPLIT_DEMAND_FLOW_CERTIFICATE_RESULT_2026_11_18.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "data": [],
+   "note": "CI artifact 14490510306 (expires 2027-02-17), ZIP SHA-256 d23af0dcf97433db01d209f220c0cafd6baef08109dea9f11ae78757e577d096."
+  },
+  {
+   "id": "E-ART",
+   "what": "Four-support / L8 certificates and most 11-19 to 11-24 branch computations",
+   "status": "expiring",
+   "how": "record/tools/archive_ci_artifacts.sh downloads every artifact and checks its digest",
+   "script": [
+    {
+     "path": "record/tools/archive_ci_artifacts.sh",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "record/ci-artifacts.csv",
+     "ref": "main"
+    }
+   ],
+   "note": "826 artifacts, about 386 MB, none expired on 2026-11-30; expiry runs 2027-02-15 to 2027-02-22. Several verifiers take earlier artifacts as inputs."
+  },
+  {
+   "id": "E-I1",
+   "what": "Dense perpendicular projection of Z5",
+   "status": "script-exit-0",
+   "how": "python3 research/scripts/verify_pf_i1_internal_topology.py",
+   "script": [
+    {
+     "path": "research/scripts/verify_pf_i1_internal_topology.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_I1_INTERNAL_TOPOLOGY_EVIDENCE_2026_11_07.json",
+     "ref": "main"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "E-I7W",
+   "what": "Canonical Z6 window: 30 rhombic facets; six-slab test: 12 pentagons, 20 vertices",
+   "status": "reproduced",
+   "how": "On the pinned branch: python3 research/scripts/verify_pf_i7_canonical_z6_window.py",
+   "script": [
+    {
+     "path": "research/scripts/verify_pf_i7_canonical_z6_window.py",
+     "ref": "research/pf-i7-canonical-z6-window-2026-11-24@9aaceb842e10482000b0a001c2e78a097ad51a68"
+    }
+   ],
+   "data": [
+    {
+     "path": "record/runs/2026-11-29/pf-i7-canonical-window.json",
+     "ref": "main"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "E-I9",
+   "what": "Direct cut-and-project reconstruction, eight sizes",
+   "status": "needs-private-source",
+   "how": "Needs --source-script (paper6_extend_local.py, SHA-256 86ce0bf4e0688899a2f1c9dba980cb6d996c3fef59889807ee8376d6e62369da)",
+   "script": [
+    {
+     "path": "research/scripts/verify_pf_i9_source_cut_project_bridge.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_I9_COMPLETE_WINDOW_SOURCE_COMPARISON_2026_11_07.json",
+     "ref": "main"
+    }
+   ],
+   "note": "The source script is not in this repository, its history, or the dissertation LFS archive (which holds PDFs only). The PF-I9 record says it is kept in the private ChatGPT Library research archive. Adding it, hash-checked, would let these be re-run."
+  },
+  {
+   "id": "E-I10",
+   "what": "Eight-size spectra, R(-1/2), zeta ratio",
+   "status": "needs-private-source",
+   "how": "Needs --source-script (paper6_extend_local.py, SHA-256 86ce0bf4e0688899a2f1c9dba980cb6d996c3fef59889807ee8376d6e62369da)",
+   "script": [
+    {
+     "path": "research/scripts/verify_pf_i10_source_spectral.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_I10_EIGHT_SIZE_SPECTRAL_SUMMARY_2026_11_08.json",
+     "ref": "main"
+    }
+   ],
+   "note": "The source script is not in this repository, its history, or the dissertation LFS archive (which holds PDFs only). The PF-I9 record says it is kept in the private ChatGPT Library research archive. Adding it, hash-checked, would let these be re-run."
+  },
+  {
+   "id": "E-I11",
+   "what": "Wilson-complex factorisation",
+   "status": "needs-private-source",
+   "how": "Needs --source-script (paper6_extend_local.py, SHA-256 86ce0bf4e0688899a2f1c9dba980cb6d996c3fef59889807ee8376d6e62369da)",
+   "script": [
+    {
+     "path": "research/scripts/verify_pf_i11_plaquette_factorization.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_I11_EXACT_FACE_HAAR_FACTORIZATION_2026_11_08.json",
+     "ref": "main"
+    }
+   ],
+   "note": "The source script is not in this repository, its history, or the dissertation LFS archive (which holds PDFs only). The PF-I9 record says it is kept in the private ChatGPT Library research archive. Adding it, hash-checked, would let these be re-run."
+  },
+  {
+   "id": "E-I13",
+   "what": "Two-sector gluing",
+   "status": "needs-private-source",
+   "how": "Needs --source-script (paper6_extend_local.py, SHA-256 86ce0bf4e0688899a2f1c9dba980cb6d996c3fef59889807ee8376d6e62369da)",
+   "script": [
+    {
+     "path": "research/scripts/verify_pf_i13_global_gluing.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_I13_ALL_EIGHT_SOURCE_EVIDENCE_2026_11_08.json",
+     "ref": "main"
+    }
+   ],
+   "note": "The source script is not in this repository, its history, or the dissertation LFS archive (which holds PDFs only). The PF-I9 record says it is kept in the private ChatGPT Library research archive. Adding it, hash-checked, would let these be re-run."
+  },
+  {
+   "id": "E-I15",
+   "what": "Electric gap and finite dynamics",
+   "status": "needs-private-source",
+   "how": "Needs --source-script (paper6_extend_local.py, SHA-256 86ce0bf4e0688899a2f1c9dba980cb6d996c3fef59889807ee8376d6e62369da)",
+   "script": [
+    {
+     "path": "research/scripts/verify_pf_i15_intrinsic_time_and_electric_gap.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_I15_SOURCE_EIGHT_SIZE_ELECTRIC_GAP_EVIDENCE_2026_11_08.json",
+     "ref": "main"
+    }
+   ],
+   "note": "The source script is not in this repository, its history, or the dissertation LFS archive (which holds PDFs only). The PF-I9 record says it is kept in the private ChatGPT Library research archive. Adding it, hash-checked, would let these be re-run."
+  },
+  {
+   "id": "E-LFS",
+   "what": "35 Git LFS research assets (about 566 MB as reported by the author)",
+   "status": "stored",
+   "how": "git lfs pull --include=<path>",
+   "script": [
+    {
+     "path": "data/README.md",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "sources/source-manifests/LFS_INTAKE_LOCAL_2026-11-11.csv",
+     "ref": "main"
+    },
+    {
+     "path": "sources/source-manifests/LFS_INTAKE_LOCAL_2026-11-24.csv",
+     "ref": "main"
+    }
+   ],
+   "note": "The count of 35 was confirmed with git lfs ls-files. Only the dissertation archive was downloaded in this review."
+  },
+  {
+   "id": "E-S35",
+   "what": "Stage 35 partial ensemble, seed 101",
+   "status": "stored",
+   "how": "data/raw/helical-spectroscopy-stage35-audit-2026-11-25/stage35_seed101_partial_ensemble.zip, SHA-256 b12b8340b464b4157b0e7968f462f6ec5c8ec79e40a72cfe4ea42a892884c132",
+   "script": [],
+   "data": [
+    {
+     "path": "sources/source-manifests/LFS_INTAKE_LOCAL_2026-11-24.csv",
+     "ref": "main"
+    }
+   ],
+   "note": "One partial chain; restart lacks provenance. Not re-analysed."
+  },
+  {
+   "id": "E-LOCAL",
+   "what": "Author's local YangMills/ folder: about 8,502 files, 11.87 GB (historical archives, formal notes, stage checkpoints, thermal-stage datasets), plus the note \"One-Loop Suppression Source of the 17.6_ Figure and Revised Recommendations.md\"",
+   "status": "local-only",
+   "how": "python3 record/tools/local_manifest.py /path/to/YangMills record/local-manifest.csv   then commit the CSV",
+   "script": [
+    {
+     "path": "record/tools/local_manifest.py",
+     "ref": "main"
+    }
+   ],
+   "data": [],
+   "note": "Reported by the author on 2026-11-29; not visible to this review. The NSF/Aion pitch and resonance-sensor PDFs are treated as related NSF work, not raw Yang-Mills data."
+  }
+ ]
+}
