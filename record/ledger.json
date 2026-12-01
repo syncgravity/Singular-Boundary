@@ -1,7 +1,7 @@
 {
  "schema": "sb-ledger-v1",
- "as_of": "2026-11-29",
- "base_commit": "ccac4239f0eb84446f5649e93dbb2e46035f6b79",
+ "as_of": "2026-11-30",
+ "base_commit": "34327b1ef1b21fdfe1b5955bfe1946457c2c0d0a",
  "rows": [
   {
    "id": "GOAL",
@@ -471,7 +471,7 @@
    "track": "pf-i16-cumulant",
    "cls": "theorem",
    "title": "Link-polymer bound at every fixed order",
-   "statement": "For m rows, |kappa| <= K_m prod||A_i|| max-tree weight; K_m independent of volume, support size and state space; K_4 <= 129000 for centred rows (16 times that in general). Gives equation (3.2) at each fixed order.",
+   "statement": "For m rows, |kappa| <= K_m prod||A_i|| max-tree weight; K_m independent of volume, support size and state space; K_4 <= 129000 for centred rows (16 times that in general). Gives equation (3.2) at each fixed order. Overlap with earlier work: CUM-REGEN (16 Nov) already gave every fixed order under a Doeblin condition. What differs here: only an L2 gap is assumed, the constant does not depend on support size, the bound is in maximum-tree form, and K_4 is explicit.",
    "check": "re-run",
    "sources": [
     {
@@ -486,7 +486,7 @@
     "CUM-32",
     "P2"
    ],
-   "note": "Written proof by Claude, 2026-11-29. No independent review; novelty not checked. The script tests the identity on random finite chains; it is not the proof.",
+   "note": "Written proof by Claude, 2026-11-29, before the 15-16 November branch records had been examined; corrected 2026-11-30. No independent review; novelty not checked. The script tests the identity on random finite chains; it is not the proof.",
    "evidence": [
     "E-LP"
    ]
@@ -496,7 +496,7 @@
    "track": "pf-i16-cumulant",
    "cls": "theorem",
    "title": "Link-polymer bound at all orders for bounded incidence",
-   "statement": "If |X_i| <= d and every link is in at most k rows: |kappa| <= C(d,k)^m prod||A_i|| max-tree weight, C(d,k)=2 Bell(k)^(d/2) sqrt(d(k-1)) e^(1/e). Rows need not be tensor products.",
+   "statement": "If |X_i| <= d and every link is in at most k rows: |kappa| <= C(d,k)^m prod||A_i|| max-tree weight, C(d,k)=2 Bell(k)^(d/2) sqrt(d(k-1)) e^(1/e). Rows need not be tensor products. Largely preceded by CUM-PROJMT (15 Nov): for monomial rows with d slots and incidence k its constant, of order (k!)^(d/k) per row, is far better. What remains different here: arbitrary bounded single-time rows without a projective expansion.",
    "check": "re-run",
    "sources": [
     {
@@ -537,8 +537,8 @@
    "id": "CUM-GINC",
    "track": "pf-i16-cumulant",
    "cls": "open",
-   "title": "NEXT: unbounded incidence",
-   "statement": "Prove |kappa| <= C^m sum over spanning trees, uniform in the number of rows sharing a link. Smallest test: two merged links with supports {a}, {b}, {a,b}, each repeated n times; find the growth of the best constant.",
+   "title": "NEXT: sparse support graphs with unrestricted repeated labels",
+   "statement": "Prove |kappa| <= C^m times a sum over spanning trees with C exponential-uniform when a link lies in arbitrarily many rows and the support graph is sparse. Complete overlap is already covered (CUM-LOWINC). Signs must survive resummation (CUM-DEADENDS). Smallest test: two merged links with supports {a}, {b}, {a,b}, each repeated n times; find the growth of the best constant.",
    "check": "re-derived",
    "sources": [
     {
@@ -549,6 +549,9 @@
    "depends_on": [
     "CUM-LPA",
     "CUM-LPB",
+    "CUM-PROJMT",
+    "CUM-REGEN",
+    "CUM-LOWINC",
     "CUM-MAXTREE-NO"
    ],
    "does_not_imply": [],
@@ -884,7 +887,10 @@
     }
    ],
    "depends_on": [
-    "HALL-CAP"
+    "HALL-CAP",
+    "HALL-PORTDIAMOND",
+    "HALL-FIBER",
+    "HALL-CHARGE"
    ],
    "does_not_imply": [
     "GOAL",
@@ -1049,6 +1055,546 @@
     "E-LFS",
     "E-S35"
    ]
+  },
+  {
+   "id": "CUM-PROJMT",
+   "track": "pf-i16-cumulant",
+   "cls": "theorem",
+   "title": "Multi-time monomial super-rows, all orders, bounded slot incidence (15 Nov)",
+   "statement": "Monomial multi-time super-rows with at most mR slots in total and per-link slot incidence at most D (repeats counted), L2 gap only: |kappa| <= (K*_D)^N prod sup times the maximum-spanning-tree weight on the port graph, with K_q = q! exactly, so the row constant is (D!)^(m/D) (about 80 for m=4, D=6). Extends to absolutely convergent projective expansions. Contains the one-link bound |kappa_q| <= (q-1)! prod sup exp(-D span).",
+   "check": "read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_PROJECTIVE_MULTITIME_SUPERROW_CUMULANT_TREE_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "CUM-GINC"
+   ],
+   "note": "Earlier than CUM-LPB and, for monomial rows, with a far better constant. It does not cover arbitrary bounded path functionals. The proof was read and appears sound.",
+   "evidence": []
+  },
+  {
+   "id": "CUM-REGEN",
+   "track": "pf-i16-cumulant",
+   "cls": "theorem",
+   "title": "Global occurrence-regeneration tree bound, every fixed order (16 Nov)",
+   "statement": "Under a linkwise Doeblin envelope with |X_i| <= m: |kappa| <= K_R (mRC0)^(R-1) prod sup times a sum over spanning trees, K_R = sum over set partitions of (|pi|-1)!, independent of how often a link repeats. The constant grows faster than exponentially in the order R.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_GLOBAL_OCCURRENCE_REGENERATION_TREE_2026_11_16.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "CUM-GINC",
+    "CUM-ACT"
+   ],
+   "note": "Stated for monomial rows; its proof uses only row sup norms. It already gave the fixed-order content of CUM-LPA in the PF-I16 setting.",
+   "evidence": []
+  },
+  {
+   "id": "CUM-1LINK",
+   "track": "pf-i16-cumulant",
+   "cls": "theorem",
+   "title": "One-link cumulant: exponential constant",
+   "statement": "On one link with an L2 gap: |kappa_q| <= 2^(q-2) prod sup times the spanning-tree sum of temporal weights. Supersedes the (2e)^m m! bound, equation (12.8) of the gate record.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_ONE_LINK_CYCLIC_TEMPORAL_TREE_BOUND_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [],
+   "note": "",
+   "evidence": []
+  },
+  {
+   "id": "CUM-LOWINC",
+   "track": "pf-i16-cumulant",
+   "cls": "theorem",
+   "title": "Further all-orders classes: acyclic, pair, arity-three, one-row articulation, complete overlap",
+   "statement": "All-orders tree bounds for: acyclic link-row incidence; cyclic pair incidence; centred hyperedges of incidence at most three (nonzero means allowed); two independent link families sharing exactly one row (kappa factorises); and rows sharing one common link set, with no incidence cap.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_ACYCLIC_LINK_ROW_INCIDENCE_CUMULANT_TREE_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_CYCLIC_PAIR_INCIDENCE_CENTERED_EDGE_TREE_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_CYCLIC_ARITY_THREE_CENTERED_HYPEREDGE_TREE_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_ONE_ROW_HYPEREDGE_ARTICULATION_CUMULANT_GLUE_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_REPEATED_INSERTION_INCIDENCE_AND_COMPLETE_OVERLAP_TREE_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "CUM-GINC"
+   ],
+   "note": "Hypotheses differ between the five records; read the one you use. The arity-three record predates PR #120 (CUM-INC3).",
+   "evidence": []
+  },
+  {
+   "id": "CUM-PATH",
+   "track": "pf-i16-cumulant",
+   "cls": "theorem",
+   "title": "Path-block cumulants on one path or disjoint time hulls",
+   "statement": "Disjoint ordered time hulls: constant 2^(q-2). Arbitrary interlaced blocks on one path under a Doeblin condition: constant K_q (q C0)^(q-1). Decorated projective-norm transport is also established.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_SEPARATED_PATH_BLOCK_FUNCTIONAL_CUMULANT_TREE_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_INTERLACED_BLOCK_CUMULANT_TREE_DOEBLIN_REGENERATION_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_DECORATED_SUPERROW_TREE_TRANSPORT_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "CUM-GINC"
+   ],
+   "note": "",
+   "evidence": []
+  },
+  {
+   "id": "CUM-CUTCOV",
+   "track": "pf-i16-cumulant",
+   "cls": "theorem",
+   "title": "Covariance decay across every bipartition; compact-group bridge correlation",
+   "statement": "Group-cut covariance decay is established across every bipartition of super-rows; bridge subjective maximal correlation is established under compact positive densities. Extracting a spanning-tree bound from the cut estimates is open.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_GROUP_CUT_COVARIANCE_SUPERROWS_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_COMPACT_GROUP_BRIDGE_DOEBLIN_SUBJECTIVE_HGR_2026_11_15.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "CUM-GINC"
+   ],
+   "note": "",
+   "evidence": []
+  },
+  {
+   "id": "CUM-DEADENDS",
+   "track": "pf-i16-cumulant",
+   "cls": "obstruction",
+   "title": "Routes already ruled out (15-16 Nov): read before attempting CUM-GINC",
+   "statement": "(1) An L2 gap alone is insufficient for multi-time interlaced blocks. (2) Resumming after taking termwise absolute values is false: signs must be kept. (3) Pairwise subjective maximal correlation does not imply the tree bound. (4) The centred-hyperedge formula does not extend to arity four (2+2). (5) The cancellation-preserving support-tree derivative statement is refuted. (6) The rank-one interval-component Markov reduction is refuted.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_L2_GAP_INTERLACED_BLOCK_OBSTRUCTION_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_LS_ABSOLUTE_RESUMMATION_OBSTRUCTION_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_SUBJECTIVE_HGR_CUMULANT_TREE_OBSTRUCTION_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_ARITY_FOUR_CENTERED_HYPEREDGE_2PLUS2_OBSTRUCTION_2026_11_15.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_CANCELLATION_PRESERVING_SUPPORT_TREE_DERIVATIVE_THEOREM_2026_11_16.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_RANK_ONE_INTERVAL_COMPONENT_RESUMMATION_2026_11_16.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [],
+   "note": "Item 1 concerns multi-time blocks and does not contradict the single-time bounds CUM-LPA and CUM-LPB.",
+   "evidence": []
+  },
+  {
+   "id": "CUM-INTERVAL",
+   "track": "pf-i16-cumulant",
+   "cls": "open",
+   "title": "Weighted interval-overlap tree inequality: the target of the Hall program",
+   "statement": "Conjecture: the sum over perfect matchings M with connected interval-overlap graph H_M of tau(H_M) prod r_ab is at most the sum over spanning trees T of K_n of prod r. Recorded as checked up to 10 ports. A binary one-link reduction; the multi-link lift is only proposed.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_WEIGHTED_INTERVAL_TREE_INEQUALITY_2026_11_16.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_MULTILINK_BINARY_CONFLICT_GRAPH_SUPPORT_TREE_2026_11_16.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_CHROMATIC_INTERVAL_OVERLAP_RESUMMATION_SPECIAL_CHAIN_2026_11_16.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "CUM-32",
+    "CUM-GINC"
+   ],
+   "note": "Why the Hall work exists: it is a candidate route to a multi-link constant exponential in the order. The one-link cumulant bound itself is already proved (CUM-1LINK), and a Hall theorem alone would not give equation (3.2).",
+   "evidence": []
+  },
+  {
+   "id": "HALL-PORTDIAMOND",
+   "track": "hall",
+   "cls": "theorem",
+   "title": "All-orders sibling diamond at labelled port-tree level (18-19 Nov)",
+   "statement": "Target side: for every finite port tree, two disjoint valid reverse marks that each survive the other's inverse give the same double inverse. Hence an all-orders sibling-source diamond at labelled port-tree level, with the common double inverse in C(r) but not necessarily in C_can(r) (at n=10: 320,655 third-mark failures are recorded). Accepted-face support confluence is open.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_GUARDED_MUTUAL_SURVIVAL_DIAMOND_LEMMA_2026_11_18.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_ALL_ORDERS_CANONICAL_SIBLING_PORT_TREE_DIAMOND_2026_11_19.md",
+     "ref": "research/pf-i16-four-interval-diamond-2026-11-19@522bd755f706fe80671deb0754c99ca882987ab9"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "HALL-ALL",
+    "L8-GEO"
+   ],
+   "note": "",
+   "evidence": []
+  },
+  {
+   "id": "HALL-FIBER",
+   "track": "hall",
+   "cls": "theorem",
+   "title": "All-orders single-fibre demand bound (19 Nov)",
+   "statement": "For a single (parent, deleted interval) fibre, the split demand is at most s/(d+1) <= s/2, where d is the number of non-root leaves of the parent, and lies between g/(d+1) and (g+1)/(d+1) as defined in the record.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_SINGLE_FIBER_DEMAND_BOUND_2026_11_19.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "HALL-ALL",
+    "HALL-CAP"
+   ],
+   "note": "",
+   "evidence": []
+  },
+  {
+   "id": "HALL-CHARGE",
+   "track": "hall",
+   "cls": "finite",
+   "title": "Finite same-cut flows and the proved Hall reductions (17 Nov)",
+   "statement": "Recorded finite same-cut flows at n=8 (600 sources, 424 fibres, 1,458 targets) and n=10 (31,728 complement sources, 21,240 fibres, 95,125 targets; flow 380,736 at scale 12). Proved: a blockwise split-demand reduction, and an all-orders endpoint-sweep count for the tree-overlap terminal class. All-orders cross-fibre congestion is open.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_STRUCTURAL_CHARGING_THEOREM_2026_11_17.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_BLOCKWISE_SPLIT_DEMAND_HALL_REDUCTION_2026_11_17.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_TREE_OVERLAP_TERMINAL_CLASS_2026_11_17.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "HALL-ALL"
+   ],
+   "note": "The finite flows were not re-run in this review.",
+   "evidence": []
+  },
+  {
+   "id": "HALL-DEADENDS",
+   "track": "hall",
+   "cls": "obstruction",
+   "title": "Transport rules already ruled out: read before proposing a new one",
+   "statement": "Failed: the admissible parent-exchange lemma; retained-grandparent sibling rerouting (fails at the first four-interval common parent, a mandatory regression case); the reciprocal reverse-mark degree criterion (n=8, n=10); star-only transport (n=6: deficiency 18 against 17); a fixed-witness subrelation at n=10 (matching 16,212 of 31,744); the canonical-order subrelation. Also a four-interval parent-compatibility obstruction on the geometric branch. These reject particular rules, not the Hall inequality.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/audits/PF_I16_ADMISSIBLE_PARENT_EXCHANGE_2026_11_16.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_DIRECT_MIXED_HALL_AFTER_RETAINED_DIAMOND_COUNTEREXAMPLE_2026_11_18.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_RECIPROCAL_REVERSE_MARK_DEGREE_N8_OBSTRUCTION_2026_11_18.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_RECIPROCAL_REVERSE_MARK_DEGREE_N10_OBSTRUCTION_2026_11_18.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_STAR_ONLY_FRACTIONAL_TRANSPORT_OBSTRUCTION_2026_11_16.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_N10_FIXED_WITNESS_SUBGRAPH_OBSTRUCTION_2026_11_17.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    },
+    {
+     "path": "research/audits/PF_I16_CANONICAL_ORDER_HALL_OBSTRUCTION_2026_11_16.md",
+     "ref": "research/pf-i16-parent-fiber-exchange-2026-11-23@1895c346aed7a5dcac2b044a221045b7aaaf1e45"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [],
+   "note": "",
+   "evidence": []
+  },
+  {
+   "id": "R3-TUBE",
+   "track": "r3-ir",
+   "cls": "theorem",
+   "title": "Cubic control: finite-regulator nonabelian tube (6 Nov, PR #74)",
+   "statement": "On the finite open cubic SU(2) lattice, noncommuting neighbourhoods of the Cartan flow with positive Haar probability, with classical stability bounds that are not mesh- or volume-uniform. The 5-6 November chain from closed PRs #64-#73 and #75 is already on main (their heads are ancestors of main).",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/theorems/R3_FINITE_NONABELIAN_CARTAN_TUBE_POSITIVE_TIME_CERTIFICATE_2026-11-06.md",
+     "ref": "audit/2026-11-06-nonabelian-tube-complete-theorem-index@447dcea7c54175bf46962de0222ceba519659796"
+    },
+    {
+     "path": "research/scripts/verify_nonlinear_energy_flow.py",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "GOAL"
+   ],
+   "note": "The #74 verifier was run on 30 November with the helper module from main and returned PASS on meshes 2, 3, 4.",
+   "evidence": [
+    "E-R3-74"
+   ]
+  },
+  {
+   "id": "R3-FRONTIER",
+   "track": "r3-ir",
+   "cls": "conditional",
+   "title": "Cubic control frontier: finite open-strip Hessian energy decay (PR #106, unmerged)",
+   "statement": "Conditional, finite open straight SU(2) strip, |g| <= 1e-3: G_w^2 + H_w^2 <= exp(-2 lambda t)(initial value), first with lambda > 0.0699034 and then sharpened to lambda > 0.4955484 (sharp weighted Bochner and trace-Poincare inputs). Degree-4 bounded-incidence extension: lambda > 0.4800. An illustrative projected-Z5 2-skeleton gives lambda > 0.1972, but 1,700 faces lie in more than two selected cubes, so it is not a source-authenticated regulator.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/problems/R3-IR.md",
+     "ref": "audit/r3-ir-h2-trace-to-k-2026-11-10@12995f4e34e0a7125da881f0ec655da243e33c3e"
+    },
+    {
+     "path": "research/audits/R3_IR_SHARP_WEIGHTED_BOCHNER_AND_TRACE_POINCARE_2026-11-11.md",
+     "ref": "audit/r3-ir-h2-trace-to-k-2026-11-10@12995f4e34e0a7125da881f0ec655da243e33c3e"
+    },
+    {
+     "path": "research/audits/R3_IR_BOUNDED_INCIDENCE_ANALYTIC_EXTENSION_2026-11-11.md",
+     "ref": "audit/r3-ir-h2-trace-to-k-2026-11-10@12995f4e34e0a7125da881f0ec655da243e33c3e"
+    },
+    {
+     "path": "research/audits/R3_IR_3D_REGULATOR_TRANSFER_AUDIT_2026-11-11.md",
+     "ref": "audit/r3-ir-h2-trace-to-k-2026-11-10@12995f4e34e0a7125da881f0ec655da243e33c3e"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "GOAL",
+    "CUM-32",
+    "P2"
+   ],
+   "note": "The four verify_R3_IR*.py scripts passed on 30 November. They check the arithmetic of the constants, not the analytic inputs. The version of R3-IR.md on main is 12 lines and does not show this.",
+   "evidence": [
+    "E-R3-106"
+   ]
+  },
+  {
+   "id": "R3-GAP",
+   "track": "r3-ir",
+   "cls": "open",
+   "title": "R3-IR: interacting estimate uniform in volume and cutoff",
+   "statement": "The full interacting, volume- and cutoff-uniform neutral-sector estimate is open. No strip-length-uniform scalar gap, nonlinear fixed point, three-dimensional transfer or continuum gap follows from R3-FRONTIER.",
+   "check": "read",
+   "sources": [
+    {
+     "path": "research/problems/R3-IR.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "R3-FRONTIER"
+   ],
+   "does_not_imply": [],
+   "note": "",
+   "evidence": []
+  },
+  {
+   "id": "SRC-SCOPE",
+   "track": "sources",
+   "cls": "obstruction",
+   "title": "What the dissertation and papers supply: geometry and scalar spectra, no gauge-theory gap",
+   "statement": "The Project copies of the dissertation, Papers 1-5 and Experiments A and B contain no Yang-Mills or gauge mass-gap theorem. They supply the Z5 construction, graph-Laplacian spectra, a proposed time identification, kinematic helical observers and applications. The SU(2) model on this geometry is repository work (PF-I). File numbers do not match the papers' internal citations: cite by title.",
+   "check": "read",
+   "sources": [
+    {
+     "path": "research/geometry/PF_I6_TITLE_FIRST_SOURCE_CROSSWALK_2026_11_07.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/geometry/PF_PRIMARY_GEOMETRY_RESTORATION_2026_11_06.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "GOAL"
+   ],
+   "note": "Based on the Project PDF copies read on 30 November. Their bytes were not compared with the dissertation archive. See record/SOURCES.md.",
+   "evidence": []
+  },
+  {
+   "id": "SRC-P4-ZETA",
+   "track": "sources",
+   "cls": "obstruction",
+   "title": "Paper 4 section 15: the value of zeta_D'(0) is wrong as printed",
+   "statement": "With the paper's zeta_D = 2 zeta_L and zeta_L(s) = 1/(1 - phi^-s - phi^-2s): zeta_D(0) = -2 and zeta_D'(0) = -6 ln phi = -2.8873. Printed: 3.0068, and zeta_D(0) = -2.950. Equation (21) has an extra factor 1/omega in the residue; with it, the sum in (20) reproduces 3.0068, and without it gives 2.950. The Moran equation also has the root u = -phi, a second pole family at Re s = -1, contrary to 'poles only at Re = 1'. The sum over the Re s = 1 poles alone is therefore not the whole value. zeta_D is still finite at s = 0; the number, and the sign and value of Gamma = -zeta'/2 (+1.4436, not -1.5034), change.",
+   "check": "re-derived",
+   "sources": [
+    {
+     "path": "research/verification/verify_paper4_dirac_zeta_residue_2026_11_30.py",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "GOAL"
+   ],
+   "note": "Concerns the gravity one-loop section, not the Yang-Mills proof. Whether zeta_L is the right physical operator was not tested. The product formula (24) built on these values was not checked.",
+   "evidence": [
+    "E-P4"
+   ]
+  },
+  {
+   "id": "SRC-P4-DEGREE",
+   "track": "sources",
+   "cls": "obstruction",
+   "title": "Paper 4 section 6: degree fractions and mean degree are incompatible",
+   "statement": "Fractions f5=5.0%, f4=65.9%, f3=28.6% with the rest of degree at least 6 force mean degree at least 3.774 (3.771 allowing rounding), but 3.748 is stated.",
+   "check": "re-derived",
+   "sources": [
+    {
+     "path": "research/geometry/PF_I4_SOURCE_GRAPH_SELECTION_AND_MODE_CERTIFICATE_2026_11_07.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [],
+   "note": "May reflect two different vertex populations.",
+   "evidence": []
+  },
+  {
+   "id": "SRC-3D-ZERO",
+   "track": "sources",
+   "cls": "obstruction",
+   "title": "3D Z6 script: zero mode dropped from the heat trace",
+   "statement": "The historical 3D script drops the zero eigenvalue before the heat trace. For the archived size-8 periodic control this changes the peak spectral dimension from 9.33 to about 3.20 when restored.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/geometry/PF_I7_SUPPLEMENTARY_IMPLEMENTATION_AND_3D_WINDOW_AUDIT_2026_11_07.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "GEO-I7"
+   ],
+   "does_not_imply": [],
+   "note": "",
+   "evidence": []
+  },
+  {
+   "id": "HELIX-TRIAD",
+   "track": "helical-observer",
+   "cls": "theorem",
+   "title": "A single harmonic gives no three-point observer chirality",
+   "statement": "For F_j = mu + A cos(2 pi m j/13 + phase) with m = 10, T_5 - T_8 = 0 identically, where T_a is the 13-point average of F_j F_(j+a) F_(j+3a). The decagonal mode alone cannot produce this chirality signal.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/geometry/PF_HELICAL_HARMONIC_TRIAD_AND_INTERACTING_NULL_2026_11_07.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "HELIX"
+   ],
+   "does_not_imply": [],
+   "note": "",
+   "evidence": []
+  },
+  {
+   "id": "HELIX-ARMS",
+   "track": "helical-observer",
+   "cls": "obstruction",
+   "title": "34:55 arms need a symmetry-breaking mark",
+   "statement": "On a reflection-symmetric patch with a reflection-equivariant arm assignment, clockwise and counterclockwise counts are equal. The dissertation states 34 and 55 but gives no executable assignment on the coupled-Z5 graph.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/geometry/PF_OBSERVER_MARKED_HANDEDNESS_PARITY_AUDIT_2026_11_07.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "HELIX"
+   ],
+   "does_not_imply": [],
+   "note": "",
+   "evidence": []
   }
  ]
 }
