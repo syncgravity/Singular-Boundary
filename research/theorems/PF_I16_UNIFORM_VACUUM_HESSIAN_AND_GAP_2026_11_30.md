@@ -27,7 +27,7 @@ where V is a real finite Peter-Weyl series on SU(2)^E with zero Haar mean. Write
 
 No constant depends on the number of links, on the number of faces, on how many J contain a link, or on any lattice or translation structure. All dependence on the complex enters through s.
 
-**Wilson faces.** Take V = sum_f b_f p_f, p_f = (1/2) Tr U_f, where U_f is a product of r_f >= 2 distinct links, each with either orientation. Then A(p_f) <= 2^{r_f - 1}, with equality when all orientations agree. More precisely, if the orientation changes 2m times around the loop then A(p_f) = 2^{r_f - 1 - m}; this exact value was checked numerically for every pattern with r = 2 to 5 and is not proved here. So in all cases
+**Wilson faces.** Take V = sum_f b_f p_f, p_f = (1/2) Tr U_f, where U_f is a product of r_f >= 2 distinct links, each with either orientation. Then A(p_f) <= 2^{r_f - 1}, with equality when all orientations agree. More precisely, if the orientation changes 2m times around the loop then A(p_f) = 2^{r_f - 1 - m} (proved in section 1; the verifier also checks it numerically). So in all cases
 
     s <= max_e sum_{f containing e} |b_f| 2^{r_f - 1 - m_f},     where m_f >= 0.
 
@@ -49,6 +49,13 @@ At b/a = 1/50000, the threshold used elsewhere in PF-I16, with D = 8: s <= 0.000
 (d) Elementary: for j >= 1/2, j <= (2/3) c_j. Also j^2 <= c_j.
 
 For p_f: p_f(U) = Tr(M pi(U)), where pi is the tensor product of r_f spin-1/2 representations. It is an irreducible representation of SU(2)^{r_f} of dimension 2^{r_f}. (An inverted link needs no separate representation, since U^-1 is a linear function of the entries of the conjugate of U, which is equivalent to U.) By Schur orthogonality ||M||_2^2 = 2^{r_f} int |p_f|^2. Because the links are distinct, U_f is Haar distributed, so int p_f^2 = 1/4. Hence A(p_f) = ||M||_1 <= 2^{r_f/2} ||M||_2 = 2^{r_f - 1}. When all orientations agree, M is 1/2 times a cyclic permutation and equality holds.
+
+Exact value. Replace each inverted U_e by conj(U_e). This is conjugation by a fixed unitary on one tensor factor, so it keeps ||M||_1. Now f = (1/2) times one contraction of indices around the loop, and M is read off by seeing how each of the 2r matrix indices (one row and one column per link) is paired. Each pairing joins two neighbouring links in the loop. If their orientations agree, it joins a row index to a column index: an identity between two copies of C^2, with trace norm 2. If they disagree, it joins two row indices or two column indices: the vector sum_a |aa> or its dual, with norm sqrt(2).
+
+- With m = 0, all r pairings are identities. M is 1/2 times a permutation unitary on (C^2)^{tensor r}, so ||M||_1 = 2^{r-1}.
+- With m >= 1, there are r - 2m identities, m paired-row vectors and m paired-column vectors. Up to a reordering of tensor factors, M is 1/2 times the tensor product of the identities with a rank-one map of norm (sqrt 2)^m (sqrt 2)^m. Trace norms multiply over tensor products, so ||M||_1 = (1/2) 2^{r-2m} 2^m = 2^{r-1-m}.
+
+For a coordinate rhombus (r = 4, m = 1) this gives A(p_f) = 4.
 
 ## 2. The ground-state equation as a contraction
 
