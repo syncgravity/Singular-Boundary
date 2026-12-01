@@ -1,6 +1,6 @@
 # Current complete theorem source navigator
 
-**Current source files:** **774** indexed paths in this checkout. **Historical baseline:** 740 records.
+**Current source files:** **775** indexed paths in this checkout. **Historical baseline:** 740 records.
 This is source discovery, not independent proof certification or closure of any P0–P5 / Penrose / gravitational goal.
 
 [Historical navigator and later appendices](THEOREM_INDEX.md) · [Source-hashed canonical registry](THEOREM_INDEX_LIVE.json) · [Curated Proof Atlas](../../observatory/graph.html)
@@ -29,6 +29,7 @@ This is source discovery, not independent proof certification or closure of any 
 | [PF_I16_THREE_SUPPORT_PAIR_ARM_AND_TREE_OBSTRUCTION_2026_11_13.md](../../research/theorems/PF_I16_THREE_SUPPORT_PAIR_ARM_AND_TREE_OBSTRUCTION_2026_11_13.md) | `ff0af52001752c23c8113fbef4711021ff23f193` |
 | [PF_I16_TWO_CUT_CONNECTED_RESOLVENT_TREE_LEMMA_2026_11_13.md](../../research/theorems/PF_I16_TWO_CUT_CONNECTED_RESOLVENT_TREE_LEMMA_2026_11_13.md) | `ddc5f0525117f96241c8c1ce7349593720251847` |
 | [PF_I16_UNIFORM_CONNECTED_CYCLE_MIXING_GATE_2026_11_10.md](../../research/theorems/PF_I16_UNIFORM_CONNECTED_CYCLE_MIXING_GATE_2026_11_10.md) | `0ef44e17807a02ff3517913663d5f3a045fcef00` |
+| [PF_I16_UNIFORM_VACUUM_HESSIAN_AND_GAP_2026_11_30.md](../../research/theorems/PF_I16_UNIFORM_VACUUM_HESSIAN_AND_GAP_2026_11_30.md) | `2aacb54357dfa265b90094ff243c7a0ba31d011d` |
 | [PF_I16_WEIGHTED_PROJECTION_TREE_ASSIGNMENT_OPEN_2026_11_13.md](../../research/theorems/PF_I16_WEIGHTED_PROJECTION_TREE_ASSIGNMENT_OPEN_2026_11_13.md) | `3727319740b16af3b196fb0b808bdb6e149f732a` |
 | [R3_ACTUAL_M5_GAUGE_ONLY_INTERTWINER_OBSTRUCTION_2026-10-30.md](../../research/theorems/R3_ACTUAL_M5_GAUGE_ONLY_INTERTWINER_OBSTRUCTION_2026-10-30.md) | `2e5b1cdfaaa3164e8bc97bef962e79aaf50c10c4` |
 | [R3_ACTUAL_M5_ORIGINAL_WHITNEY_TWO_TREE_WILSON_FORM_2026-10-30.md](../../research/theorems/R3_ACTUAL_M5_ORIGINAL_WHITNEY_TWO_TREE_WILSON_FORM_2026-10-30.md) | `203334d19b62c573f8fe3a9a7f3e3f0259232623` |
@@ -782,5 +783,5 @@ This is source discovery, not independent proof certification or closure of any 
 | [R3_ZERO_LOCAL_COUPLING_PARITY_CENTER_MASS_OBSTRUCTION_2026-10-30.md](../../research/theorems/R3_ZERO_LOCAL_COUPLING_PARITY_CENTER_MASS_OBSTRUCTION_2026-10-30.md) | `be62cb17423b044c18ac9da37078a8b558eb7046` |
 | [R3_ZERO_SHIFT_INVERSE_CERT.md](../../research/theorems/R3_ZERO_SHIFT_INVERSE_CERT.md) | `b5199ac83f7ea0169881ed16689fb2d7cdf4e056` |
 
-**Coverage: 774 / 774 source files indexed.**
+**Coverage: 775 / 775 source files indexed.**
 All scientific statuses must be established separately from the source file.

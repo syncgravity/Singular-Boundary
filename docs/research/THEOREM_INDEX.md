@@ -1,6 +1,6 @@
 # Complete theorem-record navigator
 
-> **Current inventory — November 13, 2026:** The canonical [current theorem navigator](THEOREM_INDEX_CURRENT.md) and [Git-source-hashed registry](THEOREM_INDEX_LIVE.json) contain **774 of 774** tracked theorem files; these 740 baseline links and 34 later entries are retained below. Indexing is source discovery, not proof certification.
+> **Current inventory — November 13, 2026:** The canonical [current theorem navigator](THEOREM_INDEX_CURRENT.md) and [Git-source-hashed registry](THEOREM_INDEX_LIVE.json) contain **775 of 775** tracked theorem files; these 740 baseline links and 34 later entries are retained below. Indexing is source discovery, not proof certification.
 
 > **Historical baseline — November 4, 2026:** `main` then contained **740 theorem Markdown records**, including **202 original theorem files merged from the historic audit branch without changing their contents**. The 335-file category index below is retained as a historical baseline; the additional 405 files are linked in the appendix. This is a filename index, **not** mathematical certification. Conflicting historical claim IDs remain source-qualified and unresolved; see the claim identity crosswalk.
 
@@ -434,7 +434,7 @@ These original files were missing from the November 1 index, including files alr
 | [R3_GAUGE_COVARIANT_WHITNEY_QUADRATIC_FORM_2026-10-30.md](../../research/theorems/R3_GAUGE_COVARIANT_WHITNEY_QUADRATIC_FORM_2026-10-30.md) | `5cb02da0f36b` |
 | [R3_GAUGE_INVARIANT_NONREDUCING_WILSON_SECTOR_2026-10-30.md](../../research/theorems/R3_GAUGE_INVARIANT_NONREDUCING_WILSON_SECTOR_2026-10-30.md) | `d57ea5a905fb` |
 | [R3_GENERIC_POSITIVE_COUPLING_NONHAAR_2026-10-30.md](../../research/theorems/R3_GENERIC_POSITIVE_COUPLING_NONHAAR_2026-10-30.md) | `0af70d53a011` |
-| [R3_GROUND_STATE_ENERGY_FORM_DELETED_FACE_BOUND_2026-10-30.md](../../research/theorems/R3_GROUND_STATE_ENERGY_FORM_DELETED_FACE_BOUND_2026-10-30.md) | `561774bf1f7e` |
+| [R3_GROUND_STATE_ENERGY_FORM_DELETED_FACE_BOUND_2026-10-30.md](../../research/theorems/R3_GROUND_STATE_ENERGY_FORM_DELETED_FACE_BOUND_2026-10-30.md) | `561775bf1f7e` |
 | [R3_GROUND_STATE_SCORE_NORMALIZATION_AUDIT_2026-10-30.md](../../research/theorems/R3_GROUND_STATE_SCORE_NORMALIZATION_AUDIT_2026-10-30.md) | `6b38545fe644` |
 | [R3_GROUND_STATE_TRANSFORM_LOCAL_CAP_CRITERION_2026-10-30.md](../../research/theorems/R3_GROUND_STATE_TRANSFORM_LOCAL_CAP_CRITERION_2026-10-30.md) | `94b60abd374b` |
 | [R3_HILBERT_FIBER_DIAMAGNETIC_DOMAIN_AUDIT_2026-10-30.md](../../research/theorems/R3_HILBERT_FIBER_DIAMAGNETIC_DOMAIN_AUDIT_2026-10-30.md) | `4b8f26a691f7` |
@@ -565,7 +565,7 @@ These original files were missing from the November 1 index, including files alr
 | [R3_IR_LOCAL_FIRST_TAME_2026-11-03.md](../../research/theorems/R3_IR_LOCAL_FIRST_TAME_2026-11-03.md) | `ae73c283a91c` |
 | [R3_IR_LOCAL_HESSIAN_SQUARE_FUNCTION_2026-11-02.md](../../research/theorems/R3_IR_LOCAL_HESSIAN_SQUARE_FUNCTION_2026-11-02.md) | `294b0db58c72` |
 | [R3_IR_MATRIX_PW_PROJECTIVE_EDGE_2026-11-01.md](../../research/theorems/R3_IR_MATRIX_PW_PROJECTIVE_EDGE_2026-11-01.md) | `d3dcff24f45d` |
-| [R3_IR_MIDDLE_GAP_SEMIGROUP_PRODUCT_DEFECT_2026-11-02.md](../../research/theorems/R3_IR_MIDDLE_GAP_SEMIGROUP_PRODUCT_DEFECT_2026-11-02.md) | `c9a774bd048e` |
+| [R3_IR_MIDDLE_GAP_SEMIGROUP_PRODUCT_DEFECT_2026-11-02.md](../../research/theorems/R3_IR_MIDDLE_GAP_SEMIGROUP_PRODUCT_DEFECT_2026-11-02.md) | `c9a775bd048e` |
 | [R3_IR_MIXED_SECOND_THIRD_RESPONSE_2026-11-02.md](../../research/theorems/R3_IR_MIXED_SECOND_THIRD_RESPONSE_2026-11-02.md) | `8280476f88e9` |
 | [R3_IR_NESTED_BLOCK_TELESCOPING_2026-11-02.md](../../research/theorems/R3_IR_NESTED_BLOCK_TELESCOPING_2026-11-02.md) | `b1c164925646` |
 | [R3_IR_NESTED_BLOCK_TRANSPORT_2026-11-02.md](../../research/theorems/R3_IR_NESTED_BLOCK_TRANSPORT_2026-11-02.md) | `7bc08f55ca37` |
@@ -859,5 +859,6 @@ These source records were added or completed after the historical 740-file basel
 - [PF_I16_MULTI_CUT_FOREST_INTERPOLATION_OPEN_GATE_2026_11_13.md](../../research/theorems/PF_I16_MULTI_CUT_FOREST_INTERPOLATION_OPEN_GATE_2026_11_13.md)
 - [PF_I16_THREE_SUPPORT_PAIR_ARM_AND_TREE_OBSTRUCTION_2026_11_13.md](../../research/theorems/PF_I16_THREE_SUPPORT_PAIR_ARM_AND_TREE_OBSTRUCTION_2026_11_13.md)
 - [PF_I16_TWO_CUT_CONNECTED_RESOLVENT_TREE_LEMMA_2026_11_13.md](../../research/theorems/PF_I16_TWO_CUT_CONNECTED_RESOLVENT_TREE_LEMMA_2026_11_13.md)
+- [PF_I16_UNIFORM_VACUUM_HESSIAN_AND_GAP_2026_11_30.md](../../research/theorems/PF_I16_UNIFORM_VACUUM_HESSIAN_AND_GAP_2026_11_30.md)
 - [PF_I16_WEIGHTED_PROJECTION_TREE_ASSIGNMENT_OPEN_2026_11_13.md](../../research/theorems/PF_I16_WEIGHTED_PROJECTION_TREE_ASSIGNMENT_OPEN_2026_11_13.md)
 - [PF_I16_LINK_POLYMER_TREE_BOUND_2026_11_29.md](../../research/theorems/PF_I16_LINK_POLYMER_TREE_BOUND_2026_11_29.md)

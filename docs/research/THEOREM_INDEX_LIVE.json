@@ -4,7 +4,7 @@
   "generated_utc_date": "2026-11-30",
   "source_commit": "5ca90d562cb85bf171538fbd09b06bbcb6fd1d05",
   "baseline_historical_count": 740,
-  "count": 774,
+  "count": 775,
   "theorems": [
     {
       "path": "research/theorems/COMPLETED_CAGE_CUT_COMPARISON_2026-10-30.md",
@@ -157,6 +157,13 @@
       "path": "research/theorems/PF_I16_UNIFORM_CONNECTED_CYCLE_MIXING_GATE_2026_11_10.md",
       "git_blob_sha": "0ef44e17807a02ff3517913663d5f3a045fcef00",
       "bytes": 7739,
+      "indexing_status": "source-file-indexed",
+      "certification": "not-inferred"
+    },
+    {
+      "path": "research/theorems/PF_I16_UNIFORM_VACUUM_HESSIAN_AND_GAP_2026_11_30.md",
+      "git_blob_sha": "2aacb54357dfa265b90094ff243c7a0ba31d011d",
+      "bytes": 12225,
       "indexing_status": "source-file-indexed",
       "certification": "not-inferred"
     },

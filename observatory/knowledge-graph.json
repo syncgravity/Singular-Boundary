@@ -5,7 +5,7 @@
   "scope": "PF-I16 exact finite-source coefficients and corrected isolated-rotor bounds; conditional finite-product Dobrushin tree estimate for the complete third-order six-permutation coefficient; conditional finite-product cut-interpolation tree estimate for the fourth-order coefficient; exact order-four support-sensitive maximum-tree bound for elementary tensors; exact coincident-time vanishing for disconnected support and a complete-graph Cayley-tree envelope; one-link continuous-time cumulant bound; and exact algebraic reconstruction of product cumulants by top-degree extraction and Boolean Möbius inversion. A temporally weighted, summable all-orders bound for the resulting connected expansion, sparse support-tree counts, actual quantum KP convergence, interacting-vacuum Poincare, continuum reconstruction and physical Yang-Mills mass gap remain OPEN. Added source-qualified multivalued-π/Hall and helical-lift action routes, the ordered L1–L8 incidence-lift spine, and the exact canonical-sibling port-tree diamond. Finite, conditional, obstruction, and open statuses remain distinct; no global Hall, geometric L8, physical helical action, or continuum gate is promoted. Source audit: finite L1–L7 candidate and branch provenance; n=10 multivalued-π matching/flow replay; strict L6 versus L6c; superseded L7b candidate versus alternative triple; L8 naming collision; helical source/checksum limitations. No all-orders Hall or geometric L8 promotion. Clean-checkout reproducibility of finite L1–L7 chain established for n=4,6 in two Ngrid=7 target constructions; no all-orders lift or geometric L8 promotion.",
   "canon_status": "OPEN",
   "catalog_baseline": "fd1c1c1c8db078f8ec9d591d182059bd1635b164",
-  "indexed_theorem_paths": 774,
+  "indexed_theorem_paths": 775,
   "existing_proof_paths": 78,
   "git_branch": "main",
   "status_legend": {
@@ -7894,12 +7894,12 @@
     },
     {
       "id": "R-INDEX",
-      "title": "774 current indexed theorem source files (740 historical baseline)",
+      "title": "775 current indexed theorem source files (740 historical baseline)",
       "kind": "result",
       "status": "indexed",
       "stage": "P0",
       "summary": "All tracked research/theorems Markdown source files appear in the searchable index and source-hashed registry. Indexing only; source access does not certify any mathematical result.",
-      "detail": "Current source count 774, historical discovery baseline 740. All P0–P5 and separate Penrose/gravity objectives remain OPEN. The curated Proof Atlas graph has distinct review scopes.",
+      "detail": "Current source count 775, historical discovery baseline 740. All P0–P5 and separate Penrose/gravity objectives remain OPEN. The curated Proof Atlas graph has distinct review scopes.",
       "checks": [],
       "sources": [
         {
@@ -7917,8 +7917,8 @@
         {
           "title": "Complete current theorem source registry",
           "path": "docs/research/THEOREM_INDEX_LIVE.json",
-          "git_blob_sha": "58476bada8b8326db8a08b575712df62ba07fa75",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/58476bada8b8326db8a08b575712df62ba07fa75/docs/research/THEOREM_INDEX_LIVE.json"
+          "git_blob_sha": "44d73b4e26885098cdc6bc80f59e41ff43af94e8",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/44d73b4e26885098cdc6bc80f59e41ff43af94e8/docs/research/THEOREM_INDEX_LIVE.json"
         }
       ],
       "tags": [],
@@ -12150,6 +12150,29 @@
           "title": "Proof record",
           "path": "research/theorems/PF_I16_LINK_POLYMER_TREE_BOUND_2026_11_29.md",
           "url": "https://github.com/syncgravity/Singular-Boundary/blob/main/research/theorems/PF_I16_LINK_POLYMER_TREE_BOUND_2026_11_29.md"
+        }
+      ]
+    },
+    {
+      "id": "PF-I16-UNIFORM-VACUUM-GAP",
+      "title": "Uniform vacuum Hessian bound and gap at small magnetic coupling",
+      "kind": "result",
+      "status": "candidate",
+      "stage": "P2",
+      "importance": 5,
+      "tags": [
+        "PF-I16",
+        "interacting-vacuum",
+        "strong-coupling",
+        "no-human-review"
+      ],
+      "summary": "Written proof (2026-11-30), AI-reviewed only: for finite SU(2) complexes with small magnetic coupling, a bound on the Hessian of the true vacuum logarithm and a volume-uniform spectral gap. Strong coupling only; no continuum or refinement statement. P0-P5 stay open.",
+      "detail": "See record/ledger.json row VAC-GAP. No novelty claimed.",
+      "sources": [
+        {
+          "title": "Proof record",
+          "path": "research/theorems/PF_I16_UNIFORM_VACUUM_HESSIAN_AND_GAP_2026_11_30.md",
+          "url": "https://github.com/syncgravity/Singular-Boundary/blob/main/research/theorems/PF_I16_UNIFORM_VACUUM_HESSIAN_AND_GAP_2026_11_30.md"
         }
       ]
     }
@@ -17173,6 +17196,13 @@
       "label": "unreviewed sub-cases of equation (3.2); the full bound stays open",
       "kind": "sub-case",
       "status": "partial"
+    },
+    {
+      "from_id": "PF-I16-JOINT-SPACETIME-CLUSTER-TREE",
+      "to_id": "PF-I16-UNIFORM-VACUUM-GAP",
+      "label": "small-coupling gap obtained without equation (3.2); (3.2) itself stays open",
+      "kind": "distinct-from",
+      "status": "tracked"
     }
   ],
   "sources_verified": {

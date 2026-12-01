@@ -1,6 +1,6 @@
 {
  "schema": "sb-ledger-v1",
- "as_of": "2026-11-30",
+ "as_of": "2026-12-01",
  "base_commit": "34327b1ef1b21fdfe1b5955bfe1946457c2c0d0a",
  "rows": [
   {
@@ -537,7 +537,7 @@
    "id": "CUM-GINC",
    "track": "pf-i16-cumulant",
    "cls": "open",
-   "title": "NEXT: sparse support graphs with unrestricted repeated labels",
+   "title": "Sparse support graphs with unrestricted repeated labels (no longer needed for the small-coupling gap)",
    "statement": "Prove |kappa| <= C^m times a sum over spanning trees with C exponential-uniform when a link lies in arbitrarily many rows and the support graph is sparse. Complete overlap is already covered (CUM-LOWINC). Signs must survive resummation (CUM-DEADENDS). Smallest test: two merged links with supports {a}, {b}, {a,b}, each repeated n times; find the growth of the best constant.",
    "check": "re-derived",
    "sources": [
@@ -555,7 +555,7 @@
     "CUM-MAXTREE-NO"
    ],
    "does_not_imply": [],
-   "note": "",
+   "note": "30 November: VAC-GAP obtains the fixed-scale small-coupling gap without this bound. It stays open as a statement about higher multi-time cumulants.",
    "evidence": []
   },
   {
@@ -718,7 +718,7 @@
     "CUM-ACT"
    ],
    "does_not_imply": [],
-   "note": "",
+   "note": "30 November: VAC-GAP gives the uniform gap at small coupling by a different route; it does not prove this inequality.",
    "evidence": []
   },
   {
@@ -896,7 +896,7 @@
     "GOAL",
     "CUM-32"
    ],
-   "note": "",
+   "note": "30 November: not needed for the fixed-scale small-coupling gap (VAC-GAP).",
    "evidence": []
   },
   {
@@ -1595,6 +1595,39 @@
    "does_not_imply": [],
    "note": "",
    "evidence": []
+  },
+  {
+   "id": "VAC-GAP",
+   "track": "pf-i16-dressed",
+   "cls": "theorem",
+   "title": "Uniform vacuum Hessian bound and gap for the true SU(2) vacuum at small magnetic coupling (30 Nov)",
+   "statement": "H = sum a_e Casimir - sum b_f p_f on any finite complex, a_e >= a. With each link in at most D faces and coordinate-oriented rhombi, if b/a <= 3/(128 D): the logarithm S of the ground state has |Hess S| <= R in the metric sum |v_e|^2/a_e, and H - E0 has gap at least rho = a/2 - 2R >= a/8, uniformly in the size of the complex. General form: s <= 3a/32, where s is the largest Fourier-algebra norm of the magnetic terms through one link. D=8 (accepted Z5 complexes): b/a <= 3/1024. At b/a = 1/50000, rho > 0.4987 a.",
+   "check": "re-derived",
+   "sources": [
+    {
+     "path": "research/theorems/PF_I16_UNIFORM_VACUUM_HESSIAN_AND_GAP_2026_11_30.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/verify_pf_i16_uniform_vacuum_hessian_2026_11_30.py",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "GOAL",
+    "P2",
+    "P4",
+    "P5",
+    "PF-G",
+    "CUM-32",
+    "CUM-GINC",
+    "HALL-ALL"
+   ],
+   "note": "Written by Claude. One adversarial review by a separate AI agent (items 1-4 correct; one false side claim fixed). No human review. No novelty claimed: strong-coupling gaps and the Kirkwood-Thomas method are classical. Strong coupling only: it cannot reach the continuum limit, and it gives no Penrose advantage over the cubic lattice.",
+   "evidence": [
+    "E-VAC"
+   ]
   }
  ]
 }
