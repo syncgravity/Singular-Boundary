@@ -47,3 +47,4 @@ CUM-BRIDGE-NO, CUM-PORT-NO, CUM-MAXTREE-NO, HALL-DP-NO, LIFT-L6-NO, SU2-I11, SU2
 | 20-24 November | Four-support collapse work, parent-fibre exchange, PF-I7 window certificate, Paper 2 equal-time obstruction |
 | 24-25 November | Stage 27-35 data intake into Git LFS |
 | 29-30 November | Link-polymer theorem; this record |
+| 1 December | Vacuum-gap theorem (merged); constitutive fidelity gate; P0-H3D recorded as a deviation from the constitutive hypothesis |

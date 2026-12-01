@@ -1628,6 +1628,87 @@
    "evidence": [
     "E-VAC"
    ]
+  },
+  {
+   "id": "P0-CH",
+   "track": "gates",
+   "cls": "open",
+   "title": "Constitutive hypothesis and fidelity gate for any regulator (1 Dec)",
+   "statement": "CH: (x,y)=z1 plane; u=Re z2 compact third spatial dimension in [-phi,phi]; Im z2 = ict imaginary time (compact); every Z5 basis edge has 4D length sqrt 2; observations are computed on the coupled-Z5 graph (height 1-4 slice, five-direction adjacency, Fibonacci hopping tA/tB = phi^2, finite triangular comparator). Gate: a regulator is called the model only if it contains that graph unchanged (F1), reproduces the zeta ratios 0.833 at s=-1/2 and 0.737 at s=-1 with a matched comparator (F2), the degree deficit (F3), the split R = H x D (F4), and keeps u compact and Im z2 as time (F5). Deviations are listed with the observation they affect.",
+   "check": "read",
+   "sources": [
+    {
+     "path": "research/geometry/PF_P0_CONSTITUTIVE_FIDELITY_GATE_2026_12_01.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "PF-G"
+   ],
+   "note": "Written by Claude from the Paper 2-series text read in full on 1 December. No human review. Obstructions GEO-QUOT, GEO-EQT and HELIX are kept, not resolved.",
+   "evidence": []
+  },
+  {
+   "id": "P0-FID",
+   "track": "geometry",
+   "cls": "finite",
+   "title": "Paper 2-series coupled-Z5 observations re-run from the author's code (1 Dec)",
+   "statement": "Original code reproduces the stored zeta(-1/2) and zeta(-1) ratios at N_grid = 7, 10, 12 to 1e-9 (N = 1550, 3042, 4324); stored eight-size mean 0.83320, std 0.00181, suppression 16.68%. At N_grid = 12: D_eff = 0.80104, H_eff = 1.04297 (stated B x O x V = 1.0432), R = H x D to 1e-12. Twelve phason offsets at N_grid = 10 (the script's sampling rule): 0.83210 +- 0.00021. Not reproduced: sizes 15-25, B, O, V separately, the 20-offset sample, the 3+1 product value.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/verification/verify_pf_p0_paper3_baseline_2026_12_01.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_PAPER3_BASELINE_2026_12_01.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "P0-CH"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Scalar spectral observations on the 2D coupled graph only; no gauge theory. Original files stored unchanged in sources/originals/session-2026-12-01/ (SHA-256 checked).",
+   "evidence": [
+    "E-FID"
+   ]
+  },
+  {
+   "id": "P0-H3D-DEV",
+   "track": "geometry",
+   "cls": "open",
+   "title": "P0-H3D 3D set deviates from the constitutive hypothesis (1 Dec)",
+   "statement": "The sum-zero A4 model set with window |Im z2| <= phi (7383-cell core) extends u = Re z2 to unbounded physical space, uses a 1D strip window, contains no basis-step edges, and defines no links, weights or comparator. It has not been tested against the zeta ratios or the degree deficit. A Voronoi-dual count on it (link in 4-6 faces, face of 3-4 links) is a fact about that complex only and was not used for any claim.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/geometry/PF_P0_CONSTITUTIVE_FIDELITY_GATE_2026_12_01.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/audits/P0_H3D_EXACT_DELINE_VORONOI_CERTIFICATE_2026-11-11.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "P0-CH"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "PF-G"
+   ],
+   "note": "The Voronoi sample was re-run on 1 December and matches its record. The face counts were checked for near-degenerate vertices (none merge for tolerances up to 1e-4; shortest Voronoi edge 0.3215). Not committed as evidence.",
+   "evidence": []
   }
  ]
 }
