@@ -292,7 +292,7 @@ For m rows, \|kappa\| <= K_m prod\|\|A_i\|\| max-tree weight; K_m independent of
 - Depends on: [CUM-32](#cum-32)
 - Does **not** imply: [CUM-32](#cum-32), [P2](#p2)
 - Evidence: [E-LP](EVIDENCE.md#e-lp)
-- Note: Written proof by Claude, 2026-11-29, before the 15-16 November branch records had been examined; corrected 2026-11-30. No independent review; novelty not checked. The script tests the identity on random finite chains; it is not the proof.
+- Note: Written proof by Claude, 2026-11-29, before the 15-16 November branch records had been examined; corrected 2026-11-30. No independent review; novelty not checked. Section 8 of the 13 November joint-spacetime gate record already points to V. Feray, Weighted dependency graphs (arXiv:1605.03836), including a Markov-chain construction from spectral contraction (section 10) and a product construction (Proposition 5.11). That framework may already give some or all of this fixed-order bound; the comparison has not been done. The script tests the identity on random finite chains; it is not the proof.
 - Source: [PF_I16_LINK_POLYMER_TREE_BOUND_2026_11_29.md](../research/theorems/PF_I16_LINK_POLYMER_TREE_BOUND_2026_11_29.md)
 
 ### CUM-LPB
