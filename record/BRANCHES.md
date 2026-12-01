@@ -6,6 +6,10 @@ Snapshot of 29 November 2026, with `main` at `ccac423`. Compared using a complet
 
 **389 file paths hold content that never appeared on `main`** ([offmain-files.csv](offmain-files.csv), with blob hashes and pinned commits). Fetch any of them with `git show <commit>:<path>`.
 
+**Limit of that list (added 30 November):** it covers paths never on `main`. It misses unmerged edits to files that are on `main`: 32 files, 72 versions. See the [audit](AUDIT_2026-11-30.md#repository-sweep).
+
+**Closed but merged in substance:** the heads of closed PRs #64-#73 and #75 are all ancestors of `main`.
+
 ## Where to read each line of work
 
 | Read this branch | For |

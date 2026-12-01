@@ -7917,8 +7917,8 @@
         {
           "title": "Complete current theorem source registry",
           "path": "docs/research/THEOREM_INDEX_LIVE.json",
-          "git_blob_sha": "234575d24dd497909eae36ebc96a1e420ea5c3de",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/234575d24dd497909eae36ebc96a1e420ea5c3de/docs/research/THEOREM_INDEX_LIVE.json"
+          "git_blob_sha": "58476bada8b8326db8a08b575712df62ba07fa75",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/58476bada8b8326db8a08b575712df62ba07fa75/docs/research/THEOREM_INDEX_LIVE.json"
         }
       ],
       "tags": [],

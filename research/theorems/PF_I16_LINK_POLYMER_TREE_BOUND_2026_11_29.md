@@ -4,6 +4,8 @@
 **Review state:** written proof; identity and weight step tested exactly on random finite chains; no independent human or second-model review yet. Novelty relative to the cluster-expansion and weighted-dependency-graph literature has not been checked.
 **Addresses:** equation (3.2) of `PF_I16_JOINT_SPACETIME_CLUSTER_TREE_OPEN_GATE_2026_11_13.md` (main at ccac423).
 
+**Correction, 30 November:** this note was written before the 15-16 November branch records had been examined. Part of it was already known there. Read section 9 before citing it.
+
 ## 0. Results
 
 Setting: finitely many independent stationary Markov links U_e with ||P_e(t) - Pi_e||_{L2(pi_e)} <= exp(-D t). Reversibility is not needed. Rows i = 1..m (m >= 2), each a bounded function A_i of the links in a finite set X_i, observed at time t_i. A_i need NOT be a product over links. I_e = {i : e in X_i}. G = support-overlap graph. w_ij = exp(-D|t_i - t_j|). M = max over spanning trees T of G of prod_{ij in T} w_ij.
@@ -89,7 +91,7 @@ Equations (7.1)-(7.5) were re-derived by hand and hold with constant 1 for centr
 
 Need: |kappa| <= C^m * sum over spanning trees of G of prod w, uniform in |I_e|.
 
-- If all rows have the same support, merging gives one link, and the one-link bound (12.8), (2e)^m m! e^(-D span), suffices, because the complete graph has m^(m-2) trees.
+- If all rows have the same support, merging gives one link. The one-link cyclic bound of 15 November, 2^(m-2) times the spanning-tree sum (L2 gap only), then gives an exponential constant. It supersedes the (2e)^m m! bound, equation (12.8) of the gate record, cited in the first version of this note. Records of 15 November also cover complete overlap.
 - For mixed supports, bounding (2.1) term by term over-counts: with several links shared by all rows, string families multiply independently on each link, roughly (m!)^(number of merged links). A proof must resum links before taking absolute values, or inject (F, tree of H) into (spanning tree of G, decoration with C^m fibres). Section 3 supplies the tree; the open part is the fibre count, which is where the record's port decoration (section 7 of the projection record) may extend, with edges labelled by their link.
 - Smallest test case: two merged links with supports {a}, {b}, {a,b}, each repeated n times; find the growth of the best constant in n.
 
@@ -97,3 +99,11 @@ Need: |kappa| <= C^m * sum over spanning trees of G of prod w, uniform in |I_e|.
 
 `python3 research/verification/verify_pf_i16_link_polymer_tree_bound.py` (numpy, scipy; about 40 s).
 Recorded 2026-11-29: identity (2.1) against the directly computed cumulant on 206 random instances (m = 2..6; non-reversible 2- and 3-state links; non-tensor rows), max absolute error 2.8e-17; relative error <= 5.1e-14 on a further 90 instances with |kappa| > 1e-8. Negative control: dropping all multi-polymer terms breaks 81 of those 90. In every enumerated term of the 206, the section 3 graph was checked to lie in G, be connected and keep the weight, and (3.1) held. These are tests, not the proof. N_4 is an exact enumeration.
+
+## 9. Relation to earlier branch records (added 30 November)
+
+Files are `research/audits/PF_I16_<name>.md` on branch `research/pf-i16-parent-fiber-exchange-2026-11-23` at `1895c346` unless they are also on `main`.
+
+- `GLOBAL_OCCURRENCE_REGENERATION_TREE_2026_11_16`: a tree bound at every fixed order, independent of how often links repeat, under a linkwise Doeblin envelope, with a constant growing faster than exponentially in the order. It already gave the fixed-order content of result A. Result A differs in assuming only an L2 gap, in having a constant independent of support size, in the maximum-tree form and in the explicit K_4.
+- `PROJECTIVE_MULTITIME_SUPERROW_CUMULANT_TREE_2026_11_15`: for monomial multi-time rows with bounded slot incidence (and absolutely convergent projective expansions), L2 gap only, constant (D!)^(m/D). It largely precedes result B, and for monomial rows its constant is far better than C(d,k). Result B differs in treating arbitrary bounded single-time rows without a projective expansion.
+- The first version of section 7 did not account for these records or for the obstructions of 15-16 November; see ledger row CUM-DEADENDS.

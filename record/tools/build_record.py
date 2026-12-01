@@ -21,7 +21,8 @@ CHECKS = {'re-derived', 're-run', 'statement-read', 'status-line-read', 'read', 
 TRACKS = [('gates', 'Goal and gates'), ('geometry', 'Geometry and regulator'), ('su2-finite-graph', 'Finite-graph SU(2)'),
           ('pf-i16-cumulant', 'PF-I16 path cumulants'), ('pf-i16-dressed', 'PF-I16 dressed and interacting'),
           ('hall', 'Multivalued-pi Hall'), ('incidence-lift', 'Incidence lift L1-L8'),
-          ('helical-observer', 'Helical observer'), ('simulation', 'Simulations')]
+          ('helical-observer', 'Helical observer'), ('r3-ir', 'R3-IR cubic and strip control'),
+          ('sources', 'Dissertation and papers'), ('simulation', 'Simulations')]
 
 def url(src):
     ref = src['ref'].split('@')[-1]

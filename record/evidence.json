@@ -1,8 +1,8 @@
 {
  "schema": "sb-evidence-v1",
- "as_of": "2026-11-29",
+ "as_of": "2026-11-30",
  "statuses": {
-  "reproduced": "Re-run on 2026-11-29 and the stated result observed",
+  "reproduced": "Re-run in this review (29-30 November) and the stated result observed",
   "script-exit-0": "Script ran without error on 2026-11-29; numbers not separately compared with the record",
   "recorded": "Result is in a record; not re-run to completion in this review",
   "needs-private-source": "Cannot be re-run from the repository",
@@ -292,6 +292,60 @@
    ],
    "data": [],
    "note": "Reported by the author on 2026-11-29; not visible to this review. The NSF/Aion pitch and resonance-sensor PDFs are treated as related NSF work, not raw Yang-Mills data."
+  },
+  {
+   "id": "E-R3-106",
+   "what": "Cubic strip constants: lambda 0.0699034, 0.4955484, 0.4800 and the illustrative 0.1972",
+   "status": "reproduced",
+   "how": "On a checkout of PR #106 (12995f4e), run the four research/audits/verify_R3_IR*.py files.",
+   "script": [
+    {
+     "path": "research/audits/verify_R3_IR_local_geometry_source_audit_2026-11-11.py",
+     "ref": "audit/r3-ir-h2-trace-to-k-2026-11-10@12995f4e34e0a7125da881f0ec655da243e33c3e"
+    },
+    {
+     "path": "research/audits/verify_R3_IR_sharp_weighted_analytic_inputs_2026-11-11.py",
+     "ref": "audit/r3-ir-h2-trace-to-k-2026-11-10@12995f4e34e0a7125da881f0ec655da243e33c3e"
+    },
+    {
+     "path": "research/audits/verify_R3_IR_bounded_incidence_extension_2026-11-11.py",
+     "ref": "audit/r3-ir-h2-trace-to-k-2026-11-10@12995f4e34e0a7125da881f0ec655da243e33c3e"
+    },
+    {
+     "path": "research/audits/verify_R3_IR_projected_Z5_degree8_transfer_2026-11-11.py",
+     "ref": "audit/r3-ir-h2-trace-to-k-2026-11-10@12995f4e34e0a7125da881f0ec655da243e33c3e"
+    }
+   ],
+   "data": [],
+   "note": "Run 30 November, all PASS. Arithmetic of constants only."
+  },
+  {
+   "id": "E-R3-74",
+   "what": "Nonabelian Cartan tube regression, meshes 2-4 (PR #74)",
+   "status": "reproduced",
+   "how": "Take verify_nonabelian_cartan_tube_2026_11_06.py from 447dcea7, set PYTHONPATH to research/scripts of main, run with --out FILE.",
+   "script": [
+    {
+     "path": "research/scripts/verify_nonabelian_cartan_tube_2026_11_06.py",
+     "ref": "audit/2026-11-06-nonabelian-tube-complete-theorem-index@447dcea7c54175bf46962de0222ceba519659796"
+    }
+   ],
+   "data": [],
+   "note": "Run 30 November: PASS. Max evolved/bound 0.8946; the minimum log Haar tube probability is about -12955, so the tube is positive but extremely small."
+  },
+  {
+   "id": "E-P4",
+   "what": "Paper 4 section 15 residue-sum check",
+   "status": "reproduced",
+   "how": "python3 research/verification/verify_paper4_dirac_zeta_residue_2026_11_30.py (mpmath)",
+   "script": [
+    {
+     "path": "research/verification/verify_paper4_dirac_zeta_residue_2026_11_30.py",
+     "ref": "main"
+    }
+   ],
+   "data": [],
+   "note": "Run 30 November: five checks PASS."
   }
  ]
 }
