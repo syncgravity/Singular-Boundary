@@ -34,6 +34,8 @@ As of 2026-12-01.
 | [E-R3-74](#e-r3-74) | reproduced | Nonabelian Cartan tube regression, meshes 2-4 (PR #74) |
 | [E-P4](#e-p4) | reproduced | Paper 4 section 15 residue-sum check |
 | [E-VAC](#e-vac) | reproduced | Tests of the norm facts, bilinear lemma and Hessian inequality; single-plaquette comparison |
+| [E-FID](#e-fid) | reproduced | Reproduction of the Paper 2-series coupled-Z5 ratios, degree factor and hopping factor from the author's original code; 12-offset phason sample |
+| [E-2CELL](#e-2cell) | reproduced | Two-cells, faces per link, Euler characteristic and cycle-space rank of the coupled-Z5 graph on 4D points (balls of radius 8 and 14) |
 
 ### E-LP
 
@@ -221,6 +223,26 @@ Tests of the norm facts, bilinear lemma and Hessian inequality; single-plaquette
 - How to re-run or obtain: python3 research/verification/verify_pf_i16_uniform_vacuum_hessian_2026_11_30.py (numpy, scipy; a few seconds)
 - Script: [verify_pf_i16_uniform_vacuum_hessian_2026_11_30.py](../research/verification/verify_pf_i16_uniform_vacuum_hessian_2026_11_30.py)
 - Note: PASS. Random series on 2-3 links, spins up to 1. Tests, not a proof.
+
+### E-FID
+
+Reproduction of the Paper 2-series coupled-Z5 ratios, degree factor and hopping factor from the author's original code; 12-offset phason sample
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 research/verification/verify_pf_p0_paper3_baseline_2026_12_01.py (numpy, scipy; 1-2 minutes)
+- Script: [verify_pf_p0_paper3_baseline_2026_12_01.py](../research/verification/verify_pf_p0_paper3_baseline_2026_12_01.py)
+- Data or record: [PF_P0_PAPER3_BASELINE_2026_12_01.json](../research/evidence/PF_P0_PAPER3_BASELINE_2026_12_01.json)
+- Note: PASS. Original files in sources/originals/session-2026-12-01/ with SHA256SUMS. Sizes 15-25 are the author's stored values.
+
+### E-2CELL
+
+Two-cells, faces per link, Euler characteristic and cycle-space rank of the coupled-Z5 graph on 4D points (balls of radius 8 and 14)
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 research/verification/verify_p0_coupled_spacetime_two_cells_2026_12_01.py (numpy, scipy; about 30 seconds)
+- Script: [verify_p0_coupled_spacetime_two_cells_2026_12_01.py](../research/verification/verify_p0_coupled_spacetime_two_cells_2026_12_01.py)
+- Data or record: [PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.json](../research/evidence/PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.json)
+- Note: PASS. Uses the author's generic gamma and the PF-I9 direct builder.
 
 ## Run of every verifier on `main`, 29 November
 
