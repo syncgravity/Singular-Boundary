@@ -1,0 +1,12 @@
+# P0-Z8: E8 over Z[phi] (H4) point set, reproduction scripts (2 Dec 2026)
+
+AI-agent work (Claude), no human review. Run in this order in one empty working directory
+(scripts exchange .npy files through the current directory). Needs numpy, scipy, sympy.
+
+1. `01_h4_coxeter_and_c5.py`: H4 Coxeter element exponents; order-5 elements and their eigen-angles.
+2. `02_icosian_e8_lattice.py`: icosian ring (Z[phi]-span of the 120 binary icosahedral elements), integer basis, and the weight xi = (u+v phi)/k that makes Tr(xi N(q)) an even unimodular form with minimum 2. Writes `icosian_basis.npy`, `xi.npy`.
+3. `03_model_set_voronoi_window.py`: E8 roots (240) and norm-4 vectors (2160); model set with window = projection of the E8 Voronoi cell (LP membership test); writes `cand.npy`, `mask.npy`, `roots8.npy` (about 3 minutes).
+4. `04_links_delaunay.py`: root links, degrees, link lengths, Delaunay cells in physical R^4.
+5. `05_c5_lattice_symmetry.py`: elements a x b (a, b in 2I of order 10) act as (omega, omega^2) on physical R^4 and preserve the lattice.
+
+Results: `research/evidence/PF_P0_Z8_E8_H4_2026_12_02.json`. Note: the "even" line printed by script 3 is a floating-point artifact (x mod 2 near 2); the 240 and 2,160 counts are the check.

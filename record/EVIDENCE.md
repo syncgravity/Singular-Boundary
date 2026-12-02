@@ -36,6 +36,7 @@ As of 2026-12-01.
 | [E-VAC](#e-vac) | reproduced | Tests of the norm facts, bilinear lemma and Hessian inequality; single-plaquette comparison |
 | [E-FID](#e-fid) | reproduced | Reproduction of the Paper 2-series coupled-Z5 ratios, degree factor and hopping factor from the author's original code; 12-offset phason sample |
 | [E-2CELL](#e-2cell) | reproduced | Two-cells, faces per link, Euler characteristic and cycle-space rank of the coupled-Z5 graph on 4D points (balls of radius 8 and 14) |
+| [E-Z8](#e-z8) | reproduced | E8 over Z[phi] (H4): Coxeter exponents, C5 elements, lattice counts, model set, root-link degrees and lengths, Delaunay cell radii |
 
 ### E-LP
 
@@ -243,6 +244,16 @@ Two-cells, faces per link, Euler characteristic and cycle-space rank of the coup
 - Script: [verify_p0_coupled_spacetime_two_cells_2026_12_01.py](../research/verification/verify_p0_coupled_spacetime_two_cells_2026_12_01.py)
 - Data or record: [PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.json](../research/evidence/PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.json)
 - Note: PASS. Uses the author's generic gamma and the PF-I9 direct builder.
+
+### E-Z8
+
+E8 over Z[phi] (H4): Coxeter exponents, C5 elements, lattice counts, model set, root-link degrees and lengths, Delaunay cell radii
+
+- Status: `reproduced`
+- How to re-run or obtain: run research/verification/p0_z8/01 to 05 in order in one empty directory (numpy, scipy, sympy; about 4 minutes in total)
+- Script: [README.md](../research/verification/p0_z8/README.md)
+- Data or record: [PF_P0_Z8_E8_H4_2026_12_02.json](../research/evidence/PF_P0_Z8_E8_H4_2026_12_02.json)
+- Note: Results copied from printed output on 2 Dec 2026; scripts print rather than assert. Script 3 prints a spurious 'even: False' (floating-point modulo).
 
 ## Run of every verifier on `main`, 29 November
 

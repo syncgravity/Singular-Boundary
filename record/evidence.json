@@ -398,6 +398,25 @@
     }
    ],
    "note": "PASS. Uses the author's generic gamma and the PF-I9 direct builder."
+  },
+  {
+   "id": "E-Z8",
+   "what": "E8 over Z[phi] (H4): Coxeter exponents, C5 elements, lattice counts, model set, root-link degrees and lengths, Delaunay cell radii",
+   "status": "reproduced",
+   "how": "run research/verification/p0_z8/01 to 05 in order in one empty directory (numpy, scipy, sympy; about 4 minutes in total)",
+   "script": [
+    {
+     "path": "research/verification/p0_z8/README.md",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P0_Z8_E8_H4_2026_12_02.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Results copied from printed output on 2 Dec 2026; scripts print rather than assert. Script 3 prints a spurious 'even: False' (floating-point modulo)."
   }
  ]
 }

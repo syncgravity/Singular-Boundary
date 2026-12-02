@@ -1776,6 +1776,43 @@
    ],
    "note": "Written by Claude, no human review. Concerns the gravity one-loop pathway, not the Yang-Mills proof. Project PDFs read in full on 2 Dec; file names do not match internal paper numbering.",
    "evidence": []
+  },
+  {
+   "id": "P0-Z8",
+   "track": "geometry",
+   "cls": "finite",
+   "title": "E8 over Z[phi] (H4) native 4D point set: first facts (2 Dec)",
+   "statement": "Icosian construction gives E8 (240 roots, 2160 norm-4). H4 Coxeter exponents +-1, +-11 (planes k=1 and 11); H4 has 288 order-5 elements acting as (omega, omega^2), as in Paper 3; lattice-preserving elements a x b (a, b in 2I) act (72, 144 degrees) on both physical and perpendicular R^4. Model set with window = projection of the E8 Voronoi cell: 1681 points in a physical ball of radius 3.2. Root links: degree 51 to 120, physical lengths exactly 0.743 and 1.203 (ratio phi). Delaunay cells bounded (circumradius <= 0.743), so the set is relatively dense in R^4. F5: Im z2 can be time in the physical R^4 (the C5 symmetry fixes the plane, not an axis); Re z2 is extended, so CH as stated (Re z2 compact) does not hold at this level; F1-F4 not applicable and not computed.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/geometry/PF_P0_Z8_E8_H4_POINT_SET_2026_12_02.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p0_z8/README.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_E8_H4_2026_12_02.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "P0-CH",
+    "P0-PATH",
+    "P0-2CELL"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Written by Claude, no human review. No two-cell rule, electric weights, VAC-GAP count or spectral zeta yet. Root links are one possible rule, not supplied by the source. Window is the projected Voronoi cell, not compared with the published Elser-Sloane window.",
+   "evidence": [
+    "E-Z8"
+   ]
   }
  ]
 }
