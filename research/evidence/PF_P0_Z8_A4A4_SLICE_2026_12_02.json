@@ -1,0 +1,11 @@
+{
+ "scope": "lattice-level facts; no gauge theory",
+ "C5_element": "x -> a x b with a, b order 10 in 2I; eigenvalues (omega, omega^2) on physical R^4, (omega^2, omega^4) on perpendicular R^4",
+ "planes": {"P1": "physical, eigenvalue omega (z1)", "P2": "physical, eigenvalue omega^2", "Q1": "perpendicular, eigenvalue omega^2 (Galois partner of P1)", "Q2": "perpendicular, eigenvalue omega^4 (partner of P2)"},
+ "L_in_P1_plus_Q1": {"rank": 4, "gram_det": 5.0, "roots": 20, "norm4_vectors_in_box": 30},
+ "Lprime_in_P2_plus_Q2": {"rank": 4, "gram_det": 5.0, "roots": 20, "norm4_vectors_in_box": 22},
+ "consequence": "det(L) det(L') = 25 = index^2 for unimodular E8, so [E8 : L + L'] = 5 (E8 contains A4 + A4 with Z5 glue)",
+ "orbit_check": "a norm-4 vector of L: sum of its 5 g-images has norm 6e-16",
+ "Z5_coupled_graph_degrees_deep_vertices_radius14": {"3": 240, "4": 45, "5": 141, "6": 15, "7": 25, "mean": 4.013},
+ "note": "box of coefficients in {-2..2}^8, so norm-4 and norm-6 counts are lower bounds; the 20 roots are complete (E8 has 240 roots, all found)"
+}

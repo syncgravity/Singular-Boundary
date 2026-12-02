@@ -1,0 +1,17 @@
+{
+ "scope": "finite geometric facts about the E8 lattice over Z[phi] and a model set projected to 4D physical space; no gauge theory, no continuum limit",
+ "scripts": "research/verification/p0_z8/ (run 01 to 05 in order); results copied from their printed output on 2 Dec 2026",
+ "H4": {"group_order": 14400, "coxeter_exponents_over_30": [1, 11, -1, -11],
+        "order5_eigen_angle_types_units_2pi_over_5": {"(1,1,2,2)": 288, "(0,0,1,1)": 144, "(0,0,2,2)": 144, "(1,1,1,1)": 24, "(2,2,2,2)": 24}},
+ "lattice": {"construction": "icosian ring, Euclidean form Tr(xi N(q)), xi = (4 + 2 phi)/5", "rank": 8, "det": 1.0,
+             "norm2_vectors": 240, "norm4_vectors_as_sums_of_orthogonal_roots": 2160},
+ "model_set": {"window": "projection to perpendicular R^4 of the E8 Voronoi cell (LP membership, 240 roots + 2160 norm-4 relevant vectors)",
+               "bfs_candidates_perp_norm_le_1_phys_norm_le_5.2": 17161, "in_window": 12121,
+               "points_in_phys_ball_3.2": 1681,
+               "root_link_degree": {"min": 51, "max": 120, "mean": 64.32, "histogram": {"51": 720, "58": 120, "68": 600, "88": 120, "108": 120, "120": 1}},
+               "physical_link_lengths": [0.743, 1.203], "length_ratio": 1.619,
+               "nearest_neighbour_physical_distance": {"min": 0.743, "max": 1.203},
+               "delaunay_interior": {"cells": 13506, "flat_degenerate_simplices": 2736, "max_circumradius_of_nondegenerate": 0.743}},
+ "C5": {"a_b_pairs_tested": 9, "lattice_preserving": 9,
+        "physical_eigen_angles_units_2pi_over_5": [1, 1, 2, 2], "perpendicular_eigen_angles_units_2pi_over_5": [1, 1, 2, 2]}
+}

@@ -1776,6 +1776,82 @@
    ],
    "note": "Written by Claude, no human review. Concerns the gravity one-loop pathway, not the Yang-Mills proof. Project PDFs read in full on 2 Dec; file names do not match internal paper numbering.",
    "evidence": []
+  },
+  {
+   "id": "P0-Z8",
+   "track": "geometry",
+   "cls": "finite",
+   "title": "E8 over Z[phi] (H4) native 4D point set: first facts (2 Dec)",
+   "statement": "Icosian construction gives E8 (240 roots, 2160 norm-4). H4 Coxeter exponents +-1, +-11 (planes k=1 and 11); H4 has 288 order-5 elements acting as (omega, omega^2), as in Paper 3; lattice-preserving elements a x b (a, b in 2I) act (72, 144 degrees) on both physical and perpendicular R^4. Model set with window = projection of the E8 Voronoi cell: 1681 points in a physical ball of radius 3.2. Root links: degree 51 to 120, physical lengths exactly 0.743 and 1.203 (ratio phi). Delaunay cells bounded (circumradius <= 0.743), so the set is relatively dense in R^4. F5: Im z2 can be time in the physical R^4 (the C5 symmetry fixes the plane, not an axis); Re z2 is extended, so CH as stated (Re z2 compact) does not hold at this level; F1-F4 not applicable and not computed.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/geometry/PF_P0_Z8_E8_H4_POINT_SET_2026_12_02.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p0_z8/README.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_E8_H4_2026_12_02.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "P0-CH",
+    "P0-PATH",
+    "P0-2CELL"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Written by Claude, no human review. No two-cell rule, electric weights, VAC-GAP count or spectral zeta yet. Root links are one possible rule, not supplied by the source. Window is the projected Voronoi cell, not compared with the published Elser-Sloane window.",
+   "evidence": [
+    "E-Z8"
+   ]
+  },
+  {
+   "id": "P0-Z8M",
+   "track": "gates",
+   "cls": "open",
+   "title": "Candidate Z8 model as the extension of the Z5 case: E8 = two Z5 copies with Z5 glue (2 Dec)",
+   "statement": "E8 over Z[phi] contains the exact Z5 slice: with a C5 element acting (omega, omega^2) on physical R^4 = P1+P2 and (omega^2, omega^4) on perpendicular R^4 = Q1+Q2, the sublattices E8 intersect (P1+Q1) and E8 intersect (P2+Q2) are each rank 4, det 5, 20 roots (A4), so E8 contains A4+A4 with index 5. Candidate roles: z1 in P1; time Im z2 and extended u in P2; the bounded Galois partners in Q1, Q2 carry the window and phason freedom (T^4, with the Z5 T^2 the Q1 factor). Simplest gauge completion: product of two Z5 structures with a product window; mixed squares give space-time plaquettes; faces per link D between 5 and 9 (from Z5 vertex degrees 3 to 7), so VAC-GAP b/a <= 3/(128 D) between 1/384 and 3/640. The D bound is a formula consequence under the product assumption, not computed on a built 4D set.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p0_z8/README.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_A4A4_SLICE_2026_12_02.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "P0-Z8",
+    "P0-CH",
+    "P0-2CELL",
+    "VAC-GAP"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G",
+    "CUM-32"
+   ],
+   "note": "Written by Claude, no human review. Role table is an interpretation; the E8 Voronoi-window set is not the product set. Observations (0.833, R = B x O x V x D) untested on the 4D set.",
+   "evidence": [
+    "E-Z8B"
+   ]
   }
  ]
 }
