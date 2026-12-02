@@ -31,9 +31,14 @@ Under R1: faces have r = 4 links with coordinate orientation (the plaquette is U
 
 The theorem therefore applies to this complex as a spatial 2-complex (a 2+1 Hamiltonian reading), uniformly in the size of the ball, at strong coupling. It does not apply to a 3+1 reading, because R1 supplies no space-time plaquettes. Which electric weights a_e the Fibonacci hopping induces is not defined by the source (hopping weights belong to the scalar Laplacian); with a_e proportional to the hopping, a is the smaller weight, a factor phi^2 below the larger.
 
-## 4. What would be needed for a 4D gauge dynamics (labelled options, none chosen)
+## 4. What a nontrivial gauge dynamics on this graph needs
 
-R1 contains no plaquette that mixes the plane with u or v. A nontrivial 4D reading needs a two-cell rule that is not the Z^5 unit square: for example (a) cells of a 4D Delone or Voronoi complex of the point set, (b) longer cycles, (c) a rule imposed by a stated action. Each is a modelling choice outside the source, to be listed as a deviation against the consistency checks of `PF_P0_CONSTITUTIVE_FIDELITY_GATE_2026_12_01.md`. The P0-H3D set (ledger P0-H3D-DEV) is one such choice that fails several checks.
+The source supplies points, links and a scalar Laplacian. It supplies no gauge action and no two-cell rule beyond what R1 gives. Anything further is a **completion**: a definition the source does not contain. A completion is not a deviation from CH. It becomes a deviation only if it changes the graph (fails F1) or fails F2 to F5.
+
+- **Same graph, different action.** The rhombi span the cycle space (section 2), so every closed loop is a product of rhombus holonomies. For SU(2) that does not make the dynamics trivial: an action with terms for longer cycles, or products of faces, is a different action on the same vertices and links. This keeps F1 and changes nothing in the geometry.
+- **Different two-cells.** Cells that are not Z^5 unit squares, for example from the geometry of the 4D point set. Careful: the set is bounded in (u, v) by the window, so it is not relatively dense in R^4, and an ordinary 4D Voronoi complex has unbounded cells at the slab boundary. Such a rule would have to be defined inside the slab. This is a correction to the earlier version of this paragraph, which listed a 4D Delone or Voronoi complex as if it were available.
+
+Whether either choice gives gauge degrees of freedom that couple the plane to u and v in a way that bears on 3+1 physics is open. The extended directions are only (x, y).
 
 ## 5. What this record does not do
 
