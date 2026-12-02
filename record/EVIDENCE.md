@@ -37,6 +37,7 @@ As of 2026-12-01.
 | [E-FID](#e-fid) | reproduced | Reproduction of the Paper 2-series coupled-Z5 ratios, degree factor and hopping factor from the author's original code; 12-offset phason sample |
 | [E-2CELL](#e-2cell) | reproduced | Two-cells, faces per link, Euler characteristic and cycle-space rank of the coupled-Z5 graph on 4D points (balls of radius 8 and 14) |
 | [E-Z8](#e-z8) | reproduced | E8 over Z[phi] (H4): Coxeter exponents, C5 elements, lattice counts, model set, root-link degrees and lengths, Delaunay cell radii |
+| [E-Z8B](#e-z8b) | reproduced | E8 contains A4+A4 (index 5) as the two Z5 slices; Galois-partner plane assignment; Z5 vertex degrees |
 
 ### E-LP
 
@@ -254,6 +255,16 @@ E8 over Z[phi] (H4): Coxeter exponents, C5 elements, lattice counts, model set, 
 - Script: [README.md](../research/verification/p0_z8/README.md)
 - Data or record: [PF_P0_Z8_E8_H4_2026_12_02.json](../research/evidence/PF_P0_Z8_E8_H4_2026_12_02.json)
 - Note: Results copied from printed output on 2 Dec 2026; scripts print rather than assert. Script 3 prints a spurious 'even: False' (floating-point modulo).
+
+### E-Z8B
+
+E8 contains A4+A4 (index 5) as the two Z5 slices; Galois-partner plane assignment; Z5 vertex degrees
+
+- Status: `reproduced`
+- How to re-run or obtain: research/verification/p0_z8/06_z5_slice_a4_a4.py after 05 (numpy, sympy); degrees from a short script on the P0-2CELL builder (values in the JSON)
+- Script: [README.md](../research/verification/p0_z8/README.md)
+- Data or record: [PF_P0_Z8_A4A4_SLICE_2026_12_02.json](../research/evidence/PF_P0_Z8_A4A4_SLICE_2026_12_02.json)
+- Note: Printed output copied on 2 Dec 2026; the degree histogram is from a scratch script not stored in the repository.
 
 ## Run of every verifier on `main`, 29 November
 

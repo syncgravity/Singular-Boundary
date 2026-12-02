@@ -1,0 +1,48 @@
+# P0-Z8: a candidate Z8 model as the extension of the Z5 case (derivation and what is open)
+
+**2 December 2026. Written by Claude with the author's direction (the E8 over Z[phi] choice and the phason reading of u are the author's). AI-agent work only, no human review.** A candidate completion, derived from structure the repository can check. CH is unproven; this note proposes a model and says how it relates to CH. It does not prove the model is the right one.
+
+## 1. Z5 as a structure, not as a picture
+
+The coupled-Z5 construction is: the lattice A4 (sum-zero part of Z^5, with height slices as cosets), a C5 generator g acting as (omega, omega^2), a physical plane P (eigenvalue omega, z1), a perpendicular plane Q (eigenvalue omega^2, z2 = sum m_j omega^(2j)), related by the Galois map tau: omega -> omega^2, and a window W in Q. The phason space is the set of offsets in Q (the torus T^2).
+
+## 2. The extension, in three steps
+
+1. Replace Z[omega] by Z[omega]^2 (rank 2 over the same cyclotomic ring). The result is rank 8, and the even unimodular choice is E8. The icosian description is E8 over Z[phi] (checked in `PF_P0_Z8_E8_H4_POINT_SET_2026_12_02.md`).
+2. Keep g. In the lattice there are elements a x b (a, b of order 10 in the binary icosahedral group) acting as (omega, omega^2) on the physical R^4 and as (omega^2, omega^4) on the perpendicular R^4 (checked, 9 of 9 pairs). So physical R^4 = P1 + P2 and perpendicular R^4 = Q1 + Q2 with Q1 the Galois partner of P1 and Q2 of P2.
+3. **The Z5 case is an exact slice.** L = E8 intersect (P1 + Q1) is a rank-4 lattice of determinant 5 with 20 roots (A4), and L' = E8 intersect (P2 + Q2) is another. Hence E8 contains A4 + A4 with index 5 (det 25 = index squared). The Z5 cut-and-project, with physical plane P1 and perpendicular plane Q1, sits inside the E8 model; the second copy supplies P2.
+
+So: **E8 = two copies of the Z5 structure with a Z5 glue** (the glue group is A4*/A4 = Z5, the same group that labels the height slices of Z^5; I have not checked that the five glue cosets correspond to the heights 1 to 4 used in the coupled graph).
+
+## 3. Roles of the coordinates
+
+| Object | Z5 (CH) | Z8 candidate |
+|---|---|---|
+| (x, y) = z1 | physical plane | P1, physical |
+| z2 = (u, v) | perpendicular plane, bounded | split: physical P2 (u, ict), extended; and its Galois partner Q2, bounded |
+| Hidden / window plane (Lambda_eff, failure bands, T^2) | the z2 plane | Q1 (the Z5 slice reproduces it unchanged) and Q2 |
+| Phason space | T^2 | T^4 (offsets in Q1 + Q2); the Z5 T^2 is the Q1 factor |
+
+This is the author's reading made precise: u is not a compact chain fixed in the physical space; each extended coordinate has a bounded Galois partner, and the partner carries the configuration (phason) freedom. **Im z2 = ict as time holds in P2. Re z2 = u is extended in P2, and its bounded partner is a phason coordinate in Q2.** The old compactness of u becomes the boundedness of the Q2 window, not a property of physical space. Whether this reading is faithful to CH is the author's call; it keeps what Paper 3 uses (the Galois pairing z1 <-> z2 under tau) and moves the extended time into the physical R^4.
+
+## 4. The simplest completion of the gauge side (not yet computed on a set)
+
+Take the sublattice A4 + A4 (the product of two Z5 structures) with a product window W1 x W2:
+
+- **Points:** pairs (m, m') with m accepted in factor 1 and m' in factor 2 (a product of two Penrose vertex sets, plus the four non-zero glue cosets in the full E8).
+- **Links:** the Z5 links in each factor (+-e_j in each), so degree is at most 7 + 7 = 14 for the product, not 51 to 120 as with all E8 roots.
+- **Two-cells (rule R1 on the product):** unit squares of Z^5 x Z^5 with all four corners accepted. Within a factor these are the Penrose rhombi (checked in P0-2CELL). **Mixed squares** (one link in each factor) are new: with a product window a mixed square is accepted exactly when its two links are, so they are plaquettes in the planes spanned by (x, y) and (u, ict) directions. These are space-time plaquettes, which R1 on the Z5 graph alone lacked.
+- **Faces per link.** For a link in factor 1: 2 rhombi plus one mixed square per link of factor 2 at the partner vertex. Deep Z5 vertices have degree 3 to 7 (radius-14 ball: 240 of degree 3, 45 of 4, 141 of 5, 15 of 6, 25 of 7, mean 4.0), so D lies between 5 and 9. With face norm A = 4 (coordinate squares), VAC-GAP gives b/a <= 3/(128 D), which is between 1/384 (D = 9) and 3/640 (D = 5). **This is a formula consequence under the product assumption, not a computation on a built 4D set.**
+
+## 5. What this does not establish
+
+- The E8 point set with the Voronoi-cell window (P0-Z8) is not the product set. They differ in the window and in the glue; which is the right 4D model, or whether the product set is a sub-case, is open.
+- The Paper 3 observations (0.833 at s = -1/2, degree deficit, R = B x O x V x D) are unchanged on the Z5 slice only if the Laplacian and hopping are those of the Z5 graph; on the 4D set they are untested.
+- No continuum limit, no refinement, no reflection positivity. SC-1 (b/a grows under refinement) is untouched by the geometry.
+- The coordinate-role table is an interpretation of the algebra, not a theorem.
+
+## 6. Proposed checks (next, in order)
+
+1. Build the product set (two Z5 vertex sets from the repository builder) and compute the mixed-square counts and D exactly, with the full R1 face list, GF(2) cycle-space rank and the Euler characteristic of the 4D 2-complex.
+2. Compare the Voronoi-window E8 set with the product set (windows, point densities, how the glue cosets act).
+3. Compute the VAC-GAP inputs for both rules, and the spectral zeta ratio of the scalar Laplacian on the 4D graph, against 0.833 on the Z5 slice (F2, F3).

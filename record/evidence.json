@@ -417,6 +417,25 @@
     }
    ],
    "note": "Results copied from printed output on 2 Dec 2026; scripts print rather than assert. Script 3 prints a spurious 'even: False' (floating-point modulo)."
+  },
+  {
+   "id": "E-Z8B",
+   "what": "E8 contains A4+A4 (index 5) as the two Z5 slices; Galois-partner plane assignment; Z5 vertex degrees",
+   "status": "reproduced",
+   "how": "research/verification/p0_z8/06_z5_slice_a4_a4.py after 05 (numpy, sympy); degrees from a short script on the P0-2CELL builder (values in the JSON)",
+   "script": [
+    {
+     "path": "research/verification/p0_z8/README.md",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P0_Z8_A4A4_SLICE_2026_12_02.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Printed output copied on 2 Dec 2026; the degree histogram is from a scratch script not stored in the repository."
   }
  ]
 }
