@@ -1,0 +1,61 @@
+{
+ "gamma": [
+  -0.4207319701594539,
+  -0.27446760021748134,
+  0.3358983848622447,
+  0.41036598507972605,
+  -0.05106479956503551
+ ],
+ "gram_4d_diag": 2.0,
+ "gram_4d_offdiag": -0.5,
+ "rows": [
+  {
+   "accepted_cubes": 0,
+   "accepted_labels": 556,
+   "accepted_squares_not_tile_faces": 0,
+   "components": 1,
+   "cycle_space_dim": 190,
+   "edge_4d_length_max": 1.4142135623730958,
+   "edge_4d_length_min": 1.4142135623730943,
+   "euler_characteristic": 1,
+   "face_rank_gf2": 190,
+   "faces_per_link_deep": {
+    "2": 194
+   },
+   "links": 435,
+   "max_faces_per_link": 2,
+   "radius": 8.0,
+   "two_cells": 190,
+   "vertices": 246
+  },
+  {
+   "accepted_cubes": 0,
+   "accepted_labels": 1256,
+   "accepted_squares_not_tile_faces": 0,
+   "components": 1,
+   "cycle_space_dim": 680,
+   "edge_4d_length_max": 1.4142135623730967,
+   "edge_4d_length_min": 1.4142135623730931,
+   "euler_characteristic": 1,
+   "face_rank_gf2": 680,
+   "faces_per_link_deep": {
+    "2": 936
+   },
+   "links": 1435,
+   "max_faces_per_link": 2,
+   "radius": 14.0,
+   "two_cells": 680,
+   "vertices": 756
+  }
+ ],
+ "scope": "combinatorial and geometric facts about the two-cells of the coupled-Z5 graph; no gauge theory",
+ "vac_gap": {
+  "A_face": 4,
+  "D": 2,
+  "R_over_a": 0.0001600683249830953,
+  "at_b_over_a": 2e-05,
+  "rho_over_a_lower": 0.4996798633500338,
+  "s_over_a": 0.00016,
+  "threshold_b_over_a": 0.01171875
+ }
+}

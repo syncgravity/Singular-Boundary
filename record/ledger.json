@@ -1633,8 +1633,8 @@
    "id": "P0-CH",
    "track": "gates",
    "cls": "open",
-   "title": "Constitutive hypothesis and fidelity gate for any regulator (1 Dec)",
-   "statement": "CH: (x,y)=z1 plane; u=Re z2 compact third spatial dimension in [-phi,phi]; Im z2 = ict imaginary time (compact); every Z5 basis edge has 4D length sqrt 2; observations are computed on the coupled-Z5 graph (height 1-4 slice, five-direction adjacency, Fibonacci hopping tA/tB = phi^2, finite triangular comparator). Gate: a regulator is called the model only if it contains that graph unchanged (F1), reproduces the zeta ratios 0.833 at s=-1/2 and 0.737 at s=-1 with a matched comparator (F2), the degree deficit (F3), the split R = H x D (F4), and keeps u compact and Im z2 as time (F5). Deviations are listed with the observation they affect.",
+   "title": "Constitutive hypothesis (unproven) and consistency checks for candidate regulators (1 Dec)",
+   "statement": "CH as stated in the source, unproven and not assumed: (x,y)=z1 plane; u=Re z2 compact third spatial dimension in [-phi,phi]; Im z2 = ict imaginary time (compact); every Z5 basis edge has 4D length sqrt 2; the observations are computed on the coupled-Z5 graph (height 1-4 slice, five-direction adjacency, Fibonacci hopping tA/tB = phi^2, finite triangular comparator). Consistency checks for a candidate regulator: it contains that graph unchanged (F1), reproduces the zeta ratios 0.833 at s=-1/2 and 0.737 at s=-1 with a matched comparator (F2), the degree deficit (F3), the split R = H x D (F4), and is reported as consistent, inconsistent or undetermined with u compact and Im z2 as time (F5). A failure is recorded as a deviation, not as a refutation of CH or of the candidate.",
    "check": "read",
    "sources": [
     {
@@ -1648,7 +1648,7 @@
     "P0",
     "PF-G"
    ],
-   "note": "Written by Claude from the Paper 2-series text read in full on 1 December. No human review. Obstructions GEO-QUOT, GEO-EQT and HELIX are kept, not resolved.",
+   "note": "Written by Claude from the Paper 2-series text read in full on 1 December. No human review. CH is a target of the proof, not an input. Obstructions GEO-QUOT, GEO-EQT and HELIX are kept, not resolved.",
    "evidence": []
   },
   {
@@ -1686,7 +1686,7 @@
    "id": "P0-H3D-DEV",
    "track": "geometry",
    "cls": "open",
-   "title": "P0-H3D 3D set deviates from the constitutive hypothesis (1 Dec)",
+   "title": "P0-H3D 3D set: deviations from the constitutive hypothesis as stated (1 Dec)",
    "statement": "The sum-zero A4 model set with window |Im z2| <= phi (7383-cell core) extends u = Re z2 to unbounded physical space, uses a 1D strip window, contains no basis-step edges, and defines no links, weights or comparator. It has not been tested against the zeta ratios or the degree deficit. A Voronoi-dual count on it (link in 4-6 faces, face of 3-4 links) is a fact about that complex only and was not used for any claim.",
    "check": "re-run",
    "sources": [
@@ -1709,6 +1709,44 @@
    ],
    "note": "The Voronoi sample was re-run on 1 December and matches its record. The face counts were checked for near-degenerate vertices (none merge for tolerances up to 1e-4; shortest Voronoi edge 0.3215). Not committed as evidence.",
    "evidence": []
+  },
+  {
+   "id": "P0-2CELL",
+   "track": "geometry",
+   "cls": "finite",
+   "title": "Coupled-Z5 graph on 4D points: Z5 unit squares are exactly the Penrose rhombi (1 Dec)",
+   "statement": "Direct cut-and-project builder (PF-I9), author's generic gamma. Balls of radius 8 and 14 (246 and 756 vertices, 435 and 1,435 links): every accepted Z5 unit square is a tile rhombus (0 extra), each link at least 3 from the edge lies in exactly 2 faces, no accepted cube, connected, Euler characteristic 1, faces span the cycle space (GF(2) rank = cycle dimension). Every link has 4D length sqrt 2 and all basis pairs have 4D inner product -1/2. So rule R1 (Z5 unit squares as two-cells) yields the planar rhombus complex and no space-time plaquette. VAC-GAP inputs under R1: r = 4, A = 4, D = 2, threshold b/a <= 3/256; at b/a = 1/50000, rho > 0.49968 a. The result applies to a spatial 2-complex (2+1 reading); R1 gives no 3+1 plaquettes.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/geometry/PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/verify_p0_coupled_spacetime_two_cells_2026_12_01.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "P0-CH",
+    "VAC-GAP",
+    "SU2-I11"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G",
+    "CUM-32"
+   ],
+   "note": "Finite samples, one phason offset. Written by Claude, no human review. CH is not assumed. A 4D gauge dynamics needs a two-cell rule other than R1, which the source does not supply.",
+   "evidence": [
+    "E-2CELL"
+   ]
   }
  ]
 }

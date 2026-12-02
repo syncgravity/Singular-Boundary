@@ -1,10 +1,10 @@
-# P0 constitutive fidelity gate: what any regulator must keep from the Paper 2-series observations
+# P0 consistency gate: what a candidate regulator is tested against (constitutive hypothesis and observations)
 
-**1 December 2026. Written by Claude at the author's request. AI-agent work only, no human review.** This record fixes the constitutive hypothesis (CH) and the observations that came from it, and sets a pass/fail gate for any candidate regulator. It proves nothing about Yang-Mills. All of P0-P5 and PF-G0 to PF-G5 remain open.
+**1 December 2026. Written by Claude at the author's request. AI-agent work only, no human review.** **The constitutive hypothesis (CH) is unproven. It is not assumed and not fixed here; it is a target of the proof.** This record states CH as the source states it, lists the observations that came from it, and sets consistency checks for candidate regulators: a candidate is tested for consistency with CH and with the observations, and a failure is recorded as a deviation, not as a refutation of CH or of the candidate. It proves nothing about Yang-Mills. All of P0-P5 and PF-G0 to PF-G5 remain open.
 
 **Source discipline.** The observations come from the paper "The Gravitational Path Integral on the Penrose Lattice: From Z^5 to Minkowski Spacetime via Lapidus Complex Dimensions" (Project file `Sharpe_Paper2_Z5_Minkowski_Lapidus.pdf`; file numbers do not match the papers' internal citations, so cite by title) and from "The Complex Structure of Quasicrystalline Spacetime: The J-Operator and the Hidden Domain" (`Sharpe_Paper3_J_Operator_Hidden_Domain.pdf`). Both were read in full on 1 December. The code is the author's, kept byte-for-byte in `sources/originals/session-2026-12-01/` with `SHA256SUMS`: `paper3_coupled_compute.py`, `paper3_compute.py` and the author's summary `paper3_coupled_summary.json`.
 
-## 1. The constitutive hypothesis (CH), as stated in the source
+## 1. The constitutive hypothesis (CH), as stated in the source (unproven)
 
 Write z1 = sum m_j w^j (w = e^{2 pi i/5}), z2 = sum m_j w^{2j}, z1 = x + iy, z2 = u + iv.
 
@@ -29,15 +29,15 @@ Already-recorded obstructions to the literal reading are kept, not resolved here
 
 Reproduce with `python3 research/verification/verify_pf_p0_paper3_baseline_2026_12_01.py` (numpy, scipy; 1 to 2 minutes). Output: `research/evidence/PF_P0_PAPER3_BASELINE_2026_12_01.json`. Scalar spectral observations only.
 
-## 3. The gate
+## 3. The consistency checks
 
-A candidate regulator may be called "the model" only if it passes all of these. Any failure is recorded as a deviation with the observation it affects.
+A candidate regulator is reported against each of these. Passing all of them makes it consistent with CH and with the observations, which is not a proof of CH. A failure is recorded as a deviation with the observation it affects.
 
 - **F1.** It contains the coupled-Z^5 graph of CH-5 unchanged (same vertices, edges and weights) as a subgraph or projection.
 - **F2.** With its own matched comparator it reproduces O1 and O2 (ratio near 0.833 at s = -1/2 and near 0.737 at s = -1, stable over sizes and phason offsets).
 - **F3.** It reproduces the degree deficit O3.
 - **F4.** The split R = H_eff x D_eff and the stated factor values of O4 hold.
-- **F5.** It keeps CH-2 and CH-3: u compact, Im z2 = ict as time. Time is not replaced by a conventional lattice time direction.
+- **F5.** Consistency with CH-2 and CH-3 (u compact, Im z2 = ict as time) is reported as holding, failing or undetermined. Replacing time by a conventional lattice time direction is a deviation to be listed, not a silent choice.
 
 ## 4. Deviation register
 
@@ -51,9 +51,9 @@ A candidate regulator may be called "the model" only if it passes all of these. 
 
 The P0-H3D record is accurate about itself. This register says only that it is not yet the constitutive model.
 
-## 5. A candidate consistent with CH (not built)
+## 5. The coupled graph on 4D points
 
-CH-5 describes the coupled graph as a graph on 4D points (x, y, u, v), with isotropic edges of length sqrt 2. Read literally, that graph is already a spacetime graph: space and time are not separated in its definition. This is the route left open in the GEO-EQT note (a coupled spacetime graph with its own transfer structure and action). Its two-cells would be Z^5 unit squares with all four corners accepted. Whether those are the rhombi of SU2-I11, or a larger set including cross-direction squares, has not been checked. Choosing between these is the P0 modelling decision, and it is the author's.
+Built and tested on 1 December: see `PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.md` (ledger P0-2CELL). Result in one line: with Z^5 unit squares as two-cells, the two-cells are exactly the Penrose rhombi, so no space-time plaquette exists.
 
 ## 6. What this record does not do
 

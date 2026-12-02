@@ -379,6 +379,25 @@
     }
    ],
    "note": "PASS. Original files in sources/originals/session-2026-12-01/ with SHA256SUMS. Sizes 15-25 are the author's stored values."
+  },
+  {
+   "id": "E-2CELL",
+   "what": "Two-cells, faces per link, Euler characteristic and cycle-space rank of the coupled-Z5 graph on 4D points (balls of radius 8 and 14)",
+   "status": "reproduced",
+   "how": "python3 research/verification/verify_p0_coupled_spacetime_two_cells_2026_12_01.py (numpy, scipy; about 30 seconds)",
+   "script": [
+    {
+     "path": "research/verification/verify_p0_coupled_spacetime_two_cells_2026_12_01.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.json",
+     "ref": "main"
+    }
+   ],
+   "note": "PASS. Uses the author's generic gamma and the PF-I9 direct builder."
   }
  ]
 }
