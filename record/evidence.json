@@ -436,6 +436,29 @@
     }
    ],
    "note": "Printed output copied on 2 Dec 2026; the degree histogram is from a scratch script not stored in the repository."
+  },
+  {
+   "id": "E-Z8P",
+   "what": "Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler characteristic; E8 glue classes and class densities against Penrose height densities",
+   "status": "reproduced",
+   "how": "python3 research/verification/p0_z8/07_product_set_counts.py from the repository root (about 4 minutes); 08 (after 05, 06) and 09 print the comparison inputs",
+   "script": [
+    {
+     "path": "research/verification/p0_z8/README.md",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P0_Z8_PRODUCT_SET_2026_12_02.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_PRODUCT_AND_E8_COMPARISON_2026_12_02.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Counts at radius 8 skip the GF(2) rank (too large for the bitmask elimination); rank checked at radii 3 and 4. Comparison JSON values copied from printed output of scripts 08 and 09."
   }
  ]
 }

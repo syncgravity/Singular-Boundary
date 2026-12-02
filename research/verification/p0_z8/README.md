@@ -12,3 +12,7 @@ AI-agent work (Claude), no human review. Run in this order in one empty working 
 Results: `research/evidence/PF_P0_Z8_E8_H4_2026_12_02.json`. Note: the "even" line printed by script 3 is a floating-point artifact (x mod 2 near 2); the 240 and 2,160 counts are the check.
 
 6. `06_z5_slice_a4_a4.py` (needs `05_c5_lattice_symmetry.py` in the same directory): the sublattices L = E8 intersect (P1 + Q1) and L' = E8 intersect (P2 + Q2), where P are the physical eigen-planes of the C5 element and Q their Galois partners. Both are rank 4, determinant 5, with 20 roots (A4), so E8 contains A4 + A4 with index 5. A norm-4 vector of L has a g-orbit that sums to zero.
+
+7. `07_product_set_counts.py` (repository root): the product of two Z5 patches; exact cell counts, faces per link, GF(2) rank, Euler characteristic. Writes `research/evidence/PF_P0_Z8_PRODUCT_SET_2026_12_02.json`.
+8. `08_e8_glue_classes.py` (after 05 and 06, scratch directory with `cand.npy`, `mask.npy` from script 3): glue classes of the E8 model-set points in L*/L and L'*/L'.
+9. `09_penrose_height_densities.py` (repository root): vertex density per Z5 height and the product-class densities in E8 units.

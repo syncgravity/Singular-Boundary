@@ -1,0 +1,11 @@
+{
+ "scope": "finite counts and densities; no gauge theory",
+ "product_set": "product of two Z5 vertex sets from the repository builder (PF-I9), links +-e_j in each factor, 2-cells = Z5 unit squares in each factor plus mixed squares (link x link); full counts and per-radius results in PF_P0_Z8_PRODUCT_SET_2026_12_02.json (script 07)",
+ "product_complex_radius4_same_gamma": {"vertices": 3136, "links": 10640, "pure_faces": 4480, "mixed_faces": 9025, "cubes": 7600, "four_cells": 1600, "euler_characteristic_full_complex": 1, "components": 1, "cycle_space_dim": 7505, "gf2_rank_of_faces": 7505, "faces_per_link_max": 9},
+ "faces_per_link_max_over_radii_3_4_8_and_two_phason_offsets": 9,
+ "vac_gap_under_R1_on_product": "A = 4, D = 9 (attained), s = 36 b, b/a <= 3/1152 = 1/384",
+ "E8_voronoi_set_glue_classes": {"L_star_over_L": 5, "points_in_physical_ball_3.2": {"class_0": 381, "each_of_four_nonzero_correlated_classes": 325}, "density_per_unit_4volume": {"class_0": 0.736, "each_nonzero_class": 0.628, "total": 3.249}, "correlation": "k' = +-2k (norm argument: class norms k(5-k)/5 mod 2 force this); labels in script 08 are arbitrary generators"},
+ "penrose_vertex_density_per_height_repo_units_radius18": {"1": 0.1641, "2": 0.4549, "3": 0.4421, "4": 0.1729, "total": 1.2339, "theory_1_over_0.8123": 1.2311},
+ "product_correlated_class_density_E8_units": {"each_of_four_classes_(h,2h)": 0.467, "four_classes_total": 1.87, "class_0": 0.0},
+ "comparison": "E8 Voronoi set: four correlated classes at 0.628 each (2.51 total) plus a class-0 component at 0.736 (23% of points). Product set restricted to the same four correlated classes: 0.467 each (1.87 total), no class 0 (Penrose heights are 1 to 4). Equal densities across the four correlated classes agree in form; the amplitudes differ by a factor 1.34 and the class-0 component has no counterpart."
+}

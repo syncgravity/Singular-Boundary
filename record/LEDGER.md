@@ -8,10 +8,10 @@ As of 2026-12-01; base commit `34327b1`. 79 rows.
 | Class | Rows |
 |---|---:|
 | Theorem (written proof, not independently reviewed) | 20 |
-| Finite verified computation | 12 |
+| Finite verified computation | 13 |
 | Conditional result | 4 |
 | Bounded obstruction | 18 |
-| Open | 24 |
+| Open | 23 |
 | Simulation record | 1 |
 
 ## Goal and gates
@@ -29,7 +29,7 @@ As of 2026-12-01; base commit `34327b1`. 79 rows.
 | [SPEC-LEMMA](#spec-lemma) | conditional | read | Common-rate decay implies a spectral gap |
 | [P0-CH](#p0-ch) | open | read | Constitutive hypothesis (unproven) and consistency checks for candidate regulators (1 Dec) |
 | [P0-PATH](#p0-path) | open | read | Dissertation pathway to physical extension (Paper 4 section 14.2): reproduction status (2 Dec) |
-| [P0-Z8M](#p0-z8m) | open | re-run | Candidate Z8 model as the extension of the Z5 case: E8 = two Z5 copies with Z5 glue (2 Dec) |
+| [P0-Z8M](#p0-z8m) | finite | re-run | Candidate Z8 model as the extension of Z5: E8 = two Z5 copies; product set built and counted (2-3 Dec) |
 
 ### GOAL
 
@@ -128,17 +128,19 @@ Steps 8 to 12 of the stated chain checked against the Project texts and the repo
 
 ### P0-Z8M
 
-**Candidate Z8 model as the extension of the Z5 case: E8 = two Z5 copies with Z5 glue (2 Dec)** (Open; checked: re-run)
+**Candidate Z8 model as the extension of Z5: E8 = two Z5 copies; product set built and counted (2-3 Dec)** (Finite verified computation; checked: re-run)
 
-E8 over Z[phi] contains the exact Z5 slice: with a C5 element acting (omega, omega^2) on physical R^4 = P1+P2 and (omega^2, omega^4) on perpendicular R^4 = Q1+Q2, the sublattices E8 intersect (P1+Q1) and E8 intersect (P2+Q2) are each rank 4, det 5, 20 roots (A4), so E8 contains A4+A4 with index 5. Candidate roles: z1 in P1; time Im z2 and extended u in P2; the bounded Galois partners in Q1, Q2 carry the window and phason freedom (T^4, with the Z5 T^2 the Q1 factor). Simplest gauge completion: product of two Z5 structures with a product window; mixed squares give space-time plaquettes; faces per link D between 5 and 9 (from Z5 vertex degrees 3 to 7), so VAC-GAP b/a <= 3/(128 D) between 1/384 and 3/640. The D bound is a formula consequence under the product assumption, not computed on a built 4D set.
+E8 over Z[phi] contains the exact Z5 slice: with a C5 element acting (omega, omega^2) on physical R^4 = P1+P2 and (omega^2, omega^4) on perpendicular R^4 = Q1+Q2, the sublattices E8 intersect (P1+Q1) and E8 intersect (P2+Q2) are each rank 4, det 5, 20 roots (A4), so E8 contains A4+A4 with index 5. Candidate roles: z1 in P1; time Im z2 and extended u in P2; the bounded Galois partners in Q1, Q2 carry the window and phason freedom (T^4, with the Z5 T^2 the Q1 factor). Simplest gauge completion: product of two Z5 structures with a product window; mixed squares give space-time plaquettes; built and counted (3 December): product of two Z5 patches (repository builder) has pure and mixed squares, 3-cells and 4-cells; Euler characteristic 1, connected, GF(2) rank of the faces equals the cycle-space dimension (radii 3 and 4, same and different phason offsets), faces per link at most 9 (attained at radii 3, 4, 8): VAC-GAP with A = 4, D = 9 gives b/a <= 1/384 for R1 on the product. E8 sits in the product lattice A4*+A4* with index 5 (glue classes correlated k' = +-2k); the E8 Voronoi-window set is not the product of Penrose sets: it has a class-0 component (23% of points) with no Penrose counterpart, and its four correlated classes have density 0.628 each against 0.467 for the product (factor 1.34).
 
 - Depends on: [P0-Z8](#p0-z8), [P0-CH](#p0-ch), [P0-2CELL](#p0-2cell), [VAC-GAP](#vac-gap)
 - Does **not** imply: [GOAL](#goal), [P0](#p0), [P1](#p1), [PF-G](#pf-g), [CUM-32](#cum-32)
-- Evidence: [E-Z8B](EVIDENCE.md#e-z8b)
-- Note: Written by Claude, no human review. Role table is an interpretation; the E8 Voronoi-window set is not the product set. Observations (0.833, R = B x O x V x D) untested on the 4D set.
+- Evidence: [E-Z8B](EVIDENCE.md#e-z8b), [E-Z8P](EVIDENCE.md#e-z8p)
+- Note: Written by Claude, no human review. Role table is an interpretation; the E8 Voronoi-window set is not the product set. Observations (0.833, R = B x O x V x D) untested on the 4D set. Product counts are for patches (balls) of two Z5 sets with R1, not a gauge action. The product graph (single-factor links) is not closed on the E8-correlated subset.
 - Source: [PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md](../research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md)
 - Source: [README.md](../research/verification/p0_z8/README.md)
 - Source: [PF_P0_Z8_A4A4_SLICE_2026_12_02.json](../research/evidence/PF_P0_Z8_A4A4_SLICE_2026_12_02.json)
+- Source: [PF_P0_Z8_PRODUCT_SET_2026_12_02.json](../research/evidence/PF_P0_Z8_PRODUCT_SET_2026_12_02.json)
+- Source: [PF_P0_Z8_PRODUCT_AND_E8_COMPARISON_2026_12_02.json](../research/evidence/PF_P0_Z8_PRODUCT_AND_E8_COMPARISON_2026_12_02.json)
 
 ## Geometry and regulator
 
