@@ -1677,7 +1677,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Scalar spectral observations on the 2D coupled graph only; no gauge theory. Original files stored unchanged in sources/originals/session-2026-12-01/ (SHA-256 checked).",
+   "note": "Scalar spectral observations on the 2D coupled graph only; no gauge theory. Original files stored unchanged in sources/originals/session-2026-12-01/ (SHA-256 checked). 2 Dec: a 20-offset sample from the original script's rule (N_grid = 10, amplitude 0.3 disc) gives 0.83211 +- 0.00022 (CV 0.026%, range 0.83181 to 0.83249), run in scratch with the same functions, not stored as evidence. The paper states 0.8326 +- 0.0010 (CV 0.124%) over 20 configurations: the mean agrees within 0.0005, the spread here is about 4.5 times smaller, so the paper's sampling rule is wider or different and is not reproduced.",
    "evidence": [
     "E-FID"
    ]

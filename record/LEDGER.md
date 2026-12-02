@@ -199,7 +199,7 @@ Original code reproduces the stored zeta(-1/2) and zeta(-1) ratios at N_grid = 7
 - Depends on: [P0-CH](#p0-ch)
 - Does **not** imply: [GOAL](#goal), [P0](#p0), [P1](#p1), [PF-G](#pf-g)
 - Evidence: [E-FID](EVIDENCE.md#e-fid)
-- Note: Scalar spectral observations on the 2D coupled graph only; no gauge theory. Original files stored unchanged in sources/originals/session-2026-12-01/ (SHA-256 checked).
+- Note: Scalar spectral observations on the 2D coupled graph only; no gauge theory. Original files stored unchanged in sources/originals/session-2026-12-01/ (SHA-256 checked). 2 Dec: a 20-offset sample from the original script's rule (N_grid = 10, amplitude 0.3 disc) gives 0.83211 +- 0.00022 (CV 0.026%, range 0.83181 to 0.83249), run in scratch with the same functions, not stored as evidence. The paper states 0.8326 +- 0.0010 (CV 0.124%) over 20 configurations: the mean agrees within 0.0005, the spread here is about 4.5 times smaller, so the paper's sampling rule is wider or different and is not reproduced.
 - Source: [verify_pf_p0_paper3_baseline_2026_12_01.py](../research/verification/verify_pf_p0_paper3_baseline_2026_12_01.py)
 - Source: [PF_P0_PAPER3_BASELINE_2026_12_01.json](../research/evidence/PF_P0_PAPER3_BASELINE_2026_12_01.json)
 
