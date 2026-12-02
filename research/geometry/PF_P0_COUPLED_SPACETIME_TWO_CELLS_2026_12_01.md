@@ -19,9 +19,9 @@ Verifier: `research/verification/verify_p0_coupled_spacetime_two_cells_2026_12_0
 | 8 | 246 | 435 | 190 | 0 | exactly 2 (194 of 194) | 0 | 1 | 1 | 190 |
 | 14 | 756 | 1,435 | 680 | 0 | exactly 2 (936 of 936) | 0 | 1 | 1 | 680 |
 
-So under R1 the two-complex is the planar Penrose rhombus complex: connected, simply connected as far as the rank test shows (the faces span the whole cycle space), no 3-cells, every interior link in exactly two faces. In particular **no two-cell involves a direction that is not already in the tiling plane**. The directions u and v enter only through which labels are accepted.
+So under R1 the two-complex is the planar Penrose rhombus complex: connected, no 3-cells, every interior link in exactly two faces, and the faces span the cycle space over GF(2). (A GF(2) rank test does not by itself prove the fundamental group is trivial; that follows from the patch being a convex ball of a planar tiling, a topological fact, not from the rank count.) In particular **no two-cell involves a direction that is not already in the tiling plane**. The directions u and v enter only through which labels are accepted.
 
-This agrees with SU2-I11 (accepted-rhombus Wilson complexes collapse to graphs and the Euclidean partition function factorises face by face) and gives it an independent check on the direct builder. It also means R1 is the null case for the question "does reading the graph as 4D change the gauge dynamics?": under R1 it does not.
+This agrees with SU2-I11 (accepted-rhombus Wilson complexes collapse to graphs and the Euclidean partition function factorises face by face) and gives it an independent check on the direct builder. It also means R1 supplies no plaquette outside the tiling plane. That is a statement about the two-cell rule, not about the dynamics: the same vertices and links can carry other actions (section 4).
 
 A further fact from the source's own windows: z2 is bounded (|z2| at most phi), so the 4D point set is extended only in (x, y). That is what CH states (two extended spatial directions, one compact, time compact). It means a 3+1 extended gauge theory is not what CH literally describes.
 
@@ -29,7 +29,9 @@ A further fact from the source's own windows: z2 is bounded (|z2| at most phi), 
 
 Under R1: faces have r = 4 links with coordinate orientation (the plaquette is U_j(m) U_k(m + e_j) U_j(m + e_k)^-1 U_k(m)^-1), so the Fourier-algebra norm of a face is A = 4. Each link lies in at most D = 2 faces. So s = 4 * 2 * b = 8b and the condition s <= 3a/32 reads **b/a <= 3/256** (a is the smallest electric weight). At b/a = 1/50000: s = 0.00016 a, R < 0.000161 a, gap rho > 0.49968 a.
 
-The theorem therefore applies to this complex as a spatial 2-complex (a 2+1 Hamiltonian reading), uniformly in the size of the ball, at strong coupling. It does not apply to a 3+1 reading, because R1 supplies no space-time plaquettes. Which electric weights a_e the Fibonacci hopping induces is not defined by the source (hopping weights belong to the scalar Laplacian); with a_e proportional to the hopping, a is the smaller weight, a factor phi^2 below the larger.
+The theorem therefore applies to this complex with the Wilson-face magnetic terms of R1 (a 2+1 Hamiltonian reading), uniformly in the size of the ball, at strong coupling. This is not a trivial dynamics: the electric terms couple neighbouring faces. R1 supplies no space-time plaquettes, so it does not by itself give a 3+1 Euclidean action.
+
+VAC-GAP is not tied to R1. It applies to any finite set of Peter-Weyl magnetic terms V_J on these links through s = max_e sum_{J containing e} A(V_J) <= 3a/32, so terms for longer cycles or products of faces are covered once their Fourier-algebra norms and incidence are computed. The coefficients of such terms are undetermined by the source; the counts here are for R1 only. Which electric weights a_e the Fibonacci hopping induces is not defined by the source (hopping weights belong to the scalar Laplacian); with a_e proportional to the hopping, a is the smaller weight, a factor phi^2 below the larger.
 
 ## 4. What a nontrivial gauge dynamics on this graph needs
 
@@ -43,3 +45,7 @@ Whether either choice gives gauge degrees of freedom that couple the plane to u 
 ## 5. What this record does not do
 
 It does not show that CH is false or true. It does not produce a 3+1 gauge theory, a refinement, or a continuum limit. The finite balls (radius 8 and 14, one phason offset) are samples; the planarity argument (an accepted square has four tiling edges, and a unit parallelogram with only four corner vertices is one tile) is a short proof that the extra-square count must be zero, but the check here is finite.
+
+## 6. Related record
+
+The dissertation's stated pathway to physical extension (Paper 4 section 14.2), with what is and is not reproduced: `research/geometry/PF_P0_DISSERTATION_PATHWAY_2026_12_02.md`.

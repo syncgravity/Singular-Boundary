@@ -1715,7 +1715,7 @@
    "track": "geometry",
    "cls": "finite",
    "title": "Coupled-Z5 graph on 4D points: Z5 unit squares are exactly the Penrose rhombi (1 Dec)",
-   "statement": "Direct cut-and-project builder (PF-I9), author's generic gamma. Balls of radius 8 and 14 (246 and 756 vertices, 435 and 1,435 links): every accepted Z5 unit square is a tile rhombus (0 extra), each link at least 3 from the edge lies in exactly 2 faces, no accepted cube, connected, Euler characteristic 1, faces span the cycle space (GF(2) rank = cycle dimension). Every link has 4D length sqrt 2 and all basis pairs have 4D inner product -1/2. So rule R1 (Z5 unit squares as two-cells) yields the planar rhombus complex and no space-time plaquette. VAC-GAP inputs under R1: r = 4, A = 4, D = 2, threshold b/a <= 3/256; at b/a = 1/50000, rho > 0.49968 a. The result applies to a spatial 2-complex (2+1 reading); R1 gives no 3+1 plaquettes.",
+   "statement": "Direct cut-and-project builder (PF-I9), author's generic gamma. Balls of radius 8 and 14 (246 and 756 vertices, 435 and 1,435 links): every accepted Z5 unit square is a tile rhombus (0 extra), each link at least 3 from the edge lies in exactly 2 faces, no accepted cube, connected, Euler characteristic 1, faces span the cycle space (GF(2) rank = cycle dimension). Every link has 4D length sqrt 2 and all basis pairs have 4D inner product -1/2. So rule R1 (Z5 unit squares as two-cells) yields the planar rhombus complex and supplies no plaquette outside the tiling plane; the same vertices and links can carry other actions (longer cycles, products of faces, electric coupling between faces). VAC-GAP inputs under R1: r = 4, A = 4, D = 2, threshold b/a <= 3/256; at b/a = 1/50000, rho > 0.49968 a. These counts are for R1. VAC-GAP applies to any finite Peter-Weyl term set through s = max_e sum A(V_J) <= 3a/32, so other actions are covered once s is computed; their coefficients are not set by the source. The ball patch is planar (convex ball of a tiling); the GF(2) rank alone does not prove simple connectivity. R1 gives no 3+1 Euclidean plaquettes.",
    "check": "re-run",
    "sources": [
     {
@@ -1728,6 +1728,10 @@
     },
     {
      "path": "research/evidence/PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/geometry/PF_P0_DISSERTATION_PATHWAY_2026_12_02.md",
      "ref": "main"
     }
    ],
@@ -1743,10 +1747,35 @@
     "PF-G",
     "CUM-32"
    ],
-   "note": "Finite samples, one phason offset. Written by Claude, no human review. CH is not assumed. A nontrivial gauge dynamics needs a completion the source does not supply (a different action on the same graph, or other two-cells); a completion is a deviation only if it fails the consistency checks.",
+   "note": "Finite samples, one phason offset. Written by Claude, no human review. CH is not assumed. A nontrivial gauge dynamics needs a completion the source does not supply (a different action on the same graph, or other two-cells); a completion is a deviation only if it fails the consistency checks. Voronoi or Delone two-cells would have to be defined inside the slab: the point set is bounded in (u, v), so it is not relatively dense in R^4 and an ordinary 4D Voronoi complex has unbounded cells at the slab boundary.",
    "evidence": [
     "E-2CELL"
    ]
+  },
+  {
+   "id": "P0-PATH",
+   "track": "gates",
+   "cls": "open",
+   "title": "Dissertation pathway to physical extension (Paper 4 section 14.2): reproduction status (2 Dec)",
+   "statement": "Steps 8 to 12 of the stated chain checked against the Project texts and the repository. Tr(M^2) = 3 exactly. The T^2 sigma/mu = 1.5% is for mean NaNa over 20 phasons (not the one-loop ratio, 0.05 to 0.06%); the one-loop ratio over 12 phasons is reproduced (E-FID); the NaNa figures (mean 0.70, CV 78%, 1.5%) are not reproduced, no code. zeta_D'(0) = 3.0068 is corrected (SRC-P4-ZETA). 'Re(omega) > 0' omits the Moran root family at Re = -1; s = 0 is regular because w = 0 is not a root. The Z^8/E8 level (4D physical space, window a 4D polytope) is a different point set from the coupled-Z^5 graph; whether CH carries over is not stated in the source. The 3D icosahedral finiteness run in the Project is a small preliminary test (N up to 1,185) and was not re-run.",
+   "check": "read",
+   "sources": [
+    {
+     "path": "research/geometry/PF_P0_DISSERTATION_PATHWAY_2026_12_02.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "P0-CH",
+    "SRC-P4-ZETA"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "PF-G"
+   ],
+   "note": "Written by Claude, no human review. Concerns the gravity one-loop pathway, not the Yang-Mills proof. Project PDFs read in full on 2 Dec; file names do not match internal paper numbering.",
+   "evidence": []
   }
  ]
 }
