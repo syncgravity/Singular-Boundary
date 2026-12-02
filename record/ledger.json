@@ -1743,7 +1743,7 @@
     "PF-G",
     "CUM-32"
    ],
-   "note": "Finite samples, one phason offset. Written by Claude, no human review. CH is not assumed. A 4D gauge dynamics needs a two-cell rule other than R1, which the source does not supply.",
+   "note": "Finite samples, one phason offset. Written by Claude, no human review. CH is not assumed. A nontrivial gauge dynamics needs a completion the source does not supply (a different action on the same graph, or other two-cells); a completion is a deviation only if it fails the consistency checks.",
    "evidence": [
     "E-2CELL"
    ]

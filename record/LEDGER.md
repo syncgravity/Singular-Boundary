@@ -212,7 +212,7 @@ Direct cut-and-project builder (PF-I9), author's generic gamma. Balls of radius 
 - Depends on: [P0-CH](#p0-ch), [VAC-GAP](#vac-gap), [SU2-I11](#su2-i11)
 - Does **not** imply: [GOAL](#goal), [P0](#p0), [P1](#p1), [PF-G](#pf-g), [CUM-32](#cum-32)
 - Evidence: [E-2CELL](EVIDENCE.md#e-2cell)
-- Note: Finite samples, one phason offset. Written by Claude, no human review. CH is not assumed. A 4D gauge dynamics needs a two-cell rule other than R1, which the source does not supply.
+- Note: Finite samples, one phason offset. Written by Claude, no human review. CH is not assumed. A nontrivial gauge dynamics needs a completion the source does not supply (a different action on the same graph, or other two-cells); a completion is a deviation only if it fails the consistency checks.
 - Source: [PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.md](../research/geometry/PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.md)
 - Source: [verify_p0_coupled_spacetime_two_cells_2026_12_01.py](../research/verification/verify_p0_coupled_spacetime_two_cells_2026_12_01.py)
 - Source: [PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.json](../research/evidence/PF_P0_COUPLED_SPACETIME_TWO_CELLS_2026_12_01.json)
