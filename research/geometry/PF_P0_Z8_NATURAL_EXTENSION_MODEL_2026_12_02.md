@@ -54,3 +54,15 @@ Take the sublattice A4 + A4 (the product of two Z5 structures) with a product wi
 **E8 against the product.** E8 lies in the product lattice A4* + A4* with index 5 (det 1 against 1/25); its glue classes are correlated, k' = +-2k (the class norms k(5-k)/5 force it). Counting the Voronoi-window model set (ball of radius 3.2, 1,681 points) by class: the four correlated nonzero classes have 325 points each (density 0.628 per unit 4-volume) and the class-0 component 381 (0.736, 23% of the points). The Penrose product restricted to the same four classes has density 0.467 each (heights 1, 4 have density 0.165 and 2, 3 have 0.45 in the repository's units, ratio about phi^2; in E8 units multiply by 6.25), no class 0 (Penrose heights are 1 to 4).
 
 So the Voronoi-window E8 set and the Penrose product agree in form on the correlated classes (equal density across the four) and differ in amplitude (factor 1.34) and in the class-0 component, which has no Penrose counterpart. **The E8 Voronoi-window set is not a sub-product of Penrose sets, and the product graph (single-factor links) is not closed on the correlated subset**, since a single-factor link changes only one class. They are different models: the product is built from the source's own Z5 sets and links; the E8 set is the Elser-Sloane-type native 4D set. Which carries the intended physics is open.
+
+## 8. Scalar-Laplacian ratio on the product graph (script 10)
+
+Product Laplacian L x 1 + 1 x L on two copies of the coupled-Z5 graph (author's builder, unmodified, N_grid 7 and 10, factor sizes 1,550 and 3,042; the product has 2.4 million and 9.3 million vertices), comparator = product of the two finite triangular comparators, ratio as the author defines it (m2 = 1e-4). Result:
+
+| N_grid | s | factor ratio | product ratio | D_eff factor -> product | H_eff factor -> product |
+|---|---|---|---|---|---|
+| 7 | -1/2 | 0.8338 | 0.8447 | 0.8053 -> 0.8111 | 1.0354 -> 1.0414 |
+| 10 | -1/2 | 0.8304 | 0.8421 | 0.8001 -> 0.8067 | 1.0378 -> 1.0439 |
+| 7, 10 | -1 | 0.7370, 0.7339 | identical | | |
+
+The s = -1 value is a trace and is unchanged by taking a product (not a test). At s = -1/2 the product gives a suppression of about 15.5 to 15.8% against 16.7% on the factor: **weaker, not stronger**, and outside the 0.8332 +- 0.0018 band. The Paper 4 ladder (R(-1/2) about 0.92, 0.833, 0.727 for one, two and three dimensions) goes the other way, but it concerns different, non-product constructions, so this is not a contradiction of the paper; it means the 0.833 figure is a property of the single coupled-Z5 graph and does not carry over to a Cartesian product with the same weights. What the 4D graph's Laplacian should be (product weights, glue-class weights, or the E8 root weights) is a choice not supplied by the source. Paper 3's "3+1 product value" (11.9%, not reproduced here) is not compared; what it is a product of has not been checked.

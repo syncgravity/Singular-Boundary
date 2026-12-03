@@ -16,3 +16,4 @@ Results: `research/evidence/PF_P0_Z8_E8_H4_2026_12_02.json`. Note: the "even" li
 7. `07_product_set_counts.py` (repository root): the product of two Z5 patches; exact cell counts, faces per link, GF(2) rank, Euler characteristic. Writes `research/evidence/PF_P0_Z8_PRODUCT_SET_2026_12_02.json`.
 8. `08_e8_glue_classes.py` (after 05 and 06, scratch directory with `cand.npy`, `mask.npy` from script 3): glue classes of the E8 model-set points in L*/L and L'*/L'.
 9. `09_penrose_height_densities.py` (repository root): vertex density per Z5 height and the product-class densities in E8 units.
+10. `10_product_laplacian_zeta.py` (repository root): scalar-Laplacian one-loop ratio on the Cartesian product of two coupled-Z5 graphs (spectrum = sums of factor eigenvalues), with the product of the two triangular comparators; N_grid 7 and 10. Writes `research/evidence/PF_P0_Z8_PRODUCT_LAPLACIAN_ZETA_2026_12_02.json`.
