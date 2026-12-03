@@ -1,0 +1,15 @@
+{
+ "scope": "scalar Laplacian on the E8 Voronoi-window model-set patch; weights 1 on the 40 class-preserving roots (A4+A4) and alpha on the 200 class-changing roots; induced subgraph on points with |p| <= R",
+ "R_3.2": {"N": 1681, "links": 39960, "class_preserving_links": 6660, "class_changing_links": 33300, "mean_degree": 47.5,
+   "alpha": {"1.0": {"R_half_vs_D4": 1.617, "R_half_vs_Z4": 2.789, "weighted_over_uniform": 1.0000},
+             "0.5": {"R_half_vs_D4": 1.617, "R_half_vs_Z4": 2.788, "weighted_over_uniform": 0.9997},
+             "0.2": {"R_half_vs_D4": 1.613, "R_half_vs_Z4": 2.781, "weighted_over_uniform": 0.9972},
+             "0.05": {"R_half_vs_D4": 1.599, "R_half_vs_Z4": 2.758, "weighted_over_uniform": 0.9889}}},
+ "R_4.0": {"N": 6121, "links": 140160, "mean_degree": 45.8,
+   "alpha": {"1.0": {"R_half_vs_D4": 1.505, "R_half_vs_Z4": 2.607, "weighted_over_uniform": 1.0000},
+             "0.5": {"R_half_vs_D4": 1.504, "R_half_vs_Z4": 2.606, "weighted_over_uniform": 0.9997},
+             "0.2": {"R_half_vs_D4": 1.501, "R_half_vs_Z4": 2.599, "weighted_over_uniform": 0.9972},
+             "0.05": {"R_half_vs_D4": 1.488, "R_half_vs_Z4": 2.577, "weighted_over_uniform": 0.9888}}},
+ "comparators": "finite D4 (degree 24) and Z^4 (degree 8) patches with the same N, uniform hopping equal to the mean QC weight; this rule is an assumption, the source has no 4D comparator",
+ "reading": "The ratios exceed 1 because the E8 root graph has mean degree 46 to 48 against 24 and 8; the figure is set by the degree mismatch, not by quasicrystalline suppression. alpha moves the weighted/uniform ratio by at most 1.1%. The test does not discriminate between models."
+}
