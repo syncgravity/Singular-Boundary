@@ -77,3 +77,18 @@ The Z5 links +-e_j are not E8 vectors (they change the glue class). Inside E8 th
 - The 0.727 in the conformal-boundary paper (section 15.6) is the 3D icosahedral (Z^6) value; no 4D value exists in the source, so there is nothing here to land on.
 
 Conclusion: the alpha family does not discriminate between models. A meaningful 4D test needs (i) a rule for the quasicrystalline hopping modulation on the 4D graph (the analogue of tA/tB assigned by grid family) and (ii) a comparator that is the periodic counterpart of the same link rule. Neither is fixed by the source; they are the two choices the author has to make. Paper 3's 11.9% (section 8.3) was a different product: Penrose (N about 19,000) times the 1D u-QC chain (N_u about 476), with eigenvalue sums over sampled pairs, so it is not comparable to the 2D x 2D product of section 8.
+
+## 10. Sturmian hopping on the E8 graph (scripts 12 and 13)
+
+Level rule (the Z5 code uses the integer index along the link's own axis). Every class-changing root projects to a unit step +-w_j in exactly one A4* factor, so the Z5 level is defined on the 200 glue roots through the canonical lift (sum of the five integers in 0..4); the 40 class-preserving roots are two-axis steps e_a - e_b (here: mean of the two unit-step weights). The "C5 integer height" is not a defined integer, since C5 fixes planes and not an axis; the A4* lift is its Z5-code analogue. Links where the lift wraps (sum 4 to 5) have no Z5 counterpart (the tiling has no vertex there); they are included.
+
+Result, H_eff = zeta_fib/zeta_uni at s = -1/2, no comparator:
+
+| patch | all roots | glue only | intra only |
+|---|---|---|---|
+| r = 3.2 (N 1,681), vs (tA+tB)/2 | 1.012 | 1.014 | 0.998 |
+| r = 3.2, vs mean link weight | 0.9992 | 0.9997 | 0.9999 |
+| r = 4.0 (N 6,121), vs (tA+tB)/2 | 1.034 | 1.029 | 1.005 |
+| r = 4.0, vs mean link weight | 0.9979 | 0.9985 | 0.9998 |
+
+The Z5 control (script 13) shows the reference matters: with the uniform graph at (tA+tB)/2, as in the source, H_eff is 1.033, 1.038, 1.043 (N_grid 8, 10, 12); with the uniform graph at the actual mean link weight it is 0.988 at every size. The 1.04 on Z5 is largely a reference-weight effect (tA is 60% of links, so the mean weight exceeds (tA+tB)/2). By the mean-link measure Fibonacci modulation lowers the ratio by 1.2% on Z5 and by 0.02 to 0.2% on the E8 graph, about ten times less. Modulating only the 40 intra links dilutes it further. So the E8 root graph with this level rule does not reproduce the Z5 modulation effect, and the pass criterion "1.04 to 1.10" is not meaningful on the (tA+tB)/2 reference. The graph is dense (degree 46 to 48): a unit-step modulation on 83% of links averages out. The reading is limited to this rule; the source does not fix a level rule, and the wrap links, the intra-root rule and the lift range are my choices.

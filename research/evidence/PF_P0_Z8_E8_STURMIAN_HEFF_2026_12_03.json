@@ -1,0 +1,12 @@
+{
+ "scope": "H_eff = zeta_fib/zeta_uni at s=-1/2 (m2=1e-4, eigenvalues > 1e-10), Sturmian hopping tA=1, tB=1/phi^2 by canonical integer A4* level on the E8 Voronoi-window patch; no comparator",
+ "level_rule": "each class-changing root projects to a unit step +-w_j in exactly one A4* factor (200 roots); level = m_j of the lift (sum in 0..4) at the endpoint where the step is +w_j. Class-preserving roots (40) are two-axis steps e_a-e_b: mean of the two unit-step weights (a, b-1). The 'Coxeter C5 height' of the request is not a defined integer (C5 fixes planes); this A4* lift is the Z5-code analogue",
+ "E8": {
+  "R_3.2": {"N": 1681, "all": {"vs_arith": 1.0119, "vs_mean_link": 0.9992}, "glue_only": {"vs_arith": 1.0141, "vs_mean_link": 0.9997}, "intra_only": {"vs_arith": 0.9981, "vs_mean_link": 0.9999}},
+  "R_4.0": {"N": 6121, "all": {"vs_arith": 1.0338, "vs_mean_link": 0.9979}, "glue_only": {"vs_arith": 1.0294, "vs_mean_link": 0.9985}, "intra_only": {"vs_arith": 1.0050, "vs_mean_link": 0.9998}},
+  "sign_convention": "w_j -> -w_j gives identical values"},
+ "Z5_control": {"N_grid_8": {"N": 2036, "frac_tA": 0.603, "vs_arith": 1.0328, "vs_mean_link": 0.9884},
+                "N_grid_10": {"N": 3042, "frac_tA": 0.615, "vs_arith": 1.0378, "vs_mean_link": 0.9883},
+                "N_grid_12": {"N": 4324, "frac_tA": 0.626, "vs_arith": 1.0430, "vs_mean_link": 0.9888}},
+ "reading": "In the author's Z5 convention the uniform reference sits at (tA+tB)/2, below the actual mean link weight; against the mean link weight the Z5 H_eff is 0.988, i.e. the Fibonacci modulation lowers the zeta ratio by about 1.2 percent and the 1.04 is largely a reference-weight effect. On E8 the same measure is 0.998 to 1.000 (0.002 to 0.2 percent), about ten times weaker; vs (tA+tB)/2 it is 1.01 to 1.03 and drifts with radius because the tA fraction does. Restricting the modulation to the 40 intra roots dilutes it to nothing."
+}
