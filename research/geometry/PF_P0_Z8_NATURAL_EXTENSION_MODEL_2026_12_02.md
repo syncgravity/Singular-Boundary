@@ -46,3 +46,64 @@ Take the sublattice A4 + A4 (the product of two Z5 structures) with a product wi
 1. Build the product set (two Z5 vertex sets from the repository builder) and compute the mixed-square counts and D exactly, with the full R1 face list, GF(2) cycle-space rank and the Euler characteristic of the 4D 2-complex.
 2. Compare the Voronoi-window E8 set with the product set (windows, point densities, how the glue cosets act).
 3. Compute the VAC-GAP inputs for both rules, and the spectral zeta ratio of the scalar Laplacian on the 4D graph, against 0.833 on the Z5 slice (F2, F3).
+
+## 7. Update, 3 December: the product set built and compared (scripts 07 to 09)
+
+**Product of two Z5 patches (repository builder), R1 two-cells (pure and mixed squares).** Exact counts, radius 4, one phason offset: 3,136 vertices, 10,640 links, 4,480 pure and 9,025 mixed faces, 7,600 cubes, 1,600 four-cells; Euler characteristic 1 (full complex), connected, and the GF(2) rank of the faces equals the cycle-space dimension (7,505). Same result at radius 3 and with two different phason offsets. At radius 8 (60,516 vertices) the counts and faces per link are computed; the rank is not. **Faces per link: at most 9, attained** (pure 2 plus up to 7 mixed, the largest Z5 vertex degree being 7). With A = 4, VAC-GAP gives s = 36 b, so **b/a <= 3/1152 = 1/384** for R1 on the product. This is the Wilson-face rule on the product patch, strong coupling only, no refinement.
+
+**E8 against the product.** E8 lies in the product lattice A4* + A4* with index 5 (det 1 against 1/25); its glue classes are correlated, k' = +-2k (the class norms k(5-k)/5 force it). Counting the Voronoi-window model set (ball of radius 3.2, 1,681 points) by class: the four correlated nonzero classes have 325 points each (density 0.628 per unit 4-volume) and the class-0 component 381 (0.736, 23% of the points). The Penrose product restricted to the same four classes has density 0.467 each (heights 1, 4 have density 0.165 and 2, 3 have 0.45 in the repository's units, ratio about phi^2; in E8 units multiply by 6.25), no class 0 (Penrose heights are 1 to 4).
+
+So the Voronoi-window E8 set and the Penrose product agree in form on the correlated classes (equal density across the four) and differ in amplitude (factor 1.34) and in the class-0 component, which has no Penrose counterpart. **The E8 Voronoi-window set is not a sub-product of Penrose sets, and the product graph (single-factor links) is not closed on the correlated subset**, since a single-factor link changes only one class. They are different models: the product is built from the source's own Z5 sets and links; the E8 set is the Elser-Sloane-type native 4D set. Which carries the intended physics is open.
+
+## 8. Scalar-Laplacian ratio on the product graph (script 10)
+
+Product Laplacian L x 1 + 1 x L on two copies of the coupled-Z5 graph (author's builder, unmodified, N_grid 7 and 10, factor sizes 1,550 and 3,042; the product has 2.4 million and 9.3 million vertices), comparator = product of the two finite triangular comparators, ratio as the author defines it (m2 = 1e-4). Result:
+
+| N_grid | s | factor ratio | product ratio | D_eff factor -> product | H_eff factor -> product |
+|---|---|---|---|---|---|
+| 7 | -1/2 | 0.8338 | 0.8447 | 0.8053 -> 0.8111 | 1.0354 -> 1.0414 |
+| 10 | -1/2 | 0.8304 | 0.8421 | 0.8001 -> 0.8067 | 1.0378 -> 1.0439 |
+| 7, 10 | -1 | 0.7370, 0.7339 | identical | | |
+
+The s = -1 value is a trace and is unchanged by taking a product (not a test). At s = -1/2 the product gives a suppression of about 15.5 to 15.8% against 16.7% on the factor: **weaker, not stronger**, and outside the 0.8332 +- 0.0018 band. The Paper 4 ladder (R(-1/2) about 0.92, 0.833, 0.727 for one, two and three dimensions) goes the other way, but it concerns different, non-product constructions, so this is not a contradiction of the paper; it means the 0.833 figure is a property of the single coupled-Z5 graph and does not carry over to a Cartesian product with the same weights. What the 4D graph's Laplacian should be (product weights, glue-class weights, or the E8 root weights) is a choice not supplied by the source. Paper 3's "3+1 product value" (11.9%, not reproduced here) is not compared; what it is a product of has not been checked.
+
+## 9. The class-weight (alpha) test on the E8 root graph (script 11)
+
+The Z5 links +-e_j are not E8 vectors (they change the glue class). Inside E8 the class-preserving links are the 40 roots of A4+A4 and the class-changing links are the other 200 roots. Weight 1 on the first and alpha on the second, Laplacian on the induced subgraph of the Voronoi-window set (N = 1,681 at |p| <= 3.2 and 6,121 at |p| <= 4.0):
+
+- The graph is not sparse: mean degree 47.5 and 45.8, with 83% of links class-changing. Making alpha small reduces the weight, not the degree.
+- With comparators defined as D4 (degree 24) and Z^4 (degree 8) patches of the same size at uniform hopping equal to the mean weight (an assumption, the source has no 4D comparator), R(-1/2) is 1.50 to 1.62 against D4 and 2.58 to 2.79 against Z^4 at every alpha. Ratios above 1 come from the degree mismatch (46 against 24 or 8), so **R(-1/2) here measures the comparator, not quasicrystalline suppression**.
+- The comparator-free ratio (weighted against uniform weights on the same graph) moves from 1.0000 at alpha = 1 to 0.989 at alpha = 0.05. The class weights do not act like the Fibonacci modulation (tA/tB = phi^2, which gives H_eff of 1.04 to 1.10 on the Z5 graph).
+- The 0.727 in the conformal-boundary paper (section 15.6) is the 3D icosahedral (Z^6) value; no 4D value exists in the source, so there is nothing here to land on.
+
+Conclusion: the alpha family does not discriminate between models. A meaningful 4D test needs (i) a rule for the quasicrystalline hopping modulation on the 4D graph (the analogue of tA/tB assigned by grid family) and (ii) a comparator that is the periodic counterpart of the same link rule. Neither is fixed by the source; they are the two choices the author has to make. Paper 3's 11.9% (section 8.3) was a different product: Penrose (N about 19,000) times the 1D u-QC chain (N_u about 476), with eigenvalue sums over sampled pairs, so it is not comparable to the 2D x 2D product of section 8.
+
+## 10. Sturmian hopping on the E8 graph (scripts 12 and 13)
+
+Level rule (the Z5 code uses the integer index along the link's own axis). Every class-changing root projects to a unit step +-w_j in exactly one A4* factor, so the Z5 level is defined on the 200 glue roots through the canonical lift (sum of the five integers in 0..4); the 40 class-preserving roots are two-axis steps e_a - e_b (here: mean of the two unit-step weights). The "C5 integer height" is not a defined integer, since C5 fixes planes and not an axis; the A4* lift is its Z5-code analogue. Links where the lift wraps (sum 4 to 5) have no Z5 counterpart (the tiling has no vertex there); they are included.
+
+Result, H_eff = zeta_fib/zeta_uni at s = -1/2, no comparator:
+
+| patch | all roots | glue only | intra only |
+|---|---|---|---|
+| r = 3.2 (N 1,681), vs (tA+tB)/2 | 1.012 | 1.014 | 0.998 |
+| r = 3.2, vs mean link weight | 0.9992 | 0.9997 | 0.9999 |
+| r = 4.0 (N 6,121), vs (tA+tB)/2 | 1.034 | 1.029 | 1.005 |
+| r = 4.0, vs mean link weight | 0.9979 | 0.9985 | 0.9998 |
+
+The Z5 control (script 13) shows the reference matters: with the uniform graph at (tA+tB)/2, as in the source, H_eff is 1.033, 1.038, 1.043 (N_grid 8, 10, 12); with the uniform graph at the actual mean link weight it is 0.988 at every size. The 1.04 on Z5 is largely a reference-weight effect (tA is 60% of links, so the mean weight exceeds (tA+tB)/2). By the mean-link measure Fibonacci modulation lowers the ratio by 1.2% on Z5 and by 0.02 to 0.2% on the E8 graph, about ten times less. Modulating only the 40 intra links dilutes it further. So the E8 root graph with this level rule does not reproduce the Z5 modulation effect, and the pass criterion "1.04 to 1.10" is not meaningful on the (tA+tB)/2 reference. The graph is dense (degree 46 to 48): a unit-step modulation on 83% of links averages out. The reading is limited to this rule; the source does not fix a level rule, and the wrap links, the intra-root rule and the lift range are my choices.
+
+## 11. Route 1: SU(2) Wilson action on the product complex (script 14)
+
+Statement of what is established: a 4D SU(2) lattice gauge theory is defined on the Z^5 x Z^5 product complex (explicit 2-skeleton; radius 3: 1,296 vertices, 3,960 links, 4,465 plaquettes; radius 4: 3,136, 10,640, 13,505 = 4,480 pure + 9,025 mixed), with the Fibonacci modulation entering only as an explicit plaquette coupling. Continuum existence, rotational and translational restoration, Osterwalder-Schrader positivity and the refinement problem SC-1 remain open. Nothing below is a mass-gap result.
+
+Setup. Action beta_p sum (1 - 1/2 Tr U_p), heatbath on unit quaternions (sampler checked against I2/I1; 12 link colours). Couplings: uniform beta, or beta_p proportional to the mean Sturmian weight (tA = 1, tB = phi^-2, level = the Z5 index of the link) of the plaquette's four links, normalised to mean 1 over the modulated set (all pure, all mixed, or both), so each variant has the same mean coupling in the set it modulates. beta = 0.5, 1.0, 1.5, 2.0; 600 sweeps; 120 disc clusters of n = 1 to 5 plaquettes for Wilson loops.
+
+Findings.
+- Code check: uniform beta = 0.5 gives <P> = 0.124 (strong coupling beta/4 = 0.125) and the two-plaquette loop 0.0155 against (beta/4)^2 = 0.0156, on both patches.
+- Uniform beta: pure and mixed squares agree within 0.1% at radius 3 and 4.
+- Modulation response is local. The change in <P> against uniform matches an independent-plaquette prediction (mean of I2/I1 at beta_p over I2/I1 at beta) within 0.5 to 1% at beta <= 1.5, for example fib_all, pure squares, beta = 1.0: 0.918 against 0.917. Deviations that look collective appear only at beta = 2.0 and are 1 to 3% (fib_mixed on mixed squares: 0.952 against 0.968 at radius 3; 0.965 against 0.974 at radius 4); the statistical errors are about 0.002 on <P> and W.
+- "fib_all" normalised over the whole set separates pure from mixed squares because their mean link weights differ (0.537 against 0.607 at radius 3; 0.691 against 0.707 at radius 4), a patch-size effect that is not quasicrystalline order. fib_pure and fib_mixed isolate where the modulation sits.
+- Wilson loops: at beta = 2.0 the uniform ratios W(n+1)/W(n) are 0.53, 0.56, 0.59, 0.58 (radius 3) and 0.54, 0.58, 0.61, 0.64 (radius 4). These are not constant, the clusters' minimal areas can be below n, and the volume is small, so no string tension is extracted. At beta <= 1.5 the n >= 3 loops are within noise.
+
+Conclusion: at these sizes the Fibonacci coupling changes the observables only through the local response of each plaquette; the data do not show a collective spectral effect. Tests that could: the Hamiltonian (Kogut-Susskind) spectrum rather than Euclidean averages, correlators of plaquette operators at distance, larger radius with the GF(2) rank check, and the refinement question (SC-1).

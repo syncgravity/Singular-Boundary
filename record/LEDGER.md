@@ -8,10 +8,10 @@ As of 2026-12-01; base commit `34327b1`. 79 rows.
 | Class | Rows |
 |---|---:|
 | Theorem (written proof, not independently reviewed) | 20 |
-| Finite verified computation | 12 |
+| Finite verified computation | 13 |
 | Conditional result | 4 |
 | Bounded obstruction | 18 |
-| Open | 24 |
+| Open | 23 |
 | Simulation record | 1 |
 
 ## Goal and gates
@@ -29,7 +29,7 @@ As of 2026-12-01; base commit `34327b1`. 79 rows.
 | [SPEC-LEMMA](#spec-lemma) | conditional | read | Common-rate decay implies a spectral gap |
 | [P0-CH](#p0-ch) | open | read | Constitutive hypothesis (unproven) and consistency checks for candidate regulators (1 Dec) |
 | [P0-PATH](#p0-path) | open | read | Dissertation pathway to physical extension (Paper 4 section 14.2): reproduction status (2 Dec) |
-| [P0-Z8M](#p0-z8m) | open | re-run | Candidate Z8 model as the extension of the Z5 case: E8 = two Z5 copies with Z5 glue (2 Dec) |
+| [P0-Z8M](#p0-z8m) | finite | re-run | Candidate Z8 model as the extension of Z5: E8 = two Z5 copies; product set built and counted (2-3 Dec) |
 
 ### GOAL
 
@@ -128,17 +128,23 @@ Steps 8 to 12 of the stated chain checked against the Project texts and the repo
 
 ### P0-Z8M
 
-**Candidate Z8 model as the extension of the Z5 case: E8 = two Z5 copies with Z5 glue (2 Dec)** (Open; checked: re-run)
+**Candidate Z8 model as the extension of Z5: E8 = two Z5 copies; product set built and counted (2-3 Dec)** (Finite verified computation; checked: re-run)
 
-E8 over Z[phi] contains the exact Z5 slice: with a C5 element acting (omega, omega^2) on physical R^4 = P1+P2 and (omega^2, omega^4) on perpendicular R^4 = Q1+Q2, the sublattices E8 intersect (P1+Q1) and E8 intersect (P2+Q2) are each rank 4, det 5, 20 roots (A4), so E8 contains A4+A4 with index 5. Candidate roles: z1 in P1; time Im z2 and extended u in P2; the bounded Galois partners in Q1, Q2 carry the window and phason freedom (T^4, with the Z5 T^2 the Q1 factor). Simplest gauge completion: product of two Z5 structures with a product window; mixed squares give space-time plaquettes; faces per link D between 5 and 9 (from Z5 vertex degrees 3 to 7), so VAC-GAP b/a <= 3/(128 D) between 1/384 and 3/640. The D bound is a formula consequence under the product assumption, not computed on a built 4D set.
+E8 over Z[phi] contains the exact Z5 slice: with a C5 element acting (omega, omega^2) on physical R^4 = P1+P2 and (omega^2, omega^4) on perpendicular R^4 = Q1+Q2, the sublattices E8 intersect (P1+Q1) and E8 intersect (P2+Q2) are each rank 4, det 5, 20 roots (A4), so E8 contains A4+A4 with index 5. Candidate roles: z1 in P1; time Im z2 and extended u in P2; the bounded Galois partners in Q1, Q2 carry the window and phason freedom (T^4, with the Z5 T^2 the Q1 factor). Simplest gauge completion: product of two Z5 structures with a product window; mixed squares give space-time plaquettes; built and counted (3 December): product of two Z5 patches (repository builder) has pure and mixed squares, 3-cells and 4-cells; Euler characteristic 1, connected, GF(2) rank of the faces equals the cycle-space dimension (radii 3 and 4, same and different phason offsets), faces per link at most 9 (attained at radii 3, 4, 8): VAC-GAP with A = 4, D = 9 gives b/a <= 1/384 for R1 on the product. E8 sits in the product lattice A4*+A4* with index 5 (glue classes correlated k' = +-2k); the E8 Voronoi-window set is not the product of Penrose sets: it has a class-0 component (23% of points) with no Penrose counterpart, and its four correlated classes have density 0.628 each against 0.467 for the product (factor 1.34). Scalar Laplacian on the Cartesian product of two coupled-Z5 graphs (N_grid 7, 10), product comparator: ratio at s=-1/2 is 0.845 and 0.842 against 0.834 and 0.830 on the factor (suppression about 15.5 to 15.8% against 16.7%, weaker); at s=-1 identical (a trace, not a test). The 0.833 figure does not carry over to the product with the same weights; the 4D Laplacian weights are not supplied by the source. Class-weight test on the E8 root graph (weight 1 on the 40 A4+A4 roots, alpha on the 200 class-changing roots; patches N = 1681 and 6121): mean degree about 46 to 48, R(-1/2) 1.50 to 2.79 against D4 and Z^4 comparators at every alpha, set by the degree mismatch, not suppression; weighted/uniform changes by at most 1.1%. Does not discriminate between models; needs a stated 4D hopping modulation and a periodic comparator, neither fixed by the source. Paper 3's 11.9% was Penrose x the 1D u-QC chain (sampled pairs), not a 2D x 2D product. Sturmian level rule on the E8 graph (canonical A4* lift; 200 glue roots are unit steps in one factor): H_eff(-1/2) vs the mean link weight 0.998 to 1.000 (E8) against 0.988 (Z5, all sizes), i.e. about ten times weaker; vs (tA+tB)/2 1.01 to 1.03 (E8) and 1.033 to 1.043 (Z5). The Z5 1.04 is largely a reference-weight effect. Level rule, intra-root rule and wrap links are my choices, not the source's. Route 1 (3 Dec): SU(2) Wilson heatbath on the product complex (radius 3: 4,465 plaquettes; radius 4: 13,505), uniform vs Sturmian-modulated plaquette couplings at equal mean coupling. Strong-coupling checks pass (<P> = 0.124 at beta 0.5). Modulation changes <P> only as the independent-plaquette response predicts (within 0.5 to 1% at beta <= 1.5; 1 to 3% unexplained at beta 2.0); no collective effect shown; no string tension extracted (loops not constant, area ambiguous, small volume). Lattice gauge theory defined on the geometry; continuum limit, symmetry restoration, OS positivity and SC-1 open.
 
 - Depends on: [P0-Z8](#p0-z8), [P0-CH](#p0-ch), [P0-2CELL](#p0-2cell), [VAC-GAP](#vac-gap)
 - Does **not** imply: [GOAL](#goal), [P0](#p0), [P1](#p1), [PF-G](#pf-g), [CUM-32](#cum-32)
-- Evidence: [E-Z8B](EVIDENCE.md#e-z8b)
-- Note: Written by Claude, no human review. Role table is an interpretation; the E8 Voronoi-window set is not the product set. Observations (0.833, R = B x O x V x D) untested on the 4D set.
+- Evidence: [E-Z8B](EVIDENCE.md#e-z8b), [E-Z8P](EVIDENCE.md#e-z8p)
+- Note: Written by Claude, no human review. Role table is an interpretation; the E8 Voronoi-window set is not the product set. Observations (0.833, R = B x O x V x D) untested on the 4D set. Product counts are for patches (balls) of two Z5 sets with R1, not a gauge action. The product graph (single-factor links) is not closed on the E8-correlated subset.
 - Source: [PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md](../research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md)
 - Source: [README.md](../research/verification/p0_z8/README.md)
 - Source: [PF_P0_Z8_A4A4_SLICE_2026_12_02.json](../research/evidence/PF_P0_Z8_A4A4_SLICE_2026_12_02.json)
+- Source: [PF_P0_Z8_PRODUCT_SET_2026_12_02.json](../research/evidence/PF_P0_Z8_PRODUCT_SET_2026_12_02.json)
+- Source: [PF_P0_Z8_PRODUCT_AND_E8_COMPARISON_2026_12_02.json](../research/evidence/PF_P0_Z8_PRODUCT_AND_E8_COMPARISON_2026_12_02.json)
+- Source: [PF_P0_Z8_PRODUCT_LAPLACIAN_ZETA_2026_12_02.json](../research/evidence/PF_P0_Z8_PRODUCT_LAPLACIAN_ZETA_2026_12_02.json)
+- Source: [PF_P0_Z8_E8_ALPHA_WEIGHTS_2026_12_02.json](../research/evidence/PF_P0_Z8_E8_ALPHA_WEIGHTS_2026_12_02.json)
+- Source: [PF_P0_Z8_E8_STURMIAN_HEFF_2026_12_03.json](../research/evidence/PF_P0_Z8_E8_STURMIAN_HEFF_2026_12_03.json)
+- Source: [PF_P0_Z8_PRODUCT_SU2_WILSON_2026_12_03.json](../research/evidence/PF_P0_Z8_PRODUCT_SU2_WILSON_2026_12_03.json)
 
 ## Geometry and regulator
 
@@ -909,7 +915,7 @@ With the paper's zeta_D = 2 zeta_L and zeta_L(s) = 1/(1 - phi^-s - phi^-2s): zet
 
 - Does **not** imply: [GOAL](#goal)
 - Evidence: [E-P4](EVIDENCE.md#e-p4)
-- Note: Concerns the gravity one-loop section, not the Yang-Mills proof. Whether zeta_L is the right physical operator was not tested. The product formula (24) built on these values was not checked.
+- Note: Concerns the gravity one-loop section, not the Yang-Mills proof. Whether zeta_L is the right physical operator was not tested. The product formula (24) built on these values was not checked. The Z5-to-Minkowski paper (section 6.2) itself lists the second tower omega' = -1 + i(2n+1)pi/ln phi from u = -phi, with Re = -1.
 - Source: [verify_paper4_dirac_zeta_residue_2026_11_30.py](../research/verification/verify_paper4_dirac_zeta_residue_2026_11_30.py)
 
 ### SRC-P4-DEGREE
