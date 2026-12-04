@@ -5,11 +5,14 @@ Continuum (free Maxwell, Feynman gauge): for two plaquettes in the same plane (b
 so with the lattice flux theta_p = Area_p F (uniform coupling; with varying couplings c_p theta_p is the smooth field, and c_p c_q G_pq is used), c_p c_q G_pq / (Area_p Area_q) * R^4 = a (1 - 2 cos^2 theta) with one amplitude a. Only R below about 0.95 x radius is used; free boundaries contaminate larger R (radius 4 is too small). Tests: (i) the angular shape b/a -> -2 (rotational restoration in the z1-plane vs the z2-plane
 embedding assumed here), (ii) the power -4 in R, for uniform, fib and linkshuf couplings (arrangement test with long-range correlations, exactly).
 Run from the repository root: python3 research/verification/p0_z8/18_free_photon_isotropy.py RADIUS [NSOURCES]   (numpy, scipy)
+ARR_SRCMAX=S selects sources within S of the patch centre in each plane and limits R to (patch extent - S - 1.5), so no pair is within 1.5 of the patch edge (without it the sources span the central 30% of plaquettes by 4D distance, which at radius 8 reaches 6.6 of an extent of 7.85, and every bin at R >= 2 is affected by the boundary).
+ARR_LOCAL=3.0 divides each coupling by the mean over its 3 x 3 x 3 x 3 cell (per kind): the Sturmian level is an absolute integer coordinate, so the mean fib coupling varies with position (pure-A: 0.51 within 1.5 of the centre, 1.13 at 3 to 4.5, 0.91 at 6 to 7.5, while random link weights are flat), which confounds any fib / random comparison at fixed positions.
 ARR_ONLYA=1 skips the pure-B class (the two classes agree to 0.004 in b/a at radius 8). Edges: the largest R bin is limited to 0.95 x radius."""
 import sys, time, json, pathlib, importlib.util, numpy as np, scipy.sparse as sp
 from scipy.sparse.linalg import cg
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 _s = importlib.util.spec_from_file_location("g14", str(ROOT/"research/verification/p0_z8/14_product_su2_wilson.py")); g = importlib.util.module_from_spec(_s); _s.loader.exec_module(g)
+RMAX_CLEAN = [None]
 def prep(rad):
     cx = g.build(rad); PL = np.array([[l for l, _ in p] for p in cx["plaq"]]); PS = np.array([[sg for _, sg in p] for p in cx["plaq"]])
     n = len(PL); nl = len(cx["links"]); B = sp.csr_matrix((PS.ravel().astype(float), (np.repeat(np.arange(n), 4), PL.ravel())), shape=(n, nl))
@@ -25,10 +28,25 @@ def prep(rad):
     return cx, B, cen, a1, a2, cls
 def couplings(cx, variant, seed=0):
     w = cx["w"]; kind = cx["kind"]
-    if variant == "linkshuf": w = np.random.default_rng(1000+seed).permutation(w)
+    import os
+    if variant == "linkshuf":
+        rng = np.random.default_rng(1000+seed)
+        if os.environ.get('ARR_LOCAL'):      # permute link weights only within 3-cells of the link tail, so the local mean and distribution of the weights are those of fib
+            Lk = np.asarray(cx["links"]); tp = cx["pos"][Lk[:, 0]]; cell = np.floor((tp - tp.mean(0))/float(os.environ['ARR_LOCAL'])).astype(int)
+            grp = np.unique(cell, axis=0, return_inverse=True)[1].ravel(); w = w.copy()
+            for gidx in np.unique(grp):
+                ii = np.where(grp == gidx)[0]; w[ii] = w[rng.permutation(ii)]
+        else: w = rng.permutation(w)
     cp = np.array([w[[l for l, _ in p]].mean() for p in cx["plaq"]]); c = np.ones(len(cp))
     if variant != "uniform":
         for k in (0, 1): sel = kind == k; c[sel] = cp[sel]/cp[sel].mean()
+    import os
+    if os.environ.get('ARR_LOCAL') and variant != "uniform":       # remove the position dependence of the mean coupling: divide by the mean over 3 x 3 x 3 x 3 cells, per kind
+        pos = cx["pos"]; L = np.asarray(cx["links"]); cen = pos[L[:, 0]].reshape(-1, 4)[:0]            # placeholder to keep shapes explicit
+        PLc = np.array([[l for l, _ in q] for q in cx["plaq"]]); cpos = pos[L[PLc[:, 0], 0]]
+        cell = np.floor((cpos - cpos.mean(0))/float(os.environ['ARR_LOCAL'])).astype(int)
+        key = np.unique(cell, axis=0, return_inverse=True)[1].ravel()*2 + kind
+        sums = np.bincount(key, weights=c); cnt = np.bincount(key); c = c/(sums/cnt)[key]
     return c
 def solve(B, c, srcs, cols=None):
     W = sp.diags(c); Lop = (B.T @ W @ B).tocsr(); dg = Lop.diagonal(); M = sp.diags(1/np.where(dg > 0, dg, 1))
@@ -40,7 +58,10 @@ def solve(B, c, srcs, cols=None):
 def analyse(G, srcs, cen, area_i, cls_sel, which, cvec, rad):
     ang = (0, 1) if which == 0 else (2, 3)
     res = {}
-    edges = np.array([1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.5, 8.0])*1.0; edges = edges[edges <= 0.95*rad*1.0]
+    import os
+    edges = np.array([1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.5, 8.0, 9.5, 11.0])
+    if os.environ.get('ARR_SRCMAX'): edges = edges[edges <= RMAX_CLEAN[0]]
+    else: edges = edges[edges <= 0.95*rad*1.0]
     for lo, hi in zip(edges[:-1], edges[1:]):
         X = []; Y = []; Rm = []
         for i, s in enumerate(srcs):
@@ -62,6 +83,10 @@ if __name__ == "__main__":
     import os
     for which, name in ((0, "A"),) if os.environ.get('ARR_ONLYA') else ((0, "A"), (1, "B")):
         pool = np.where(cls == which)[0]; dc = np.linalg.norm(cen[pool]-cenpt, axis=1); cand = pool[dc < np.percentile(dc, 30)]
+        if os.environ.get('ARR_SRCMAX'):      # clean-buffer mode: sources within S of the patch centre in each plane; R only up to (patch extent - S - 1.5)
+            S = float(os.environ['ARR_SRCMAX']); off1 = np.linalg.norm(cen[pool][:, :2]-cenpt[:2], axis=1); off2 = np.linalg.norm(cen[pool][:, 2:]-cenpt[2:], axis=1)
+            cand = pool[(off1 <= S) & (off2 <= S)]; ext = min(np.linalg.norm(cen[:, :2]-cenpt[:2], axis=1).max(), np.linalg.norm(cen[:, 2:]-cenpt[2:], axis=1).max()); RMAX_CLEAN[0] = ext-S-1.5
+            print(f"clean-buffer mode: {len(cand)} candidate sources within {S} of the centre in each plane; R up to {RMAX_CLEAN[0]:.2f} (patch extent {ext:.2f})", flush=True)
         srcs = np.sort(rng.choice(cand, size=min(ns, len(cand)), replace=False)); area_i = a1 if which == 0 else a2
         for variant, seed in (("uniform", 0), ("fib", 0), ("linkshuf", 0), ("linkshuf", 1)):
             t = time.time(); cv = couplings(cx, variant, seed); Gp = solve(B, cv, srcs, pool); r = analyse(Gp, srcs, cen, area_i, pool, which, cv, rad); out[f"{name}_{variant}{seed}"] = r
