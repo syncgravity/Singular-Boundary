@@ -41,7 +41,9 @@ def build(rad, gamma=None):
         for (kb,jb) in B["E"]:
             a0 = ia[ka]; a1 = ia[m.add(ka,ja)]
             plaq.append([(Alink(ka,ja,ib[kb]),+1),(Blink(a1,kb,jb),+1),(Alink(ka,ja,ib[m.add(kb,jb)]),-1),(Blink(a0,kb,jb),-1)]); kind.append(1)
-    return dict(links=np.array(links), w=np.array(w), plaq=plaq, kind=np.array(kind), nV=nA*nB)
+    PA = np.array([np.asarray(k, float) @ m.i9.PAR for k in A["V"]]); PB = np.array([np.asarray(k, float) @ m.i9.PAR for k in B["V"]])
+    pos = np.array([np.r_[PA[a], PB[b]] for a in range(nA) for b in range(nB)])      # physical R^4 position of each product vertex (z1 of factor A, z1 of factor B)
+    return dict(links=np.array(links), w=np.array(w), plaq=plaq, kind=np.array(kind), nV=nA*nB, pos=pos)
 
 # --- quaternions (N,4): q0 + i q.sigma ; 1/2 Tr U = q0
 def qmul(a,b):

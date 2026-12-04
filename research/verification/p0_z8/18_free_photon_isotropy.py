@@ -1,0 +1,72 @@
+"""Weak-coupling (Gaussian) limit of the Wilson action on the product complex: exact plaquette-plaquette correlator, no Monte Carlo noise.
+S = 1/2 sum_p beta_p (B a)_p^2, B = oriented plaquette-link incidence. <F F^T> = B (B^T W B)^+ B^T, solved by conjugate gradient for chosen source plaquettes.
+Continuum (free Maxwell, Feynman gauge): for two plaquettes in the same plane (both pure-A, tangent to the z1 plane),
+  <F_12(x) F_12(0)> = (1/4 pi^2)(4 - 8 cos^2(theta)) / R^4,   cos(theta) = |Delta z1| / R,
+so with the lattice flux theta_p = Area_p F (uniform coupling; with varying couplings c_p theta_p is the smooth field, and c_p c_q G_pq is used), c_p c_q G_pq / (Area_p Area_q) * R^4 = a (1 - 2 cos^2 theta) with one amplitude a. Only R below about 0.95 x radius is used; free boundaries contaminate larger R (radius 4 is too small). Tests: (i) the angular shape b/a -> -2 (rotational restoration in the z1-plane vs the z2-plane
+embedding assumed here), (ii) the power -4 in R, for uniform, fib and linkshuf couplings (arrangement test with long-range correlations, exactly).
+Run from the repository root: python3 research/verification/p0_z8/18_free_photon_isotropy.py RADIUS [NSOURCES]   (numpy, scipy)"""
+import sys, time, json, pathlib, importlib.util, numpy as np, scipy.sparse as sp
+from scipy.sparse.linalg import cg
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+_s = importlib.util.spec_from_file_location("g14", str(ROOT/"research/verification/p0_z8/14_product_su2_wilson.py")); g = importlib.util.module_from_spec(_s); _s.loader.exec_module(g)
+def prep(rad):
+    cx = g.build(rad); PL = np.array([[l for l, _ in p] for p in cx["plaq"]]); PS = np.array([[sg for _, sg in p] for p in cx["plaq"]])
+    n = len(PL); nl = len(cx["links"]); B = sp.csr_matrix((PS.ravel().astype(float), (np.repeat(np.arange(n), 4), PL.ravel())), shape=(n, nl))
+    L = cx["links"]; pos = cx["pos"]
+    corners = np.stack([L[PL[:, 0], 0], L[PL[:, 0], 1], L[PL[:, 1], 1], L[PL[:, 3], 1]], 1)
+    cp = pos[corners]                                  # (n,4,4)
+    cen = cp.mean(1); kind = cx["kind"]
+    def area(c):                                       # signed shoelace areas in the z1 plane (coords 0,1) and the z2 plane (2,3)
+        a1 = 0.5*sum(c[:, i, 0]*c[:, (i+1) % 4, 1]-c[:, (i+1) % 4, 0]*c[:, i, 1] for i in range(4)); a2 = 0.5*sum(c[:, i, 2]*c[:, (i+1) % 4, 3]-c[:, (i+1) % 4, 2]*c[:, i, 3] for i in range(4)); return a1, a2
+    a1, a2 = area(cp)
+    # pure plaquette class: A (nonzero z1 area, zero z2 area) or B
+    cls = np.where(kind == 1, 2, np.where(np.abs(a1) > 1e-9, 0, 1))
+    return cx, B, cen, a1, a2, cls
+def couplings(cx, variant, seed=0):
+    w = cx["w"]; kind = cx["kind"]
+    if variant == "linkshuf": w = np.random.default_rng(1000+seed).permutation(w)
+    cp = np.array([w[[l for l, _ in p]].mean() for p in cx["plaq"]]); c = np.ones(len(cp))
+    if variant != "uniform":
+        for k in (0, 1): sel = kind == k; c[sel] = cp[sel]/cp[sel].mean()
+    return c
+def solve(B, c, srcs):
+    W = sp.diags(c); Lop = (B.T @ W @ B).tocsr(); dg = Lop.diagonal(); M = sp.diags(1/np.where(dg > 0, dg, 1))
+    out = np.zeros((len(srcs), B.shape[0]))
+    for i, s in enumerate(srcs):
+        rhs = B.T[:, s].toarray().ravel(); x, info = cg(Lop, rhs, rtol=1e-9, maxiter=5000, M=M)
+        out[i] = B @ x
+    return out
+def analyse(G, srcs, cen, area_i, cls_sel, which, cvec, rad):
+    ang = (0, 1) if which == 0 else (2, 3)
+    res = {}
+    edges = np.array([1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.5, 8.0])*1.0; edges = edges[edges <= 0.95*rad*1.0]
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        X = []; Y = []; Rm = []
+        for i, s in enumerate(srcs):
+            d = cen[cls_sel]-cen[s]; R = np.linalg.norm(d, axis=1); sel = (R >= lo) & (R < hi)
+            if not sel.any(): continue
+            par = np.linalg.norm(d[sel][:, list(ang)], axis=1)/R[sel]                # |Delta| in the plaquette plane / R
+            gv = (G[i, cls_sel][sel]*cvec[s]*cvec[cls_sel][sel])/(area_i[s]*area_i[cls_sel][sel])*R[sel]**4     # c*F is the smooth (H) field when couplings vary
+            X.append(par**2); Y.append(gv); Rm.append(R[sel])
+        X = np.concatenate(X); Y = np.concatenate(Y); Rm = np.concatenate(Rm)
+        if len(X) < 40: continue
+        A = np.stack([np.ones_like(X), X], 1); (a, b), *_ = np.linalg.lstsq(A, Y, rcond=None)
+        res[f"{lo}-{hi}"] = dict(n=int(len(X)), Rmean=float(Rm.mean()), a=float(a), b_over_a=float(b/a), rms_rel_resid=float(np.sqrt(np.mean((Y-A@[a, b])**2))/abs(a)))
+    return res
+if __name__ == "__main__":
+    rad = float(sys.argv[1]); ns = int(sys.argv[2]) if len(sys.argv) > 2 else 120
+    cx, B, cen, a1, a2, cls = prep(rad); print(f"radius {rad}: plaquettes {B.shape[0]} links {B.shape[1]}; pure-A {int((cls==0).sum())}, pure-B {int((cls==1).sum())}, mixed {int((cls==2).sum())}", flush=True)
+    out = {}
+    cenpt = cen.mean(0); rng = np.random.default_rng(5)
+    for which, name in ((0, "A"), (1, "B")):
+        pool = np.where(cls == which)[0]; dc = np.linalg.norm(cen[pool]-cenpt, axis=1); cand = pool[dc < np.percentile(dc, 30)]
+        srcs = np.sort(rng.choice(cand, size=min(ns, len(cand)), replace=False)); area_i = a1 if which == 0 else a2
+        for variant, seed in (("uniform", 0), ("fib", 0), ("linkshuf", 0), ("linkshuf", 1)):
+            t = time.time(); cv = couplings(cx, variant, seed); G = solve(B, cv, srcs); r = analyse(G, srcs, cen, area_i, pool, which, cv, rad); out[f"{name}_{variant}{seed}"] = r
+            print(f"pure-{name} {variant}{seed}  ({time.time()-t:.0f}s)   bins: R, b/a (continuum -2), rms residual/a, amplitude a*R^4-power check", flush=True)
+            for k, v in r.items(): print(f"   R {k:8s} <R> {v['Rmean']:.2f} n {v['n']:6d}  b/a {v['b_over_a']:7.3f}  resid {v['rms_rel_resid']:.3f}  a {v['a']:.3e}")
+            ks = list(r); 
+            if len(ks) >= 3:
+                Rs = np.array([r[k]['Rmean'] for k in ks]); As = np.array([abs(r[k]['a']) for k in ks]); sl = np.polyfit(np.log(Rs), np.log(As), 1)[0]
+                print(f"   amplitude a(R) of G R^4 varies as R^{sl:+.2f} (continuum: 0)")
+    json.dump(out, open(f"free_photon_r{rad}.json", "w"), indent=1)

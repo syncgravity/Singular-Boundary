@@ -130,7 +130,7 @@ def verdict(rep):
         hits = [(i+3, float(z)) for i, z in enumerate(zf[2:]) if abs(z) >= 3]
         same = len(hits) >= 2 and len({np.sign(z) for _, z in hits}) == 1; strong = any(abs(z) >= 5 for _, z in hits)
         if not power_long: v = "LONG RANGE INCONCLUSIVE: the positive control (sorted vs linkshuf) is not detected at d >= 3; increase sweeps or ARR_NSRC"
-        elif same or strong: v = "LONG-RANGE ARRANGEMENT EFFECT (d >= 3): the Sturmian order matters beyond neighbouring plaquettes"
+        elif same or strong: v = "LONG-RANGE DIFFERENCE (d >= 3): fib differs from linkshuf. CAUTION: a nearest-neighbour correlation of couplings compounds with d (see the per-step ratios and the Gaussian test, script 18), so this alone does not show order beyond neighbours"
         elif not hits and not (np.array(r["sensitivity_3sigma_rel"][2:]) <= 0.30).any(): v = "LONG RANGE INCONCLUSIVE: no |z| >= 3 at d >= 3 but the 3-sigma sensitivity there is above 30%; increase sweeps or ARR_NSRC"
         elif not hits: v = "NO LONG-RANGE EFFECT (d >= 3) with the positive control detected: the Fibonacci arrangement acts only through short-range coupling correlations"
         else: v = "LONG RANGE INCONCLUSIVE: a single |z| between 3 and 5 at d >= 3"
@@ -147,6 +147,8 @@ def summary(files):
             print("   z fib vs linkshuf   ", " ".join(f"{z:9.2f}" for z in r["z"]["fib"]))
             print("   z sorted vs linkshuf(+)", " ".join(f"{z:9.2f}" for z in r["z"]["sorted"]))
             print("   3-sigma sensitivity ", " ".join(f"{s:9.2f}" for s in r["sensitivity_3sigma_rel"]), "(relative to C_shuf)")
+            for v in ("fib", "sorted"):
+                pass
             print("   fib relative diff   ", " ".join(f"{z:9.3f}" for z in r["z"]["fib_rel"]))
             print("   verdict:", ver[b]["verdict"])
     if len(files) == 2:
