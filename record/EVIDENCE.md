@@ -38,7 +38,7 @@ As of 2026-12-01.
 | [E-2CELL](#e-2cell) | reproduced | Two-cells, faces per link, Euler characteristic and cycle-space rank of the coupled-Z5 graph on 4D points (balls of radius 8 and 14) |
 | [E-Z8](#e-z8) | reproduced | E8 over Z[phi] (H4): Coxeter exponents, C5 elements, lattice counts, model set, root-link degrees and lengths, Delaunay cell radii |
 | [E-Z8B](#e-z8b) | reproduced | E8 contains A4+A4 (index 5) as the two Z5 slices; Galois-partner plane assignment; Z5 vertex degrees |
-| [E-Z8P](#e-z8p) | reproduced | Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler characteristic; E8 glue classes and class densities against Penrose height densities; scalar-Laplacian one-loop ratio on the product graph; class-weight (alpha) test on the E8 root graph; Sturmian H_eff on the E8 graph with Z5 control; SU(2) Wilson heatbath on the product complex; radius-8 H1 and Kogut-Susskind cluster; arrangement pilots and the exact free-photon isotropy test |
+| [E-Z8P](#e-z8p) | reproduced | Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler characteristic; E8 glue classes and class densities against Penrose height densities; scalar-Laplacian one-loop ratio on the product graph; class-weight (alpha) test on the E8 root graph; Sturmian H_eff on the E8 graph with Z5 control; SU(2) Wilson heatbath on the product complex; radius-8 H1 and Kogut-Susskind cluster; arrangement pilots and the exact free-photon isotropy test; author's 3,000-source radius-8 free-photon run; position confound of the fib comparison; fib versus locally matched null |
 
 ### E-LP
 
@@ -269,7 +269,7 @@ E8 contains A4+A4 (index 5) as the two Z5 slices; Galois-partner plane assignmen
 
 ### E-Z8P
 
-Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler characteristic; E8 glue classes and class densities against Penrose height densities; scalar-Laplacian one-loop ratio on the product graph; class-weight (alpha) test on the E8 root graph; Sturmian H_eff on the E8 graph with Z5 control; SU(2) Wilson heatbath on the product complex; radius-8 H1 and Kogut-Susskind cluster; arrangement pilots and the exact free-photon isotropy test
+Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler characteristic; E8 glue classes and class densities against Penrose height densities; scalar-Laplacian one-loop ratio on the product graph; class-weight (alpha) test on the E8 root graph; Sturmian H_eff on the E8 graph with Z5 control; SU(2) Wilson heatbath on the product complex; radius-8 H1 and Kogut-Susskind cluster; arrangement pilots and the exact free-photon isotropy test; author's 3,000-source radius-8 free-photon run; position confound of the fib comparison; fib versus locally matched null
 
 - Status: `reproduced`
 - How to re-run or obtain: python3 research/verification/p0_z8/07_product_set_counts.py from the repository root (about 4 minutes); 08 (after 05, 06) and 09 print the comparison inputs; script 10 (numpy, scipy; a few minutes, about 1 GB)
@@ -286,6 +286,9 @@ Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler 
 - Data or record: [PF_P0_Z8_FREE_PHOTON_ISOTROPY_r8.0_2026_12_04.json](../research/evidence/PF_P0_Z8_FREE_PHOTON_ISOTROPY_r8.0_2026_12_04.json)
 - Data or record: [PF_P0_Z8_ARRANGEMENT_PILOT_r4_beta2_2026_12_04.json](../research/evidence/PF_P0_Z8_ARRANGEMENT_PILOT_r4_beta2_2026_12_04.json)
 - Data or record: [PF_P0_Z8_ARRANGEMENT_PILOT_r4_beta3_2026_12_04.json](../research/evidence/PF_P0_Z8_ARRANGEMENT_PILOT_r4_beta3_2026_12_04.json)
+- Data or record: [PF_P0_Z8_FREE_PHOTON_ISOTROPY_r8.0_3000src_2026_12_04.json](../research/evidence/PF_P0_Z8_FREE_PHOTON_ISOTROPY_r8.0_3000src_2026_12_04.json)
+- Data or record: [PF_P0_Z8_FIB_POSITION_CONFOUND_2026_12_04.json](../research/evidence/PF_P0_Z8_FIB_POSITION_CONFOUND_2026_12_04.json)
+- Data or record: [PF_P0_Z8_FIB_VS_LOCAL_NULL_2026_12_04.json](../research/evidence/PF_P0_Z8_FIB_VS_LOCAL_NULL_2026_12_04.json)
 - Note: Counts at radius 8 skip the GF(2) rank (too large for the bitmask elimination); rank checked at radii 3 and 4. Comparison JSON values copied from printed output of scripts 08 and 09.
 
 ## Run of every verifier on `main`, 29 November
