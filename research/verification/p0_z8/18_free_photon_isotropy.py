@@ -6,6 +6,7 @@ so with the lattice flux theta_p = Area_p F (uniform coupling; with varying coup
 embedding assumed here), (ii) the power -4 in R, for uniform, fib and linkshuf couplings (arrangement test with long-range correlations, exactly).
 Run from the repository root: python3 research/verification/p0_z8/18_free_photon_isotropy.py RADIUS [NSOURCES]   (numpy, scipy)
 ARR_SRCMAX=S selects sources within S of the patch centre in each plane and limits R to (patch extent - S - 1.5), so no pair is within 1.5 of the patch edge (without it the sources span the central 30% of plaquettes by 4D distance, which at radius 8 reaches 6.6 of an extent of 7.85, and every bin at R >= 2 is affected by the boundary).
+ARR_AXPHASE=0,3,11,17,29 shifts the Sturmian level of axis j by the j-th integer (a deviation from the source, which uses one sequence for all axes): it removes the coherent level = 0 core and makes the pure-A mean coupling flat to about 10% (1.15, 1.04, 1.03, 0.96, 0.97 in z1 offset bins of 1.5).
 ARR_LOCAL=3.0 divides each coupling by the mean over its 3 x 3 x 3 x 3 cell (per kind): the Sturmian level is an absolute integer coordinate, so the mean fib coupling varies with position (pure-A: 0.51 within 1.5 of the centre, 1.13 at 3 to 4.5, 0.91 at 6 to 7.5, while random link weights are flat), which confounds any fib / random comparison at fixed positions.
 ARR_ONLYA=1 skips the pure-B class (the two classes agree to 0.004 in b/a at radius 8). Edges: the largest R bin is limited to 0.95 x radius."""
 import sys, time, json, pathlib, importlib.util, numpy as np, scipy.sparse as sp
@@ -60,7 +61,9 @@ def analyse(G, srcs, cen, area_i, cls_sel, which, cvec, rad):
     res = {}
     import os
     edges = np.array([1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.5, 8.0, 9.5, 11.0])
-    if os.environ.get('ARR_SRCMAX'): edges = edges[edges <= RMAX_CLEAN[0]]
+    if os.environ.get('ARR_SRCMAX'):
+        edges = edges[edges <= RMAX_CLEAN[0]]
+        if RMAX_CLEAN[0] - edges[-1] > 0.4: edges = np.append(edges, RMAX_CLEAN[0])
     else: edges = edges[edges <= 0.95*rad*1.0]
     for lo, hi in zip(edges[:-1], edges[1:]):
         X = []; Y = []; Rm = []

@@ -11,6 +11,9 @@ sys.path.insert(0, str(ROOT/"research/verification")); sys.path.insert(0, str(RO
 import verify_p0_coupled_spacetime_two_cells_2026_12_01 as m
 exec(open(ROOT/"research/verification/p0_z8/07_product_set_counts.py").read().split("def gf2_rank")[0].split("import verify_p0_coupled_spacetime_two_cells_2026_12_01 as m")[1])
 PHI = (1+5**.5)/2
+import os
+# optional axis-dependent Sturmian phase (a deviation from the source, which uses one sequence for all five axes): level_j -> level_j + SHIFT[j]
+SHIFT = [int(x) for x in os.environ['ARR_AXPHASE'].split(',')] if os.environ.get('ARR_AXPHASE') else [0, 0, 0, 0, 0]
 def stur(level): return 1.0 if int(np.floor((level+1)/PHI)) != int(np.floor(level/PHI)) else PHI**-2
 
 def build(rad, gamma=None):
@@ -22,10 +25,10 @@ def build(rad, gamma=None):
     links = []; lid = {}; w = []
     for e,(k,j) in enumerate(A["E"]):
         for b in range(nB):
-            lid[("A",e,b)] = len(links); links.append((vid(ia[k],b), vid(ia[m.add(k,j)],b))); w.append(stur(k[j]))
+            lid[("A",e,b)] = len(links); links.append((vid(ia[k],b), vid(ia[m.add(k,j)],b))); w.append(stur(k[j]+SHIFT[j]))
     for e,(k,j) in enumerate(B["E"]):
         for a in range(nA):
-            lid[("B",a,e)] = len(links); links.append((vid(a,ib[k]), vid(a,ib[m.add(k,j)]))); w.append(stur(k[j]))
+            lid[("B",a,e)] = len(links); links.append((vid(a,ib[k]), vid(a,ib[m.add(k,j)]))); w.append(stur(k[j]+SHIFT[j]))
     Aidx = {x:i for i,x in enumerate(A["E"])}; Bidx = {x:i for i,x in enumerate(B["E"])}
     plaq = []; kind = []
     # explicit construction
