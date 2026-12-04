@@ -1,0 +1,220 @@
+{
+ "scope": "Kogut-Susskind SU(2) Hamiltonian, Peter-Weyl truncation j in {0,1/2}, Gauss-law penalty lambda=20, exact sparse diagonalisation (script 16); H = (g^2/2) sum C_l + (1/g^2) sum_p w_p (2 - Re Tr U_p)",
+ "code_checks": {
+  "[TrU_p, G_v^a] max entry": 2.1e-16,
+  "Haar moments on the 120 binary-icosahedral elements": "exact (second and fourth moments of D_11)",
+  "single_plaquette_gap": {
+   "g2=1": {
+    "E0": 1.5,
+    "gap": 2.5
+   },
+   "g2=2": {
+    "E0": 0.9189,
+    "gap": 3.1623
+   },
+   "g2=4": {
+    "E0": 0.4896,
+    "gap": 6.0208
+   },
+   "g2=8": {
+    "E0": 0.2487,
+    "gap": 12.0026
+   },
+   "strong_coupling_1.5_g2": [
+    1.5,
+    3.0,
+    6.0,
+    12.0
+   ]
+  },
+  "low_states_gauge_invariant": "<Gauss^2> = 0 for the two lowest levels at every g2"
+ },
+ "cluster_0": {
+  "description": "two plaquettes of the radius-3 product complex sharing a link (one mixed, one pure square); 7 links, 5^7 = 78,125 states",
+  "data": {
+   "plaquettes": [
+    3623,
+    598
+   ],
+   "kinds": [
+    1,
+    0
+   ],
+   "L": 7,
+   "vertices": 6,
+   "uniform_g2_1.0": {
+    "E0": 3.105389080232171,
+    "gap": 2.3946109197678194,
+    "gap2": 2.614435683948683,
+    "gauss2_low": [
+     0.0,
+     -0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "fib_all_g2_1.0": {
+    "E0": 3.5854371705399446,
+    "gap": 2.6468733082119567,
+    "gap2": 2.8861341202123114,
+    "gauss2_low": [
+     0.0,
+     -0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fib_pure_g2_1.0": {
+    "E0": 3.4746737539957993,
+    "gap": 2.521355512518136,
+    "gap2": 2.926095230576765,
+    "gauss2_low": [
+     0.0,
+     -0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fib_mixed_g2_1.0": {
+    "E0": 3.2864032056073555,
+    "gap": 2.468288548836416,
+    "gap2": 2.7448841023719974,
+    "gauss2_low": [
+     0.0,
+     -0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "uniform_g2_2.0": {
+    "E0": 1.8403971698004102,
+    "gap": 3.1596028301995522,
+    "gap2": 3.234497240535207,
+    "gauss2_low": [
+     -0.0,
+     -0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "fib_all_g2_2.0": {
+    "E0": 2.1462753156100716,
+    "gap": 3.2198799237658875,
+    "gap2": 3.3205535921743126,
+    "gauss2_low": [
+     -0.0,
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "fib_pure_g2_2.0": {
+    "E0": 2.078715689086824,
+    "gap": 3.197240500170876,
+    "gap2": 3.3180834757920756,
+    "gauss2_low": [
+     0.0,
+     0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   "fib_mixed_g2_2.0": {
+    "E0": 1.9567169277525216,
+    "gap": 3.179105938738863,
+    "gap2": 3.270097018799587,
+    "gauss2_low": [
+     0.0,
+     0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   "uniform_g2_4.0": {
+    "E0": 0.9792265952072825,
+    "gap": 6.020773404792763,
+    "gap2": 6.0311181702899415,
+    "gauss2_low": [
+     0.0,
+     0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "fib_all_g2_4.0": {
+    "E0": 1.1540349039636406,
+    "gap": 6.029042715724314,
+    "gap2": 6.043482117954923,
+    "gauss2_low": [
+     -0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fib_pure_g2_4.0": {
+    "E0": 1.1164130615753993,
+    "gap": 6.026060430805389,
+    "gap2": 6.042846428856073,
+    "gauss2_low": [
+     0.0,
+     0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "fib_mixed_g2_4.0": {
+    "E0": 1.0456058657512177,
+    "gap": 6.023461410780408,
+    "gap2": 6.036106832784391,
+    "gauss2_low": [
+     -0.0,
+     -0.0,
+     0.0,
+     -0.0
+    ]
+   }
+  }
+ },
+ "limits": "Only one cluster finished: 525 s and about 6 GB at 7 links; the second cluster was killed for memory. Cost scales as 5^L, so patches with more than about 8 links are out of reach without a gauge-invariant (spin-network) basis. A 7-link cluster cannot show a collective signature.",
+ "radius8_h1": {
+  "factor_radius": {
+   "3": {
+    "V": 36,
+    "E": 55,
+    "F": 20,
+    "rank": 20,
+    "cycle_dim": 20
+   },
+   "4": {
+    "V": 56,
+    "E": 95,
+    "F": 40,
+    "rank": 40,
+    "cycle_dim": 40
+   },
+   "5": {
+    "V": 96,
+    "E": 175,
+    "F": 80,
+    "rank": 80,
+    "cycle_dim": 80
+   },
+   "6": {
+    "V": 136,
+    "E": 245,
+    "F": 110,
+    "rank": 110,
+    "cycle_dim": 110
+   },
+   "8": {
+    "V": 246,
+    "E": 435,
+    "F": 190,
+    "rank": 190,
+    "cycle_dim": 190
+   }
+  },
+  "conclusion": "each factor is connected with H_1(F2) = 0; by the Kunneth formula over F2 the product (radius 8: 60,516 vertices) has H_1 = 0 (script 15)"
+ }
+}
