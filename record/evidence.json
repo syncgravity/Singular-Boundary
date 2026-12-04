@@ -439,7 +439,7 @@
   },
   {
    "id": "E-Z8P",
-   "what": "Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler characteristic; E8 glue classes and class densities against Penrose height densities; scalar-Laplacian one-loop ratio on the product graph; class-weight (alpha) test on the E8 root graph; Sturmian H_eff on the E8 graph with Z5 control; SU(2) Wilson heatbath on the product complex; radius-8 H1 and Kogut-Susskind cluster",
+   "what": "Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler characteristic; E8 glue classes and class densities against Penrose height densities; scalar-Laplacian one-loop ratio on the product graph; class-weight (alpha) test on the E8 root graph; Sturmian H_eff on the E8 graph with Z5 control; SU(2) Wilson heatbath on the product complex; radius-8 H1 and Kogut-Susskind cluster; arrangement pilots and the exact free-photon isotropy test",
    "status": "reproduced",
    "how": "python3 research/verification/p0_z8/07_product_set_counts.py from the repository root (about 4 minutes); 08 (after 05, 06) and 09 print the comparison inputs; script 10 (numpy, scipy; a few minutes, about 1 GB)",
    "script": [
@@ -475,6 +475,26 @@
     },
     {
      "path": "research/evidence/PF_P0_Z8_KS_HAMILTONIAN_AND_H1_2026_12_03.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_FREE_PHOTON_ISOTROPY_r4.0_2026_12_04.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_FREE_PHOTON_ISOTROPY_r6.0_2026_12_04.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_FREE_PHOTON_ISOTROPY_r8.0_2026_12_04.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_ARRANGEMENT_PILOT_r4_beta2_2026_12_04.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_ARRANGEMENT_PILOT_r4_beta3_2026_12_04.json",
      "ref": "main"
     }
    ],
