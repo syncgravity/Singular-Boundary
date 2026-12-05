@@ -289,6 +289,9 @@ Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler 
 - Data or record: [PF_P0_Z8_FREE_PHOTON_ISOTROPY_r8.0_3000src_2026_12_04.json](../research/evidence/PF_P0_Z8_FREE_PHOTON_ISOTROPY_r8.0_3000src_2026_12_04.json)
 - Data or record: [PF_P0_Z8_FIB_POSITION_CONFOUND_2026_12_04.json](../research/evidence/PF_P0_Z8_FIB_POSITION_CONFOUND_2026_12_04.json)
 - Data or record: [PF_P0_Z8_FIB_VS_LOCAL_NULL_2026_12_04.json](../research/evidence/PF_P0_Z8_FIB_VS_LOCAL_NULL_2026_12_04.json)
+- Data or record: [PF_P0_Z8_FIB_NULL_PHASED_CELL2_2026_12_05.json](../research/evidence/PF_P0_Z8_FIB_NULL_PHASED_CELL2_2026_12_05.json)
+- Data or record: [PF_P0_Z8_FIB_NULL_PHASED_CELL3_2026_12_05.json](../research/evidence/PF_P0_Z8_FIB_NULL_PHASED_CELL3_2026_12_05.json)
+- Data or record: [PF_P0_Z8_FIB_NULL_PHASED_CELL4_2026_12_05.json](../research/evidence/PF_P0_Z8_FIB_NULL_PHASED_CELL4_2026_12_05.json)
 - Note: Counts at radius 8 skip the GF(2) rank (too large for the bitmask elimination); rank checked at radii 3 and 4. Comparison JSON values copied from printed output of scripts 08 and 09.
 
 ## Run of every verifier on `main`, 29 November
