@@ -292,6 +292,15 @@ Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler 
 - Data or record: [PF_P0_Z8_FIB_NULL_PHASED_CELL2_2026_12_05.json](../research/evidence/PF_P0_Z8_FIB_NULL_PHASED_CELL2_2026_12_05.json)
 - Data or record: [PF_P0_Z8_FIB_NULL_PHASED_CELL3_2026_12_05.json](../research/evidence/PF_P0_Z8_FIB_NULL_PHASED_CELL3_2026_12_05.json)
 - Data or record: [PF_P0_Z8_FIB_NULL_PHASED_CELL4_2026_12_05.json](../research/evidence/PF_P0_Z8_FIB_NULL_PHASED_CELL4_2026_12_05.json)
+- Data or record: [PF_P0_Z8_WILSON_TWIST_PILOT_R4_UNIFORM_ALL_2026_12_06.json](../research/evidence/PF_P0_Z8_WILSON_TWIST_PILOT_R4_UNIFORM_ALL_2026_12_06.json)
+- Data or record: [PF_P0_Z8_WILSON_TWIST_PILOT_R5_CELLSCAN_2026_12_06.json](../research/evidence/PF_P0_Z8_WILSON_TWIST_PILOT_R5_CELLSCAN_2026_12_06.json)
+- Data or record: [PF_P0_Z8_KS_TWIST_UNIFORM_N6_J1_2026_12_06.json](../research/evidence/PF_P0_Z8_KS_TWIST_UNIFORM_N6_J1_2026_12_06.json)
+- Data or record: [PF_P0_Z8_KS_TWIST_FIB_N6_J1_2026_12_06.json](../research/evidence/PF_P0_Z8_KS_TWIST_FIB_N6_J1_2026_12_06.json)
+- Data or record: [PF_P0_Z8_KS_J1_N6_2026_12_05.json](../research/evidence/PF_P0_Z8_KS_J1_N6_2026_12_05.json)
+- Data or record: [PF_P0_Z8_KS_J1_N5_CONVERGENCE_2026_12_05.json](../research/evidence/PF_P0_Z8_KS_J1_N5_CONVERGENCE_2026_12_05.json)
+- Data or record: [PF_P0_Z8_BETA_SCAN_R2_2026_12_06.json](../research/evidence/PF_P0_Z8_BETA_SCAN_R2_2026_12_06.json)
+- Data or record: [PF_P0_Z8_BETA_SCAN_R3_2026_12_06.json](../research/evidence/PF_P0_Z8_BETA_SCAN_R3_2026_12_06.json)
+- Data or record: [PF_P0_Z8_BETA_SCAN_R4_2026_12_06.json](../research/evidence/PF_P0_Z8_BETA_SCAN_R4_2026_12_06.json)
 - Note: Counts at radius 8 skip the GF(2) rank (too large for the bitmask elimination); rank checked at radii 3 and 4. Comparison JSON values copied from printed output of scripts 08 and 09.
 
 ## Run of every verifier on `main`, 29 November
