@@ -203,17 +203,19 @@ class Reduced1:
         if not rows: return sp.csr_matrix((s.D, s.D), dtype=complex)
         return sp.coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(s.D, s.D)).tocsr()
     def prepare(s): s.build_basis(); s.T = [s.plaq_op(p) for p in range(len(s.plaqs))]
-    def hamiltonian(s, g2, w):
+    def hamiltonian(s, g2, w, theta=None):
+        """theta (optional, one angle per plaquette): magnetic term w (2 - (e^{i theta} T + e^{-i theta} T^dagger)/2)."""
         H = sp.diags((g2/2)*s.diag_cas).astype(complex).tocsr(); I = sp.identity(s.D, format="csr", dtype=complex)
-        for wp, T in zip(w, s.T): H = H + (wp/g2)*(2*I - 0.5*(T + T.conj().T))
+        th = [0.0]*len(s.T) if theta is None else theta
+        for wp, T, t in zip(w, s.T, th): H = H + (wp/g2)*(2*I - 0.5*(np.exp(1j*t)*T + np.exp(-1j*t)*T.conj().T))
         return H.tocsr()
-    def spectrum(s, g2, w, k=4):
-        H = s.hamiltonian(g2, w)
+    def spectrum(s, g2, w, k=4, theta=None):
+        H = s.hamiltonian(g2, w, theta)
         if s.D <= 600: return np.sort(np.linalg.eigvalsh(H.toarray()))[:k]
         return np.sort(eigsh(H, k=k, which="SA", return_eigenvectors=False))
 
 # ---------- brute-force full space (validation) ----------
-def full_space(links, plaqs, g2, w, jmax2, k=4, lam=30.0):
+def full_space(links, plaqs, g2, w, jmax2, k=4, lam=30.0, theta=None):
     """Brute force on the whole 14^L (or 5^L) space, matrix-free: operators act on one tensor axis at a time."""
     from scipy.sparse.linalg import LinearOperator
     ns = NS[jmax2]; L = len(links); dim = ns**L
@@ -243,8 +245,8 @@ def full_space(links, plaqs, g2, w, jmax2, k=4, lam=30.0):
     def mv(x):
         X = x.reshape((ns,)*L).astype(complex); Y = np.zeros_like(X)
         for l in range(L): Y += (g2/2)*ax(cas, l, X)
-        for wp, p in zip(w, plaqs):
-            Y += (wp/g2)*(2*X - 0.5*(Tp(p, X) + _Tdag(p, X)))
+        for wp, p, t in zip(w, plaqs, theta if theta is not None else [0.0]*len(plaqs)):
+            Y += (wp/g2)*(2*X - 0.5*(np.exp(1j*t)*Tp(p, X) + np.exp(-1j*t)*_Tdag(p, X)))
         for parts in Gv: Y += lam*Gap(parts, Gap(parts, X))
         return Y.reshape(-1)
     def _Tdag(p, X):

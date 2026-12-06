@@ -30,23 +30,23 @@ def build(rad, gamma=None):
         for a in range(nA):
             lid[("B",a,e)] = len(links); links.append((vid(a,ib[k]), vid(a,ib[m.add(k,j)]))); w.append(stur(k[j]+SHIFT[j]))
     Aidx = {x:i for i,x in enumerate(A["E"])}; Bidx = {x:i for i,x in enumerate(B["E"])}
-    plaq = []; kind = []
+    plaq = []; kind = []; pcls = []             # pcls: C5 class of a plaquette = (sum of the integer Z^5 coordinates of its base vertex, both factors for a mixed square) mod 5
     # explicit construction
     def Alink(k,j,b): return lid[("A",Aidx[(k,j)],b)]
     def Blink(a,k,j): return lid[("B",a,Bidx[(k,j)])]
     for (k,j,h) in A["F"]:                      # pure squares in factor A: k -> k+e_j -> k+e_j+e_h -> k+e_h -> k
         for b in range(nB):
-            plaq.append([(Alink(k,j,b),+1),(Alink(m.add(k,j),h,b),+1),(Alink(m.add(k,h),j,b),-1),(Alink(k,h,b),-1)]); kind.append(0)
+            plaq.append([(Alink(k,j,b),+1),(Alink(m.add(k,j),h,b),+1),(Alink(m.add(k,h),j,b),-1),(Alink(k,h,b),-1)]); kind.append(0); pcls.append(sum(k) % 5)
     for (k,j,h) in B["F"]:
         for a in range(nA):
-            plaq.append([(Blink(a,k,j),+1),(Blink(a,m.add(k,j),h),+1),(Blink(a,m.add(k,h),j),-1),(Blink(a,k,h),-1)]); kind.append(0)
+            plaq.append([(Blink(a,k,j),+1),(Blink(a,m.add(k,j),h),+1),(Blink(a,m.add(k,h),j),-1),(Blink(a,k,h),-1)]); kind.append(0); pcls.append(sum(k) % 5)
     for (ka,ja) in A["E"]:                      # mixed squares: A-link x B-link
         for (kb,jb) in B["E"]:
             a0 = ia[ka]; a1 = ia[m.add(ka,ja)]
-            plaq.append([(Alink(ka,ja,ib[kb]),+1),(Blink(a1,kb,jb),+1),(Alink(ka,ja,ib[m.add(kb,jb)]),-1),(Blink(a0,kb,jb),-1)]); kind.append(1)
+            plaq.append([(Alink(ka,ja,ib[kb]),+1),(Blink(a1,kb,jb),+1),(Alink(ka,ja,ib[m.add(kb,jb)]),-1),(Blink(a0,kb,jb),-1)]); kind.append(1); pcls.append((sum(ka)+sum(kb)) % 5)
     PA = np.array([np.asarray(k, float) @ m.i9.PAR for k in A["V"]]); PB = np.array([np.asarray(k, float) @ m.i9.PAR for k in B["V"]])
     pos = np.array([np.r_[PA[a], PB[b]] for a in range(nA) for b in range(nB)])      # physical R^4 position of each product vertex (z1 of factor A, z1 of factor B)
-    return dict(links=np.array(links), w=np.array(w), plaq=plaq, kind=np.array(kind), nV=nA*nB, pos=pos)
+    return dict(links=np.array(links), w=np.array(w), plaq=plaq, kind=np.array(kind), nV=nA*nB, pos=pos, pcls=np.array(pcls))
 
 # --- quaternions (N,4): q0 + i q.sigma ; 1/2 Tr U = q0
 def qmul(a,b):
