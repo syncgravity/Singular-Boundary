@@ -16,3 +16,8 @@ Pilot result (B = 0.1, 0.4; near-zero weight F0, ε=0.05·Emax):
 Verdict: NULL / uninformative at this size and flux. Not a refutation of the chiral programme: the pilot has too little flux for the index mechanism, and R=2 only was run (rule needs two radii). The z-scores are not meaningful (random sd ~1e-4 because F0 is smooth in B).
 
 Suggested next step (not done): raise B until the Z⁴ control shows CHI≥0.1 with opposite sign for SD/ASD (validate detector first), then rerun E8 at R=2.0 and 3.0 locally (≈1 min per family at R=2.0; larger R scales ~N³).
+
+## Addendum — script 01 (XROT golden-angle sign phase), R=2.0 pilot
+Script `01_dirac_e8_counter_rotating.py` (user-supplied; validation passes). Its premise "fix SD/ASD typo in 00" does not apply: 00 already uses FSD for SD and FASD for ASD; SD≡ASD in F0 is a reflection-type symmetry, not a typo.
+Pilot (R=2.0, B=0.8/1.6): Z4 positive control still not calibrated for chirality (CHI≈0 reported; detector unvalidated). E8 F0: ZERO 0.3995, SD=ASD 0.361/0.272, XROT 0.057/0.128.
+XROT null check (B=0.8, E8): XROT 0.057; same-count sign-shuffled 0.041±0.002; iid random sign 0.039±0.002; uniform constant phase 0.010. The F0 drop is generic to any large link phase, and XROT is NOT below its shuffled null. No counter-rotation-specific gap. Verdict: NULL/uninformative; XROT is phase disorder, not flux (no defined plaquette holonomy).
