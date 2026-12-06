@@ -1,0 +1,18 @@
+# P1 script 00 — chiral Dirac operator on the E8→H4 patch (pilot, 2026-12-06)
+
+Script: `research/verification/p1_chiral/00_dirac_e8_chiral.py` (rule pre-registered in its docstring before any run).
+Evidence: `research/evidence/PF_P1_CHIRAL_DIRAC_PILOT_R2_2026_12_06.json`.
+
+Setup: graph Dirac operator H_xy=(i/2)γ·n̂_xy e^{iA_xy} on E8 model-set links (patch R=2.0, N=241, 4320 links, dim 964), constant 2-form flux in R⁴∥: SD (co-rotating), ASD (counter-rotating), zero, pure gauge, 10 equal-norm random 2-forms; Z⁴ patch (N=241) as positive control.
+
+Validation (passed): Hermitian (0), exact γ5 chiral symmetry (0), pure-gauge spectrum equals zero field (2e-14), loop phase = F·area (1e-16).
+
+Pilot result (B = 0.1, 0.4; near-zero weight F0, ε=0.05·Emax):
+- E8 zero field F0 = 0.3995: ~40% of interior weight sits near E=0. The zero-field operator is not gapped; it has a large near-zero band.
+- SD/ASD at B=0.4: F0 = 0.3875 (3% reduction). Random equal-norm 2-forms: 0.3767 ± 0.0002, i.e. generic fields reduce it MORE than SD/ASD. SD and ASD give the same F0 (to 1e-4) and CHI ≈ ±0.001.
+- Pre-registered gap-opening rule (F0 ≤ 0.5·F0(ZERO) and z ≤ −3 vs random): NOT met.
+- Chirality claim: NOT testable. The Z⁴ positive control gives CHI ≈ 1e-6 at both B, so the detector is not validated at this flux (total flux through the patch ≪ 2π, no Landau-level zero modes). Per the rule, no QC chirality claim is made.
+
+Verdict: NULL / uninformative at this size and flux. Not a refutation of the chiral programme: the pilot has too little flux for the index mechanism, and R=2 only was run (rule needs two radii). The z-scores are not meaningful (random sd ~1e-4 because F0 is smooth in B).
+
+Suggested next step (not done): raise B until the Z⁴ control shows CHI≥0.1 with opposite sign for SD/ASD (validate detector first), then rerun E8 at R=2.0 and 3.0 locally (≈1 min per family at R=2.0; larger R scales ~N³).
