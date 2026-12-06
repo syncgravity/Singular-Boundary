@@ -32,7 +32,7 @@ def _load(name, fname):
 g = _load("g14", "14_product_su2_wilson.py"); A17 = _load("a17", "17_arrangement_test.py")
 DMAX, NBLOCK = A17.DMAX, A17.NBLOCK
 BASES = os.environ.get("TW_BASE", "uniform,fib").split(","); TYPES = os.environ.get("TW_TYPES", "all,pure,mixed").split(",")
-CELL = float(os.environ.get("TW_CELL", 2.0)); NSHUF = int(os.environ.get("TW_NSHUF", 5)); PROCS = int(os.environ.get("TW_PROCS", 2))
+CELL = float(os.environ.get("TW_CELL", 2.0)); CELLS = [float(x) for x in os.environ.get("TW_CELLS", os.environ.get("TW_CELL", "2.0")).split(",")]; NSHUF = int(os.environ.get("TW_NSHUF", 5)); PROCS = int(os.environ.get("TW_PROCS", 2))
 OBS = ("C", "Cs", "C2")
 
 def base_weights(cx, base):
@@ -42,11 +42,11 @@ def base_weights(cx, base):
         for k in (0, 1): sel = kind == k; c[sel] = cp[sel]/cp[sel].mean()
     return c
 
-def cell_key(cx):
+def cell_key(cx, cell):
     pos = cx["pos"]; first = np.array([cx["links"][p[0][0]][0] for p in cx["plaq"]])
-    return [tuple(np.floor(pos[v]/CELL).astype(int)) for v in first]
+    return [tuple(np.floor(pos[v]/cell).astype(int)) for v in first]
 
-def factors(cx, geo, typ, variant, seed):
+def factors(cx, geo, typ, variant, seed, cell=CELL):
     kind = cx["kind"]; f = np.cos(2*np.pi*cx["pcls"]/5.0); sel = {"all": np.ones(len(kind), bool), "pure": kind == 0, "mixed": kind == 1}[typ]
     out = np.ones(len(kind)); out[sel] = f[sel]
     if variant == "untwisted": return np.ones(len(kind))
@@ -55,7 +55,7 @@ def factors(cx, geo, typ, variant, seed):
         for k in (0, 1):
             idx = np.where(sel & (kind == k))[0]; out[idx] = out[rng.permutation(idx)]
     elif variant == "cshuf":
-        keys = cell_key(cx); groups = collections.defaultdict(list)
+        keys = cell_key(cx, cell); groups = collections.defaultdict(list)
         for p in np.where(sel)[0]: groups[(keys[p], int(kind[p]))].append(p)
         for idx in groups.values():
             idx = np.array(idx); out[idx] = out[rng.permutation(idx)]
@@ -65,8 +65,8 @@ def factors(cx, geo, typ, variant, seed):
     return out
 
 def task(args):
-    cx, geo, base, typ, variant, beta, seed, sweeps, start = args
-    f = factors(cx, geo, typ, variant, seed); bp = beta*base_weights(cx, base)*f
+    cx, geo, base, typ, variant, beta, seed, sweeps, start, cell = args
+    f = factors(cx, geo, typ, variant, seed, cell); bp = beta*base_weights(cx, base)*f
     G = g.Gauge(cx, bp, seed+11)
     if start == "cold": G.U[:] = np.array([1, 0, 0, 0.0])
     for _ in range(max(100, sweeps//5)): G.sweep()
@@ -92,7 +92,7 @@ def task(args):
     allb = np.arange(NBLOCK); full = corr(allb); jk = np.array([corr(np.delete(allb, b_)) for b_ in range(NBLOCK)])
     err = np.sqrt((NBLOCK-1)/NBLOCK*((jk-jk.mean(0))**2).sum(0)); e0, q0 = scal(allb); js = np.array([scal(np.delete(allb, b_)) for b_ in range(NBLOCK)])
     es = np.sqrt((NBLOCK-1)/NBLOCK*((js-js.mean(0))**2).sum(0)); h = NBLOCK//2
-    return dict(base=base, typ=typ, variant=variant, beta=beta, seed=seed, start=start, mean_plaq=float(np.mean(mean_x)), C=full.tolist(), err=err.tolist(), E_mag=float(e0), E_err=float(es[0]),
+    return dict(base=base, typ=typ, variant=variant, cell=cell, beta=beta, seed=seed, start=start, mean_plaq=float(np.mean(mean_x)), C=full.tolist(), err=err.tolist(), E_mag=float(e0), E_err=float(es[0]),
                 q_P=float(q0), q_err=float(es[1]), E_first=float(Em[:h].sum()/cnt[:h].sum()), E_second=float(Em[h:].sum()/cnt[h:].sum()), samples=int(cnt.sum()))
 
 def run(radius, sweeps, betas):
@@ -111,16 +111,17 @@ def run(radius, sweeps, betas):
     jobs = []
     for b in betas:
         for base in BASES:
-            jobs.append((cx, geo, base, "none", "untwisted", b, 0, sweeps, "hot"))
+            jobs.append((cx, geo, base, "none", "untwisted", b, 0, sweeps, "hot", CELL))
             for typ in TYPES:
-                jobs += [(cx, geo, base, typ, "twist", b, 0, sweeps, "hot"), (cx, geo, base, typ, "twist", b, 0, sweeps, "cold"), (cx, geo, base, typ, "sorted", b, 0, sweeps, "hot")]
-                jobs += [(cx, geo, base, typ, v, b, s, sweeps, "hot") for v in ("gshuf", "cshuf") for s in range(NSHUF)]
+                jobs += [(cx, geo, base, typ, "twist", b, 0, sweeps, "hot", CELL), (cx, geo, base, typ, "twist", b, 0, sweeps, "cold", CELL), (cx, geo, base, typ, "sorted", b, 0, sweeps, "hot", CELL)]
+                jobs += [(cx, geo, base, typ, "gshuf", b, s, sweeps, "hot", CELL) for s in range(NSHUF)]
+                jobs += [(cx, geo, base, typ, "cshuf", b, s, sweeps, "hot", c) for c in CELLS for s in range(NSHUF)]
     jobs = [(a[0], a[1], a[2], ("all" if a[3] == "none" else a[3])) + a[4:] for a in jobs]
     print(len(jobs), "jobs", flush=True); out = []; t0 = time.time(); ctx = mp.get_context("fork")
     with ctx.Pool(PROCS) as pool:
         for r in pool.imap_unordered(task, jobs):
             out.append(r); json.dump(dict(radius=radius, sweeps=sweeps, plaquettes=geo["n"], sources=len(geo["src"]), dmax=DMAX, cell=CELL, runs=out), open(f"twist_r{radius}.json", "w"), indent=1)
-            print(f"  done {len(out)}/{len(jobs)} {r['base']} {r['typ']} {r['variant']} beta {r['beta']} {r['start']} seed {r['seed']}  <x> {r['mean_plaq']:.4f} E_mag {r['E_mag']:.4f}  ({time.time()-t0:.0f}s)", flush=True)
+            print(f"  done {len(out)}/{len(jobs)} {r['base']} {r['typ']} {r['variant']}{'@'+str(r['cell']) if r['variant']=='cshuf' else ''} beta {r['beta']} {r['start']} seed {r['seed']}  <x> {r['mean_plaq']:.4f} E_mag {r['E_mag']:.4f}  ({time.time()-t0:.0f}s)", flush=True)
 
 def zscore(a, b, ea, eb): return (a-b)/np.sqrt(ea**2+eb**2)
 def summary(path):
@@ -132,8 +133,8 @@ def summary(path):
         tw, cold, so = tw[0], cold[0], so[0]; print(f"\n== base {base}  twist {typ}  beta {beta}   (hot E_mag {tw['E_mag']:.4f} +- {tw['E_err']:.4f}, cold {cold['E_mag']:.4f} +- {cold['E_err']:.4f}, "
               f"hot first/second half {tw['E_first']:.4f}/{tw['E_second']:.4f}; hot-cold z {zscore(tw['E_mag'], cold['E_mag'], tw['E_err'], cold['E_err']):+.1f})")
         nulls = {}
-        for nm in ("gshuf", "cshuf"):
-            L = [r for r in sub if r["variant"] == nm]
+        for nm in ["gshuf"] + [f"cshuf@{c}" for c in sorted({r["cell"] for r in sub if r["variant"] == "cshuf"})]:
+            L = [r for r in sub if (r["variant"] == nm if nm == "gshuf" else (r["variant"] == "cshuf" and r["cell"] == float(nm.split("@")[1])))]
             if not L: continue
             C = np.array([r["C"] for r in L]); e = np.array([r["err"] for r in L]); ns = len(L)
             mean = C.mean(0); err = np.sqrt((e**2).mean(0)/ns + C.var(0, ddof=1)/ns) if ns > 1 else e[0]
