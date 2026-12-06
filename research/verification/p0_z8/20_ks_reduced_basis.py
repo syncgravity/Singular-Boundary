@@ -181,6 +181,25 @@ class Reduced:
         if s.D <= 600: return np.sort(np.linalg.eigvalsh(H.toarray()))[:k]
         return np.sort(eigsh(H, k=k, which="SA", return_eigenvectors=False))
 
+G2LIST = [1.0/float(x) for x in os.environ.get("KS_INVG2", "1.0,0.5,0.25").split(",")]   # KS_INVG2 = list of 1/g^2
+
+def gf2_rank(A):
+    A = A.copy() % 2; r = 0
+    for c in range(A.shape[1]):
+        rows = [i for i in range(r, A.shape[0]) if A[i, c]]
+        if not rows: continue
+        A[[r, rows[0]]] = A[[rows[0], r]]
+        for i in range(A.shape[0]):
+            if i != r and A[i, c]: A[i] ^= A[r]
+        r += 1
+    return r
+
+def h1_check(R):
+    B = np.zeros((len(R.plaqs), R.L), int)
+    for i, p in enumerate(R.plaqs):
+        for l, _ in p: B[i, l] ^= 1
+    rk = gf2_rank(B); return R.c - rk   # b1 = dim(cycle space) - rank(d2)
+
 def rss_mb(): return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6 if sys.platform == "darwin" else resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e3
 
 def validate():
@@ -244,17 +263,17 @@ def run(n, Lmax):
         D = R.dimension()
         if D > maxdim: print("skip", ps, "D =", D, "above KS_MAXDIM"); continue
         t = time.time(); R.prepare(); tb = time.time()-t
-        rec = {"plaquettes": ps, "kinds": [int(kind[p]) for p in ps], "L": R.L, "V": R.V, "D": R.D}
+        rec = {"b1": h1_check(R), "plaquettes": ps, "kinds": [int(kind[p]) for p in ps], "L": R.L, "V": R.V, "D": R.D}
         rng = np.random.default_rng(0)
-        for g2 in (1.0, 2.0, 4.0):
+        for g2 in G2LIST:
             for var in ("uniform", "fib_all", "fib_pure", "fib_mixed", "shuffle0", "shuffle1"):
                 if var.startswith("shuffle"):
                     c = np.array(K.weights("fib_all", ps, cp, kind)); w = list(np.random.default_rng(int(var[-1])).permutation(c))
                 else: w = K.weights(var, ps, cp, kind)
                 v = R.spectrum(g2, w, k=4); rec[f"{var}_g2_{g2}"] = {"E0": float(v[0]), "gap": float(v[1]-v[0]), "gap2": float(v[2]-v[0])}
         res.append(rec)
-        print(ps, "kinds", rec["kinds"], "L", R.L, "D", R.D, f"build {tb:.0f}s peak {rss_mb():.0f} MB; gap g2=2 uniform/fib_all/fib_pure/fib_mixed/shuf0/shuf1:",
-              *[round(rec[f"{v}_g2_2.0"]["gap"], 4) for v in ("uniform", "fib_all", "fib_pure", "fib_mixed", "shuffle0", "shuffle1")], flush=True)
+        print("b1", rec["b1"], ps, "kinds", rec["kinds"], "L", R.L, "D", R.D, f"build {tb:.0f}s peak {rss_mb():.0f} MB; gap at first g2 uniform/fib_all/fib_pure/fib_mixed/shuf0/shuf1:",
+              *[round(rec[f"{v}_g2_{G2LIST[0]}"]["gap"], 4) for v in ("uniform", "fib_all", "fib_pure", "fib_mixed", "shuffle0", "shuffle1")], flush=True)
         json.dump(res, open(f"ks_reduced_n{n}.json", "w"), indent=1)
 
 if __name__ == "__main__":
