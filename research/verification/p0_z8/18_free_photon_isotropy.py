@@ -47,7 +47,7 @@ def couplings(cx, variant, seed=0):
         PLc = np.array([[l for l, _ in q] for q in cx["plaq"]]); cpos = pos[L[PLc[:, 0], 0]]
         cell = np.floor((cpos - cpos.mean(0))/float(os.environ['ARR_LOCAL'])).astype(int)
         key = np.unique(cell, axis=0, return_inverse=True)[1].ravel()*2 + kind
-        sums = np.bincount(key, weights=c); cnt = np.bincount(key); c = c/(sums/cnt)[key]
+        sums = np.bincount(key, weights=c); cnt = np.bincount(key); c = c/np.divide(sums, cnt, out=np.ones(len(sums)), where=cnt > 0)[key]
     return c
 def solve(B, c, srcs, cols=None):
     W = sp.diags(c); Lop = (B.T @ W @ B).tocsr(); dg = Lop.diagonal(); M = sp.diags(1/np.where(dg > 0, dg, 1))
