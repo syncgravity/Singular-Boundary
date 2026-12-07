@@ -29,3 +29,11 @@ CHI(SD)=CHI(ASD)=0.000 at every (N,B) tried. This is structural, not a flux-stre
 n0 = fraction of |E|<0.05 Emax: E8 0.405 / 0.195 / 0.176; Z⁴ 0.223 / 0.203 / 0.076 (full patch, boundary included).
 Interior near-zero weight F0 (R_in/R = 0.4, 0.6, 0.8, 1.0): R=2.5 E8 0.08, 0.24, 0.24, 0.176 vs Z⁴ 0.003, 0.006, 0.006, 0.076. R=2.0 E8 0.399, 0.399, 0.179, 0.195 vs Z⁴ 0, 0.03, 0.07, 0.20.
 Pre-registered rule, literal outcome: BOUNDARY-ARTEFACT triggered at R=2.5 (F0(0.4)=0.08 ≤ 0.5·0.176) and n0 not stable (>20% drift). Caveats: the 0.4R shell holds very few points (lumpy, patch grows 241→961 between R=2.0 and 2.5), and E8 interior F0 stays 40× the Z⁴ value at 0.6–0.8R, so a nonzero interior band is present. Verdict: INCONCLUSIVE on bulk-vs-surface; larger patches needed (R=3.0, local). Heat-kernel k(t) E8: t=1: 0.368/0.314/0.299 (not yet stable). Tests 2 (phason/∂W) and 3 (inflation) not implemented.
+
+## P2 script 01 — Test 2: acceptance-window ∂W and rigid phason shifts (R=2.0, N=241, zero-field D0)
+Script `p2_intrinsic/01_e8_phason_window.py`; evidence `PF_P2_PHASON_WINDOW_TEST2_R2_2026_12_06.json`. Rule amended once before any spectral result: first run (shifts 0.02–0.10, shell τ<0.05) gave zero flips and an empty shell, so shifts became {0.1,0.2,0.4} and the shell the lowest-20% exit-threshold τ.
+- Exit threshold τ: min 0.219, median 0.488, max 1.0. No vertex of the R=2 patch lies within 0.22 of ∂W; zero flips at |δ|=0.10.
+- Flips: 0 / 46.8 / 169.3 at |δ|=0.1/0.2/0.4 (threshold onset, log-log slope 18.7; linearity condition fails; N=241 is small).
+- Near-zero LDOS shell/bulk ratio 0.888 (permutation null 1.001±0.018, z=−6.2): near-zero weight is ~11% lower on ∂W-nearest vertices, statistically significant but far inside the [0.5,2] localisation band.
+- Spectral change (quantile distance): ∂W flips 0.1164±0.0022 vs random-flip null 0.1129±0.0016 (z=+2.2) at 0.2; 0.1303 vs 0.1435 (z=−3.9) at 0.4. Sign reverses, magnitudes within ~10%; Z⁴ swap 0.064/0.187. n0: 0.195 → 0.152 → 0.200 (non-monotone).
+Verdict: NULL under the pre-registered rule (conditions (i) and (ii) fail). Spectral response to ∂W flips is not distinguishable from random vertex flips of equal count. Not tested: larger patches (R≥2.5), phason FIELD (spatially varying) dynamics, Paper 2/4 C*-algebra picture itself.
