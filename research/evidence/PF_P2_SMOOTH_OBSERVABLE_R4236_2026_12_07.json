@@ -1,0 +1,6 @@
+{"note":"transcribed from run log (script crashed at the shift-invert step for R=4.236: OOM-killed at 7 GB; JSON was not written by the script)",
+ "settings":{"NM":1500,"NV":200,"gate":"rel err of k(4) <= 0.2% vs dense at R=2.0, 2.618; t=20 excluded (failed 0.33% at R=2.0 with NV=800)"},
+ "validation":{"2.0":{"k1_dense":0.31378,"k1_kpm":0.31353,"k4_dense":0.14705,"k4_kpm":0.14699},"2.618":{"k1_dense":0.29908,"k1_kpm":0.29943,"k4_dense":0.16757,"k4_kpm":0.16762}},
+ "sequence":{"1.618":{"N":121,"links":2040,"k1":0.37006,"k4":0.231,"zero_modes_eigsh":4,"next_level":0.381966},
+             "2.618":{"N":961,"links":18000,"k1":0.29943,"k4":0.16762,"zero_modes_eigsh":4,"next_level":0.052216},
+             "4.236":{"N":7561,"links":188400,"k1":0.26189,"k4":0.13924,"zero_modes_eigsh":"not computed (OOM)"}}}

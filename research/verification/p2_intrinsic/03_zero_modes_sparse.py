@@ -29,7 +29,7 @@ def sparse_H(X,I,J):
                 for t in range(4):
                     if B[s,t]!=0:rows.append(4*a+s);cols.append(4*b+t);vals.append(B[s,t])
     return sp_.csr_matrix((vals,(rows,cols)),shape=(4*N,4*N))
-def kpm(H,Emax,NM=400,NV=20,seed=0)  # AMENDED after first run: rerun with NM=1500,NV=100 (see note):
+def kpm(H,Emax,NM=400,NV=20,seed=0):  # AMENDED after first run: rerun with NM=1500,NV=100 (see note)
     rng=np.random.default_rng(seed);n=H.shape[0];Hs=H/(1.05*Emax);mu=np.zeros(NM)
     for _ in range(NV):
         v=rng.choice([-1.,1.],n).astype(complex);t0=v;t1=Hs@v;mu[0]+=np.vdot(v,t0).real;mu[1]+=np.vdot(v,t1).real
