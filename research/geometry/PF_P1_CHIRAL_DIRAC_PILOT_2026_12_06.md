@@ -60,3 +60,10 @@ Observable: heat kernel k(t)=Tr e^{−tD0²}/4N (smooth Gaussian window). Gate (
 Sequence (φ-spaced radii): N=121 / 961 / 7561; k(1)=0.370, 0.299, 0.262; k(4)=0.231, 0.168, 0.139. Differences k(4): −0.063 then −0.028 (ratio 0.44); k(1): −0.071 then −0.037 (ratio 0.52). Contraction ratios ~0.5 but relative step to the last value is 20% (k4) and 14% (k1), far above the 5% convergence criterion → NOT CONVERGING by the rule; trend is monotone decreasing. The sequence is 3 points, and the ratio N(R)/N(φR) = 0.126, 0.127.
 Zero modes: eigsh shift-invert shows exactly 4 zero modes at R=1.618 and 2.618 (next level 0.382, 0.0522). At R=4.236 shift-invert LU was OOM-killed at 7 GB (dim 30,244); not computed. Local run: `P2_EIGSH_BIG=1 P2_NM=1500 P2_NV=200 python3 04_smooth_observable_R4236.py` on a >16 GB machine (k-stage took ~15 min here).
 Scope: zero-field single-particle D0 only. No gauge field, RG fixed point or spectral-action claim.
+
+## p2_intrinsic close-out and H² zero-mode check (2026-12-07)
+p2_intrinsic is closed as a bounded diagnostic sequence (scripts 00–04; zero-field single-particle D0 only). Heat-kernel sequence R=1.618/2.618/4.236 (N=121/961/7561): k(1)=0.370/0.299/0.262, k(4)=0.231/0.168/0.139, NOT CONVERGING at 3 steps; t=20 excluded after failing the validation gate (amendment above); the R=4.236 evidence JSON was transcribed from the run log.
+H² zero-mode check (no LU), evidence `PF_P2_H2_LOBPCG_R4236_2026_12_07.json`:
+- Lanczos `eigsh(H², which="SA")` MISSED the known zero modes at R=2.618 (returned 0.00272653 = 0.0522² as the smallest; dense and shift-invert both give 4 exact zeros). Method not valid for exact-zero counting; its R=4.236 output was discarded.
+- `lobpcg` (block of 12) reproduces the known answer at R=2.618 (four values at 0 and eight at 0.00272653 in 78 s).
+- At R=4.236 (N=7561, H² nnz 25M) lobpcg did NOT converge after 1500 iterations (602 s): the 12 lowest H² values are 5e-6 to 3e-5 with residuals ~1e-3, i.e. |E| ≲ 0.002–0.006 unresolved. The zero-mode count at R=4.236 is therefore NOT determined. Dense/shift-invert on a >16 GB machine remains the route.
