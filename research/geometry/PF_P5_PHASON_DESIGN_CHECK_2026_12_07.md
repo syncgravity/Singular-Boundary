@@ -1,0 +1,18 @@
+# P5 — dynamical phason field: design and validation check (2026-12-07)
+Script `research/verification/p5_dynamical_phason/00_phason_coupled_pilot.py` (gates in docstring, set before any run); evidence `PF_P5_PHASON_DESIGN_CHECK_2026_12_07.json`. Branch from main at f331567 (p4/p4b merged). No ensemble was run; this is the requested first deliverable only. Quenched model: the sampling measure contains S_phason only, so spectral back-reaction on φ is NOT modelled.
+
+## Design as built
+φ_i∈R⁴_⊥ on every E8 site with |x_par|≤2.0, |y|≤1.3 (961 sites; static window patch = 241). Window membership n_i = σ(d(y_i+φ_i)/η), η=0.05, with d = soft-min margin of a support-function polytope of the exact E8-Voronoi projection (K=1500 LP-derived facets, β=300: softmin bias ≤ ln K/β = 0.024; support h_k range 0.911–0.973). S = κ/2 Σ n_i n_j|φ_i−φ_j|² + m²/2 Σ|φ_i|² over E8-root links; HMC with analytic gradient (including the gradient through n_i). Dirac coupling at measurement: hard-active links carry A_ij = g y_mid^T Ω(φ_j−φ_i), Ω=e12+e34 (invariant under both perpendicular-plane rotations, hence C5). Interpretation note: the directive's ω_⊥(r_i,r_j)·(φ_j−φ_i) is not a scalar as written; this bilinear form is my reading. A uniform φ gives A=0.
+
+## Gate results
+- D1 window proxy: 0 disagreements with exact-LP membership over all 961 sites; patch N=241 both ways. PASS.
+- D2 gradients: analytic vs finite difference relative error 8.5e-8. PASS.
+- D3 static limit (κ=1e3, m²=1e4, g=0): acceptance 0.97; 100% of samples have exactly the static set (N=241); static spectrum reproduced to machine precision (k1=0.313784, k4=0.147048, n0=0.195021, 4 zero modes = p2 values). With g=1e-3 the k4 shift is ≈ −1e-12; linearity in g was not checked (one g only). PASS with that caveat. Note κ→∞ alone does not pin φ (uniform mode is set by m²), so the stiff limit uses large m² too.
+- D4 sampler, at the pre-registered regimes (κ,m²)=(0.5,4) and (5,4): acceptance 0.39 and 0.71 (target 0.6–0.95); τ_int(N_act)=13.6 and 34.5 trajectories (OK); but N_act = 76.6±5.0 and 73.7±20.4 against 241 static: the window is largely depopulated (|φ|~1 against window radius ~0.9). Not a perturbative phason regime. FAIL (acceptance for one, physical regime for both).
+- Mass scan (κ=0.5 unless noted, T=200): m²=16: N_act 181±7, acc 0.27, τ 15.7; m²=64: 276±5, acc 0.29, τ 5.6; m²=256: 254.6±3.6, acc 0.86, τ 1.6; (κ=5, m²=64): 226±5, acc 0.48, τ 20.7. N_act is not conserved: sites outside the static window enter as others leave (net count 255–276 at m²≥64 vs 241 static), so the "matched active vertex count" for the link-noise null must use the sampled ⟨N_act⟩, not 241.
+
+## Findings that need a decision before an ensemble
+1. The preset regimes are not usable; the sampler/step size at intermediate m² (16–64) needs tuning (acceptance 0.27–0.48 with η=0.05; a smaller η-scaled step or a larger η would help).
+2. Only m²≳256 (|φ|≈0.06 per component) gives acceptance in the target band and short τ_int, but there N_act already differs from static by +5% and flips happen only for sites within ~0.1–0.2 of ∂W (the nearest static site margin is 0.064 in the soft-min measure, true exit threshold ≥0.22). Whether collective boundary structure (ξ>1 link) can appear in such a weak-fluctuation regime is untested.
+3. Proposed amended regimes (to be pre-registered before running): (κ,m²) = (0.5,256) and (5,256), plus one intermediate point (0.5,64) after step-size retuning. The ensemble gates (ξ_∂W>1 link; ≥3σ vs variance-matched link-noise null at both stiffness points) stand as written in the script docstring.
+Not tested here: correlation length ξ_∂W, any spectral/holonomy ensemble average, the link-noise null, annealed back-reaction, R>2.0.
