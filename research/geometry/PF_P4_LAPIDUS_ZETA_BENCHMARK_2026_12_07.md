@@ -1,0 +1,13 @@
+# P4 — spectral-zeta benchmark against Papers 1–3 (2026-12-07)
+Script `research/verification/p4_lapidus_zeta/00_z5_vs_e8_spectral_zeta.py` (rules pre-registered in docstring); evidence `PF_P4_ZETA_BENCHMARK_2026_12_07.json`; reference code/data `ref_paper3_coupled_compute.py`, `ref_paper3_coupled_summary.json` (user's own files, unchanged).
+
+## Part A — reproduction of the coupled-Z⁵ ratio (gate PASSED)
+Using the reference tiling, coupled Z⁵ Laplacian (Fibonacci hopping t_A/t_B=φ²) and open triangular comparator with t_avg: R(−½) = 0.83382 / 0.83035 / 0.83546 at N_grid = 7 / 10 / 12 (N=1,550 / 3,042 / 4,324), matching the stored values to <1e-5; R(−1) = 0.73704 / 0.73387 / 0.74144 (also exact). Exact factorisation R = H_eff·D_eff holds to 1e-10 with a uniform-hopping Laplacian on the same graph: D_eff(−½) = 0.805 / 0.800 / 0.801, H_eff(−½) = 1.035 / 1.038 / 1.043 (paper §7.4: D=0.801, B·O·V = 1.085·0.952·1.010 = 1.043). The Paper 2/3 numbers are reproducible from the reference code; this audits the computation, not the physical interpretation (Laplacian vs Laplace–Beltrami, comparator choice).
+
+## Part B — same question on E8→H4 open patches (R=1.618, 2.0, 2.618; N=121, 241, 961)
+Mean degree: E8 33.7 / 35.9 / 37.5 (open patch; 61.0 in the open bulk |x|≤3; 54–64 on the p3 approximants); matched open Z⁴ ball 4.8 / 5.3 / 6.1 (boundary-dominated, small N).
+Scalar Laplacian, E8/Z⁴, s=−½: raw ratio 2.80 / 2.67 / 2.51; mean-normalised ratio 1.052 / 1.030 / 1.016. (s=−1 mean-normalised is 1 by construction.)
+Squared Dirac D0², s=−½: raw 1.69 / 1.66 / 1.82; mean-normalised 0.634 / 0.639 / 0.736; s=−1: 0.80 / 0.80 / 0.95.
+Pre-registered rule (mean-normalised Laplacian ratio in [0.78, 0.89] at all three radii): NOT met → NO Z⁵-equivalence claim. After removing the overall coordination/scale factor the uniform-weight E8 scalar Laplacian shows no suppression relative to Z⁴ (ratio ≈1.02–1.05, drifting toward 1). The raw ratio >1 is a degree/scale effect. The Dirac² normalised ratio (0.63–0.74) is not converged in R and the Z⁴ comparator is a 121–961-point open ball dominated by boundary; no claim.
+Limits: E8 weights are uniform, so the paper's bandwidth/oscillatory factors (Fibonacci modulation) are not tested; Z⁴ is not the same-dimension periodic comparator of the 2D paper; open patches only (the periodic approximants of p3 are too coarse); no one-loop/gravity interpretation.
+Correction of record: the E8 model-set degree is not 46–48 as stated in a planning message; measured 33.7–37.5 on open patches, 61.0 in the open bulk, 53.8 / 64.2 on the k=1,2 approximants. The p3 size growth is ×10 per step (145 → 1,465) as measured.
