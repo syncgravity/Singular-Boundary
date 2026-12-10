@@ -39,6 +39,12 @@ As of 2026-12-01.
 | [E-Z8](#e-z8) | reproduced | E8 over Z[phi] (H4): Coxeter exponents, C5 elements, lattice counts, model set, root-link degrees and lengths, Delaunay cell radii |
 | [E-Z8B](#e-z8b) | reproduced | E8 contains A4+A4 (index 5) as the two Z5 slices; Galois-partner plane assignment; Z5 vertex degrees |
 | [E-Z8P](#e-z8p) | reproduced | Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler characteristic; E8 glue classes and class densities against Penrose height densities; scalar-Laplacian one-loop ratio on the product graph; class-weight (alpha) test on the E8 root graph; Sturmian H_eff on the E8 graph with Z5 control; SU(2) Wilson heatbath on the product complex; radius-8 H1 and Kogut-Susskind cluster; arrangement pilots and the exact free-photon isotropy test; author's 3,000-source radius-8 free-photon run; position confound of the fib comparison; fib versus locally matched null |
+| [E-E8P1](#e-e8p1) | recorded | p1 chiral Dirac on E8 patches: external flux and golden-angle phases vs random nulls; Z4 chirality calibration |
+| [E-E8P2](#e-e8p2) | recorded | p2 intrinsic E8 zero-field D0: inflation scaling, phason-window shifts, sparse zero modes, smooth observable at R = 4.236 |
+| [E-E8P3](#e-e8p3) | recorded | p3 periodic rational approximants k = 1, 2 (dense eigh) |
+| [E-E8P4](#e-e8p4) | recorded | p4 Z5 spectral-zeta reproduction and E8 comparison; p4b Fibonacci-weighted hopping |
+| [E-E8P5](#e-e8p5) | recorded | p5 phason design check, quenched ensemble, Stage 1 linear response, Stage 2 validation check |
+| [E-E8RG](#e-e8rg) | recorded | rg_inflation_m2 Stage A dense/KPM validation, six KPM jobs, flow tables and verdicts |
 
 ### E-LP
 
@@ -302,6 +308,103 @@ Product of two Z5 patches: exact cell counts, faces per link, GF(2) rank, Euler 
 - Data or record: [PF_P0_Z8_BETA_SCAN_R3_2026_12_06.json](../research/evidence/PF_P0_Z8_BETA_SCAN_R3_2026_12_06.json)
 - Data or record: [PF_P0_Z8_BETA_SCAN_R4_2026_12_06.json](../research/evidence/PF_P0_Z8_BETA_SCAN_R4_2026_12_06.json)
 - Note: Counts at radius 8 skip the GF(2) rank (too large for the bitmask elimination); rank checked at radii 3 and 4. Comparison JSON values copied from printed output of scripts 08 and 09.
+
+### E-E8P1
+
+p1 chiral Dirac on E8 patches: external flux and golden-angle phases vs random nulls; Z4 chirality calibration
+
+- Status: `recorded`
+- How to re-run or obtain: Build the inputs (research/verification/e8_inputs/README.md), then run each script in that directory
+- Script: [00_dirac_e8_chiral.py](../research/verification/p1_chiral/00_dirac_e8_chiral.py)
+- Script: [01_dirac_e8_counter_rotating.py](../research/verification/p1_chiral/01_dirac_e8_counter_rotating.py)
+- Data or record: [PF_P1_CHIRAL_DIRAC_PILOT_R2_2026_12_06.json](../research/evidence/PF_P1_CHIRAL_DIRAC_PILOT_R2_2026_12_06.json)
+- Data or record: [PF_P1_Z4_CHI_CALIBRATION_2026_12_06.json](../research/evidence/PF_P1_Z4_CHI_CALIBRATION_2026_12_06.json)
+- Note: Run once in the producing session; JSON stored. Not re-run since the builders were committed.
+
+### E-E8P2
+
+p2 intrinsic E8 zero-field D0: inflation scaling, phason-window shifts, sparse zero modes, smooth observable at R = 4.236
+
+- Status: `recorded`
+- How to re-run or obtain: As E-E8P1; the R = 4.236 jobs take tens of minutes to hours
+- Script: [00_e8_spectral_inflation.py](../research/verification/p2_intrinsic/00_e8_spectral_inflation.py)
+- Script: [01_e8_phason_window.py](../research/verification/p2_intrinsic/01_e8_phason_window.py)
+- Script: [02_e8_inflation_scaling.py](../research/verification/p2_intrinsic/02_e8_inflation_scaling.py)
+- Script: [03_zero_modes_sparse.py](../research/verification/p2_intrinsic/03_zero_modes_sparse.py)
+- Script: [04_smooth_observable_R4236.py](../research/verification/p2_intrinsic/04_smooth_observable_R4236.py)
+- Data or record: [PF_P2_INTRINSIC_TEST1_R16_25_2026_12_06.json](../research/evidence/PF_P2_INTRINSIC_TEST1_R16_25_2026_12_06.json)
+- Data or record: [PF_P2_PHASON_WINDOW_TEST2_R2_2026_12_06.json](../research/evidence/PF_P2_PHASON_WINDOW_TEST2_R2_2026_12_06.json)
+- Data or record: [PF_P2_INFLATION_TEST3_2026_12_06.json](../research/evidence/PF_P2_INFLATION_TEST3_2026_12_06.json)
+- Data or record: [PF_P2_ZEROMODES_SPARSE_VALIDATION_2026_12_06.json](../research/evidence/PF_P2_ZEROMODES_SPARSE_VALIDATION_2026_12_06.json)
+- Data or record: [PF_P2_SMOOTH_OBSERVABLE_R4236_2026_12_07.json](../research/evidence/PF_P2_SMOOTH_OBSERVABLE_R4236_2026_12_07.json)
+- Data or record: [PF_P2_H2_LOBPCG_R4236_2026_12_07.json](../research/evidence/PF_P2_H2_LOBPCG_R4236_2026_12_07.json)
+- Note: Run once in the producing session; the Lanczos H^2 zero-mode method was discarded and the KPM n0 gate failure replaced by a smooth k(t) (see the p2 files).
+
+### E-E8P3
+
+p3 periodic rational approximants k = 1, 2 (dense eigh)
+
+- Status: `recorded`
+- How to re-run or obtain: As E-E8P1 (a few minutes)
+- Script: [00_e8_periodic_approximants.py](../research/verification/p3_approximants/00_e8_periodic_approximants.py)
+- Data or record: [PF_P3_PERIODIC_APPROXIMANTS_K1_K2_2026_12_07.json](../research/evidence/PF_P3_PERIODIC_APPROXIMANTS_K1_K2_2026_12_07.json)
+- Note: Run once in the producing session.
+
+### E-E8P4
+
+p4 Z5 spectral-zeta reproduction and E8 comparison; p4b Fibonacci-weighted hopping
+
+- Status: `recorded`
+- How to re-run or obtain: As E-E8P1; part A uses ref_paper3_coupled_compute.py (the author's own file, unchanged)
+- Script: [00_z5_vs_e8_spectral_zeta.py](../research/verification/p4_lapidus_zeta/00_z5_vs_e8_spectral_zeta.py)
+- Script: [01_e8_fibonacci_hopping.py](../research/verification/p4_lapidus_zeta/01_e8_fibonacci_hopping.py)
+- Data or record: [PF_P4_ZETA_BENCHMARK_2026_12_07.json](../research/evidence/PF_P4_ZETA_BENCHMARK_2026_12_07.json)
+- Data or record: [PF_P4B_E8_FIBONACCI_HOPPING_2026_12_07.json](../research/evidence/PF_P4B_E8_FIBONACCI_HOPPING_2026_12_07.json)
+- Data or record: [ref_paper3_coupled_summary.json](../research/verification/p4_lapidus_zeta/ref_paper3_coupled_summary.json)
+- Note: Part A matches the stored Paper 2/3 values to <1e-5 when run.
+
+### E-E8P5
+
+p5 phason design check, quenched ensemble, Stage 1 linear response, Stage 2 validation check
+
+- Status: `recorded`
+- How to re-run or obtain: As E-E8P1; 00 needs the design step before the pilot; Stage 1 uses the per-regime chain records (npy) that are not stored in the repository
+- Script: [00_phason_coupled_pilot.py](../research/verification/p5_dynamical_phason/00_phason_coupled_pilot.py)
+- Script: [01_phason_ensemble.py](../research/verification/p5_dynamical_phason/01_phason_ensemble.py)
+- Script: [02_backreaction_linear_response.py](../research/verification/p5_dynamical_phason/02_backreaction_linear_response.py)
+- Script: [03_annealed_smooth_hmc.py](../research/verification/p5_dynamical_phason/03_annealed_smooth_hmc.py)
+- Data or record: [PF_P5_PHASON_DESIGN_CHECK_2026_12_07.json](../research/evidence/PF_P5_PHASON_DESIGN_CHECK_2026_12_07.json)
+- Data or record: [PF_P5_PHASON_ENSEMBLE_PILOT.json](../research/evidence/PF_P5_PHASON_ENSEMBLE_PILOT.json)
+- Data or record: [PF_P5_PHASON_ENSEMBLE_PILOT.log](../research/evidence/PF_P5_PHASON_ENSEMBLE_PILOT.log)
+- Data or record: [PF_P5_STAGE1_BACKREACTION_LINEAR_RESPONSE.json](../research/evidence/PF_P5_STAGE1_BACKREACTION_LINEAR_RESPONSE.json)
+- Data or record: [PF_P5_STAGE1_BACKREACTION_LINEAR_RESPONSE.log](../research/evidence/PF_P5_STAGE1_BACKREACTION_LINEAR_RESPONSE.log)
+- Data or record: [PF_P5_STAGE2_VALIDATION_CHECK.json](../research/evidence/PF_P5_STAGE2_VALIDATION_CHECK.json)
+- Note: Chain records p5_stage1_rec_*.npy are local-only (20 KB each); the JSON summaries are stored. Stage 2 stopped before any chain.
+
+### E-E8RG
+
+rg_inflation_m2 Stage A dense/KPM validation, six KPM jobs, flow tables and verdicts
+
+- Status: `recorded`
+- How to re-run or obtain: As E-E8P1; Stage B jobs take 105 s to 1723 s each (logged)
+- Script: [00_rg_inflation_plan.py](../research/verification/rg_inflation_m2/00_rg_inflation_plan.py)
+- Script: [01_rg_lib.py](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/verification/rg_inflation_m2/01_rg_lib.py) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Script: [02_stageA_dense_validation.py](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/verification/rg_inflation_m2/02_stageA_dense_validation.py) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Script: [03_stageB_kpm_job.py](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/verification/rg_inflation_m2/03_stageB_kpm_job.py) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Script: [04_verdicts.py](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/verification/rg_inflation_m2/04_verdicts.py) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Script: [05_flow_report.py](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/verification/rg_inflation_m2/05_flow_report.py) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_STAGE_A.json](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_STAGE_A.json) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_STAGE_A.log](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_STAGE_A.log) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_KPM_E8_3.236.json](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_KPM_E8_3.236.json) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_KPM_E8_4.236.json](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_KPM_E8_4.236.json) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_KPM_C1_3.236.json](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_KPM_C1_3.236.json) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_KPM_C1_4.236.json](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_KPM_C1_4.236.json) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_KPM_C2_3.236.json](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_KPM_C2_3.236.json) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_KPM_C2_4.236.json](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_KPM_C2_4.236.json) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_FLOW_TABLES.json](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_FLOW_TABLES.json) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_FLOW_TABLES.md](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_FLOW_TABLES.md) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Data or record: [PF_RG_INFLATION_M2_VERDICTS.txt](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_VERDICTS.txt) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
+- Note: Result files are on branch record/rg-inflation-m2-run. Verdicts come from 04_verdicts.py reading the job JSONs.
 
 ## Run of every verifier on `main`, 29 November
 

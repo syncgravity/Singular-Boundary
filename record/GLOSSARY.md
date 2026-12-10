@@ -17,3 +17,10 @@
 | Incidence of a link | Number of rows (observables) that use that link |
 | Stage 19, 26, 27-35 | Numerical simulation and tooling stages |
 | M-Z5, M-CUBIC | Primary model and control model |
+| W, dW, W0, x_perp | Acceptance window in perpendicular space, its boundary, its interior, and the perpendicular coordinate of a site. "Holographic" is interpretive framing only |
+| D0 | Zero-field graph Dirac operator on the E8 patch, H_xy = (i/2) gamma.n_hat e^{iA} |
+| M1, M2 | Integer 8x8 inflation matrix (M1^2 = M1 + I, one phi step) and M1^2 (the phi^2 step) |
+| k(t-tilde) | Heat-kernel trace per site per spinor component, t = 4 t-tilde / mean degree |
+| KPM | Chebyshev kernel polynomial method used for traces at N too large for dense eigh |
+| p0 to p5, rg_inflation_m2 | E8 verification lines (research/verification/); see ledger track E8 quasicrystalline foundation |
+

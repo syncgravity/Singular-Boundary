@@ -70,3 +70,9 @@ Strategy as given by the author (29 November). Nothing was merged or closed in t
 | #120 | Pairwise and incidence-three cumulants (draft) | Not in the earlier list. Compare with ledger row CUM-LPB before deciding |
 
 The `retire-merged-branches` workflow is manual. Do not use it, or any pruning, on the branches above.
+
+## Update of 10 December 2026 (E8 line)
+
+Merged on `main` since the snapshot above (first-parent, newest first): #141 rg-inflation-m2-plan, #140 p5-stage2, #139 p5-stage1, #138 p5-dynamical-phason, #137 p4b, #136 p4, #135 p3, #134 p1/p2, #133 p1, #131/#132 p0-z8-photon-r8, #128-#130 p0-z8-product, #127 p0-z8.
+
+Not merged: `record/rg-inflation-m2-run` (`ae1519df`, 2 commits ahead of `main`: scripts 01-05, evidence and results note for rg_inflation_m2). `record/integrate-p0-p5-rg-2026-12-10` is cut from it, so merging this record branch also brings those two commits. `record/p5-stage2-annealed-smooth` is kept as merged (PR #140). The branch counts above are from 29 November and were not recomputed.

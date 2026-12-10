@@ -12175,6 +12175,330 @@
           "url": "https://github.com/syncgravity/Singular-Boundary/blob/main/research/theorems/PF_I16_UNIFORM_VACUUM_HESSIAN_AND_GAP_2026_11_30.md"
         }
       ]
+    },
+    {
+      "id": "E8-PIVOT",
+      "title": "Pivot to a non-continuum quasicrystalline foundation (E8 to H4 model set)",
+      "kind": "model",
+      "status": "open",
+      "stage": "P0",
+      "summary": "Geometry under test moved from Z5 graphs to the E8 to H4 cut-and-project model set over Z[phi]. Claim limited to: a lattice gauge theory can be defined on this geometry with the Fibonacci coupling as an explicit input.",
+      "detail": "Geometry under test moved from Z5 graphs to the E8 to H4 cut-and-project model set over Z[phi]. Claim limited to: a lattice gauge theory can be defined on this geometry with the Fibonacci coupling as an explicit input. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Synthesis p0/p1/p2",
+          "path": "research/geometry/PF_SYNTHESIS_P0_P1_P2_2026_12_07.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-P1",
+      "title": "p1 chiral Dirac with flux on E8 patches",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P1",
+      "summary": "NULL: no chiral or gap signal beyond random nulls; CHI structurally zero for E != 0.",
+      "detail": "NULL: no chiral or gap signal beyond random nulls; CHI structurally zero for E != 0. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "p1 note",
+          "path": "research/geometry/PF_P1_CHIRAL_DIRAC_PILOT_2026_12_06.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-P2",
+      "title": "p2 zero-field D0: inflation algebra, 4 exact zero modes",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P1",
+      "summary": "Exact M1 algebra; 4 exact zero modes; no boundary-specific window response; k(t) not converged.",
+      "detail": "Exact M1 algebra; 4 exact zero modes; no boundary-specific window response; k(t) not converged. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "p0/p1/p2 synthesis",
+          "path": "research/geometry/PF_SYNTHESIS_P0_P1_P2_2026_12_07.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-P3",
+      "title": "p3 periodic approximants k=1,2",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P1",
+      "summary": "INCONCLUSIVE: approximants too coarse (degree-histogram TV 0.92, 0.86); zero modes persist without boundary.",
+      "detail": "INCONCLUSIVE: approximants too coarse (degree-histogram TV 0.92, 0.86); zero modes persist without boundary. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "p3 note",
+          "path": "research/geometry/PF_P3_PERIODIC_APPROXIMANTS_2026_12_07.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-P4",
+      "title": "p4/p4b spectral-zeta benchmark vs Papers 1-3",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P1",
+      "summary": "Z5 ratio reproduced; E8 Laplacian ratio rule not met; Fibonacci-weighted hopping NULL.",
+      "detail": "Z5 ratio reproduced; E8 Laplacian ratio rule not met; Fibonacci-weighted hopping NULL. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "p4 note",
+          "path": "research/geometry/PF_P4_LAPIDUS_ZETA_BENCHMARK_2026_12_07.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-P5-QUENCH",
+      "title": "p5 quenched phason ensemble on dW",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P1",
+      "summary": "Bounded NULL: no collective flips, shifts under 0.4%.",
+      "detail": "Bounded NULL: no collective flips, shifts under 0.4%. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "p5 ensemble note",
+          "path": "research/geometry/PF_P5_PHASON_ENSEMBLE_PILOT_2026_12_08.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-P5-S1",
+      "title": "p5 Stage 1 reweighting and linear response",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P1",
+      "summary": "Triggered by rule, shifts 0.6-1.4%; first-order response only.",
+      "detail": "Triggered by rule, shifts 0.6-1.4%; first-order response only. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "p5 stage 1 note",
+          "path": "research/geometry/PF_P5_STAGE1_BACKREACTION_2026_12_08.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-P5-S2",
+      "title": "p5 Stage 2 annealed smooth HMC: validation stop",
+      "kind": "result",
+      "status": "obstruction",
+      "stage": "P1",
+      "summary": "Model/computational stop (V2a fails, 48-70 s per force); not a physics result; p5 closed.",
+      "detail": "Model/computational stop (V2a fails, 48-70 s per force); not a physics result; p5 closed. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "p5 stage 2 note",
+          "path": "research/geometry/PF_P5_STAGE2_VALIDATION_STOP_2026_12_09.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-RG-M2",
+      "title": "rg_inflation_m2 phi-ladder",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P1",
+      "summary": "No observable is a scale-invariance candidate in both series; t-tilde=4 dropped by the KPM gate.",
+      "detail": "No observable is a scale-invariance candidate in both series; t-tilde=4 dropped by the KPM gate. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "rg_inflation_m2 results (branch record/rg-inflation-m2-run)",
+          "path": "research/geometry/PF_RG_INFLATION_M2_RESULTS_2026_12_09.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
     }
   ],
   "edges": [
@@ -17202,6 +17526,69 @@
       "to_id": "PF-I16-UNIFORM-VACUUM-GAP",
       "label": "small-coupling gap obtained without equation (3.2); (3.2) itself stays open",
       "kind": "distinct-from",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-PIVOT",
+      "to_id": "E8-P1",
+      "label": "tests geometry",
+      "kind": "tests-geometry",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P1",
+      "to_id": "E8-P2",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P2",
+      "to_id": "E8-P3",
+      "label": "removes boundary confound",
+      "kind": "removes-boundary-confound",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P3",
+      "to_id": "E8-P4",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P2",
+      "to_id": "E8-P5-QUENCH",
+      "label": "adds phason field",
+      "kind": "adds-phason-field",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P5-QUENCH",
+      "to_id": "E8-P5-S1",
+      "label": "back reaction",
+      "kind": "back-reaction",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P5-S1",
+      "to_id": "E8-P5-S2",
+      "label": "annealed",
+      "kind": "annealed",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P2",
+      "to_id": "E8-RG-M2",
+      "label": "multi radius ladder",
+      "kind": "multi-radius-ladder",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P5-S2",
+      "to_id": "E8-RG-M2",
+      "label": "closed then replaced by",
+      "kind": "closed-then-replaced-by",
       "status": "tracked"
     }
   ],

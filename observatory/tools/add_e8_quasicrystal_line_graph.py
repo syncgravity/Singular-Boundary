@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Idempotent overlay (2026-12-10): E8 -> H4 quasicrystalline line (p1-p5, rg_inflation_m2) as graph nodes.
+Mirrors record/ledger.json rows E8-PIVOT .. E8-RG-M2. Finite patches / quenched only.
+DOES NOT certify continuum Yang-Mills, OS positivity, a mass gap, or any P0-P5 / PF-G gate."""
+from pathlib import Path
+import json,sys
+G='research/geometry/'
+def src(t,p): return {'title':t,'path':p}
+NODES=[
+ ('E8-PIVOT','Pivot to a non-continuum quasicrystalline foundation (E8 to H4 model set)','model','open','P0',
+  'Geometry under test moved from Z5 graphs to the E8 to H4 cut-and-project model set over Z[phi]. Claim limited to: a lattice gauge theory can be defined on this geometry with the Fibonacci coupling as an explicit input.',
+  [src('Synthesis p0/p1/p2',G+'PF_SYNTHESIS_P0_P1_P2_2026_12_07.md')]),
+ ('E8-P1','p1 chiral Dirac with flux on E8 patches','result','finite','P1','NULL: no chiral or gap signal beyond random nulls; CHI structurally zero for E != 0.',[src('p1 note',G+'PF_P1_CHIRAL_DIRAC_PILOT_2026_12_06.md')]),
+ ('E8-P2','p2 zero-field D0: inflation algebra, 4 exact zero modes','result','finite','P1','Exact M1 algebra; 4 exact zero modes; no boundary-specific window response; k(t) not converged.',[src('p0/p1/p2 synthesis',G+'PF_SYNTHESIS_P0_P1_P2_2026_12_07.md')]),
+ ('E8-P3','p3 periodic approximants k=1,2','result','finite','P1','INCONCLUSIVE: approximants too coarse (degree-histogram TV 0.92, 0.86); zero modes persist without boundary.',[src('p3 note',G+'PF_P3_PERIODIC_APPROXIMANTS_2026_12_07.md')]),
+ ('E8-P4','p4/p4b spectral-zeta benchmark vs Papers 1-3','result','finite','P1','Z5 ratio reproduced; E8 Laplacian ratio rule not met; Fibonacci-weighted hopping NULL.',[src('p4 note',G+'PF_P4_LAPIDUS_ZETA_BENCHMARK_2026_12_07.md')]),
+ ('E8-P5-QUENCH','p5 quenched phason ensemble on dW','result','finite','P1','Bounded NULL: no collective flips, shifts under 0.4%.',[src('p5 ensemble note',G+'PF_P5_PHASON_ENSEMBLE_PILOT_2026_12_08.md')]),
+ ('E8-P5-S1','p5 Stage 1 reweighting and linear response','result','finite','P1','Triggered by rule, shifts 0.6-1.4%; first-order response only.',[src('p5 stage 1 note',G+'PF_P5_STAGE1_BACKREACTION_2026_12_08.md')]),
+ ('E8-P5-S2','p5 Stage 2 annealed smooth HMC: validation stop','result','obstruction','P1','Model/computational stop (V2a fails, 48-70 s per force); not a physics result; p5 closed.',[src('p5 stage 2 note',G+'PF_P5_STAGE2_VALIDATION_STOP_2026_12_09.md')]),
+ ('E8-RG-M2','rg_inflation_m2 phi-ladder','result','finite','P1','No observable is a scale-invariance candidate in both series; t-tilde=4 dropped by the KPM gate.',[src('rg_inflation_m2 results (branch record/rg-inflation-m2-run)',G+'PF_RG_INFLATION_M2_RESULTS_2026_12_09.md')]),
+]
+EDGES=[('E8-PIVOT','E8-P1','tests-geometry'),('E8-P1','E8-P2','follows'),('E8-P2','E8-P3','removes-boundary-confound'),('E8-P3','E8-P4','follows'),
+ ('E8-P2','E8-P5-QUENCH','adds-phason-field'),('E8-P5-QUENCH','E8-P5-S1','back-reaction'),('E8-P5-S1','E8-P5-S2','annealed'),('E8-P2','E8-RG-M2','multi-radius-ladder'),('E8-P5-S2','E8-RG-M2','closed-then-replaced-by')]
+def attach(root):
+    p=Path(root)/'knowledge-graph.json'; g=json.loads(p.read_text(encoding='utf-8'))
+    by={n['id'] for n in g['nodes']}
+    for id,title,kind,status,stage,summ,srcs in NODES:
+        if id in by: continue
+        g['nodes'].append({'id':id,'title':title,'kind':kind,'status':status,'stage':stage,'summary':summ,
+          'detail':summ+' Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.',
+          'checks':[{'label':'Pre-registered gates recorded in the script docstring','state':'met','note':'See ledger row'},{'label':'Continuum limit, OS positivity, mass gap','state':'open','note':'Not addressed'}],
+          'sources':srcs,'tags':['E8','quasicrystal','finite','2026-12'],'importance':3,'core':False,'route':None})
+    have={(e['from_id'],e['to_id'],e['kind']) for e in g['edges']}
+    ids={n['id'] for n in g['nodes']}
+    for a,b,k in EDGES:
+        assert a in ids and b in ids
+        if (a,b,k) not in have: g['edges'].append({'from_id':a,'to_id':b,'label':k.replace('-',' '),'kind':k,'status':'tracked'})
+    p.write_text(json.dumps(g,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (Path(root)/'knowledge-graph-data.js').write_text('window.SB_KNOWLEDGE_GRAPH='+json.dumps(g,ensure_ascii=False,separators=(',',':'))+';\n')
+    return g
+if __name__=='__main__':
+    g=attach(sys.argv[1] if len(sys.argv)>1 else 'observatory'); print(len(g['nodes']),len(g['edges']))
