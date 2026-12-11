@@ -12499,6 +12499,78 @@
       "importance": 3,
       "core": false,
       "route": null
+    },
+    {
+      "id": "E8-DW-LADDER",
+      "title": "dW vs W0 spectral ratio, full ladder (amendment A1)",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P1",
+      "summary": "Refuted-Bounded at all three heat times; signal largely degree; N=121 and degree-disjoint radii flagged.",
+      "detail": "Refuted-Bounded at all three heat times; signal largely degree; N=121 and degree-disjoint radii flagged. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ladder results",
+          "path": "research/geometry/PF_QC_DW_LADDER_RESULTS_2026_12_10.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-THESIS",
+      "title": "Thesis re-centred on exact cut-and-project properties (user decision 10 Dec)",
+      "kind": "model",
+      "status": "open",
+      "stage": "P0",
+      "summary": "No further finite-patch searches for an R^4 continuum limit; focus on exact algebraic and spectral properties. GOAL row unchanged.",
+      "detail": "No further finite-patch searches for an R^4 continuum limit; focus on exact algebraic and spectral properties. GOAL row unchanged. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ladder results",
+          "path": "research/geometry/PF_QC_DW_LADDER_RESULTS_2026_12_10.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
     }
   ],
   "edges": [
@@ -17589,6 +17661,20 @@
       "to_id": "E8-RG-M2",
       "label": "closed then replaced by",
       "kind": "closed-then-replaced-by",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-RG-M2",
+      "to_id": "E8-DW-LADDER",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-DW-LADDER",
+      "to_id": "E8-THESIS",
+      "label": "motivates",
+      "kind": "motivates",
       "status": "tracked"
     }
   ],

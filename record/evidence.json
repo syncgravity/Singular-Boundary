@@ -821,6 +821,186 @@
     }
    ],
    "note": "Result files are on branch record/rg-inflation-m2-run. Verdicts come from 04_verdicts.py reading the job JSONs."
+  },
+  {
+   "id": "E-E8DW",
+   "what": "qc_boundary_interior G1 validation and dense jobs at R = 2.0, phi^2 (E8, Z4 C1, Z4 C2)",
+   "status": "recorded",
+   "how": "Build inputs (e8_inputs), then `00_qc_dW_ratio_test.py validate --docstring-sha <sha>` and `job E8|C1|C2 2.0|\"phi**2\" --docstring-sha <sha>`; about 7 min total",
+   "script": [
+    {
+     "path": "research/verification/qc_boundary_interior/00_qc_dW_ratio_test.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_QC_DW_G1_VALIDATION.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_JOB_E8_2.000.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_JOB_E8_2.618.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_JOB_C1_2.000.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_JOB_C1_2.618.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_JOB_C2_2.000.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_JOB_C2_2.618.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run once, 10 Dec 2026."
+  },
+  {
+   "id": "E-E8DWA1",
+   "what": "qc_boundary_interior amendment A1: G1 validation and dense jobs at R = 2.0, phi^2 under the new hash",
+   "status": "recorded",
+   "how": "validate and job E8|C1|C2 with --docstring-sha 48b01438cf9912313825b951c60cb41c99ad4e74fe37c3de560264e03bd06ef0; about 8 min",
+   "script": [
+    {
+     "path": "research/verification/qc_boundary_interior/00_qc_dW_ratio_test.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_QC_DW_A1_G1_VALIDATION.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_E8_2.000.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_E8_2.618.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C1_2.000.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C1_2.618.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C2_2.000.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C2_2.618.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run once, 10 Dec 2026."
+  },
+  {
+   "id": "E-E8DWL",
+   "what": "qc_boundary_interior full ladder jobs (E8, Z4 C1, C2 at 1.236, 1.618, 3.236, 4.236) and VERDICT.json under A1",
+   "status": "recorded",
+   "how": "job E8|C1|C2 <R> --docstring-sha 48b01438cf9912313825b951c60cb41c99ad4e74fe37c3de560264e03bd06ef0; then verdict --docstring-sha 48b01438cf9912313825b951c60cb41c99ad4e74fe37c3de560264e03bd06ef0; about 25 min on 2 cores",
+   "script": [
+    {
+     "path": "research/verification/qc_boundary_interior/00_qc_dW_ratio_test.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_QC_DW_A1_VERDICT.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_E8_1.236.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_E8_1.618.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_E8_3.236.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_E8_4.236.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C1_1.236.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C1_1.618.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C1_3.236.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C1_4.236.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C2_1.236.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C2_1.618.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C2_3.236.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_QC_DW_A1_JOB_C2_4.236.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run once, 10 Dec 2026."
+  },
+  {
+   "id": "E-Z8KSR",
+   "what": "Reduced-basis Kogut-Susskind spectra on 6 and 10 plaquette clusters of the product complex (j <= 1/2), and the 10-cluster 1/g^2 scan",
+   "status": "recorded",
+   "how": "python3 research/verification/p0_z8/20_ks_reduced_basis.py run [n] [Lmax] (see README entry 20)",
+   "script": [
+    {
+     "path": "research/verification/p0_z8/20_ks_reduced_basis.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P0_Z8_KS_REDUCED_N6_2026_12_04.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_KS_REDUCED_N10_2026_12_04.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_KS_REDUCED_N10_COUPLING_SCAN_2026_12_05.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Added 10 Dec 2026: these three files had not been linked from any evidence item. Run by the author or a Claude session on 4 and 5 Dec; not re-run here."
   }
  ]
 }

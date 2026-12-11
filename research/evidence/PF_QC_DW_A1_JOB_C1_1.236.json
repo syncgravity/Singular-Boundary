@@ -1,0 +1,91 @@
+{
+ "kind": "C1",
+ "R": 1.2360679774997896,
+ "N": 137,
+ "links": 320,
+ "dbar": 4.671532846715328,
+ "N_low": 42,
+ "N_high": 42,
+ "deg_low": 7.357142857142857,
+ "deg_high": 2.0,
+ "tv_deg": 1.0,
+ "depth_edges": null,
+ "scope": "Zero-field single-particle spectral test on finite open E8-model-set patches. Does NOT establish continuum Yang-Mills existence, rotational/translational restoration, OS positivity, SC-1 refinement or a mass gap.",
+ "gate": [],
+ "ratios": {
+  "0.25": {
+   "R": 0.7466986949319211,
+   "SE": 0.0,
+   "ctrl": 1.000302785335353,
+   "sd": 0.02832607453557386,
+   "R_rad": 0.7466986949319211,
+   "R_raw": 0.7466986949319211,
+   "exactdeg_shuffle_superseded": {
+    "mean": 0.746698694931921,
+    "sd": 1.1655778929344916e-16
+   },
+   "resperm": {
+    "mean": null,
+    "sd": null
+   },
+   "k_low": 0.6808214459907582,
+   "k_high": 0.9117753259938814,
+   "gate_ok": true,
+   "gate_msg": ""
+  },
+  "1.0": {
+   "R": 0.3144186318293171,
+   "SE": 0.0,
+   "ctrl": 1.0081996624617917,
+   "sd": 0.10445499093684511,
+   "R_rad": 0.3144186318293171,
+   "R_raw": 0.3144186318293171,
+   "exactdeg_shuffle_superseded": {
+    "mean": 0.3144186318293172,
+    "sd": 3.92129607690148e-17
+   },
+   "resperm": {
+    "mean": null,
+    "sd": null
+   },
+   "k_low": 0.24685423380870936,
+   "k_high": 0.7851132497221562,
+   "gate_ok": true,
+   "gate_msg": ""
+  },
+  "4.0": {
+   "R": 0.07330104683144473,
+   "SE": 0.0,
+   "ctrl": 1.0320734874559014,
+   "sd": 0.23229497903604945,
+   "R_rad": 0.07330104683144473,
+   "R_raw": 0.07330104683144473,
+   "exactdeg_shuffle_superseded": {
+    "mean": 0.07330104683144475,
+    "sd": 2.239105442332228e-17
+   },
+   "resperm": {
+    "mean": null,
+    "sd": null
+   },
+   "k_low": 0.05321140548182555,
+   "k_high": 0.7259296801611145,
+   "gate_ok": true,
+   "gate_msg": ""
+  }
+ },
+ "amendment": "A1",
+ "raw_sectors": {
+  "deg_low": 7.357142857142857,
+  "deg_high": 2.0,
+  "tv_deg": 1.0
+ },
+ "regression": null,
+ "solver": "dense",
+ "report_only": {
+  "lowmode_ratio": 0.06219211822660098,
+  "nzero": 164,
+  "zeromode_ratio": 0.06219211822660098
+ },
+ "sec_total": 0.4687473773956299
+}
