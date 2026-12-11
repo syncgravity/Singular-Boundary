@@ -1,0 +1,94 @@
+{
+ "scope": "exact algebra of the E8 icosian lattice and M1 only; no gauge-theory, continuum, OS or mass-gap statement",
+ "input_sha256": "4e56f4899b2ec360bf627e1eee0661d379243b1b4d80ba81170d5e4c9734dad4",
+ "M1_integral": true,
+ "det": 1,
+ "M1sq_eq_M1_plus_I": true,
+ "charpoly": "(x**2 - x - 1)**4",
+ "trace": 4,
+ "inverse_integral": true,
+ "M1_inverse_equals_M1_minus_I": true,
+ "M1": [
+  [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   -1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   1
+  ]
+ ],
+ "abs_phi_conj": 0.6180339887498949
+}

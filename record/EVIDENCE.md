@@ -49,6 +49,7 @@ As of 2026-12-01.
 | [E-E8DWA1](#e-e8dwa1) | recorded | qc_boundary_interior amendment A1: G1 validation and dense jobs at R = 2.0, phi^2 under the new hash |
 | [E-E8DWL](#e-e8dwl) | recorded | qc_boundary_interior full ladder jobs (E8, Z4 C1, C2 at 1.236, 1.618, 3.236, 4.236) and VERDICT.json under A1 |
 | [E-Z8KSR](#e-z8ksr) | recorded | Reduced-basis Kogut-Susskind spectra on 6 and 10 plaquette clusters of the product complex (j <= 1/2), and the 10-cluster 1/g^2 scan |
+| [E-E8XINF](#e-e8xinf) | reproduced | Exact phi-inflation algebra of the icosian lattice (M1, M2) |
 
 ### E-LP
 
@@ -475,6 +476,16 @@ Reduced-basis Kogut-Susskind spectra on 6 and 10 plaquette clusters of the produ
 - Data or record: [PF_P0_Z8_KS_REDUCED_N10_2026_12_04.json](../research/evidence/PF_P0_Z8_KS_REDUCED_N10_2026_12_04.json)
 - Data or record: [PF_P0_Z8_KS_REDUCED_N10_COUPLING_SCAN_2026_12_05.json](../research/evidence/PF_P0_Z8_KS_REDUCED_N10_COUPLING_SCAN_2026_12_05.json)
 - Note: Added 10 Dec 2026: these three files had not been linked from any evidence item. Run by the author or a Claude session on 4 and 5 Dec; not re-run here.
+
+### E-E8XINF
+
+Exact phi-inflation algebra of the icosian lattice (M1, M2)
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with icosian_basis.npy (e8_inputs): python3 research/verification/e8_exact/00_inflation_exact.py; about 1 s
+- Script: [00_inflation_exact.py](../research/verification/e8_exact/00_inflation_exact.py)
+- Data or record: [PF_E8X_INFLATION_EXACT_2026_12_11.json](../research/evidence/PF_E8X_INFLATION_EXACT_2026_12_11.json)
+- Note: Run 11 Dec 2026.
 
 ## Run of every verifier on `main`, 29 November
 

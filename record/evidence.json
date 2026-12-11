@@ -1001,6 +1001,25 @@
     }
    ],
    "note": "Added 10 Dec 2026: these three files had not been linked from any evidence item. Run by the author or a Claude session on 4 and 5 Dec; not re-run here."
+  },
+  {
+   "id": "E-E8XINF",
+   "what": "Exact phi-inflation algebra of the icosian lattice (M1, M2)",
+   "status": "reproduced",
+   "how": "In a directory with icosian_basis.npy (e8_inputs): python3 research/verification/e8_exact/00_inflation_exact.py; about 1 s",
+   "script": [
+    {
+     "path": "research/verification/e8_exact/00_inflation_exact.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_INFLATION_EXACT_2026_12_11.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 11 Dec 2026."
   }
  ]
 }
