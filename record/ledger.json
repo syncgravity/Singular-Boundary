@@ -2382,7 +2382,7 @@
    "sources": [
     {
      "path": "research/verification/qc_boundary_interior/00_qc_dW_ratio_test.py",
-     "ref": "record/qc-boundary-interior-spec"
+     "ref": "record/qc-boundary-interior-spec@daf3f4ec6b98aa75406268e12928098ff07b5c5f"
     }
    ],
    "depends_on": [
