@@ -47,6 +47,7 @@ As of 2026-12-01.
 | [E-E8RG](#e-e8rg) | recorded | rg_inflation_m2 Stage A dense/KPM validation, six KPM jobs, flow tables and verdicts |
 | [E-E8DW](#e-e8dw) | recorded | qc_boundary_interior G1 validation and dense jobs at R = 2.0, phi^2 (E8, Z4 C1, Z4 C2) |
 | [E-E8DWA1](#e-e8dwa1) | recorded | qc_boundary_interior amendment A1: G1 validation and dense jobs at R = 2.0, phi^2 under the new hash |
+| [E-E8DWL](#e-e8dwl) | recorded | qc_boundary_interior full ladder jobs (E8, Z4 C1, C2 at 1.236, 1.618, 3.236, 4.236) and VERDICT.json under A1 |
 
 ### E-LP
 
@@ -438,6 +439,28 @@ qc_boundary_interior amendment A1: G1 validation and dense jobs at R = 2.0, phi^
 - Data or record: [PF_QC_DW_A1_JOB_C1_2.618.json](../research/evidence/PF_QC_DW_A1_JOB_C1_2.618.json)
 - Data or record: [PF_QC_DW_A1_JOB_C2_2.000.json](../research/evidence/PF_QC_DW_A1_JOB_C2_2.000.json)
 - Data or record: [PF_QC_DW_A1_JOB_C2_2.618.json](../research/evidence/PF_QC_DW_A1_JOB_C2_2.618.json)
+- Note: Run once, 10 Dec 2026.
+
+### E-E8DWL
+
+qc_boundary_interior full ladder jobs (E8, Z4 C1, C2 at 1.236, 1.618, 3.236, 4.236) and VERDICT.json under A1
+
+- Status: `recorded`
+- How to re-run or obtain: job E8|C1|C2 <R> --docstring-sha 48b01438cf9912313825b951c60cb41c99ad4e74fe37c3de560264e03bd06ef0; then verdict --docstring-sha 48b01438cf9912313825b951c60cb41c99ad4e74fe37c3de560264e03bd06ef0; about 25 min on 2 cores
+- Script: [00_qc_dW_ratio_test.py](../research/verification/qc_boundary_interior/00_qc_dW_ratio_test.py)
+- Data or record: [PF_QC_DW_A1_VERDICT.json](../research/evidence/PF_QC_DW_A1_VERDICT.json)
+- Data or record: [PF_QC_DW_A1_JOB_E8_1.236.json](../research/evidence/PF_QC_DW_A1_JOB_E8_1.236.json)
+- Data or record: [PF_QC_DW_A1_JOB_E8_1.618.json](../research/evidence/PF_QC_DW_A1_JOB_E8_1.618.json)
+- Data or record: [PF_QC_DW_A1_JOB_E8_3.236.json](../research/evidence/PF_QC_DW_A1_JOB_E8_3.236.json)
+- Data or record: [PF_QC_DW_A1_JOB_E8_4.236.json](../research/evidence/PF_QC_DW_A1_JOB_E8_4.236.json)
+- Data or record: [PF_QC_DW_A1_JOB_C1_1.236.json](../research/evidence/PF_QC_DW_A1_JOB_C1_1.236.json)
+- Data or record: [PF_QC_DW_A1_JOB_C1_1.618.json](../research/evidence/PF_QC_DW_A1_JOB_C1_1.618.json)
+- Data or record: [PF_QC_DW_A1_JOB_C1_3.236.json](../research/evidence/PF_QC_DW_A1_JOB_C1_3.236.json)
+- Data or record: [PF_QC_DW_A1_JOB_C1_4.236.json](../research/evidence/PF_QC_DW_A1_JOB_C1_4.236.json)
+- Data or record: [PF_QC_DW_A1_JOB_C2_1.236.json](../research/evidence/PF_QC_DW_A1_JOB_C2_1.236.json)
+- Data or record: [PF_QC_DW_A1_JOB_C2_1.618.json](../research/evidence/PF_QC_DW_A1_JOB_C2_1.618.json)
+- Data or record: [PF_QC_DW_A1_JOB_C2_3.236.json](../research/evidence/PF_QC_DW_A1_JOB_C2_3.236.json)
+- Data or record: [PF_QC_DW_A1_JOB_C2_4.236.json](../research/evidence/PF_QC_DW_A1_JOB_C2_4.236.json)
 - Note: Run once, 10 Dec 2026.
 
 ## Run of every verifier on `main`, 29 November

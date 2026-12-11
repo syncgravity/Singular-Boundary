@@ -1,0 +1,103 @@
+{
+ "kind": "E8",
+ "R": 1.618033988749895,
+ "N": 121,
+ "links": 2040,
+ "dbar": 33.71900826446281,
+ "N_low": 37,
+ "N_high": 37,
+ "deg_low": 33.0,
+ "deg_high": 33.0,
+ "tv_deg": 0.0,
+ "depth_edges": [
+  0.2163128232427387,
+  0.2171011016823724
+ ],
+ "scope": "Zero-field single-particle spectral test on finite open E8-model-set patches. Does NOT establish continuum Yang-Mills existence, rotational/translational restoration, OS positivity, SC-1 refinement or a mass gap.",
+ "gate": [],
+ "ratios": {
+  "0.25": {
+   "R": 0.9999999999999999,
+   "SE": 0.0,
+   "ctrl": 1.0000005978172797,
+   "sd": 0.005153630518777768,
+   "R_rad": 0.9936922378220296,
+   "R_raw": 1.006347802607169,
+   "exactdeg_shuffle_superseded": {
+    "mean": 1.0063478026071693,
+    "sd": 2.180030104184719e-16
+   },
+   "resperm": {
+    "mean": 1.0,
+    "sd": 7.826828133534823e-17
+   },
+   "k_low": 0.8479203300021474,
+   "k_high": 0.8479203300021475,
+   "gate_ok": true,
+   "gate_msg": ""
+  },
+  "1.0": {
+   "R": 1.0,
+   "SE": 0.0,
+   "ctrl": 0.9999001234783892,
+   "sd": 0.0024753514371030033,
+   "R_rad": 0.9967883121792499,
+   "R_raw": 1.0032220359945119,
+   "exactdeg_shuffle_superseded": {
+    "mean": 1.0032220359945119,
+    "sd": 1.2960280865772333e-16
+   },
+   "resperm": {
+    "mean": 1.0,
+    "sd": 1.0624733783149645e-16
+   },
+   "k_low": 0.6926310791112666,
+   "k_high": 0.6926310791112666,
+   "gate_ok": true,
+   "gate_msg": ""
+  },
+  "4.0": {
+   "R": 1.0000000000000002,
+   "SE": 0.0,
+   "ctrl": 0.9997917079901011,
+   "sd": 0.006442690339967815,
+   "R_rad": 1.0082132141080224,
+   "R_raw": 0.9918536932534765,
+   "exactdeg_shuffle_superseded": {
+    "mean": 0.9918536932534765,
+    "sd": 2.5710055345775447e-16
+   },
+   "resperm": {
+    "mean": 1.0,
+    "sd": 1.6603209745212366e-16
+   },
+   "k_low": 0.4680474422417891,
+   "k_high": 0.468047442241789,
+   "gate_ok": true,
+   "gate_msg": ""
+  }
+ },
+ "amendment": "A1",
+ "raw_sectors": {
+  "deg_low": 33.0,
+  "deg_high": 35.351351351351354,
+  "tv_deg": 0.027027027027027
+ },
+ "regression": {
+  "a": -0.04660208717164918,
+  "b": 0.007979596313975351,
+  "corr_d_deg": 0.9999223404722518,
+  "corr_r_deg": -5.01481683311387e-14,
+  "resid_edges": [
+   -0.0004117679467987301,
+   0.00036873110201177117
+  ]
+ },
+ "solver": "dense",
+ "report_only": {
+  "lowmode_ratio": 0.9999999999999999,
+  "nzero": 4,
+  "zeromode_ratio": 0.999999999999998
+ },
+ "sec_total": 14.412793397903442
+}

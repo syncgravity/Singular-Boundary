@@ -2451,6 +2451,33 @@
    "evidence": [
     "E-E8DWA1"
    ]
+  },
+  {
+   "id": "E8-DW-LADDER",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "dW vs W0 spectral ratio, full ladder under A1: Refuted-Bounded at all three t-tilde; degree-confounded (10 Dec)",
+   "statement": "Docstring SHA-256 48b01438cf9912313825b951c60cb41c99ad4e74fe37c3de560264e03bd06ef0. Ladder A = phi, phi^2, phi^3 (N 121, 961, 7561); B = 2/phi, 2, 2 phi (N 121, 241, 1681); phi and 2/phi are the same graph; the requested \"phi^3\" and \"4.236\" are one radius. Gates G1 to G5 passed everywhere (G1 worst 0.127%, G2 worst SE/R 0.10%). R_res = 1.000 at N = 121, 0.93-0.95 (R = 2.0), 1.02-1.12 (phi^2), 1.01-1.06 (3.236), 0.89-0.98 (4.236); R_raw up to 1.33. Locked verdicts per t-tilde: Refuted-Bounded at 0.25, 1 and 4 (control reproduces R at >= 2/3 points; at t-tilde = 4 a 20.6% M1 step in series A). Residual sectors are degree-disjoint (TV 1.0) at R = 2.0, 3.236, 4.236 and depth is 99.99% degree at N = 121, so control separation and the N = 121 points are not clean window-depth evidence. Bounded result for this observable and these definitions only.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/geometry/PF_QC_DW_LADDER_RESULTS_2026_12_10.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-DW-A1"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Written by Claude, no human review. Single run; three-point ladders; amendment A1 was written after the first two radii were seen (disclosed in the docstring). Scope: finite open patches, zero-field; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "evidence": [
+    "E-E8DWL"
+   ]
   }
  ]
 }

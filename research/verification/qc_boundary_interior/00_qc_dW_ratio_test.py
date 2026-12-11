@@ -243,6 +243,41 @@ def run_point(L,kind,R,Nforce=None,KPM=False,NV=None):
         if KPM and se[ti]/Rr>0.003:ok=False;msg="G2 SE %.4f"%(se[ti]/Rr)
         out["ratios"][str(tt)]=dict(R=Rr,SE=se[ti],ctrl=m,sd=sd,R_rad=ratio(h,radlab),R_raw=ratio(h,rawlab),exactdeg_shuffle_superseded=dict(mean=sdet[0],sd=sdet[1]),resperm=dict(mean=pm[0],sd=pm[1]),k_low=float(h[lab==0].sum()/(4*nS)),k_high=float(h[lab==2].sum()/(4*nS)),gate_ok=ok,gate_msg=msg)
     out["sec_total"]=time.time()-t0;return out
+def verdict(a):
+    """Applies the locked A1 criteria (classify) to qc_out/job_*.json. Code only; the docstring above is unchanged."""
+    d=a[a.index("--dir")+1] if "--dir" in a else "qc_out"
+    def get(kind,R):
+        f=os.path.join(d,f"job_{kind}_{R:.3f}.json");return json.load(open(f)) if os.path.exists(f) else None
+    ladder={'A':[PHI,PHI**2,PHI**3],'B':[2/PHI,2.0,2*PHI]};res={};flags=[];rows={}
+    for s,Rs in ladder.items():
+        for R in Rs:
+            e,c1,c2=get("E8",R),get("C1",R),get("C2",R);rows[f"{s}:{R:.3f}"]=dict(E8=e,C1=c1,C2=c2)
+            if e and e["tv_deg"]>=0.999:flags.append(f"R={R:.3f} ({s}): degree-disjoint sectors (TV={e['tv_deg']:.3f}); any control separation may be a degree effect, not window depth")
+    for tt in TT:
+        k=str(tt);table={}
+        for s,Rs in ladder.items():
+            pts=[]
+            for R in Rs:
+                e,c1,c2=get("E8",R),get("C1",R),get("C2",R)
+                if not(e and c1 and c2):pts.append(dict(R=1,ctrl=1,sd=1,z4c1=1,z4c2=1,gate_ok=False,gate_msg="missing job",Rrad=R));continue
+                q=e["ratios"][k];ok=(not e["gate"]) and q["gate_ok"]
+                pts.append(dict(R=q["R"],ctrl=q["ctrl"],sd=q["sd"],z4c1=c1["ratios"][k]["R"],z4c2=c2["ratios"][k]["R"],gate_ok=ok,gate_msg="; ".join(e["gate"]+([q["gate_msg"]] if q["gate_msg"] else [])),Rrad=round(R,3)))
+            table[s]=pts
+        lab,why=classify(table);res[k]=dict(label=lab,reasons=why,table=table)
+    diag=[]
+    for key,v in rows.items():
+        e=v["E8"]
+        if e:diag.append(dict(point=key,N=e["N"],links=e["links"],N_sector=e["N_low"],deg_low_res=e["deg_low"],deg_high_res=e["deg_high"],tv_res=e["tv_deg"],deg_low_raw=e["raw_sectors"]["deg_low"],deg_high_raw=e["raw_sectors"]["deg_high"],tv_raw=e["raw_sectors"]["tv_deg"],
+            solver=e["solver"],R_res={t:e["ratios"][t]["R"] for t in e["ratios"]},R_raw={t:e["ratios"][t]["R_raw"] for t in e["ratios"]},R_rad={t:e["ratios"][t]["R_rad"] for t in e["ratios"]},ctrl={t:(e["ratios"][t]["ctrl"],e["ratios"][t]["sd"]) for t in e["ratios"]},
+            resperm={t:e["ratios"][t]["resperm"] for t in e["ratios"]},exactdeg={t:e["ratios"][t]["exactdeg_shuffle_superseded"] for t in e["ratios"]},SE={t:e["ratios"][t]["SE"] for t in e["ratios"]},
+            Z4_C1={t:v["C1"]["ratios"][t]["R"] for t in e["ratios"]} if v["C1"] else None,Z4_C2={t:v["C2"]["ratios"][t]["R"] for t in e["ratios"]} if v["C2"] else None,
+            N_Z4=(v["C1"]["N"] if v["C1"] else None),size_mismatch=(abs(v["C1"]["N"]-e["N"])/e["N"] if v["C1"] else None)))
+    out=dict(docstring_sha=doc_sha(),amendment="A1",scope=GUARD,verdicts={k:dict(label=v["label"],reasons=v["reasons"]) for k,v in res.items()},degree_disjoint_flags=flags,per_radius=diag)
+    json.dump(out,open(os.path.join(d,"VERDICT.json"),"w"),indent=1)
+    print("SCOPE:",GUARD)
+    for k,v in res.items():print(f"t_tilde={k}: {v['label']}");[print("   -",x) for x in v["reasons"]]
+    for f in flags:print("FLAG:",f)
+    for x in diag:print(x["point"],"N",x["N"],"deg res %.1f/%.1f TV %.3f | raw %.1f/%.1f TV %.3f"%(x["deg_low_res"],x["deg_high_res"],x["tv_res"],x["deg_low_raw"],x["deg_high_raw"],x["tv_raw"]),"R_res",{t:round(r,4) for t,r in x["R_res"].items()})
 def main(a):
     if len(a)<2:sys.exit(__doc__[:400])
     c=a[1]
@@ -266,5 +301,5 @@ def main(a):
             res[f"{R:.3f}"]=r
         json.dump(dict(G1=res,scope=GUARD),open("qc_out/G1_validation.json","w"),indent=1);print(json.dumps({k:{kk:v['ok'] for kk,v in r.items()} for k,r in res.items()}))
     elif c=="verdict":
-        print("verdict aggregation is implemented in a later script after the job JSONs exist and the docstring is approved")  # kept deliberately minimal here
+        verdict(a)
 if __name__=="__main__":main(sys.argv)

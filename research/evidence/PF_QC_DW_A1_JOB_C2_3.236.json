@@ -1,0 +1,90 @@
+{
+ "kind": "C2",
+ "R": 3.23606797749979,
+ "N": 1737,
+ "links": 20656,
+ "dbar": 23.783534830166953,
+ "N_low": 522,
+ "N_high": 522,
+ "deg_low": 31.630268199233715,
+ "deg_high": 15.597701149425287,
+ "tv_deg": 1.0,
+ "depth_edges": null,
+ "scope": "Zero-field single-particle spectral test on finite open E8-model-set patches. Does NOT establish continuum Yang-Mills existence, rotational/translational restoration, OS positivity, SC-1 refinement or a mass gap.",
+ "gate": [],
+ "ratios": {
+  "0.25": {
+   "R": 0.8743516626843437,
+   "SE": 0.00032615370186113766,
+   "ctrl": 1.0002511871186694,
+   "sd": 0.0036197700568029786,
+   "R_rad": 0.8743516626843437,
+   "R_raw": 0.8743516626843437,
+   "exactdeg_shuffle_superseded": {
+    "mean": 0.8741822219043308,
+    "sd": 7.154920898695926e-05
+   },
+   "resperm": {
+    "mean": null,
+    "sd": null
+   },
+   "k_low": 0.7557438223092089,
+   "k_high": 0.8643476698940592,
+   "gate_ok": true,
+   "gate_msg": ""
+  },
+  "1.0": {
+   "R": 0.7166991682255276,
+   "SE": 0.0006451872650304082,
+   "ctrl": 1.0009697203211056,
+   "sd": 0.00860814647183852,
+   "R_rad": 0.7166991682255276,
+   "R_raw": 0.7166991682255276,
+   "exactdeg_shuffle_superseded": {
+    "mean": 0.7162729828749437,
+    "sd": 0.0001623629330956427
+   },
+   "resperm": {
+    "mean": null,
+    "sd": null
+   },
+   "k_low": 0.4584331919502537,
+   "k_high": 0.6396452127679826,
+   "gate_ok": true,
+   "gate_msg": ""
+  },
+  "4.0": {
+   "R": 0.5189790623353704,
+   "SE": 0.0007868296457881992,
+   "ctrl": 1.0013428821596246,
+   "sd": 0.017579551709466772,
+   "R_rad": 0.5189790623353704,
+   "R_raw": 0.5189790623353704,
+   "exactdeg_shuffle_superseded": {
+    "mean": 0.5193727970262453,
+    "sd": 0.0002743152094243619
+   },
+   "resperm": {
+    "mean": null,
+    "sd": null
+   },
+   "k_low": 0.182853669056249,
+   "k_high": 0.35233342214890123,
+   "gate_ok": true,
+   "gate_msg": ""
+  }
+ },
+ "amendment": "A1",
+ "raw_sectors": {
+  "deg_low": 31.630268199233715,
+  "deg_high": 15.597701149425287,
+  "tv_deg": 1.0
+ },
+ "regression": null,
+ "solver": "kpm",
+ "NV": 550,
+ "NM": 400,
+ "Emax": 5.447764834145765,
+ "sec": 165.0650281906128,
+ "sec_total": 165.54219508171082
+}
