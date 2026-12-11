@@ -12571,6 +12571,474 @@
       "importance": 3,
       "core": false,
       "route": null
+    },
+    {
+      "id": "Z8-PRODUCT",
+      "title": "Z5 x Z5 product complex: counts, Euler characteristic 1, H_1 = 0",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Exact finite counts and topology of the product complex; E8 model set is not the product set.",
+      "detail": "Exact finite counts and topology of the product complex; E8 model set is not the product set. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "P0-Z8 extension note",
+          "path": "research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "Z8-ZETA",
+      "title": "Product and E8 spectral-zeta comparisons",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "No discrimination; suppression weaker on the product; E8 ratios set by degree mismatch.",
+      "detail": "No discrimination; suppression weaker on the product; E8 ratios set by degree mismatch. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "P0-Z8 extension note",
+          "path": "research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "Z8-WILSON",
+      "title": "SU(2) Wilson heatbath on the product complex",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Modulation acts as an independent-plaquette response; no collective effect, no string tension.",
+      "detail": "Modulation acts as an independent-plaquette response; no collective effect, no string tension. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "P0-Z8 extension note",
+          "path": "research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "Z8-KS",
+      "title": "Kogut-Susskind SU(2) clusters",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Local energy shifts only; no collective gap result at this size.",
+      "detail": "Local energy shifts only; no collective gap result at this size. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "P0-Z8 extension note",
+          "path": "research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "Z8-PHOTON",
+      "title": "Free-photon isotropy on the product complex",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Angular shape approaches free Maxwell with patch size; position-confounded arrangement readings withdrawn.",
+      "detail": "Angular shape approaches free Maxwell with patch size; position-confounded arrangement readings withdrawn. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "P0-Z8 extension note",
+          "path": "research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "Z8-ARRANGE",
+      "title": "Fibonacci arrangement tests",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "No robust arrangement effect; sign depends on null definition.",
+      "detail": "No robust arrangement effect; sign depends on null definition. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "P0-Z8 extension note",
+          "path": "research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "Z8-TWIST",
+      "title": "C5 twist on KS clusters and Wilson heatbath",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Signed real coupling; no robust arrangement effect.",
+      "detail": "Signed real coupling; no robust arrangement effect. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "P0-Z8 extension note",
+          "path": "research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "Z8-BETASCAN",
+      "title": "Bulk-transition scan, radius 2 to 4",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "No 5-sigma hysteresis; susceptibility peak moves with radius; transition region not decided.",
+      "detail": "No 5-sigma hysteresis; susceptibility peak moves with radius; transition region not decided. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "P0-Z8 extension note",
+          "path": "research/geometry/PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-X-INFLATION",
+      "title": "Exact target: phi-inflation algebra (M1, M2)",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof.",
+      "detail": "Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-X-ZEROMODES",
+      "title": "Exact target: origin of the 4 exact zero modes of D0",
+      "kind": "model",
+      "status": "open",
+      "stage": "P0",
+      "summary": "Present on open patches and closed approximants k=1,2; origin not derived.",
+      "detail": "Present on open patches and closed approximants k=1,2; origin not derived. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-X-WINDOW",
+      "title": "Exact target: window geometry beyond the support-polytope proxy",
+      "kind": "model",
+      "status": "open",
+      "stage": "P0",
+      "summary": "Window is the projected E8 Voronoi cell; only a 1500-direction proxy is used.",
+      "detail": "Window is the projected E8 Voronoi cell; only a 1500-direction proxy is used. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-X-FIBINPUT",
+      "title": "Exact target: Fibonacci-coupling input",
+      "kind": "model",
+      "status": "open",
+      "stage": "P0",
+      "summary": "Root-length ratio phi is exact; the Sturmian level rule is an author-side choice.",
+      "detail": "Root-length ratio phi is exact; the Sturmian level rule is an author-side choice. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-X-SLICE",
+      "title": "Exact target: E8 versus the Z5 slice (A4+A4, index 5)",
+      "kind": "model",
+      "status": "open",
+      "stage": "P0",
+      "summary": "Exact counts; model role of the Z5 product versus E8 model set open.",
+      "detail": "Exact counts; model role of the Z5 product versus E8 model set open. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
     }
   ],
   "edges": [
@@ -17675,6 +18143,104 @@
       "to_id": "E8-THESIS",
       "label": "motivates",
       "kind": "motivates",
+      "status": "tracked"
+    },
+    {
+      "from_id": "Z8-PRODUCT",
+      "to_id": "E8-PIVOT",
+      "label": "precedes",
+      "kind": "precedes",
+      "status": "tracked"
+    },
+    {
+      "from_id": "Z8-ZETA",
+      "to_id": "E8-PIVOT",
+      "label": "precedes",
+      "kind": "precedes",
+      "status": "tracked"
+    },
+    {
+      "from_id": "Z8-WILSON",
+      "to_id": "E8-PIVOT",
+      "label": "precedes",
+      "kind": "precedes",
+      "status": "tracked"
+    },
+    {
+      "from_id": "Z8-KS",
+      "to_id": "E8-PIVOT",
+      "label": "precedes",
+      "kind": "precedes",
+      "status": "tracked"
+    },
+    {
+      "from_id": "Z8-PHOTON",
+      "to_id": "E8-PIVOT",
+      "label": "precedes",
+      "kind": "precedes",
+      "status": "tracked"
+    },
+    {
+      "from_id": "Z8-ARRANGE",
+      "to_id": "E8-PIVOT",
+      "label": "precedes",
+      "kind": "precedes",
+      "status": "tracked"
+    },
+    {
+      "from_id": "Z8-TWIST",
+      "to_id": "E8-PIVOT",
+      "label": "precedes",
+      "kind": "precedes",
+      "status": "tracked"
+    },
+    {
+      "from_id": "Z8-BETASCAN",
+      "to_id": "E8-PIVOT",
+      "label": "precedes",
+      "kind": "precedes",
+      "status": "tracked"
+    },
+    {
+      "from_id": "P0",
+      "to_id": "Z8-PRODUCT",
+      "label": "extends",
+      "kind": "extends",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-THESIS",
+      "to_id": "E8-X-INFLATION",
+      "label": "requires",
+      "kind": "requires",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-THESIS",
+      "to_id": "E8-X-ZEROMODES",
+      "label": "requires",
+      "kind": "requires",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-THESIS",
+      "to_id": "E8-X-WINDOW",
+      "label": "requires",
+      "kind": "requires",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-THESIS",
+      "to_id": "E8-X-FIBINPUT",
+      "label": "requires",
+      "kind": "requires",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-THESIS",
+      "to_id": "E8-X-SLICE",
+      "label": "requires",
+      "kind": "requires",
       "status": "tracked"
     }
   ],

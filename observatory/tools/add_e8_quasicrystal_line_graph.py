@@ -7,6 +7,19 @@ import json,sys
 G='research/geometry/'
 def src(t,p): return {'title':t,'path':p}
 NODES=[
+ ('E8-X-INFLATION','Exact target: phi-inflation algebra (M1, M2)','model','finite','P0','Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
+ ('E8-X-ZEROMODES','Exact target: origin of the 4 exact zero modes of D0','model','open','P0','Present on open patches and closed approximants k=1,2; origin not derived.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
+ ('E8-X-WINDOW','Exact target: window geometry beyond the support-polytope proxy','model','open','P0','Window is the projected E8 Voronoi cell; only a 1500-direction proxy is used.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
+ ('E8-X-FIBINPUT','Exact target: Fibonacci-coupling input','model','open','P0','Root-length ratio phi is exact; the Sturmian level rule is an author-side choice.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
+ ('E8-X-SLICE','Exact target: E8 versus the Z5 slice (A4+A4, index 5)','model','open','P0','Exact counts; model role of the Z5 product versus E8 model set open.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
+ ('Z8-PRODUCT','Z5 x Z5 product complex: counts, Euler characteristic 1, H_1 = 0','result','finite','P0','Exact finite counts and topology of the product complex; E8 model set is not the product set.',[src('P0-Z8 extension note',G+'PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md')]),
+ ('Z8-ZETA','Product and E8 spectral-zeta comparisons','result','finite','P0','No discrimination; suppression weaker on the product; E8 ratios set by degree mismatch.',[src('P0-Z8 extension note',G+'PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md')]),
+ ('Z8-WILSON','SU(2) Wilson heatbath on the product complex','result','finite','P0','Modulation acts as an independent-plaquette response; no collective effect, no string tension.',[src('P0-Z8 extension note',G+'PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md')]),
+ ('Z8-KS','Kogut-Susskind SU(2) clusters','result','finite','P0','Local energy shifts only; no collective gap result at this size.',[src('P0-Z8 extension note',G+'PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md')]),
+ ('Z8-PHOTON','Free-photon isotropy on the product complex','result','finite','P0','Angular shape approaches free Maxwell with patch size; position-confounded arrangement readings withdrawn.',[src('P0-Z8 extension note',G+'PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md')]),
+ ('Z8-ARRANGE','Fibonacci arrangement tests','result','finite','P0','No robust arrangement effect; sign depends on null definition.',[src('P0-Z8 extension note',G+'PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md')]),
+ ('Z8-TWIST','C5 twist on KS clusters and Wilson heatbath','result','finite','P0','Signed real coupling; no robust arrangement effect.',[src('P0-Z8 extension note',G+'PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md')]),
+ ('Z8-BETASCAN','Bulk-transition scan, radius 2 to 4','result','finite','P0','No 5-sigma hysteresis; susceptibility peak moves with radius; transition region not decided.',[src('P0-Z8 extension note',G+'PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md')]),
  ('E8-PIVOT','Pivot to a non-continuum quasicrystalline foundation (E8 to H4 model set)','model','open','P0',
   'Geometry under test moved from Z5 graphs to the E8 to H4 cut-and-project model set over Z[phi]. Claim limited to: a lattice gauge theory can be defined on this geometry with the Fibonacci coupling as an explicit input.',
   [src('Synthesis p0/p1/p2',G+'PF_SYNTHESIS_P0_P1_P2_2026_12_07.md')]),
@@ -22,7 +35,7 @@ NODES=[
  ('E8-RG-M2','rg_inflation_m2 phi-ladder','result','finite','P1','No observable is a scale-invariance candidate in both series; t-tilde=4 dropped by the KPM gate.',[src('rg_inflation_m2 results (branch record/rg-inflation-m2-run)',G+'PF_RG_INFLATION_M2_RESULTS_2026_12_09.md')]),
 ]
 EDGES=[('E8-PIVOT','E8-P1','tests-geometry'),('E8-P1','E8-P2','follows'),('E8-P2','E8-P3','removes-boundary-confound'),('E8-P3','E8-P4','follows'),
- ('E8-P2','E8-P5-QUENCH','adds-phason-field'),('E8-P5-QUENCH','E8-P5-S1','back-reaction'),('E8-P5-S1','E8-P5-S2','annealed'),('E8-P2','E8-RG-M2','multi-radius-ladder'),('E8-P5-S2','E8-RG-M2','closed-then-replaced-by'),('E8-RG-M2','E8-DW-LADDER','follows'),('E8-DW-LADDER','E8-THESIS','motivates')]
+ ('E8-P2','E8-P5-QUENCH','adds-phason-field'),('E8-P5-QUENCH','E8-P5-S1','back-reaction'),('E8-P5-S1','E8-P5-S2','annealed'),('E8-P2','E8-RG-M2','multi-radius-ladder'),('E8-P5-S2','E8-RG-M2','closed-then-replaced-by'),('E8-RG-M2','E8-DW-LADDER','follows'),('E8-DW-LADDER','E8-THESIS','motivates'),('Z8-PRODUCT','E8-PIVOT','precedes'),('Z8-ZETA','E8-PIVOT','precedes'),('Z8-WILSON','E8-PIVOT','precedes'),('Z8-KS','E8-PIVOT','precedes'),('Z8-PHOTON','E8-PIVOT','precedes'),('Z8-ARRANGE','E8-PIVOT','precedes'),('Z8-TWIST','E8-PIVOT','precedes'),('Z8-BETASCAN','E8-PIVOT','precedes'),('P0','Z8-PRODUCT','extends'),('E8-THESIS','E8-X-INFLATION','requires'),('E8-THESIS','E8-X-ZEROMODES','requires'),('E8-THESIS','E8-X-WINDOW','requires'),('E8-THESIS','E8-X-FIBINPUT','requires'),('E8-THESIS','E8-X-SLICE','requires')]
 def attach(root):
     p=Path(root)/'knowledge-graph.json'; g=json.loads(p.read_text(encoding='utf-8'))
     by={n['id'] for n in g['nodes']}

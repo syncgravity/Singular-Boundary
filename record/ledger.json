@@ -1,7 +1,7 @@
 {
  "schema": "sb-ledger-v1",
- "as_of": "2026-12-01",
- "base_commit": "34327b1ef1b21fdfe1b5955bfe1946457c2c0d0a",
+ "as_of": "2026-12-10",
+ "base_commit": "39c878501e8c389e65b37ce1deec98a96bb0ac9c",
  "rows": [
   {
    "id": "GOAL",
