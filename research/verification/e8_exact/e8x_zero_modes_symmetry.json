@@ -1,0 +1,558 @@
+{
+ "scope": "symmetry action and sector-resolved kernel of D0 on finite E8 patches; no continuum/OS/mass-gap statement",
+ "results": [
+  {
+   "R": 1.236,
+   "N": 121,
+   "T1_missing_images": 0,
+   "orbits": [
+    {
+     "size": 1,
+     "stab_order": 7200,
+     "x2": 0.0,
+     "y2": 0.0,
+     "fixdim": 0,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 1.447214,
+     "y2": 0.552786,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    }
+   ],
+   "n_orbits": 2,
+   "unknowns": 2,
+   "equations": 1,
+   "invariant_solutions_lower_bound": 1,
+   "T3_commute_with_H": [
+    6.597425008528064e-16,
+    1.4838924359330947e-15
+   ],
+   "T3_U1U2_commute": 6.953766857556808e-16,
+   "n_abelian_orbits": 5,
+   "sectors": 50,
+   "sector_dims_sum_eq_4N": true,
+   "block_residual": 1.4650090381282385e-13,
+   "dimker_D0": 4,
+   "smallest_abs_E": [
+    8.907805049140904e-16,
+    9.22005527481673e-16,
+    9.228728892196614e-16,
+    2.6966276434059466e-15,
+    0.3819660112501024,
+    0.3819660112501029,
+    0.38196601125010343,
+    0.3819660112501036,
+    0.3819660112501036,
+    0.3819660112501039
+   ],
+   "zero_by_sector": [
+    [
+     [
+      3.1416,
+      0.6283
+     ],
+     13,
+     1
+    ],
+    [
+     [
+      3.1416,
+      5.6549
+     ],
+     13,
+     1
+    ],
+    [
+     [
+      2.5133,
+      0.0
+     ],
+     13,
+     1
+    ],
+    [
+     [
+      3.7699,
+      0.0
+     ],
+     13,
+     1
+    ]
+   ],
+   "max_sector_dim": 13,
+   "seconds": 1.3
+  },
+  {
+   "R": 2.0,
+   "N": 241,
+   "T1_missing_images": 0,
+   "orbits": [
+    {
+     "size": 1,
+     "stab_order": 7200,
+     "x2": 0.0,
+     "y2": 0.0,
+     "fixdim": 0,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 1.447214,
+     "y2": 0.552786,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 3.788854,
+     "y2": 0.211146,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    }
+   ],
+   "n_orbits": 3,
+   "unknowns": 3,
+   "equations": 2,
+   "invariant_solutions_lower_bound": 1,
+   "T3_commute_with_H": [
+    6.597425008528064e-16,
+    1.4838924359330947e-15
+   ],
+   "T3_U1U2_commute": 6.953766857556808e-16,
+   "n_abelian_orbits": 9,
+   "sectors": 50,
+   "sector_dims_sum_eq_4N": true,
+   "block_residual": 1.4650090381282385e-13,
+   "dimker_D0": 4,
+   "smallest_abs_E": [
+    1.018775680147722e-15,
+    1.2571817320920857e-15,
+    1.4628589342973743e-15,
+    1.4792291428137548e-15,
+    0.11803398874989353,
+    0.11803398874989356,
+    0.11803398874989396,
+    0.11803398874989404,
+    0.11803398874989418,
+    0.11803398874989422
+   ],
+   "zero_by_sector": [
+    [
+     [
+      3.1416,
+      0.6283
+     ],
+     25,
+     1
+    ],
+    [
+     [
+      3.1416,
+      5.6549
+     ],
+     25,
+     1
+    ],
+    [
+     [
+      2.5133,
+      0.0
+     ],
+     25,
+     1
+    ],
+    [
+     [
+      3.7699,
+      0.0
+     ],
+     25,
+     1
+    ]
+   ],
+   "max_sector_dim": 25,
+   "seconds": 1.6
+  },
+  {
+   "R": 2.618033988749895,
+   "N": 961,
+   "T1_missing_images": 0,
+   "orbits": [
+    {
+     "size": 1,
+     "stab_order": 7200,
+     "x2": 0.0,
+     "y2": 0.0,
+     "fixdim": 0,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 1.447214,
+     "y2": 0.552786,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 3.788854,
+     "y2": 0.211146,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 720,
+     "stab_order": 10,
+     "x2": 5.236068,
+     "y2": 0.763932,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    }
+   ],
+   "n_orbits": 4,
+   "unknowns": 4,
+   "equations": 3,
+   "invariant_solutions_lower_bound": 1,
+   "T3_commute_with_H": [
+    9.040822243568021e-16,
+    1.4838924359330947e-15
+   ],
+   "T3_U1U2_commute": 6.953766857556808e-16,
+   "n_abelian_orbits": 25,
+   "sectors": 50,
+   "sector_dims_sum_eq_4N": true,
+   "block_residual": 1.4650090381282385e-13,
+   "dimker_D0": 4,
+   "smallest_abs_E": [
+    1.216810778410919e-15,
+    1.6817573275541729e-15,
+    1.9176382156726018e-15,
+    1.9403097149016147e-15,
+    0.0522162168983641,
+    0.052216216898364295,
+    0.052216216898364594,
+    0.052216216898364747,
+    0.05221621689836492,
+    0.05221621689836503
+   ],
+   "zero_by_sector": [
+    [
+     [
+      3.1416,
+      0.6283
+     ],
+     85,
+     1
+    ],
+    [
+     [
+      3.1416,
+      5.6549
+     ],
+     85,
+     1
+    ],
+    [
+     [
+      2.5133,
+      0.0
+     ],
+     85,
+     1
+    ],
+    [
+     [
+      3.7699,
+      0.0
+     ],
+     85,
+     1
+    ]
+   ],
+   "max_sector_dim": 85,
+   "seconds": 4.1
+  },
+  {
+   "R": 3.236,
+   "N": 1681,
+   "T1_missing_images": 0,
+   "orbits": [
+    {
+     "size": 1,
+     "stab_order": 7200,
+     "x2": 0.0,
+     "y2": 0.0,
+     "fixdim": 0,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 1.447214,
+     "y2": 0.552786,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 3.788854,
+     "y2": 0.211146,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 720,
+     "stab_order": 10,
+     "x2": 5.236068,
+     "y2": 0.763932,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 600,
+     "stab_order": 12,
+     "x2": 7.577709,
+     "y2": 0.422291,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 9.91935,
+     "y2": 0.08065,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    }
+   ],
+   "n_orbits": 6,
+   "unknowns": 6,
+   "equations": 5,
+   "invariant_solutions_lower_bound": 1,
+   "T3_commute_with_H": [
+    1.027480168759517e-15,
+    1.4838924359330947e-15
+   ],
+   "T3_U1U2_commute": 6.953766857556808e-16,
+   "n_abelian_orbits": 41,
+   "sectors": 50,
+   "sector_dims_sum_eq_4N": true,
+   "block_residual": 1.4650090381282385e-13,
+   "dimker_D0": 4,
+   "smallest_abs_E": [
+    7.616125592821181e-17,
+    2.2400350365692965e-16,
+    1.2432574607647325e-15,
+    2.4002799027564366e-15,
+    0.04673645659981327,
+    0.04673645659981399,
+    0.04673645659981475,
+    0.04673645659981498,
+    0.04673645659981521,
+    0.04673645659981522
+   ],
+   "zero_by_sector": [
+    [
+     [
+      3.1416,
+      0.6283
+     ],
+     145,
+     1
+    ],
+    [
+     [
+      3.1416,
+      5.6549
+     ],
+     145,
+     1
+    ],
+    [
+     [
+      2.5133,
+      0.0
+     ],
+     145,
+     1
+    ],
+    [
+     [
+      3.7699,
+      0.0
+     ],
+     145,
+     1
+    ]
+   ],
+   "max_sector_dim": 145,
+   "seconds": 7.9
+  },
+  {
+   "R": 4.23606797749979,
+   "N": 7561,
+   "T1_missing_images": 0,
+   "orbits": [
+    {
+     "size": 1,
+     "stab_order": 7200,
+     "x2": 0.0,
+     "y2": 0.0,
+     "fixdim": 0,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 1.447214,
+     "y2": 0.552786,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 3.788854,
+     "y2": 0.211146,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 720,
+     "stab_order": 10,
+     "x2": 5.236068,
+     "y2": 0.763932,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 600,
+     "stab_order": 12,
+     "x2": 7.577709,
+     "y2": 0.422291,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 9.91935,
+     "y2": 0.08065,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 1200,
+     "stab_order": 6,
+     "x2": 11.366563,
+     "y2": 0.633437,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 720,
+     "stab_order": 10,
+     "x2": 13.708204,
+     "y2": 0.291796,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 120,
+     "stab_order": 60,
+     "x2": 15.155418,
+     "y2": 0.844582,
+     "fixdim": 1,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 2400,
+     "stab_order": 3,
+     "x2": 15.155418,
+     "y2": 0.844582,
+     "fixdim": 2,
+     "orbit_times_stab_eq_7200": true
+    },
+    {
+     "size": 1440,
+     "stab_order": 5,
+     "x2": 17.497058,
+     "y2": 0.502942,
+     "fixdim": 2,
+     "orbit_times_stab_eq_7200": true
+    }
+   ],
+   "n_orbits": 11,
+   "unknowns": 11,
+   "equations": 12,
+   "invariant_solutions_lower_bound": -1,
+   "T3_commute_with_H": [
+    1.4177095929570765e-15,
+    1.483892435933095e-15
+   ],
+   "T3_U1U2_commute": 6.953766857556808e-16,
+   "n_abelian_orbits": 165,
+   "sectors": 50,
+   "sector_dims_sum_eq_4N": true,
+   "block_residual": 1.4650090381282385e-13,
+   "dimker_D0": 4,
+   "smallest_abs_E": [
+    5.515454155250562e-16,
+    7.696722560541349e-16,
+    1.0091742879258981e-15,
+    1.2129920611519718e-15,
+    0.0012460860005924644,
+    0.0012460860005925431,
+    0.0012460860005936553,
+    0.001246086000593729,
+    0.0012460860005938988,
+    0.0012460860005939587
+   ],
+   "zero_by_sector": [
+    [
+     [
+      3.1416,
+      0.6283
+     ],
+     625,
+     1
+    ],
+    [
+     [
+      3.1416,
+      5.6549
+     ],
+     625,
+     1
+    ],
+    [
+     [
+      2.5133,
+      0.0
+     ],
+     625,
+     1
+    ],
+    [
+     [
+      3.7699,
+      0.0
+     ],
+     625,
+     1
+    ]
+   ],
+   "max_sector_dim": 625,
+   "seconds": 43.3
+  }
+ ]
+}

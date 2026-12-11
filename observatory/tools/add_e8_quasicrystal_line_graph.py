@@ -8,7 +8,7 @@ G='research/geometry/'
 def src(t,p): return {'title':t,'path':p}
 NODES=[
  ('E8-X-INFLATION','Exact target: phi-inflation algebra (M1, M2)','model','finite','P0','Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
- ('E8-X-ZEROMODES','Exact target: origin of the 4 exact zero modes of D0','model','open','P0','Present on open patches and closed approximants k=1,2; origin not derived.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
+ ('E8-X-ZEROMODES','Zero modes of D0: 4 at every radius; product modes f (x) C^4 for R <= 3.236 (orbit count)','model','finite','P0','4 exact zero modes at R = 1.236..phi^3; product modes f (x) C^4 for R <= 3.236, explained by the 2I x 2I orbit count; non-product at phi^3, unexplained.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
  ('E8-X-WINDOW','Exact target: window geometry beyond the support-polytope proxy','model','open','P0','Window is the projected E8 Voronoi cell; only a 1500-direction proxy is used.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
  ('E8-X-FIBINPUT','Exact target: Fibonacci-coupling input','model','open','P0','Root-length ratio phi is exact; the Sturmian level rule is an author-side choice.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
  ('E8-X-SLICE','Exact target: E8 versus the Z5 slice (A4+A4, index 5)','model','open','P0','Exact counts; model role of the Z5 product versus E8 model set open.',[src('E8-THESIS ledger row','record/LEDGER.md')]),

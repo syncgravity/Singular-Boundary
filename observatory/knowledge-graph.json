@@ -12898,12 +12898,12 @@
     },
     {
       "id": "E8-X-ZEROMODES",
-      "title": "Exact target: origin of the 4 exact zero modes of D0",
+      "title": "Zero modes of D0: 4 at every radius; product modes f (x) C^4 for R <= 3.236 (orbit count)",
       "kind": "model",
-      "status": "open",
+      "status": "finite",
       "stage": "P0",
-      "summary": "Present on open patches and closed approximants k=1,2; origin not derived.",
-      "detail": "Present on open patches and closed approximants k=1,2; origin not derived. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "summary": "4 exact zero modes at R = 1.236..phi^3; product modes f (x) C^4 for R <= 3.236, explained by the 2I x 2I orbit count; non-product at phi^3, unexplained.",
+      "detail": "4 exact zero modes at R = 1.236..phi^3; product modes f (x) C^4 for R <= 3.236, explained by the 2I x 2I orbit count; non-product at phi^3, unexplained. Scope: finite open patches, zero field. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
