@@ -12898,12 +12898,12 @@
     },
     {
       "id": "E8-X-ZEROMODES",
-      "title": "Zero modes of D0: product modes f (x) C^4, absent at phi^3",
+      "title": "Zero modes of D0: 4 at every radius; product modes f (x) C^4 for R <= 3.236 (orbit count)",
       "kind": "model",
       "status": "finite",
       "stage": "P0",
-      "summary": "4 exact zero modes = f (x) C^4, f in the common kernel of the four direction matrices, R <= 3.236; none of this form at phi^3; symmetry group not constructed.",
-      "detail": "4 exact zero modes = f (x) C^4, f in the common kernel of the four direction matrices, R <= 3.236; none of this form at phi^3; symmetry group not constructed. Scope: finite open patches, zero field. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "summary": "4 exact zero modes at R = 1.236..phi^3; product modes f (x) C^4 for R <= 3.236, explained by the 2I x 2I orbit count; non-product at phi^3, unexplained.",
+      "detail": "4 exact zero modes at R = 1.236..phi^3; product modes f (x) C^4 for R <= 3.236, explained by the 2I x 2I orbit count; non-product at phi^3, unexplained. Scope: finite open patches, zero field. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",

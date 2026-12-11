@@ -1023,18 +1023,26 @@
   },
   {
    "id": "E-E8XZM",
-   "what": "Structure of the zero modes of D0: common kernel of A_mu, class-constancy, parallelism, phi^3 negative",
+   "what": "Structure of the zero modes of D0: product modes, G-orbit count, spin-lift sector kernel count (phi^3 included)",
    "status": "reproduced",
-   "how": "In a directory with the five E8 input arrays (e8_inputs): python3 research/verification/e8_exact/01_zero_modes_structure.py; about 90 s (phi^3 dense eigh about 50 s; --skip-phi3 omits it)",
+   "how": "In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/01_zero_modes_structure.py (about 90 s) and 02_zero_modes_symmetry.py (about 60 s, from log)",
    "script": [
     {
      "path": "research/verification/e8_exact/01_zero_modes_structure.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/02_zero_modes_symmetry.py",
      "ref": "main"
     }
    ],
    "data": [
     {
      "path": "research/evidence/PF_E8X_ZEROMODES_2026_12_11.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_ZEROMODES_SYMMETRY_2026_12_11.json",
      "ref": "main"
     }
    ],

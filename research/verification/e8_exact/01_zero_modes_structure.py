@@ -11,6 +11,7 @@ Pre-registered statements (written before the final run; gates are not relaxed p
       group (H4-type orbit structure) is NOT constructed here.]
  (S5) NEGATIVE: at R = phi^3 (N=7561) S4 fails (classes with multiple orbits) and the smallest eigenvalue of sum_mu A_mu^T A_mu is > 1e-6, i.e. NO f (x) chi zero modes.
       Whether a non-product kernel exists at phi^3 is NOT tested (H dimension 30244; dense infeasible here).
+AMENDMENT 11 Dec (after running 02_zero_modes_symmetry.py; no gate changed): S5 stays true as stated (no product zero modes at phi^3), but 02 finds dim ker D0 = 4 at phi^3, so the 4 modes there are NON-product.
 Run: python 01_zero_modes_structure.py [--skip-phi3]   (phi^3 dense eigh ~50 s). Output: e8x_zero_modes.json.
 """
 import sys,os,json,time,importlib.util,numpy as np,scipy.sparse as sps,scipy.linalg as sl

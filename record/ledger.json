@@ -2064,7 +2064,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. The 40x figure compares open E8 patches with open Z4 balls of different degree and is boundary-confounded (the motivation for p3). Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit. Update 11 Dec: the zero-mode count at R = 4.236 is not 'undetermined' for the product family: E8-X-ZEROMODES finds no f (x) chi zero modes there (non-product kernel untested). The 4 modes at R <= 3.236 are exactly such product modes.",
+   "note": "Written by Claude, no human review. The 40x figure compares open E8 patches with open Z4 balls of different degree and is boundary-confounded (the motivation for p3). Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit. Update 11 Dec: E8-X-ZEROMODES finds dim ker D0 = 4 also at R = 4.236 (symmetry-sector method, exact-zero eigenvalues ~1e-15, next level 1.2e-3), so 'undetermined' above is resolved: 4. At R <= 3.236 they are product modes f (x) C^4; at 4.236 they are not.",
    "evidence": [
     "E-E8P2"
    ]
@@ -2956,8 +2956,8 @@
    "id": "E8-X-ZEROMODES",
    "track": "e8-quasicrystal",
    "cls": "finite",
-   "title": "Exact structure of the 4 zero modes of D0: product modes f (x) C^4, f in the common kernel of the four direction matrices; present for R <= 3.236, absent at R = phi^3 (11 Dec)",
-   "statement": "(Algebra, exact.) With H = (i/2) sum_mu gamma_mu (x) A_mu and A_mu real antisymmetric (A_mu)_xy = n^mu_xy, a vector psi = f (x) chi (f real on sites, chi in C^4) satisfies H psi = 0 iff sum_y f_y n_xy = 0 for every site x. (Numerical, one run.) On open E8 patches with x_par radius R = 1.236, 2.0, phi^2, 3.236 (N = 121, 241, 961, 1681) the common kernel of the four A_mu is exactly 1-dimensional (smallest nonzero eigenvalue of sum A^T A: 0.58, 0.056, 0.032, 0.37); residual |H (f (x) e_c)| <= 8e-14; dense ker D0 = 4 at the first three radii (= 4 x 1, no non-product vectors; min nonzero |E| 0.382, 0.118, 0.0522); spectrum symmetric. f is not constant but is constant (spread <= 6e-14) on the classes (|x_par|^2, |y|^2), which have sizes [1,120], [1,120,120], [1,120,720,120], [1,120,720,120,120,600]. For class-constant f the vector V_x = sum_y f_y n_xy is parallel to x_par at every site (sin angle <= 3e-15) at all four radii, so the 4N equations reduce to (#classes - 1) scalar equations in #classes unknowns, which forces a nonzero solution: this is the numerical content of an explanation of the zero modes by orbit structure. Removing any single site kills the common kernel (earlier scratch run; not in the script). NEGATIVE: at R = phi^3 = 4.236 (N = 7561, 10 classes) the parallelism fails (max sin angle 0.69), and the smallest eigenvalue of sum A^T A is 0.129, so there are no f (x) chi zero modes. Non-product kernel vectors of D0 at phi^3 were not tested (dimension 30244, dense infeasible); an earlier LOBPCG run of H^2 there is unconverged (residual 1e-3) and does not decide it. The statement that the symmetry group (H4-type, order 14400) acts and its orbits are the classes is NOT constructed or verified; the 'explanation' is therefore a verified counting mechanism conditional on parallelism, not a proof for general R.",
+   "title": "Zero modes of D0 (4 at every radius tested, R = 1.236 to phi^3): product modes f (x) C^4 for R <= 3.236, explained by an explicit G-orbit count; non-product at phi^3 (11 Dec)",
+   "statement": "(Algebra, exact.) With H = (i/2) sum_mu gamma_mu (x) A_mu and A_mu real antisymmetric (A_mu)_xy = n^mu_xy, a vector psi = f (x) chi (f real on sites, chi in C^4) satisfies H psi = 0 iff sum_y f_y n_xy = 0 for every site x. (Numerical, one run.) On open E8 patches with x_par radius R = 1.236, 2.0, phi^2, 3.236 (N = 121, 241, 961, 1681) the common kernel of the four A_mu is exactly 1-dimensional (smallest nonzero eigenvalue of sum A^T A: 0.58, 0.056, 0.032, 0.37); residual |H (f (x) e_c)| <= 8e-14; dense ker D0 = 4 at the first three radii (= 4 x 1, no non-product vectors; min nonzero |E| 0.382, 0.118, 0.0522); spectrum symmetric. f is not constant but is constant (spread <= 6e-14) on the classes (|x_par|^2, |y|^2), which have sizes [1,120], [1,120,120], [1,120,720,120], [1,120,720,120,120,600]. For class-constant f the vector V_x = sum_y f_y n_xy is parallel to x_par at every site (sin angle <= 3e-15) at all four radii, so the 4N equations reduce to (#classes - 1) scalar equations in #classes unknowns, which forces a nonzero solution: this is the numerical content of an explanation of the zero modes by orbit structure. Removing any single site kills the common kernel (earlier scratch run; not in the script). SYMMETRY (02, numerical with exact-algebra inputs): the 120 unit icosians u act by g = (u,v): x -> u x v, y -> sigma(u) y sigma(v) (effective group order 7200; (u,v) ~ (-u,-v)); all 240 left/right maps send every site of each patch to a site of the patch (0 missing). Orbit x stabiliser orders satisfy orbit size x stabiliser = 7200. For G-invariant f, V_x lies in the fixed space of the stabiliser of x; dim Fix = 1 for every non-origin orbit at R <= 3.236 (orbit counts 2, 3, 4, 6) so unknowns = n_orb and equations = n_orb - 1, which guarantees a nonzero invariant solution: this is a counting argument for the product zero modes at those radii (given the verified action; the equation count is exact, the fixed-space dimensions are numerical). At R = phi^3 (11 orbits) two orbits (sizes 2400 and 1440, stabilisers of order 3 and 5) have dim Fix = 2, equations = 12 > 11 unknowns, and no product mode exists (smallest eigenvalue of sum A^T A 0.129). SPIN-LIFTED SECTOR COUNT: with S(g) solving S gamma_mu S^+ = sum_nu O_numu gamma_nu, U_g commutes with D0 (residual <= 1.5e-15); D0 is block-diagonalised under the abelian group <(u1,1),(1,v1)> (u1, v1 of order 10) into 50 joint sectors (sector dims sum to 4N, block residual 1.5e-13). dim ker D0 = 4 at ALL five radii including R = phi^3 (N = 7561), with the 4 zero modes in the same four one-dimensional sectors as at smaller radii; smallest nonzero |E| at R = 1.236, 2, phi^2, 3.236, phi^3 is 0.382, 0.118, 0.0522, 0.0467, 0.00125. So the 4 zero modes persist at phi^3 but there they are NOT of the form f (x) chi. CORRECTION: the earlier version of this row (commit 451f899) said the zero modes are absent at phi^3; that was an over-reading of the product-mode test (it excluded only f (x) chi), and is superseded by this row. NOT established: why a nonzero kernel persists at phi^3 (no counting argument covers it), behaviour at larger R, and the fixed-space dimensions are not exact-arithmetic computed.",
    "check": "re-run",
    "sources": [
     {
@@ -2966,6 +2966,14 @@
     },
     {
      "path": "research/evidence/PF_E8X_ZEROMODES_2026_12_11.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/02_zero_modes_symmetry.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_ZEROMODES_SYMMETRY_2026_12_11.json",
      "ref": "main"
     }
    ],
@@ -2980,7 +2988,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Gates S1-S5 pre-registered in the script docstring and all met as stated; no gate relaxed. Persistence of 4 zero modes is NOT universal: it holds at R <= 3.236 and fails for the product family at phi^3, so earlier wording of 'persist' must be read with that range. Scope: finite open patches, zero field; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Gates S1-S5 (script 01) and T1-T3 (script 02) are pre-registered in the script docstrings and all met as stated; the phi^3 kernel count was explicitly not predicted. The earlier 'absent at phi^3' wording in commit 451f899 was an error and is corrected here. Scope: finite open patches, zero field; no continuum Yang-Mills, OS positivity or mass-gap claim.",
    "evidence": [
     "E-E8XZM"
    ]
