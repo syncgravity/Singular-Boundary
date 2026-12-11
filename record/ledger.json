@@ -2478,6 +2478,32 @@
    "evidence": [
     "E-E8DWL"
    ]
+  },
+  {
+   "id": "E8-THESIS",
+   "track": "e8-quasicrystal",
+   "cls": "open",
+   "title": "Program thesis re-centred (user decision, 10 Dec 22:15 MT): no further search for an R^4 Yang-Mills continuum limit from finite E8 patches; focus on exact cut-and-project algebraic and spectral properties",
+   "statement": "Decision by the user, recorded as stated: stop trying to recover a standard R^4 continuum Yang-Mills limit from finite E8 cut-and-project patches (no further finite-patch KPM sweeps for that purpose), and re-centre the program on what a cut-and-project quasicrystal does differently from Z^4, through exact algebraic and spectral properties and analytical derivations. Stated rationale (source-asserted by the user, not verified here): Balaban-style renormalisation-group constructions already address the R^4 continuum on hypercubic lattices. Record notes: (1) the GOAL row (Clay statement) is unchanged and remains open; this row changes where the program looks, not what is claimed; the Clay problem is listed as unsolved, and whether Balaban-type work completes existence and the mass gap is not established by this record. (2) The ladder result that prompted it (E8-DW-LADDER) is a bounded finding about one observable under pre-registered definitions, degree-confounded at several radii; it supports \"this finite-patch observable shows no stable window-depth signal\", not \"the quasicrystal foundation is refuted\". (3) Open items that remain under the new thesis are the exact ones: inflation algebra M1/M2, the 4 exact zero modes and their origin, window geometry, Fibonacci-coupling input.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/geometry/PF_QC_DW_LADDER_RESULTS_2026_12_10.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-PIVOT",
+    "E8-DW-LADDER"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Written by Claude at the user's direction, no human review of the wording. The rationale is the user's statement and is not checked against the literature here. Scope: program direction only; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "evidence": []
   }
  ]
 }

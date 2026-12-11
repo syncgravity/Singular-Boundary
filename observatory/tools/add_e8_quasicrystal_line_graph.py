@@ -18,10 +18,11 @@ NODES=[
  ('E8-P5-S1','p5 Stage 1 reweighting and linear response','result','finite','P1','Triggered by rule, shifts 0.6-1.4%; first-order response only.',[src('p5 stage 1 note',G+'PF_P5_STAGE1_BACKREACTION_2026_12_08.md')]),
  ('E8-P5-S2','p5 Stage 2 annealed smooth HMC: validation stop','result','obstruction','P1','Model/computational stop (V2a fails, 48-70 s per force); not a physics result; p5 closed.',[src('p5 stage 2 note',G+'PF_P5_STAGE2_VALIDATION_STOP_2026_12_09.md')]),
  ('E8-DW-LADDER','dW vs W0 spectral ratio, full ladder (amendment A1)','result','finite','P1','Refuted-Bounded at all three heat times; signal largely degree; N=121 and degree-disjoint radii flagged.',[src('ladder results',G+'PF_QC_DW_LADDER_RESULTS_2026_12_10.md')]),
+ ('E8-THESIS','Thesis re-centred on exact cut-and-project properties (user decision 10 Dec)','model','open','P0','No further finite-patch searches for an R^4 continuum limit; focus on exact algebraic and spectral properties. GOAL row unchanged.',[src('ladder results',G+'PF_QC_DW_LADDER_RESULTS_2026_12_10.md')]),
  ('E8-RG-M2','rg_inflation_m2 phi-ladder','result','finite','P1','No observable is a scale-invariance candidate in both series; t-tilde=4 dropped by the KPM gate.',[src('rg_inflation_m2 results (branch record/rg-inflation-m2-run)',G+'PF_RG_INFLATION_M2_RESULTS_2026_12_09.md')]),
 ]
 EDGES=[('E8-PIVOT','E8-P1','tests-geometry'),('E8-P1','E8-P2','follows'),('E8-P2','E8-P3','removes-boundary-confound'),('E8-P3','E8-P4','follows'),
- ('E8-P2','E8-P5-QUENCH','adds-phason-field'),('E8-P5-QUENCH','E8-P5-S1','back-reaction'),('E8-P5-S1','E8-P5-S2','annealed'),('E8-P2','E8-RG-M2','multi-radius-ladder'),('E8-P5-S2','E8-RG-M2','closed-then-replaced-by'),('E8-RG-M2','E8-DW-LADDER','follows')]
+ ('E8-P2','E8-P5-QUENCH','adds-phason-field'),('E8-P5-QUENCH','E8-P5-S1','back-reaction'),('E8-P5-S1','E8-P5-S2','annealed'),('E8-P2','E8-RG-M2','multi-radius-ladder'),('E8-P5-S2','E8-RG-M2','closed-then-replaced-by'),('E8-RG-M2','E8-DW-LADDER','follows'),('E8-DW-LADDER','E8-THESIS','motivates')]
 def attach(root):
     p=Path(root)/'knowledge-graph.json'; g=json.loads(p.read_text(encoding='utf-8'))
     by={n['id'] for n in g['nodes']}
