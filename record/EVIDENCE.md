@@ -46,6 +46,7 @@ As of 2026-12-01.
 | [E-E8P5](#e-e8p5) | recorded | p5 phason design check, quenched ensemble, Stage 1 linear response, Stage 2 validation check |
 | [E-E8RG](#e-e8rg) | recorded | rg_inflation_m2 Stage A dense/KPM validation, six KPM jobs, flow tables and verdicts |
 | [E-E8DW](#e-e8dw) | recorded | qc_boundary_interior G1 validation and dense jobs at R = 2.0, phi^2 (E8, Z4 C1, Z4 C2) |
+| [E-E8DWA1](#e-e8dwa1) | recorded | qc_boundary_interior amendment A1: G1 validation and dense jobs at R = 2.0, phi^2 under the new hash |
 
 ### E-LP
 
@@ -421,6 +422,22 @@ qc_boundary_interior G1 validation and dense jobs at R = 2.0, phi^2 (E8, Z4 C1, 
 - Data or record: [PF_QC_DW_JOB_C1_2.618.json](../research/evidence/PF_QC_DW_JOB_C1_2.618.json)
 - Data or record: [PF_QC_DW_JOB_C2_2.000.json](../research/evidence/PF_QC_DW_JOB_C2_2.000.json)
 - Data or record: [PF_QC_DW_JOB_C2_2.618.json](../research/evidence/PF_QC_DW_JOB_C2_2.618.json)
+- Note: Run once, 10 Dec 2026.
+
+### E-E8DWA1
+
+qc_boundary_interior amendment A1: G1 validation and dense jobs at R = 2.0, phi^2 under the new hash
+
+- Status: `recorded`
+- How to re-run or obtain: validate and job E8|C1|C2 with --docstring-sha 48b01438cf9912313825b951c60cb41c99ad4e74fe37c3de560264e03bd06ef0; about 8 min
+- Script: [00_qc_dW_ratio_test.py](../research/verification/qc_boundary_interior/00_qc_dW_ratio_test.py)
+- Data or record: [PF_QC_DW_A1_G1_VALIDATION.json](../research/evidence/PF_QC_DW_A1_G1_VALIDATION.json)
+- Data or record: [PF_QC_DW_A1_JOB_E8_2.000.json](../research/evidence/PF_QC_DW_A1_JOB_E8_2.000.json)
+- Data or record: [PF_QC_DW_A1_JOB_E8_2.618.json](../research/evidence/PF_QC_DW_A1_JOB_E8_2.618.json)
+- Data or record: [PF_QC_DW_A1_JOB_C1_2.000.json](../research/evidence/PF_QC_DW_A1_JOB_C1_2.000.json)
+- Data or record: [PF_QC_DW_A1_JOB_C1_2.618.json](../research/evidence/PF_QC_DW_A1_JOB_C1_2.618.json)
+- Data or record: [PF_QC_DW_A1_JOB_C2_2.000.json](../research/evidence/PF_QC_DW_A1_JOB_C2_2.000.json)
+- Data or record: [PF_QC_DW_A1_JOB_C2_2.618.json](../research/evidence/PF_QC_DW_A1_JOB_C2_2.618.json)
 - Note: Run once, 10 Dec 2026.
 
 ## Run of every verifier on `main`, 29 November
