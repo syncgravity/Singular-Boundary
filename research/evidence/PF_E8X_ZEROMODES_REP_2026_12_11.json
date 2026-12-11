@@ -1,0 +1,2415 @@
+{
+ "scope": "representation content of the D0 zero modes and equivariant-index count on finite E8 patches; no continuum/OS/mass-gap statement",
+ "R0_lift_vs_numeric_dev": 1.182027168419703e-14,
+ "R0_trace_assignment": "block 0:2 (Gamma5=+1) follows v, block 2:4 (Gamma5=-1) follows u (traces of the lifts S(1,v), S(u,1): see R0_traces)",
+ "R0_traces": {
+  "tr_S_L(1,v17)": -1.0000000000000004,
+  "2Re_v17": -1.0,
+  "tr_S_R(u17,1)": -1.0000000000000018
+ },
+ "results": [
+  {
+   "R": 1.236,
+   "N": 121,
+   "dimK": 4,
+   "smallest_abs_E": [
+    3.642919299551295e-17,
+    8.500145032286355e-17,
+    2.5673907444456745e-16,
+    4.666406150377611e-16,
+    0.38196601125010315,
+    0.38196601125010327
+   ],
+   "gamma5_eigs_on_K": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "R1_invariance_dev": 1.4892284570839419e-13,
+   "K_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ],
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_plus_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_minus_decomposition": {
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "R3_orbits": [
+    {
+     "size": 1,
+     "x2": 0.0,
+     "max_trace_diff": 4.000000000000004,
+     "max_multiplicity_diff": 1.0000000000000056
+    },
+    {
+     "size": 120,
+     "x2": 1.447214,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    }
+   ],
+   "R3_nonorigin_max_trace_diff": 1.0268362666528529e-14,
+   "R3_nonorigin_max_mult_diff": 4.218855589918081e-15,
+   "R3_origin_max_mult_diff": 1.0000000000000056,
+   "chirality_dims_ok": true,
+   "multiplicities": {
+    "1x2": {
+     "mL": 2,
+     "mR": 1,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "2x1": {
+     "mL": 1,
+     "mR": 2,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "2x3": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x4'": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "3x2": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x4": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3'x6": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "4x3": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x5": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "4'x2'": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x6": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "5x4": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "5x6": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 30,
+     "index_bound": 0
+    },
+    "6x3'": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x4'": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "6x5": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 30,
+     "index_bound": 0
+    }
+   },
+   "index_bound_total": 4,
+   "seconds": 0.5
+  },
+  {
+   "R": 2.0,
+   "N": 241,
+   "dimK": 4,
+   "smallest_abs_E": [
+    3.131740738192289e-16,
+    3.13576387999395e-16,
+    6.301130505830897e-16,
+    1.923298950315369e-15,
+    0.11803398874989175,
+    0.1180339887498929
+   ],
+   "gamma5_eigs_on_K": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "R1_invariance_dev": 2.4514472971972946e-13,
+   "K_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ],
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_plus_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_minus_decomposition": {
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "R3_orbits": [
+    {
+     "size": 1,
+     "x2": 0.0,
+     "max_trace_diff": 4.000000000000004,
+     "max_multiplicity_diff": 1.0000000000000056
+    },
+    {
+     "size": 120,
+     "x2": 1.447214,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 120,
+     "x2": 3.788854,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 4.440977903832126e-15
+    }
+   ],
+   "R3_nonorigin_max_trace_diff": 1.0268362666528529e-14,
+   "R3_nonorigin_max_mult_diff": 4.440977903832126e-15,
+   "R3_origin_max_mult_diff": 1.0000000000000056,
+   "chirality_dims_ok": true,
+   "multiplicities": {
+    "1x2": {
+     "mL": 3,
+     "mR": 2,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "2x1": {
+     "mL": 2,
+     "mR": 3,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "2x3": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x4'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "3x2": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x4": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3'x6": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "4x3": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x5": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "4'x2'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x6": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "5x4": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "5x6": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 30,
+     "index_bound": 0
+    },
+    "6x3'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x4'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "6x5": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 30,
+     "index_bound": 0
+    }
+   },
+   "index_bound_total": 4,
+   "seconds": 0.9
+  },
+  {
+   "R": 2.618033988749895,
+   "N": 961,
+   "dimK": 4,
+   "smallest_abs_E": [
+    9.62001366956139e-17,
+    1.188806726718395e-15,
+    1.263493399820429e-15,
+    3.835663783544187e-15,
+    0.05221621689836468,
+    0.05221621689836529
+   ],
+   "gamma5_eigs_on_K": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "R1_invariance_dev": 2.562048999555302e-13,
+   "K_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ],
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_plus_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_minus_decomposition": {
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "R3_orbits": [
+    {
+     "size": 1,
+     "x2": 0.0,
+     "max_trace_diff": 4.000000000000004,
+     "max_multiplicity_diff": 1.0000000000000056
+    },
+    {
+     "size": 120,
+     "x2": 1.447214,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 120,
+     "x2": 3.788854,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 4.440977903832126e-15
+    },
+    {
+     "size": 720,
+     "x2": 5.236068,
+     "max_trace_diff": 9.68801492153285e-15,
+     "max_multiplicity_diff": 7.82843227061111e-15
+    }
+   ],
+   "R3_nonorigin_max_trace_diff": 1.0268362666528529e-14,
+   "R3_nonorigin_max_mult_diff": 7.82843227061111e-15,
+   "R3_origin_max_mult_diff": 1.0000000000000056,
+   "chirality_dims_ok": true,
+   "multiplicities": {
+    "1x2": {
+     "mL": 4,
+     "mR": 3,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "1x4": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "1x6": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x1": {
+     "mL": 3,
+     "mR": 4,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "2x3": {
+     "mL": 4,
+     "mR": 4,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x3'": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x4'": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2x5": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "2'x3": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x3'": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x4'": {
+     "mL": 4,
+     "mR": 4,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2'x5": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "3x2": {
+     "mL": 4,
+     "mR": 4,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x2'": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x4": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3x6": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "3'x2": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x2'": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x4": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3'x6": {
+     "mL": 6,
+     "mR": 6,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "4x1": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "4x3": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x3'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x4'": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4x5": {
+     "mL": 6,
+     "mR": 6,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "4'x2": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x2'": {
+     "mL": 4,
+     "mR": 4,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x4": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4'x6": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "5x2": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x2'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x4": {
+     "mL": 6,
+     "mR": 6,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "5x6": {
+     "mL": 8,
+     "mR": 8,
+     "dim": 30,
+     "index_bound": 0
+    },
+    "6x1": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "6x3": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x3'": {
+     "mL": 6,
+     "mR": 6,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x4'": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "6x5": {
+     "mL": 8,
+     "mR": 8,
+     "dim": 30,
+     "index_bound": 0
+    }
+   },
+   "index_bound_total": 4,
+   "seconds": 3.4
+  },
+  {
+   "R": 3.236,
+   "N": 1681,
+   "dimK": 4,
+   "smallest_abs_E": [
+    4.870742184527069e-16,
+    1.0450627588148039e-15,
+    1.062583326234394e-15,
+    1.141634245319741e-15,
+    0.04673645659981598,
+    0.0467364565998164
+   ],
+   "gamma5_eigs_on_K": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "R1_invariance_dev": 2.548458065199136e-13,
+   "K_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ],
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_plus_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_minus_decomposition": {
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "R3_orbits": [
+    {
+     "size": 1,
+     "x2": 0.0,
+     "max_trace_diff": 4.000000000000004,
+     "max_multiplicity_diff": 1.0000000000000056
+    },
+    {
+     "size": 120,
+     "x2": 1.447214,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 120,
+     "x2": 3.788854,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 4.440977903832126e-15
+    },
+    {
+     "size": 720,
+     "x2": 5.236068,
+     "max_trace_diff": 9.68801492153285e-15,
+     "max_multiplicity_diff": 7.82843227061111e-15
+    },
+    {
+     "size": 600,
+     "x2": 7.577709,
+     "max_trace_diff": 8.042797661766892e-15,
+     "max_multiplicity_diff": 6.519880046180807e-15
+    },
+    {
+     "size": 120,
+     "x2": 9.91935,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    }
+   ],
+   "R3_nonorigin_max_trace_diff": 1.0268362666528529e-14,
+   "R3_nonorigin_max_mult_diff": 7.82843227061111e-15,
+   "R3_origin_max_mult_diff": 1.0000000000000056,
+   "chirality_dims_ok": true,
+   "multiplicities": {
+    "1x2": {
+     "mL": 6,
+     "mR": 5,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "1x2'": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 2,
+     "index_bound": 0
+    },
+    "1x4": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "1x6": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x1": {
+     "mL": 5,
+     "mR": 6,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "2x3": {
+     "mL": 6,
+     "mR": 6,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x3'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x4'": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2x5": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "2'x1": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 2,
+     "index_bound": 0
+    },
+    "2'x3": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x3'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x4'": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2'x5": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "3x2": {
+     "mL": 6,
+     "mR": 6,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x2'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x4": {
+     "mL": 8,
+     "mR": 8,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3x6": {
+     "mL": 6,
+     "mR": 6,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "3'x2": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x2'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x4": {
+     "mL": 4,
+     "mR": 4,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3'x6": {
+     "mL": 10,
+     "mR": 10,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "4x1": {
+     "mL": 1,
+     "mR": 1,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "4x3": {
+     "mL": 8,
+     "mR": 8,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x3'": {
+     "mL": 4,
+     "mR": 4,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x4'": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4x5": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "4'x2": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x2'": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x4": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4'x6": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "5x2": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x2'": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x4": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "5x6": {
+     "mL": 14,
+     "mR": 14,
+     "dim": 30,
+     "index_bound": 0
+    },
+    "6x1": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "6x3": {
+     "mL": 6,
+     "mR": 6,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x3'": {
+     "mL": 10,
+     "mR": 10,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x4'": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "6x5": {
+     "mL": 14,
+     "mR": 14,
+     "dim": 30,
+     "index_bound": 0
+    }
+   },
+   "index_bound_total": 4,
+   "seconds": 6.5
+  },
+  {
+   "R": 3.8,
+   "N": 3601,
+   "dimK": 4,
+   "smallest_abs_E": [
+    1.71612131441242e-16,
+    7.174592988590265e-16,
+    1.4549794158216094e-15,
+    2.6542825067704423e-15,
+    0.009354208789940277,
+    0.009354208789940407
+   ],
+   "gamma5_eigs_on_K": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "R1_invariance_dev": 2.337894373471913e-13,
+   "K_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ],
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_plus_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_minus_decomposition": {
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "R3_orbits": [
+    {
+     "size": 1,
+     "x2": 0.0,
+     "max_trace_diff": 4.000000000000004,
+     "max_multiplicity_diff": 1.0000000000000056
+    },
+    {
+     "size": 120,
+     "x2": 1.447214,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 120,
+     "x2": 3.788854,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 4.440977903832126e-15
+    },
+    {
+     "size": 720,
+     "x2": 5.236068,
+     "max_trace_diff": 9.68801492153285e-15,
+     "max_multiplicity_diff": 7.82843227061111e-15
+    },
+    {
+     "size": 600,
+     "x2": 7.577709,
+     "max_trace_diff": 8.042797661766892e-15,
+     "max_multiplicity_diff": 6.519880046180807e-15
+    },
+    {
+     "size": 120,
+     "x2": 9.91935,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 1200,
+     "x2": 11.366563,
+     "max_trace_diff": 7.920801340038683e-15,
+     "max_multiplicity_diff": 1.3039760092361614e-14
+    },
+    {
+     "size": 720,
+     "x2": 13.708204,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 7.82385605541697e-15
+    }
+   ],
+   "R3_nonorigin_max_trace_diff": 1.0268362666528529e-14,
+   "R3_nonorigin_max_mult_diff": 1.3039760092361614e-14,
+   "R3_origin_max_mult_diff": 1.0000000000000056,
+   "chirality_dims_ok": true,
+   "multiplicities": {
+    "1x2": {
+     "mL": 8,
+     "mR": 7,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "1x2'": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 2,
+     "index_bound": 0
+    },
+    "1x4": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "1x6": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x1": {
+     "mL": 7,
+     "mR": 8,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "2x3": {
+     "mL": 10,
+     "mR": 10,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x3'": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x4'": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2x5": {
+     "mL": 8,
+     "mR": 8,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "2'x1": {
+     "mL": 2,
+     "mR": 2,
+     "dim": 2,
+     "index_bound": 0
+    },
+    "2'x3": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x3'": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x4'": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2'x5": {
+     "mL": 8,
+     "mR": 8,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "3x2": {
+     "mL": 10,
+     "mR": 10,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x2'": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x4": {
+     "mL": 15,
+     "mR": 15,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3x6": {
+     "mL": 15,
+     "mR": 15,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "3'x2": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x2'": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x4": {
+     "mL": 10,
+     "mR": 10,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3'x6": {
+     "mL": 20,
+     "mR": 20,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "4x1": {
+     "mL": 3,
+     "mR": 3,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "4x3": {
+     "mL": 15,
+     "mR": 15,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x3'": {
+     "mL": 10,
+     "mR": 10,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x4'": {
+     "mL": 13,
+     "mR": 13,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4x5": {
+     "mL": 22,
+     "mR": 22,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "4'x2": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x2'": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x4": {
+     "mL": 13,
+     "mR": 13,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4'x6": {
+     "mL": 25,
+     "mR": 25,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "5x2": {
+     "mL": 8,
+     "mR": 8,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x2'": {
+     "mL": 8,
+     "mR": 8,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x4": {
+     "mL": 22,
+     "mR": 22,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "5x6": {
+     "mL": 30,
+     "mR": 30,
+     "dim": 30,
+     "index_bound": 0
+    },
+    "6x1": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "6x3": {
+     "mL": 15,
+     "mR": 15,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x3'": {
+     "mL": 20,
+     "mR": 20,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x4'": {
+     "mL": 25,
+     "mR": 25,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "6x5": {
+     "mL": 30,
+     "mR": 30,
+     "dim": 30,
+     "index_bound": 0
+    }
+   },
+   "index_bound_total": 4,
+   "seconds": 15.4
+  },
+  {
+   "R": 4.23606797749979,
+   "N": 7561,
+   "dimK": 4,
+   "smallest_abs_E": [
+    2.4210997939591933e-18,
+    4.2215561874087386e-16,
+    2.040001638158975e-15,
+    4.873106908715813e-15,
+    0.001246086000594524,
+    0.0012460860005947007
+   ],
+   "gamma5_eigs_on_K": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "R1_invariance_dev": 2.4611121687254047e-13,
+   "K_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ],
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_plus_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_minus_decomposition": {
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "R3_orbits": [
+    {
+     "size": 1,
+     "x2": 0.0,
+     "max_trace_diff": 4.000000000000004,
+     "max_multiplicity_diff": 1.0000000000000056
+    },
+    {
+     "size": 120,
+     "x2": 1.447214,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 120,
+     "x2": 3.788854,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 4.440977903832126e-15
+    },
+    {
+     "size": 720,
+     "x2": 5.236068,
+     "max_trace_diff": 9.68801492153285e-15,
+     "max_multiplicity_diff": 7.82843227061111e-15
+    },
+    {
+     "size": 600,
+     "x2": 7.577709,
+     "max_trace_diff": 8.042797661766892e-15,
+     "max_multiplicity_diff": 6.519880046180807e-15
+    },
+    {
+     "size": 120,
+     "x2": 9.91935,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 1200,
+     "x2": 11.366563,
+     "max_trace_diff": 7.920801340038683e-15,
+     "max_multiplicity_diff": 1.3039760092361614e-14
+    },
+    {
+     "size": 720,
+     "x2": 13.708204,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 7.82385605541697e-15
+    },
+    {
+     "size": 2400,
+     "x2": 15.155418,
+     "max_trace_diff": 6.445900126732493e-15,
+     "max_multiplicity_diff": 2.6079520184723228e-14
+    },
+    {
+     "size": 120,
+     "x2": 15.155418,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 4.440977903832126e-15
+    },
+    {
+     "size": 1440,
+     "x2": 17.497058,
+     "max_trace_diff": 9.68801492153285e-15,
+     "max_multiplicity_diff": 1.4238266923944782e-14
+    }
+   ],
+   "R3_nonorigin_max_trace_diff": 1.0268362666528529e-14,
+   "R3_nonorigin_max_mult_diff": 2.6079520184723228e-14,
+   "R3_origin_max_mult_diff": 1.0000000000000056,
+   "chirality_dims_ok": true,
+   "multiplicities": {
+    "1x2": {
+     "mL": 13,
+     "mR": 12,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "1x2'": {
+     "mL": 4,
+     "mR": 4,
+     "dim": 2,
+     "index_bound": 0
+    },
+    "1x4": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "1x6": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x1": {
+     "mL": 12,
+     "mR": 13,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "2x3": {
+     "mL": 19,
+     "mR": 19,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x3'": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x4'": {
+     "mL": 15,
+     "mR": 15,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2x5": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "2'x1": {
+     "mL": 4,
+     "mR": 4,
+     "dim": 2,
+     "index_bound": 0
+    },
+    "2'x3": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x3'": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x4'": {
+     "mL": 23,
+     "mR": 23,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2'x5": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "3x2": {
+     "mL": 19,
+     "mR": 19,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x2'": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x4": {
+     "mL": 30,
+     "mR": 30,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3x6": {
+     "mL": 33,
+     "mR": 33,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "3'x2": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x2'": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x4": {
+     "mL": 22,
+     "mR": 22,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3'x6": {
+     "mL": 41,
+     "mR": 41,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "4x1": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "4x3": {
+     "mL": 30,
+     "mR": 30,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x3'": {
+     "mL": 22,
+     "mR": 22,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x4'": {
+     "mL": 29,
+     "mR": 29,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4x5": {
+     "mL": 45,
+     "mR": 45,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "4'x2": {
+     "mL": 15,
+     "mR": 15,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x2'": {
+     "mL": 23,
+     "mR": 23,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x4": {
+     "mL": 29,
+     "mR": 29,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4'x6": {
+     "mL": 52,
+     "mR": 52,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "5x2": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x2'": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x4": {
+     "mL": 45,
+     "mR": 45,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "5x6": {
+     "mL": 63,
+     "mR": 63,
+     "dim": 30,
+     "index_bound": 0
+    },
+    "6x1": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "6x3": {
+     "mL": 33,
+     "mR": 33,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x3'": {
+     "mL": 41,
+     "mR": 41,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x4'": {
+     "mL": 52,
+     "mR": 52,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "6x5": {
+     "mL": 63,
+     "mR": 63,
+     "dim": 30,
+     "index_bound": 0
+    }
+   },
+   "index_bound_total": 4,
+   "seconds": 44.3
+  },
+  {
+   "R": 4.6,
+   "N": 8161,
+   "dimK": 4,
+   "smallest_abs_E": [
+    1.4166136585296048e-16,
+    1.265716763112826e-15,
+    1.5273564406538733e-15,
+    2.133410406736149e-15,
+    0.0011089286428034302,
+    0.0011089286428043676
+   ],
+   "gamma5_eigs_on_K": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "R1_invariance_dev": 2.302885563711438e-13,
+   "K_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ],
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_plus_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_minus_decomposition": {
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "R3_orbits": [
+    {
+     "size": 1,
+     "x2": 0.0,
+     "max_trace_diff": 4.000000000000004,
+     "max_multiplicity_diff": 1.0000000000000056
+    },
+    {
+     "size": 120,
+     "x2": 1.447214,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 120,
+     "x2": 3.788854,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 4.440977903832126e-15
+    },
+    {
+     "size": 720,
+     "x2": 5.236068,
+     "max_trace_diff": 9.68801492153285e-15,
+     "max_multiplicity_diff": 7.82843227061111e-15
+    },
+    {
+     "size": 600,
+     "x2": 7.577709,
+     "max_trace_diff": 8.042797661766892e-15,
+     "max_multiplicity_diff": 6.519880046180807e-15
+    },
+    {
+     "size": 120,
+     "x2": 9.91935,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 1200,
+     "x2": 11.366563,
+     "max_trace_diff": 7.920801340038683e-15,
+     "max_multiplicity_diff": 1.3039760092361614e-14
+    },
+    {
+     "size": 720,
+     "x2": 13.708204,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 7.82385605541697e-15
+    },
+    {
+     "size": 2400,
+     "x2": 15.155418,
+     "max_trace_diff": 6.445900126732493e-15,
+     "max_multiplicity_diff": 2.6079520184723228e-14
+    },
+    {
+     "size": 120,
+     "x2": 15.155418,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 4.440977903832126e-15
+    },
+    {
+     "size": 1440,
+     "x2": 17.497058,
+     "max_trace_diff": 9.68801492153285e-15,
+     "max_multiplicity_diff": 1.4238266923944782e-14
+    },
+    {
+     "size": 600,
+     "x2": 19.838699,
+     "max_trace_diff": 7.920801340038683e-15,
+     "max_multiplicity_diff": 7.105534114070486e-15
+    }
+   ],
+   "R3_nonorigin_max_trace_diff": 1.0268362666528529e-14,
+   "R3_nonorigin_max_mult_diff": 2.6079520184723228e-14,
+   "R3_origin_max_mult_diff": 1.0000000000000056,
+   "chirality_dims_ok": true,
+   "multiplicities": {
+    "1x2": {
+     "mL": 14,
+     "mR": 13,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "1x2'": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 2,
+     "index_bound": 0
+    },
+    "1x4": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "1x6": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x1": {
+     "mL": 13,
+     "mR": 14,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "2x3": {
+     "mL": 20,
+     "mR": 20,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x3'": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x4'": {
+     "mL": 17,
+     "mR": 17,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2x5": {
+     "mL": 19,
+     "mR": 19,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "2'x1": {
+     "mL": 5,
+     "mR": 5,
+     "dim": 2,
+     "index_bound": 0
+    },
+    "2'x3": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x3'": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x4'": {
+     "mL": 25,
+     "mR": 25,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2'x5": {
+     "mL": 19,
+     "mR": 19,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "3x2": {
+     "mL": 20,
+     "mR": 20,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x2'": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x4": {
+     "mL": 32,
+     "mR": 32,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3x6": {
+     "mL": 36,
+     "mR": 36,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "3'x2": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x2'": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x4": {
+     "mL": 24,
+     "mR": 24,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3'x6": {
+     "mL": 44,
+     "mR": 44,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "4x1": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "4x3": {
+     "mL": 32,
+     "mR": 32,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x3'": {
+     "mL": 24,
+     "mR": 24,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x4'": {
+     "mL": 31,
+     "mR": 31,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4x5": {
+     "mL": 49,
+     "mR": 49,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "4'x2": {
+     "mL": 17,
+     "mR": 17,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x2'": {
+     "mL": 25,
+     "mR": 25,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x4": {
+     "mL": 31,
+     "mR": 31,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4'x6": {
+     "mL": 56,
+     "mR": 56,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "5x2": {
+     "mL": 19,
+     "mR": 19,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x2'": {
+     "mL": 19,
+     "mR": 19,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x4": {
+     "mL": 49,
+     "mR": 49,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "5x6": {
+     "mL": 68,
+     "mR": 68,
+     "dim": 30,
+     "index_bound": 0
+    },
+    "6x1": {
+     "mL": 12,
+     "mR": 12,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "6x3": {
+     "mL": 36,
+     "mR": 36,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x3'": {
+     "mL": 44,
+     "mR": 44,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x4'": {
+     "mL": 56,
+     "mR": 56,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "6x5": {
+     "mL": 68,
+     "mR": 68,
+     "dim": 30,
+     "index_bound": 0
+    }
+   },
+   "index_bound_total": 4,
+   "seconds": 53.0
+  },
+  {
+   "R": 5.09,
+   "N": 12001,
+   "dimK": 4,
+   "smallest_abs_E": [
+    9.285583321306236e-17,
+    1.0271154693159815e-15,
+    1.2298974377011672e-15,
+    1.3188089147053739e-15,
+    0.0029732530701123824,
+    0.0029732530701125407
+   ],
+   "gamma5_eigs_on_K": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "R1_invariance_dev": 2.2980800116973973e-13,
+   "K_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ],
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_plus_decomposition": {
+    "1x2": [
+     1.0,
+     0.0
+    ]
+   },
+   "K_gamma5_minus_decomposition": {
+    "2x1": [
+     1.0,
+     0.0
+    ]
+   },
+   "R3_orbits": [
+    {
+     "size": 1,
+     "x2": 0.0,
+     "max_trace_diff": 4.000000000000004,
+     "max_multiplicity_diff": 1.0000000000000056
+    },
+    {
+     "size": 120,
+     "x2": 1.447214,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 120,
+     "x2": 3.788854,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 4.440977903832126e-15
+    },
+    {
+     "size": 720,
+     "x2": 5.236068,
+     "max_trace_diff": 9.68801492153285e-15,
+     "max_multiplicity_diff": 7.82843227061111e-15
+    },
+    {
+     "size": 600,
+     "x2": 7.577709,
+     "max_trace_diff": 8.042797661766892e-15,
+     "max_multiplicity_diff": 6.519880046180807e-15
+    },
+    {
+     "size": 120,
+     "x2": 9.91935,
+     "max_trace_diff": 1.0268362666528529e-14,
+     "max_multiplicity_diff": 4.218855589918081e-15
+    },
+    {
+     "size": 1200,
+     "x2": 11.366563,
+     "max_trace_diff": 7.920801340038683e-15,
+     "max_multiplicity_diff": 1.3039760092361614e-14
+    },
+    {
+     "size": 720,
+     "x2": 13.708204,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 7.82385605541697e-15
+    },
+    {
+     "size": 2400,
+     "x2": 15.155418,
+     "max_trace_diff": 6.445900126732493e-15,
+     "max_multiplicity_diff": 2.6079520184723228e-14
+    },
+    {
+     "size": 120,
+     "x2": 15.155418,
+     "max_trace_diff": 1.0001871002134527e-14,
+     "max_multiplicity_diff": 4.440977903832126e-15
+    },
+    {
+     "size": 1440,
+     "x2": 17.497058,
+     "max_trace_diff": 9.68801492153285e-15,
+     "max_multiplicity_diff": 1.4238266923944782e-14
+    },
+    {
+     "size": 600,
+     "x2": 19.838699,
+     "max_trace_diff": 7.920801340038683e-15,
+     "max_multiplicity_diff": 7.105534114070486e-15
+    },
+    {
+     "size": 2400,
+     "x2": 21.285913,
+     "max_trace_diff": 6.2212127565616885e-15,
+     "max_multiplicity_diff": 2.6079520184723228e-14
+    },
+    {
+     "size": 1440,
+     "x2": 23.627553,
+     "max_trace_diff": 9.814953754633218e-15,
+     "max_multiplicity_diff": 1.4230126609084237e-14
+    }
+   ],
+   "R3_nonorigin_max_trace_diff": 1.0268362666528529e-14,
+   "R3_nonorigin_max_mult_diff": 2.6079520184723228e-14,
+   "R3_origin_max_mult_diff": 1.0000000000000056,
+   "chirality_dims_ok": true,
+   "multiplicities": {
+    "1x2": {
+     "mL": 18,
+     "mR": 17,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "1x2'": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 2,
+     "index_bound": 0
+    },
+    "1x4": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "1x6": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x1": {
+     "mL": 17,
+     "mR": 18,
+     "dim": 2,
+     "index_bound": 2
+    },
+    "2x3": {
+     "mL": 28,
+     "mR": 28,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x3'": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2x4'": {
+     "mL": 25,
+     "mR": 25,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2x5": {
+     "mL": 29,
+     "mR": 29,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "2'x1": {
+     "mL": 7,
+     "mR": 7,
+     "dim": 2,
+     "index_bound": 0
+    },
+    "2'x3": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x3'": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "2'x4'": {
+     "mL": 35,
+     "mR": 35,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "2'x5": {
+     "mL": 29,
+     "mR": 29,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "3x2": {
+     "mL": 28,
+     "mR": 28,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x2'": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3x4": {
+     "mL": 46,
+     "mR": 46,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3x6": {
+     "mL": 54,
+     "mR": 54,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "3'x2": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x2'": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "3'x4": {
+     "mL": 36,
+     "mR": 36,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "3'x6": {
+     "mL": 64,
+     "mR": 64,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "4x1": {
+     "mL": 11,
+     "mR": 11,
+     "dim": 4,
+     "index_bound": 0
+    },
+    "4x3": {
+     "mL": 46,
+     "mR": 46,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x3'": {
+     "mL": 36,
+     "mR": 36,
+     "dim": 12,
+     "index_bound": 0
+    },
+    "4x4'": {
+     "mL": 47,
+     "mR": 47,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4x5": {
+     "mL": 71,
+     "mR": 71,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "4'x2": {
+     "mL": 25,
+     "mR": 25,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x2'": {
+     "mL": 35,
+     "mR": 35,
+     "dim": 8,
+     "index_bound": 0
+    },
+    "4'x4": {
+     "mL": 47,
+     "mR": 47,
+     "dim": 16,
+     "index_bound": 0
+    },
+    "4'x6": {
+     "mL": 82,
+     "mR": 82,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "5x2": {
+     "mL": 29,
+     "mR": 29,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x2'": {
+     "mL": 29,
+     "mR": 29,
+     "dim": 10,
+     "index_bound": 0
+    },
+    "5x4": {
+     "mL": 71,
+     "mR": 71,
+     "dim": 20,
+     "index_bound": 0
+    },
+    "5x6": {
+     "mL": 100,
+     "mR": 100,
+     "dim": 30,
+     "index_bound": 0
+    },
+    "6x1": {
+     "mL": 18,
+     "mR": 18,
+     "dim": 6,
+     "index_bound": 0
+    },
+    "6x3": {
+     "mL": 54,
+     "mR": 54,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x3'": {
+     "mL": 64,
+     "mR": 64,
+     "dim": 18,
+     "index_bound": 0
+    },
+    "6x4'": {
+     "mL": 82,
+     "mR": 82,
+     "dim": 24,
+     "index_bound": 0
+    },
+    "6x5": {
+     "mL": 100,
+     "mR": 100,
+     "dim": 30,
+     "index_bound": 0
+    }
+   },
+   "index_bound_total": 4,
+   "seconds": 105.8
+  }
+ ],
+ "source_log": "research/verification/e8_exact/e8x_zero_modes_rep.log",
+ "runtime": "3 m 51 s wall (time03.log)",
+ "proved_vs_observed": {
+  "proved_given_inputs": "dim ker D0 >= 4 on any G-invariant patch containing the origin, from m_L-m_R = [1x2]-[2x1] (trace identity Re v = Re u at non-origin stabilisers, Frobenius, equivariance)",
+  "numerical": "group action preserves each patch; spin lift S(g) equivariant (residual 1e-15); K invariant (2.5e-13); dim K = 4 exactly (upper bound); multiplicity table",
+  "not_established": "upper bound dim ker = 4 for all R; radii above 5.09 (stored arrays end there)"
+ }
+}

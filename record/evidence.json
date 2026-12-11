@@ -1023,9 +1023,9 @@
   },
   {
    "id": "E-E8XZM",
-   "what": "Structure of the zero modes of D0: product modes, G-orbit count, spin-lift sector kernel count (phi^3 included)",
+   "what": "Structure of the zero modes of D0: product modes, orbit count, spin-lift sector count, G-representation content and equivariant-index lower bound",
    "status": "reproduced",
-   "how": "In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/01_zero_modes_structure.py (about 90 s) and 02_zero_modes_symmetry.py (about 60 s, from log)",
+   "how": "In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/01_zero_modes_structure.py (about 90 s) and 02_zero_modes_symmetry.py (about 60 s, from log); 03_zero_modes_representation.py (about 4 min, from log)",
    "script": [
     {
      "path": "research/verification/e8_exact/01_zero_modes_structure.py",
@@ -1033,6 +1033,10 @@
     },
     {
      "path": "research/verification/e8_exact/02_zero_modes_symmetry.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/03_zero_modes_representation.py",
      "ref": "main"
     }
    ],
@@ -1043,6 +1047,10 @@
     },
     {
      "path": "research/evidence/PF_E8X_ZEROMODES_SYMMETRY_2026_12_11.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_ZEROMODES_REP_2026_12_11.json",
      "ref": "main"
     }
    ],

@@ -12898,12 +12898,12 @@
     },
     {
       "id": "E8-X-ZEROMODES",
-      "title": "Zero modes of D0: 4 at every radius; product modes f (x) C^4 for R <= 3.236 (orbit count)",
+      "title": "Zero modes of D0: equivariant-index lower bound 4; observed exactly 4 (R up to 5.09)",
       "kind": "model",
       "status": "finite",
       "stage": "P0",
-      "summary": "4 exact zero modes at R = 1.236..phi^3; product modes f (x) C^4 for R <= 3.236, explained by the 2I x 2I orbit count; non-product at phi^3, unexplained.",
-      "detail": "4 exact zero modes at R = 1.236..phi^3; product modes f (x) C^4 for R <= 3.236, explained by the 2I x 2I orbit count; non-product at phi^3, unexplained. Scope: finite open patches, zero field. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "summary": "Kernel = (1x2)[chirality +] + (2x1)[chirality -] under 2I x 2I at R = 1.236..5.09; lower bound dim ker >= 4 from an equivariant-index count (origin contributes the difference); upper bound observed.",
+      "detail": "Kernel = (1x2)[chirality +] + (2x1)[chirality -] under 2I x 2I at R = 1.236..5.09; lower bound dim ker >= 4 from an equivariant-index count (origin contributes the difference); upper bound observed. Scope: finite open patches, zero field. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
