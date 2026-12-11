@@ -974,6 +974,33 @@
     }
    ],
    "note": "Run once, 10 Dec 2026."
+  },
+  {
+   "id": "E-Z8KSR",
+   "what": "Reduced-basis Kogut-Susskind spectra on 6 and 10 plaquette clusters of the product complex (j <= 1/2), and the 10-cluster 1/g^2 scan",
+   "status": "recorded",
+   "how": "python3 research/verification/p0_z8/20_ks_reduced_basis.py run [n] [Lmax] (see README entry 20)",
+   "script": [
+    {
+     "path": "research/verification/p0_z8/20_ks_reduced_basis.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P0_Z8_KS_REDUCED_N6_2026_12_04.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_KS_REDUCED_N10_2026_12_04.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P0_Z8_KS_REDUCED_N10_COUPLING_SCAN_2026_12_05.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Added 10 Dec 2026: these three files had not been linked from any evidence item. Run by the author or a Claude session on 4 and 5 Dec; not re-run here."
   }
  ]
 }

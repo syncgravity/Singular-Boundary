@@ -48,6 +48,7 @@ As of 2026-12-01.
 | [E-E8DW](#e-e8dw) | recorded | qc_boundary_interior G1 validation and dense jobs at R = 2.0, phi^2 (E8, Z4 C1, Z4 C2) |
 | [E-E8DWA1](#e-e8dwa1) | recorded | qc_boundary_interior amendment A1: G1 validation and dense jobs at R = 2.0, phi^2 under the new hash |
 | [E-E8DWL](#e-e8dwl) | recorded | qc_boundary_interior full ladder jobs (E8, Z4 C1, C2 at 1.236, 1.618, 3.236, 4.236) and VERDICT.json under A1 |
+| [E-Z8KSR](#e-z8ksr) | recorded | Reduced-basis Kogut-Susskind spectra on 6 and 10 plaquette clusters of the product complex (j <= 1/2), and the 10-cluster 1/g^2 scan |
 
 ### E-LP
 
@@ -462,6 +463,18 @@ qc_boundary_interior full ladder jobs (E8, Z4 C1, C2 at 1.236, 1.618, 3.236, 4.2
 - Data or record: [PF_QC_DW_A1_JOB_C2_3.236.json](../research/evidence/PF_QC_DW_A1_JOB_C2_3.236.json)
 - Data or record: [PF_QC_DW_A1_JOB_C2_4.236.json](../research/evidence/PF_QC_DW_A1_JOB_C2_4.236.json)
 - Note: Run once, 10 Dec 2026.
+
+### E-Z8KSR
+
+Reduced-basis Kogut-Susskind spectra on 6 and 10 plaquette clusters of the product complex (j <= 1/2), and the 10-cluster 1/g^2 scan
+
+- Status: `recorded`
+- How to re-run or obtain: python3 research/verification/p0_z8/20_ks_reduced_basis.py run [n] [Lmax] (see README entry 20)
+- Script: [20_ks_reduced_basis.py](../research/verification/p0_z8/20_ks_reduced_basis.py)
+- Data or record: [PF_P0_Z8_KS_REDUCED_N6_2026_12_04.json](../research/evidence/PF_P0_Z8_KS_REDUCED_N6_2026_12_04.json)
+- Data or record: [PF_P0_Z8_KS_REDUCED_N10_2026_12_04.json](../research/evidence/PF_P0_Z8_KS_REDUCED_N10_2026_12_04.json)
+- Data or record: [PF_P0_Z8_KS_REDUCED_N10_COUPLING_SCAN_2026_12_05.json](../research/evidence/PF_P0_Z8_KS_REDUCED_N10_COUPLING_SCAN_2026_12_05.json)
+- Note: Added 10 Dec 2026: these three files had not been linked from any evidence item. Run by the author or a Claude session on 4 and 5 Dec; not re-run here.
 
 ## Run of every verifier on `main`, 29 November
 
