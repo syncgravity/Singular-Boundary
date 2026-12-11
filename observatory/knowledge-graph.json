@@ -12898,12 +12898,12 @@
     },
     {
       "id": "E8-X-ZEROMODES",
-      "title": "Exact target: origin of the 4 exact zero modes of D0",
+      "title": "Zero modes of D0: product modes f (x) C^4, absent at phi^3",
       "kind": "model",
-      "status": "open",
+      "status": "finite",
       "stage": "P0",
-      "summary": "Present on open patches and closed approximants k=1,2; origin not derived.",
-      "detail": "Present on open patches and closed approximants k=1,2; origin not derived. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "summary": "4 exact zero modes = f (x) C^4, f in the common kernel of the four direction matrices, R <= 3.236; none of this form at phi^3; symmetry group not constructed.",
+      "detail": "4 exact zero modes = f (x) C^4, f in the common kernel of the four direction matrices, R <= 3.236; none of this form at phi^3; symmetry group not constructed. Scope: finite open patches, zero field. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",

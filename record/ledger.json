@@ -2064,7 +2064,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. The 40x figure compares open E8 patches with open Z4 balls of different degree and is boundary-confounded (the motivation for p3). Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
+   "note": "Written by Claude, no human review. The 40x figure compares open E8 patches with open Z4 balls of different degree and is boundary-confounded (the motivation for p3). Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit. Update 11 Dec: the zero-mode count at R = 4.236 is not 'undetermined' for the product family: E8-X-ZEROMODES finds no f (x) chi zero modes there (non-product kernel untested). The 4 modes at R <= 3.236 are exactly such product modes.",
    "evidence": [
     "E-E8P2"
    ]
@@ -2950,6 +2950,39 @@
    "note": "Written by Claude, no human review. Exact computer algebra from a stored basis; the basis itself comes from the e8_inputs builder (hash-checked), whose lattice is not independently proved here to be E8 with the stated quadratic form (that was checked numerically in p1/p2). Scope: lattice algebra only; no continuum Yang-Mills, OS positivity or mass-gap claim.",
    "evidence": [
     "E-E8XINF"
+   ]
+  },
+  {
+   "id": "E8-X-ZEROMODES",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "Exact structure of the 4 zero modes of D0: product modes f (x) C^4, f in the common kernel of the four direction matrices; present for R <= 3.236, absent at R = phi^3 (11 Dec)",
+   "statement": "(Algebra, exact.) With H = (i/2) sum_mu gamma_mu (x) A_mu and A_mu real antisymmetric (A_mu)_xy = n^mu_xy, a vector psi = f (x) chi (f real on sites, chi in C^4) satisfies H psi = 0 iff sum_y f_y n_xy = 0 for every site x. (Numerical, one run.) On open E8 patches with x_par radius R = 1.236, 2.0, phi^2, 3.236 (N = 121, 241, 961, 1681) the common kernel of the four A_mu is exactly 1-dimensional (smallest nonzero eigenvalue of sum A^T A: 0.58, 0.056, 0.032, 0.37); residual |H (f (x) e_c)| <= 8e-14; dense ker D0 = 4 at the first three radii (= 4 x 1, no non-product vectors; min nonzero |E| 0.382, 0.118, 0.0522); spectrum symmetric. f is not constant but is constant (spread <= 6e-14) on the classes (|x_par|^2, |y|^2), which have sizes [1,120], [1,120,120], [1,120,720,120], [1,120,720,120,120,600]. For class-constant f the vector V_x = sum_y f_y n_xy is parallel to x_par at every site (sin angle <= 3e-15) at all four radii, so the 4N equations reduce to (#classes - 1) scalar equations in #classes unknowns, which forces a nonzero solution: this is the numerical content of an explanation of the zero modes by orbit structure. Removing any single site kills the common kernel (earlier scratch run; not in the script). NEGATIVE: at R = phi^3 = 4.236 (N = 7561, 10 classes) the parallelism fails (max sin angle 0.69), and the smallest eigenvalue of sum A^T A is 0.129, so there are no f (x) chi zero modes. Non-product kernel vectors of D0 at phi^3 were not tested (dimension 30244, dense infeasible); an earlier LOBPCG run of H^2 there is unconverged (residual 1e-3) and does not decide it. The statement that the symmetry group (H4-type, order 14400) acts and its orbits are the classes is NOT constructed or verified; the 'explanation' is therefore a verified counting mechanism conditional on parallelism, not a proof for general R.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/verification/e8_exact/01_zero_modes_structure.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_ZEROMODES_2026_12_11.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-P2",
+    "E8-P3",
+    "E8-THESIS"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Written by Claude, no human review. Gates S1-S5 pre-registered in the script docstring and all met as stated; no gate relaxed. Persistence of 4 zero modes is NOT universal: it holds at R <= 3.236 and fails for the product family at phi^3, so earlier wording of 'persist' must be read with that range. Scope: finite open patches, zero field; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "evidence": [
+    "E-E8XZM"
    ]
   }
  ]
