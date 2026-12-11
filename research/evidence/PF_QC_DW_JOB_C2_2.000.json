@@ -1,0 +1,57 @@
+{
+ "kind": "C2",
+ "R": 2.0,
+ "N": 233,
+ "links": 2216,
+ "dbar": 19.021459227467812,
+ "N_low": 70,
+ "N_high": 70,
+ "deg_low": 26.87142857142857,
+ "deg_high": 14.0,
+ "tv_deg": 1.0,
+ "depth_edges": null,
+ "scope": "Zero-field single-particle spectral test on finite open E8-model-set patches. Does NOT establish continuum Yang-Mills existence, rotational/translational restoration, OS positivity, SC-1 refinement or a mass gap.",
+ "gate": [],
+ "ratios": {
+  "0.25": {
+   "R": 0.8793372031714998,
+   "SE": 0.0,
+   "ctrl": 0.8793372031714995,
+   "sd": 1.6234621460093739e-16,
+   "R_rad": 0.8793372031714998,
+   "k_low": 0.7470316877987208,
+   "k_high": 0.8495394998692269,
+   "gate_ok": true,
+   "gate_msg": ""
+  },
+  "1.0": {
+   "R": 0.7550247337726013,
+   "SE": 0.0,
+   "ctrl": 0.7550247337726014,
+   "sd": 7.983067657353773e-17,
+   "R_rad": 0.7550247337726013,
+   "k_low": 0.45668182321587986,
+   "k_high": 0.6048567719550013,
+   "gate_ok": true,
+   "gate_msg": ""
+  },
+  "4.0": {
+   "R": 0.6413532510760954,
+   "SE": 0.0,
+   "ctrl": 0.6413532510760955,
+   "sd": 1.4959740353816511e-16,
+   "R_rad": 0.6413532510760954,
+   "k_low": 0.19458889961413695,
+   "k_high": 0.3034036223994276,
+   "gate_ok": true,
+   "gate_msg": ""
+  }
+ },
+ "solver": "dense",
+ "report_only": {
+  "lowmode_ratio": 0.5852958929047299,
+  "nzero": 4,
+  "zeromode_ratio": 0.3011897327470881
+ },
+ "sec_total": 0.9005341529846191
+}

@@ -45,6 +45,7 @@ As of 2026-12-01.
 | [E-E8P4](#e-e8p4) | recorded | p4 Z5 spectral-zeta reproduction and E8 comparison; p4b Fibonacci-weighted hopping |
 | [E-E8P5](#e-e8p5) | recorded | p5 phason design check, quenched ensemble, Stage 1 linear response, Stage 2 validation check |
 | [E-E8RG](#e-e8rg) | recorded | rg_inflation_m2 Stage A dense/KPM validation, six KPM jobs, flow tables and verdicts |
+| [E-E8DW](#e-e8dw) | recorded | qc_boundary_interior G1 validation and dense jobs at R = 2.0, phi^2 (E8, Z4 C1, Z4 C2) |
 
 ### E-LP
 
@@ -405,6 +406,22 @@ rg_inflation_m2 Stage A dense/KPM validation, six KPM jobs, flow tables and verd
 - Data or record: [PF_RG_INFLATION_M2_FLOW_TABLES.md](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_FLOW_TABLES.md) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
 - Data or record: [PF_RG_INFLATION_M2_VERDICTS.txt](https://github.com/syncgravity/Singular-Boundary/blob/ae1519dfdc2c643f956c09d8c0a0e019c1b07617/research/evidence/PF_RG_INFLATION_M2_VERDICTS.txt) (branch `record/rg-inflation-m2-run` @ `ae1519df`)
 - Note: Result files are on branch record/rg-inflation-m2-run. Verdicts come from 04_verdicts.py reading the job JSONs.
+
+### E-E8DW
+
+qc_boundary_interior G1 validation and dense jobs at R = 2.0, phi^2 (E8, Z4 C1, Z4 C2)
+
+- Status: `recorded`
+- How to re-run or obtain: Build inputs (e8_inputs), then `00_qc_dW_ratio_test.py validate --docstring-sha <sha>` and `job E8|C1|C2 2.0|"phi**2" --docstring-sha <sha>`; about 7 min total
+- Script: [00_qc_dW_ratio_test.py](../research/verification/qc_boundary_interior/00_qc_dW_ratio_test.py)
+- Data or record: [PF_QC_DW_G1_VALIDATION.json](../research/evidence/PF_QC_DW_G1_VALIDATION.json)
+- Data or record: [PF_QC_DW_JOB_E8_2.000.json](../research/evidence/PF_QC_DW_JOB_E8_2.000.json)
+- Data or record: [PF_QC_DW_JOB_E8_2.618.json](../research/evidence/PF_QC_DW_JOB_E8_2.618.json)
+- Data or record: [PF_QC_DW_JOB_C1_2.000.json](../research/evidence/PF_QC_DW_JOB_C1_2.000.json)
+- Data or record: [PF_QC_DW_JOB_C1_2.618.json](../research/evidence/PF_QC_DW_JOB_C1_2.618.json)
+- Data or record: [PF_QC_DW_JOB_C2_2.000.json](../research/evidence/PF_QC_DW_JOB_C2_2.000.json)
+- Data or record: [PF_QC_DW_JOB_C2_2.618.json](../research/evidence/PF_QC_DW_JOB_C2_2.618.json)
+- Note: Run once, 10 Dec 2026.
 
 ## Run of every verifier on `main`, 29 November
 
