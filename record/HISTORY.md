@@ -48,3 +48,5 @@ CUM-BRIDGE-NO, CUM-PORT-NO, CUM-MAXTREE-NO, HALL-DP-NO, LIFT-L6-NO, SU2-I11, SU2
 | 24-25 November | Stage 27-35 data intake into Git LFS |
 | 29-30 November | Link-polymer theorem; this record |
 | 1 December | Vacuum-gap theorem (merged); consistency checks for the constitutive hypothesis (unproven, not assumed); P0-H3D recorded as a deviation; Z5 unit squares on the coupled graph are exactly the Penrose rhombi |
+| 2-6 December | Z8 = E8 extension of Z5: product of two Z5 sets, KS and Wilson-twist, photon isotropy (PRs #127-#133); first E8 to H4 Dirac pilots (p1) |
+| 6-9 December | E8 line p1 to p5 and rg_inflation_m2 (ledger E8-P1 to E8-RG-M2): chirality, zero-field D0, approximants, zeta benchmark, phason ensemble and Stage 1/2, phi-inflation ladder; pivot to a non-continuum quasicrystalline foundation (E8-PIVOT); input builders committed 10 December |

@@ -559,6 +559,268 @@
     }
    ],
    "note": "Counts at radius 8 skip the GF(2) rank (too large for the bitmask elimination); rank checked at radii 3 and 4. Comparison JSON values copied from printed output of scripts 08 and 09."
+  },
+  {
+   "id": "E-E8P1",
+   "what": "p1 chiral Dirac on E8 patches: external flux and golden-angle phases vs random nulls; Z4 chirality calibration",
+   "status": "recorded",
+   "how": "Build the inputs (research/verification/e8_inputs/README.md), then run each script in that directory",
+   "script": [
+    {
+     "path": "research/verification/p1_chiral/00_dirac_e8_chiral.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p1_chiral/01_dirac_e8_counter_rotating.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P1_CHIRAL_DIRAC_PILOT_R2_2026_12_06.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P1_Z4_CHI_CALIBRATION_2026_12_06.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run once in the producing session; JSON stored. Not re-run since the builders were committed."
+  },
+  {
+   "id": "E-E8P2",
+   "what": "p2 intrinsic E8 zero-field D0: inflation scaling, phason-window shifts, sparse zero modes, smooth observable at R = 4.236",
+   "status": "recorded",
+   "how": "As E-E8P1; the R = 4.236 jobs take tens of minutes to hours",
+   "script": [
+    {
+     "path": "research/verification/p2_intrinsic/00_e8_spectral_inflation.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p2_intrinsic/01_e8_phason_window.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p2_intrinsic/02_e8_inflation_scaling.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p2_intrinsic/03_zero_modes_sparse.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p2_intrinsic/04_smooth_observable_R4236.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P2_INTRINSIC_TEST1_R16_25_2026_12_06.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P2_PHASON_WINDOW_TEST2_R2_2026_12_06.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P2_INFLATION_TEST3_2026_12_06.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P2_ZEROMODES_SPARSE_VALIDATION_2026_12_06.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P2_SMOOTH_OBSERVABLE_R4236_2026_12_07.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P2_H2_LOBPCG_R4236_2026_12_07.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run once in the producing session; the Lanczos H^2 zero-mode method was discarded and the KPM n0 gate failure replaced by a smooth k(t) (see the p2 files)."
+  },
+  {
+   "id": "E-E8P3",
+   "what": "p3 periodic rational approximants k = 1, 2 (dense eigh)",
+   "status": "recorded",
+   "how": "As E-E8P1 (a few minutes)",
+   "script": [
+    {
+     "path": "research/verification/p3_approximants/00_e8_periodic_approximants.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P3_PERIODIC_APPROXIMANTS_K1_K2_2026_12_07.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run once in the producing session."
+  },
+  {
+   "id": "E-E8P4",
+   "what": "p4 Z5 spectral-zeta reproduction and E8 comparison; p4b Fibonacci-weighted hopping",
+   "status": "recorded",
+   "how": "As E-E8P1; part A uses ref_paper3_coupled_compute.py (the author's own file, unchanged)",
+   "script": [
+    {
+     "path": "research/verification/p4_lapidus_zeta/00_z5_vs_e8_spectral_zeta.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p4_lapidus_zeta/01_e8_fibonacci_hopping.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P4_ZETA_BENCHMARK_2026_12_07.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P4B_E8_FIBONACCI_HOPPING_2026_12_07.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p4_lapidus_zeta/ref_paper3_coupled_summary.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Part A matches the stored Paper 2/3 values to <1e-5 when run."
+  },
+  {
+   "id": "E-E8P5",
+   "what": "p5 phason design check, quenched ensemble, Stage 1 linear response, Stage 2 validation check",
+   "status": "recorded",
+   "how": "As E-E8P1; 00 needs the design step before the pilot; Stage 1 uses the per-regime chain records (npy) that are not stored in the repository",
+   "script": [
+    {
+     "path": "research/verification/p5_dynamical_phason/00_phason_coupled_pilot.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p5_dynamical_phason/01_phason_ensemble.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p5_dynamical_phason/02_backreaction_linear_response.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/p5_dynamical_phason/03_annealed_smooth_hmc.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_P5_PHASON_DESIGN_CHECK_2026_12_07.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P5_PHASON_ENSEMBLE_PILOT.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P5_PHASON_ENSEMBLE_PILOT.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P5_STAGE1_BACKREACTION_LINEAR_RESPONSE.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P5_STAGE1_BACKREACTION_LINEAR_RESPONSE.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_P5_STAGE2_VALIDATION_CHECK.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Chain records p5_stage1_rec_*.npy are local-only (20 KB each); the JSON summaries are stored. Stage 2 stopped before any chain."
+  },
+  {
+   "id": "E-E8RG",
+   "what": "rg_inflation_m2 Stage A dense/KPM validation, six KPM jobs, flow tables and verdicts",
+   "status": "recorded",
+   "how": "As E-E8P1; Stage B jobs take 105 s to 1723 s each (logged)",
+   "script": [
+    {
+     "path": "research/verification/rg_inflation_m2/00_rg_inflation_plan.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/rg_inflation_m2/01_rg_lib.py",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/verification/rg_inflation_m2/02_stageA_dense_validation.py",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/verification/rg_inflation_m2/03_stageB_kpm_job.py",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/verification/rg_inflation_m2/04_verdicts.py",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/verification/rg_inflation_m2/05_flow_report.py",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_STAGE_A.json",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_STAGE_A.log",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_KPM_E8_3.236.json",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_KPM_E8_4.236.json",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_KPM_C1_3.236.json",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_KPM_C1_4.236.json",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_KPM_C2_3.236.json",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_KPM_C2_4.236.json",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_FLOW_TABLES.json",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_FLOW_TABLES.md",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    },
+    {
+     "path": "research/evidence/PF_RG_INFLATION_M2_VERDICTS.txt",
+     "ref": "record/rg-inflation-m2-run@ae1519dfdc2c643f956c09d8c0a0e019c1b07617"
+    }
+   ],
+   "note": "Result files are on branch record/rg-inflation-m2-run. Verdicts come from 04_verdicts.py reading the job JSONs."
   }
  ]
 }
