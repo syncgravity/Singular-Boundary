@@ -2919,6 +2919,38 @@
    "evidence": [
     "E-Z8P"
    ]
+  },
+  {
+   "id": "E8-X-INFLATION",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "Exact: the icosian E8 lattice is closed under multiplication by phi; M1 is integral with M1^2 = M1 + I, det 1, M1^-1 = M1 - I (11 Dec)",
+   "statement": "In exact integer/rational arithmetic (sympy), for the 8-row basis B of the icosian lattice (SHA-256 4e56f489...dad4, e8_inputs): phi times each basis vector lies in the Z-span of B, so the matrix M1 of multiplication by phi is an integer 8x8 matrix; M1^2 = M1 + I; characteristic polynomial (x^2 - x - 1)^4; det M1 = 1; trace 4; M1^-1 = M1 - I is integral. Hence M2 = M1^2 = M1 + I is the phi^2 step and both are lattice automorphisms (the lattice is a Z[phi]-module of rank 4). On the conjugate (internal) copy the same M1 acts with eigenvalue phi' = 1 - phi, |phi'| = 0.618, so for any convex window containing 0, phi'W is inside W (consequence of convexity; the window is not computed here). Replaces the earlier floating-point check in E8-P2 for these identities. This is a statement about the lattice and M1 only.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/verification/e8_exact/00_inflation_exact.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_INFLATION_EXACT_2026_12_11.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-P2",
+    "E8-THESIS"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Written by Claude, no human review. Exact computer algebra from a stored basis; the basis itself comes from the e8_inputs builder (hash-checked), whose lattice is not independently proved here to be E8 with the stated quadratic form (that was checked numerically in p1/p2). Scope: lattice algebra only; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "evidence": [
+    "E-E8XINF"
+   ]
   }
  ]
 }

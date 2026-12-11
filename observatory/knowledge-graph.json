@@ -12862,12 +12862,12 @@
     },
     {
       "id": "E8-X-INFLATION",
-      "title": "Exact target: phi-inflation algebra (M1, M2)",
+      "title": "Exact: phi-inflation algebra (M1, M2)",
       "kind": "model",
       "status": "finite",
       "stage": "P0",
-      "summary": "Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof.",
-      "detail": "Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "summary": "Exact (computer algebra): M1 integral, M1^2 = M1 + I, det 1, M1^-1 = M1 - I.",
+      "detail": "Exact (computer algebra): M1 integral, M1^2 = M1 + I, det 1, M1^-1 = M1 - I. Scope: lattice algebra only. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
@@ -12882,8 +12882,8 @@
       ],
       "sources": [
         {
-          "title": "E8-THESIS ledger row",
-          "path": "record/LEDGER.md"
+          "title": "Exact inflation check",
+          "path": "research/verification/e8_exact/00_inflation_exact.py"
         }
       ],
       "tags": [
