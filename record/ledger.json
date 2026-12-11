@@ -2371,6 +2371,32 @@
    "evidence": [
     "E-E8P1"
    ]
+  },
+  {
+   "id": "E8-DW-SPEC",
+   "track": "e8-quasicrystal",
+   "cls": "open",
+   "title": "Pre-registered boundary (dW) vs interior (W0) heat-kernel ratio test across phi-inflation: specified, NOT run (10 Dec)",
+   "statement": "Script research/verification/qc_boundary_interior/00_qc_dW_ratio_test.py fixes, before any run, the exact phi-power ladders (A: phi, phi^2, phi^3; B: 2/phi, 2, 2 phi), rank-based 30% sectors by window depth, the per-site heat-diagonal ratio R(t-tilde) = k_dW/k_W0, a degree-stratified label-shuffle control (M = 500), size-matched Z4 comparators C1 and C2 with radial sectors, gates G1 to G5 and the criteria for Quasicrystalline Supported / Refuted-Bounded / Indeterminate. Only the self-test (synthetic data, a 33-site Z4 patch) has been run. Docstring SHA-256 1364d1eb425f056ea5ee2bdc6f95615afb5b2155472b5c682ccb3e379515fa07; job and validate refuse to run without it. No result exists.",
+   "check": "statement-read",
+   "sources": [
+    {
+     "path": "research/verification/qc_boundary_interior/00_qc_dW_ratio_test.py",
+     "ref": "record/qc-boundary-interior-spec"
+    }
+   ],
+   "depends_on": [
+    "E8-PIVOT",
+    "E8-RG-M2"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Written by Claude, no human review. Awaiting approval of the docstring; the verdict aggregation (mode `verdict`) is deliberately a stub until then. Scope: finite open patches, zero-field; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "evidence": []
   }
  ]
 }
