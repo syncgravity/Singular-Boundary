@@ -52,6 +52,8 @@ As of 2026-12-01.
 | [E-E8XINF](#e-e8xinf) | reproduced | Exact phi-inflation algebra of the icosian lattice (M1, M2) |
 | [E-E8XZM](#e-e8xzm) | reproduced | Structure of the zero modes of D0: product modes, orbit count, spin-lift sector count, G-representation content and equivariant-index lower bound |
 | [E-E8XWIN](#e-e8xwin) | reproduced | Exact acceptance window of the E8 model set: vertices, facets, exact vertex norms, proxy error, boundary sites, inflation anchor |
+| [E-E8XFIB](#e-e8xfib) | reproduced | Fibonacci input: exact root classes and orbits, class-weighted and control D0 kernels |
+| [E-E8XSL](#e-e8xsl) | reproduced | Z5 slice of E8: exact lattice facts, glue classes, window comparison, slice stabiliser |
 
 ### E-LP
 
@@ -508,10 +510,32 @@ Structure of the zero modes of D0: product modes, orbit count, spin-lift sector 
 Exact acceptance window of the E8 model set: vertices, facets, exact vertex norms, proxy error, boundary sites, inflation anchor
 
 - Status: `reproduced`
-- How to re-run or obtain: In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/04_window_exact.py; about 1.5 min
+- How to re-run or obtain: In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/04_window_exact.py; about 1.5 min; 05_patch_completeness.py 5.09 (about 15 s)
 - Script: [04_window_exact.py](../research/verification/e8_exact/04_window_exact.py)
+- Script: [05_patch_completeness.py](../research/verification/e8_exact/05_patch_completeness.py)
 - Data or record: [PF_E8X_WINDOW_2026_12_11.json](../research/evidence/PF_E8X_WINDOW_2026_12_11.json)
+- Data or record: [PF_E8X_WINDOW_COMPLETENESS_2026_12_12.json](../research/evidence/PF_E8X_WINDOW_COMPLETENESS_2026_12_12.json)
 - Note: Run 11 Dec 2026; log research/verification/e8_exact/e8x_window_exact.log.
+
+### E-E8XFIB
+
+Fibonacci input: exact root classes and orbits, class-weighted and control D0 kernels
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/06_fibonacci_input.py; about 10 min (dense eigvalsh to N = 1681)
+- Script: [06_fibonacci_input.py](../research/verification/e8_exact/06_fibonacci_input.py)
+- Data or record: [PF_E8X_FIBINPUT_2026_12_12.json](../research/evidence/PF_E8X_FIBINPUT_2026_12_12.json)
+- Note: Run 12 Dec 2026; log research/verification/e8_exact/e8x_fib_input.log.
+
+### E-E8XSL
+
+Z5 slice of E8: exact lattice facts, glue classes, window comparison, slice stabiliser
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the five e8_inputs arrays and e8x_window_exact.json beside the script: python3 research/verification/e8_exact/07_z5_slice_exact.py; about 2 s
+- Script: [07_z5_slice_exact.py](../research/verification/e8_exact/07_z5_slice_exact.py)
+- Data or record: [PF_E8X_SLICE_2026_12_12.json](../research/evidence/PF_E8X_SLICE_2026_12_12.json)
+- Note: Run 12 Dec 2026; log research/verification/e8_exact/e8x_z5_slice.log.
 
 ## Run of every verifier on `main`, 29 November
 

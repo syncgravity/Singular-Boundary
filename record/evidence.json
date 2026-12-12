@@ -1060,10 +1060,14 @@
    "id": "E-E8XWIN",
    "what": "Exact acceptance window of the E8 model set: vertices, facets, exact vertex norms, proxy error, boundary sites, inflation anchor",
    "status": "reproduced",
-   "how": "In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/04_window_exact.py; about 1.5 min",
+   "how": "In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/04_window_exact.py; about 1.5 min; 05_patch_completeness.py 5.09 (about 15 s)",
    "script": [
     {
      "path": "research/verification/e8_exact/04_window_exact.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/05_patch_completeness.py",
      "ref": "main"
     }
    ],
@@ -1071,9 +1075,51 @@
     {
      "path": "research/evidence/PF_E8X_WINDOW_2026_12_11.json",
      "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_WINDOW_COMPLETENESS_2026_12_12.json",
+     "ref": "main"
     }
    ],
    "note": "Run 11 Dec 2026; log research/verification/e8_exact/e8x_window_exact.log."
+  },
+  {
+   "id": "E-E8XFIB",
+   "what": "Fibonacci input: exact root classes and orbits, class-weighted and control D0 kernels",
+   "status": "reproduced",
+   "how": "In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/06_fibonacci_input.py; about 10 min (dense eigvalsh to N = 1681)",
+   "script": [
+    {
+     "path": "research/verification/e8_exact/06_fibonacci_input.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_FIBINPUT_2026_12_12.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 12 Dec 2026; log research/verification/e8_exact/e8x_fib_input.log."
+  },
+  {
+   "id": "E-E8XSL",
+   "what": "Z5 slice of E8: exact lattice facts, glue classes, window comparison, slice stabiliser",
+   "status": "reproduced",
+   "how": "In a directory with the five e8_inputs arrays and e8x_window_exact.json beside the script: python3 research/verification/e8_exact/07_z5_slice_exact.py; about 2 s",
+   "script": [
+    {
+     "path": "research/verification/e8_exact/07_z5_slice_exact.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_SLICE_2026_12_12.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 12 Dec 2026; log research/verification/e8_exact/e8x_z5_slice.log."
   }
  ]
 }

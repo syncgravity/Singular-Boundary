@@ -1,0 +1,131 @@
+{
+ "scope": "lattice algebra and window geometry of the Z5 slice; no continuum/OS/mass-gap statement",
+ "enumerated_vectors_norm_le_6": 9120,
+ "S1": {
+  "slices": [
+   {
+    "name": "L = E8 n S1",
+    "rank": 4,
+    "gram_det": 5,
+    "roots": 20,
+    "gram_diag": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "hnf_roots_gram_det": 5
+   },
+   {
+    "name": "L' = E8 n S2",
+    "rank": 4,
+    "gram_det": 5,
+    "roots": 20,
+    "gram_diag": [
+     4,
+     10,
+     4,
+     10
+    ],
+    "hnf_roots_gram_det": 5
+   }
+  ],
+  "plane_choice": {
+   "Q_for_S1": 1,
+   "Q_for_S2": 0
+  },
+  "combinations_tested_ranks_of_short_vectors_in_slices": {
+   "S1 y-plane 0, S2 y-plane 0": [
+    0,
+    4
+   ],
+   "S1 y-plane 0, S2 y-plane 1": [
+    0,
+    0
+   ],
+   "S1 y-plane 1, S2 y-plane 0": [
+    4,
+    4
+   ],
+   "S1 y-plane 1, S2 y-plane 1": [
+    4,
+    0
+   ]
+  },
+  "index_E8_over_L_plus_Lp": 5,
+  "S1_met": true
+ },
+ "S2": {
+  "glue_classes_L": 5,
+  "glue_classes_Lp": 5,
+  "class_pairs": {
+   "0,0": 40,
+   "1,4": 50,
+   "2,3": 50,
+   "3,2": 50,
+   "4,1": 50
+  },
+  "class_pairs_by_x2": {
+   "0,0,x2=0.5528": 20,
+   "0,0,x2=1.4472": 20,
+   "1,4,x2=0.5528": 25,
+   "1,4,x2=1.4472": 25,
+   "2,3,x2=0.5528": 25,
+   "2,3,x2=1.4472": 25,
+   "3,2,x2=0.5528": 25,
+   "3,2,x2=1.4472": 25,
+   "4,1,x2=0.5528": 25,
+   "4,1,x2=1.4472": 25
+  },
+  "roots_in_slice_lattice": 40,
+  "roots_outside": 200
+ },
+ "S3": {
+  "vol_W": 3.5300566479164974,
+  "W1": {
+   "vertices": 10,
+   "area": 2.7837909110290164
+  },
+  "W2": {
+   "vertices": 10,
+   "area": 2.7837909110290164
+  },
+  "proj1": {
+   "vertices": 10,
+   "area": 2.7837909110290164
+  },
+  "proj2": {
+   "vertices": 10,
+   "area": 2.783790911029015
+  },
+  "product_of_slices_in_W": false,
+  "max_violation": 0.4545911521745756,
+  "ratio_slice_product_over_vol": 2.1952882373436275,
+  "ratio_vol_over_projection_product": 0.45552104866649956
+ },
+ "S4": {
+  "pairs_total": 14400,
+  "preserving_both": 200,
+  "swapping": 200,
+  "effective_group_orders": {
+   "preserving": 100,
+   "swapping": 100
+  },
+  "note": "effective order = pairs/2 because (u,v) and (-u,-v) act identically"
+ },
+ "S5": {
+  "sites": 12001,
+  "by_glue_class_pair": {
+   "0,0": 2201,
+   "4,1": 2450,
+   "1,4": 2450,
+   "2,3": 2450,
+   "3,2": 2450
+  },
+  "class0_sites": 2201,
+  "sites_with_y_in_W1xW2": 12001,
+  "class0_and_product_core": 2201,
+  "class0_sites_with_y_in_W1xW2_if_inclusion": false
+ },
+ "seconds": 1.5
+}
