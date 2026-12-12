@@ -12862,12 +12862,12 @@
     },
     {
       "id": "E8-X-INFLATION",
-      "title": "Exact: phi-inflation algebra (M1, M2)",
+      "title": "Exact target: phi-inflation algebra (M1, M2)",
       "kind": "model",
       "status": "finite",
       "stage": "P0",
-      "summary": "Exact (computer algebra): M1 integral, M1^2 = M1 + I, det 1, M1^-1 = M1 - I.",
-      "detail": "Exact (computer algebra): M1 integral, M1^2 = M1 + I, det 1, M1^-1 = M1 - I. Scope: lattice algebra only. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "summary": "Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof.",
+      "detail": "Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
@@ -13012,6 +13012,42 @@
       "stage": "P0",
       "summary": "E8 = 5-fold glue of A4 + A4 (index 5, 40 + 200 roots); E8 window lies inside W1 x W2 (45.6%); Z5 coupled graphs not rebuilt; model role open.",
       "detail": "E8 = 5-fold glue of A4 + A4 (index 5, 40 + 200 roots); E8 window lies inside W1 x W2 (45.6%); Z5 coupled graphs not rebuilt; model role open. Scope: finite patches and lattice algebra. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
+    },
+    {
+      "id": "E8-X-EXTRAMODES",
+      "title": "Extra zero modes at R = 3.236 (28 = 4 + 24): full G-irrep multiplets at weight phi^2 only",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "dim ker 28 at class weight ratio phi^2 and R = 3.236 only (4 at 13 other weights, 4 at four other radii); extras = complete (2p x 3) and (3 x 2p) multiplets; not index-forced; tuned coincidence, larger symmetry not tested.",
+      "detail": "dim ker 28 at class weight ratio phi^2 and R = 3.236 only (4 at 13 other weights, 4 at four other radii); extras = complete (2p x 3) and (3 x 2p) multiplets; not index-forced; tuned coincidence, larger symmetry not tested. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
@@ -18241,6 +18277,20 @@
       "to_id": "E8-X-SLICE",
       "label": "requires",
       "kind": "requires",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-FIBINPUT",
+      "to_id": "E8-X-EXTRAMODES",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-ZEROMODES",
+      "to_id": "E8-X-EXTRAMODES",
+      "label": "follows",
+      "kind": "follows",
       "status": "tracked"
     }
   ],
