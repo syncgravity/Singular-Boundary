@@ -1,0 +1,31 @@
+r_par<=4.2 (directive) P4 mean [0.5836, 0.3054, 0.132, 0.0822, 0.0373, 0.0676] CV 0.576 G1 False
+r_par<=4.2 (directive) P4F mean [0.5836, 0.3071, 0.1475, 0.0943, 0.034, 0.0611] CV 0.639 G1 False
+r_par<=4.2 (directive) P1 mean [1.0557, 0.548, 0.2037, 0.1188, 0.0596, 0.1042] CV 0.64 G1 False
+r_par<=4.2 (directive) P3 mean [1.0557, 0.4686, 0.4296, 0.2983, 0.3328, 0.1684] CV 0.435 G1 False
+r_par<=3.8 (all neighbours in patch) P4 mean [0.5836, 0.3054, 0.132, 0.0822, 0.0403, 0.0528] CV 0.735 G1 False
+r_par<=3.8 (all neighbours in patch) P4F mean [0.5836, 0.3071, 0.1475, 0.0943, 0.0371, 0.0457] CV 0.807 G1 False
+r_par<=3.8 (all neighbours in patch) P1 mean [1.0557, 0.548, 0.2037, 0.1188, 0.0665, 0.085] CV 0.818 G1 False
+r_par<=3.8 (all neighbours in patch) P3 mean [1.0557, 0.4686, 0.4296, 0.2983, 0.2852, 0.2276] CV 0.293 G1 False
+G2 {'sites': 3601, 'mismatch': 0, 'pass': True} chambers {'n_distinct': 3601, 'sites': 3601, 'eta2_P4': 1.0, 'eta2_P1': 1.0, 'eta2_degree': 1.0}
+moments {'sites': 961, 'm2_equals_degree_max_abs_err': 0.0, 'q_mean': 1.1413889124558028, 'q_std': 0.11151965348634126}
+G3 P4 r_par<=4.2 (directive) exact_degree MIXED {'rho_weighted': -0.7988, 'perm_p': 0.0005, 'n_strata': 1, 'sign_consistency': 1.0, 'half_rho': [nan, nan]}
+G3 P4 r_par<=4.2 (directive) degree_deciles MIXED {'rho_weighted': -0.4541, 'perm_p': 0.0005, 'n_strata': 3, 'sign_consistency': 0.6667, 'half_rho': [0.05121226107971118, nan]}
+G3 P4 r_par<=3.8 (all neighbours in patch) exact_degree NO_STRATA {}
+G3 P4 r_par<=3.8 (all neighbours in patch) degree_deciles MIXED {'rho_weighted': 0.9219, 'perm_p': 0.0005, 'n_strata': 1, 'sign_consistency': 1.0, 'half_rho': [0.9438245833559283, nan]}
+G3 P1 r_par<=4.2 (directive) exact_degree MIXED {'rho_weighted': -0.7999, 'perm_p': 0.0005, 'n_strata': 1, 'sign_consistency': 1.0, 'half_rho': [nan, nan]}
+G3 P1 r_par<=4.2 (directive) degree_deciles MIXED {'rho_weighted': -0.455, 'perm_p': 0.0005, 'n_strata': 3, 'sign_consistency': 0.6667, 'half_rho': [0.05053208032661457, nan]}
+G3 P1 r_par<=3.8 (all neighbours in patch) exact_degree NO_STRATA {}
+G3 P1 r_par<=3.8 (all neighbours in patch) degree_deciles MIXED {'rho_weighted': 0.9298, 'perm_p': 0.0005, 'n_strata': 1, 'sign_consistency': 1.0, 'half_rho': [0.9126230566644626, nan]}
+G3 P4F r_par<=4.2 (directive) exact_degree MIXED {'rho_weighted': -0.7058, 'perm_p': 0.0005, 'n_strata': 1, 'sign_consistency': 1.0, 'half_rho': [nan, nan]}
+G3 P4F r_par<=4.2 (directive) degree_deciles MIXED {'rho_weighted': -0.3919, 'perm_p': 0.0005, 'n_strata': 3, 'sign_consistency': 0.6667, 'half_rho': [0.06825330158443475, nan]}
+G3 P4F r_par<=3.8 (all neighbours in patch) exact_degree NO_STRATA {}
+G3 P4F r_par<=3.8 (all neighbours in patch) degree_deciles MIXED {'rho_weighted': 0.9617, 'perm_p': 0.0005, 'n_strata': 1, 'sign_consistency': 1.0, 'half_rho': [0.9623708957605827, nan]}
+G3 P3 r_par<=4.2 (directive) exact_degree MIXED {'rho_weighted': 0.7588, 'perm_p': 0.0005, 'n_strata': 1, 'sign_consistency': 1.0, 'half_rho': [nan, nan]}
+G3 P3 r_par<=4.2 (directive) degree_deciles MIXED {'rho_weighted': 0.6636, 'perm_p': 0.0005, 'n_strata': 3, 'sign_consistency': 1.0, 'half_rho': [0.5239677058885314, nan]}
+G3 P3 r_par<=3.8 (all neighbours in patch) exact_degree NO_STRATA {}
+G3 P3 r_par<=3.8 (all neighbours in patch) degree_deciles MIXED {'rho_weighted': 0.6009, 'perm_p': 0.0005, 'n_strata': 1, 'sign_consistency': 1.0, 'half_rho': [0.8729875333618091, nan]}
+G3 q_m4_over_m2sq r_par<=2.6 exact_degree NO_STRATA {}
+G3 q_m4_over_m2sq r_par<=2.6 degree_deciles MIXED {'rho_weighted': -0.0201, 'perm_p': 0.8196, 'n_strata': 1, 'sign_consistency': 1.0, 'half_rho': [-0.020139905396195493, nan]}
+G3 m4 r_par<=2.6 exact_degree NO_STRATA {}
+G3 m4 r_par<=2.6 degree_deciles MIXED {'rho_weighted': 0.0382, 'perm_p': 0.6742, 'n_strata': 1, 'sign_consistency': 1.0, 'half_rho': [0.03823546666743532, nan]}
+seconds 34
