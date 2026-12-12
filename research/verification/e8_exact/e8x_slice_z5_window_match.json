@@ -1,0 +1,308 @@
+{
+ "scope": "window geometry and lattice algebra; Z5 coupled graphs not rebuilt; no continuum/OS/mass-gap statement",
+ "chain_roots": [
+  0,
+  13,
+  10,
+  11
+ ],
+ "A1": {
+  "n_total_isometries": 240,
+  "n_y_fit_any_conj": 20,
+  "n_y_and_x_fit": 20,
+  "abs_c_y_values": [
+   0.63245553
+  ],
+  "abs_c_x_values": [
+   0.63245553
+  ],
+  "y_conj_flags": [
+   false,
+   true
+  ],
+  "x_conj_flags": [
+   false,
+   true
+  ],
+  "examples": [
+   {
+    "perm": [
+     0,
+     3,
+     1,
+     2,
+     4
+    ],
+    "sign": 1,
+    "y_conj": true,
+    "x_conj": false,
+    "c_y": [
+     0.5116672736016922,
+     -0.3717480344601853
+    ],
+    "abs_c_y": 0.6324555320336759,
+    "arg_c_y_deg": -36.00000000000009,
+    "res_y": 2.7755575615628914e-16,
+    "c_x": [
+     -0.5116672736016926,
+     0.37174803446018445
+    ],
+    "abs_c_x": 0.6324555320336758,
+    "res_x": 3.1401849173675503e-16,
+    "x_fits": true
+   },
+   {
+    "perm": [
+     0,
+     3,
+     1,
+     2,
+     4
+    ],
+    "sign": -1,
+    "y_conj": true,
+    "x_conj": false,
+    "c_y": [
+     -0.5116672736016922,
+     0.3717480344601853
+    ],
+    "abs_c_y": 0.6324555320336759,
+    "arg_c_y_deg": 143.99999999999991,
+    "res_y": 2.7755575615628914e-16,
+    "c_x": [
+     0.5116672736016926,
+     -0.37174803446018445
+    ],
+    "abs_c_x": 0.6324555320336758,
+    "res_x": 3.1401849173675503e-16,
+    "x_fits": true
+   },
+   {
+    "perm": [
+     0,
+     4,
+     2,
+     1,
+     3
+    ],
+    "sign": 1,
+    "y_conj": false,
+    "x_conj": true,
+    "c_y": [
+     0.5116672736016922,
+     -0.37174803446018523
+    ],
+    "abs_c_y": 0.6324555320336759,
+    "arg_c_y_deg": -36.000000000000085,
+    "res_y": 2.7755575615628914e-16,
+    "c_x": [
+     -0.5116672736016925,
+     0.37174803446018445
+    ],
+    "abs_c_x": 0.6324555320336757,
+    "res_x": 2.2887833992611187e-16,
+    "x_fits": true
+   }
+  ]
+ },
+ "Z5": {
+  "hull_all_heights": {
+   "vertices": 10,
+   "area": 7.694208842938135,
+   "circumradius": 1.618033988749895
+  },
+  "hull_h23": {
+   "area": 7.694208842938135,
+   "circumradius": 1.618033988749895
+  },
+  "hull_h14": {
+   "area": 2.938926261462366,
+   "circumradius": 1.0
+  }
+ },
+ "W1": {
+  "circumradius": 0.9732489894677302,
+  "area": 2.7837909110290164
+ },
+ "A2_A3": {
+  "Z5_vertex_angle_offsets_mod36": [
+   0.0,
+   36.0
+  ],
+  "per_solution": [
+   {
+    "perm": [
+     0,
+     3,
+     1,
+     2,
+     4
+    ],
+    "sign": 1,
+    "y_conj": true,
+    "circumradius_in_z2_units": 1.5388417685876266,
+    "diff_from_phi": 0.07919222016226835,
+    "diff_from_1": 0.5388417685876266,
+    "vertex_angle_offsets_mod36": [
+     18.0
+    ]
+   },
+   {
+    "perm": [
+     0,
+     3,
+     1,
+     2,
+     4
+    ],
+    "sign": -1,
+    "y_conj": true,
+    "circumradius_in_z2_units": 1.5388417685876266,
+    "diff_from_phi": 0.07919222016226835,
+    "diff_from_1": 0.5388417685876266,
+    "vertex_angle_offsets_mod36": [
+     18.0
+    ]
+   },
+   {
+    "perm": [
+     0,
+     4,
+     2,
+     1,
+     3
+    ],
+    "sign": 1,
+    "y_conj": false,
+    "circumradius_in_z2_units": 1.5388417685876266,
+    "diff_from_phi": 0.07919222016226835,
+    "diff_from_1": 0.5388417685876266,
+    "vertex_angle_offsets_mod36": [
+     18.0
+    ]
+   },
+   {
+    "perm": [
+     0,
+     4,
+     2,
+     1,
+     3
+    ],
+    "sign": -1,
+    "y_conj": false,
+    "circumradius_in_z2_units": 1.5388417685876266,
+    "diff_from_phi": 0.07919222016226835,
+    "diff_from_1": 0.5388417685876266,
+    "vertex_angle_offsets_mod36": [
+     18.0
+    ]
+   },
+   {
+    "perm": [
+     1,
+     2,
+     4,
+     0,
+     3
+    ],
+    "sign": 1,
+    "y_conj": true,
+    "circumradius_in_z2_units": 1.5388417685876263,
+    "diff_from_phi": 0.07919222016226857,
+    "diff_from_1": 0.5388417685876263,
+    "vertex_angle_offsets_mod36": [
+     18.0
+    ]
+   },
+   {
+    "perm": [
+     1,
+     2,
+     4,
+     0,
+     3
+    ],
+    "sign": -1,
+    "y_conj": true,
+    "circumradius_in_z2_units": 1.5388417685876263,
+    "diff_from_phi": 0.07919222016226857,
+    "diff_from_1": 0.5388417685876263,
+    "vertex_angle_offsets_mod36": [
+     18.0
+    ]
+   },
+   {
+    "perm": [
+     1,
+     3,
+     0,
+     4,
+     2
+    ],
+    "sign": 1,
+    "y_conj": false,
+    "circumradius_in_z2_units": 1.5388417685876266,
+    "diff_from_phi": 0.07919222016226835,
+    "diff_from_1": 0.5388417685876266,
+    "vertex_angle_offsets_mod36": [
+     18.0
+    ]
+   },
+   {
+    "perm": [
+     1,
+     3,
+     0,
+     4,
+     2
+    ],
+    "sign": -1,
+    "y_conj": false,
+    "circumradius_in_z2_units": 1.5388417685876266,
+    "diff_from_phi": 0.07919222016226835,
+    "diff_from_1": 0.5388417685876266,
+    "vertex_angle_offsets_mod36": [
+     18.0
+    ]
+   }
+  ],
+  "n_solutions": 20,
+  "circumradius_values": [
+   1.53884177
+  ],
+  "all_equal_phi": false,
+  "all_equal_1": false,
+  "orientation_matches_mod36": false
+ },
+ "A4": {
+  "pi1W_area": 2.7837909110290164,
+  "pi1W_area_over_c2": 6.959477322329272,
+  "Z5_pentagon_areas": {
+   "h1": 2.377641290737884,
+   "h2": 6.224745712206952
+  },
+  "Z5_hull_h14_area": 2.938926261462366,
+  "Z5_hull_all_area": 7.694208842938135,
+  "ratio_to_hull_h14": 2.3680340039788343,
+  "ratio_to_hull_all": 0.9045085030044108,
+  "marginal_density_over_f0": {
+   "center": 1.0,
+   "vertex0": 7.577708764002347e-06,
+   "vertex1": 7.577708764002176e-06,
+   "vertex2": 7.577708764002354e-06,
+   "vertex3": 7.577708764004942e-06,
+   "vertex4": 7.577708764001979e-06,
+   "vertex5": 7.577708764005098e-06,
+   "vertex6": 7.577708764004207e-06,
+   "vertex7": 7.577708764003064e-06,
+   "vertex8": 7.577708764002323e-06,
+   "vertex9": 7.577708763999202e-06,
+   "edge_mid0": 3.0652475842510906e-05,
+   "edge_mid1": 3.065247584250498e-05,
+   "edge_mid2": 3.0652475842511055e-05,
+   "half_radius_vertex0": 0.6975608143732651
+  },
+  "f0": 2.7837909110290164
+ }
+}

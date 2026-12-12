@@ -13075,6 +13075,42 @@
       "importance": 3,
       "core": false,
       "route": null
+    },
+    {
+      "id": "E8-X-Z5MATCH",
+      "title": "Z5 match: W1 = decagon through the edge midpoints of the Z5 hull; E8 vs product graphs; Sturmian rule not G-equivariant",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "L = A4 identification fixes c = sqrt(2/5); W1 has circumradius phi cos 18 deg, rotated 18 deg from the Z5 hull; 200 glue roots = unit weight in one factor + norm-6/5 in the other; E8 mean degree 37-48 vs product 6; A4* Sturmian rule invariant under 0 of 7000 generic elements; D_w kernel stays 4.",
+      "detail": "L = A4 identification fixes c = sqrt(2/5); W1 has circumradius phi cos 18 deg, rotated 18 deg from the Z5 hull; 200 glue roots = unit weight in one factor + norm-6/5 in the other; E8 mean degree 37-48 vs product 6; A4* Sturmian rule invariant under 0 of 7000 generic elements; D_w kernel stays 4. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
     }
   ],
   "edges": [
@@ -18289,6 +18325,13 @@
     {
       "from_id": "E8-X-ZEROMODES",
       "to_id": "E8-X-EXTRAMODES",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SLICE",
+      "to_id": "E8-X-Z5MATCH",
       "label": "follows",
       "kind": "follows",
       "status": "tracked"

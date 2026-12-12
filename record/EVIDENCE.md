@@ -56,6 +56,7 @@ As of 2026-12-01.
 | [E-E8XSL](#e-e8xsl) | reproduced | Z5 slice of E8: exact lattice facts, glue classes, window comparison, slice stabiliser |
 | [E-E8XEXTRA](#e-e8xextra) | reproduced | Extra zero modes of the class-weighted D0 at R = 3.236: weight scan, representation content, radius check |
 | [E-E8XZW](#e-e8xzw) | reproduced | Slice windows W1, W2 versus the Z5 direct-builder height windows (shapes, similarity ratios) |
+| [E-E8XZ5M](#e-e8xz5m) | reproduced | Z5 convention match: C5-equivariant L-to-A4 identification, window shapes, E8 versus product graphs, Sturmian rule equivariance |
 
 ### E-LP
 
@@ -558,6 +559,18 @@ Slice windows W1, W2 versus the Z5 direct-builder height windows (shapes, simila
 - Script: [09_z5_window_compare.py](../research/verification/e8_exact/09_z5_window_compare.py)
 - Data or record: [PF_E8X_Z5WINDOW_2026_12_12.json](../research/evidence/PF_E8X_Z5WINDOW_2026_12_12.json)
 - Note: Run 12 Dec 2026; log research/verification/e8_exact/e8x_z5_window_compare.log.
+
+### E-E8XZ5M
+
+Z5 convention match: C5-equivariant L-to-A4 identification, window shapes, E8 versus product graphs, Sturmian rule equivariance
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 research/verification/e8_exact/10_slice_z5_window_match.py (about 1 s), then 11_slice_product_vs_e8.py (311 s logged; needs 10's JSON beside it)
+- Script: [10_slice_z5_window_match.py](../research/verification/e8_exact/10_slice_z5_window_match.py)
+- Script: [11_slice_product_vs_e8.py](../research/verification/e8_exact/11_slice_product_vs_e8.py)
+- Data or record: [PF_E8X_Z5MATCH_WINDOW_2026_12_12.json](../research/evidence/PF_E8X_Z5MATCH_WINDOW_2026_12_12.json)
+- Data or record: [PF_E8X_Z5MATCH_GRAPH_2026_12_12.json](../research/evidence/PF_E8X_Z5MATCH_GRAPH_2026_12_12.json)
+- Note: Run 12 Dec 2026; log research/verification/e8_exact/e8x_slice_product_vs_e8.log.
 
 ## Run of every verifier on `main`, 29 November
 

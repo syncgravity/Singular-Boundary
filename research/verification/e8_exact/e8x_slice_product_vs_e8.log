@@ -1,0 +1,7 @@
+E8 R 2.618 {'all': (18000, 1, 4), 'intra40': (3000, 5, 52), 'glue200': (15000, 1, 4)} 31 s
+E8 R 3.236 {'all': (39960, 1, 4), 'intra40': (6660, 5, 52), 'glue200': (33300, 1, 4)} 157 s
+product R 2.0 896 2760 {'dim_ker': 48, 'largest_of_k': 0.1267064718475349, 'complete': True, 'smallest_nonzero': 0.12520601521264565} 158 s
+product R 2.618 1996 6340 {'dim_ker': 60, 'largest_of_k': 7.242131699024268e-20, 'complete': False, 'smallest_nonzero': None} 163 s
+sturmian sign 1 {'preserve': {'n': 100, 'n_invariant': 50, 'frac_changed_min': 0.0, 'median': 0.013263263263263263, 'max': 0.026526526526526525}, 'swap': {'n': 100, 'n_invariant': 0, 'frac_changed_min': 0.013263263263263263, 'median': 0.013263263263263263, 'max': 0.013263263263263263}, 'other': {'n': 7000, 'n_invariant': 0, 'frac_changed_min': 0.5108108108108108, 'median': 0.5109109109109109, 'max': 0.5755755755755756}} {'dim_ker': 4, 'largest_of_k': 0.014672419680134692, 'complete': True, 'smallest_nonzero': 0.0007283678185332189} 227 s
+sturmian sign -1 {'preserve': {'n': 100, 'n_invariant': 50, 'frac_changed_min': 0.0, 'median': 0.013263263263263263, 'max': 0.026526526526526525}, 'swap': {'n': 100, 'n_invariant': 0, 'frac_changed_min': 0.013263263263263263, 'median': 0.013263263263263263, 'max': 0.013263263263263263}, 'other': {'n': 7000, 'n_invariant': 0, 'frac_changed_min': 0.5108108108108108, 'median': 0.5109109109109109, 'max': 0.5755755755755756}} {'dim_ker': 4, 'largest_of_k': 0.014672419680140849, 'complete': True, 'smallest_nonzero': 0.0007283678185330129} 290 s
+done 311.2
