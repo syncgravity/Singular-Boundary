@@ -1,0 +1,26 @@
+{
+ "scope": "counting lattice points of E8 against the stored model-set patch; no continuum/OS/mass-gap statement",
+ "R_max": 5.09,
+ "window_vertices": 720,
+ "window_planes": 1200,
+ "vectors_enumerated": 2131921,
+ "theta_count_up_to_norm": {
+  "norm": 26,
+  "theta": 2131921,
+  "enumerated_with_norm_le": 2131921,
+  "agree": true
+ },
+ "enumerated_set_size": 12001,
+ "stored_set_size": 12001,
+ "missing_from_stored": 0,
+ "missing_from_enumeration": 0,
+ "missing_from_stored_by_x2": {},
+ "missing_from_enumeration_by_x2": {},
+ "equal": true,
+ "seconds": 14.1,
+ "source_log": "research/verification/e8_exact/e8x_patch_completeness.log",
+ "runtime": "15 s wall (R_max 5.09)",
+ "gates": {
+  "C1": "met: enumerated and stored sets equal (12001 each, 0 missing either side); 2,131,921 enumerated vectors equal the theta-series count"
+ }
+}

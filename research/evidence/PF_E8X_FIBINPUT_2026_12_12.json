@@ -1,0 +1,154 @@
+{
+ "scope": "root-length algebra and weighted D0 on finite patches; no continuum/OS/mass-gap statement",
+ "F1": {
+  "classes": [
+   {
+    "x2_float": 0.552786,
+    "x2_exact": "1 - sqrt(5)/5",
+    "y2_exact": "sqrt(5)/5 + 1",
+    "count": 120,
+    "x2_plus_y2": "2"
+   },
+   {
+    "x2_float": 1.447214,
+    "x2_exact": "sqrt(5)/5 + 1",
+    "y2_exact": "1 - sqrt(5)/5",
+    "count": 120,
+    "x2_plus_y2": "2"
+   }
+  ],
+  "ratio_b_over_a_exact": "sqrt(5)/2 + 3/2",
+  "ratio_minus_phi2": "0",
+  "ratio_y2_a_over_b_exact": "sqrt(5)/2 + 3/2",
+  "F1_met": true
+ },
+ "F2": {
+  "images_missing": 0,
+  "orbit_sizes": [
+   120,
+   120
+  ],
+  "orbits_equal_classes": true,
+  "F2_met": true
+ },
+ "F3F4": [
+  {
+   "R": 1.236,
+   "N": 121,
+   "links": 2040,
+   "short_links": 720,
+   "long_links": 1320,
+   "unweighted": [
+    4,
+    0.38196601125009355
+   ],
+   "class_short1_long_phi2": [
+    4,
+    0.381966011250092
+   ],
+   "class_short_phi2_long1": [
+    4,
+    0.38196601125008756
+   ],
+   "control_random_two_values": [
+    0,
+    0.021351542119245715
+   ],
+   "control_coordinate_sturmian": [
+    4,
+    0.19810664927024416
+   ]
+  },
+  {
+   "R": 2.0,
+   "N": 241,
+   "links": 4320,
+   "short_links": 840,
+   "long_links": 3480,
+   "unweighted": [
+    4,
+    0.11803398874988374
+   ],
+   "class_short1_long_phi2": [
+    4,
+    0.61417154447107
+   ],
+   "class_short_phi2_long1": [
+    4,
+    0.30746177217587806
+   ],
+   "control_random_two_values": [
+    0,
+    0.02232920760146379
+   ],
+   "control_coordinate_sturmian": [
+    4,
+    0.00932567504662982
+   ]
+  },
+  {
+   "R": 2.618033988749895,
+   "N": 961,
+   "links": 18000,
+   "short_links": 5880,
+   "long_links": 12120,
+   "unweighted": [
+    4,
+    0.05221621689834546
+   ],
+   "class_short1_long_phi2": [
+    4,
+    0.14891710125692803
+   ],
+   "class_short_phi2_long1": [
+    4,
+    0.019058376235627818
+   ],
+   "control_random_two_values": [
+    0,
+    0.007278973711703533
+   ],
+   "control_coordinate_sturmian": [
+    0,
+    0.004086774192089617
+   ]
+  },
+  {
+   "R": 3.236,
+   "N": 1681,
+   "links": 39960,
+   "short_links": 10680,
+   "long_links": 29280,
+   "unweighted": [
+    4,
+    0.046736456599812376
+   ],
+   "class_short1_long_phi2": [
+    4,
+    0.028734338256196066
+   ],
+   "class_short_phi2_long1": [
+    28,
+    0.002888216904135464
+   ],
+   "control_random_two_values": [
+    0,
+    0.00053566999289334
+   ],
+   "control_coordinate_sturmian": [
+    0,
+    0.0020567817001222715
+   ]
+  }
+ ],
+ "F3_met": false,
+ "seconds": 603.9,
+ "source_log": "research/verification/e8_exact/e8x_fib_input.log",
+ "runtime": "604 s wall (from the script, dense eigvalsh up to N=1681)",
+ "gates": {
+  "F1": "met (exact)",
+  "F2": "met",
+  "F3": "lower bound >= 4 met in 8 of 8 weighted runs; \"equals 4\" NOT met in one run (short phi^2, long 1 at R=3.236 gives 28)",
+  "F4": "report-only"
+ }
+}
