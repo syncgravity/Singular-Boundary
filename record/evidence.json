@@ -1158,6 +1158,33 @@
     }
    ],
    "note": "Run 12 Dec 2026; log research/verification/e8_exact/e8x_z5_window_compare.log."
+  },
+  {
+   "id": "E-E8XZ5M",
+   "what": "Z5 convention match: C5-equivariant L-to-A4 identification, window shapes, E8 versus product graphs, Sturmian rule equivariance",
+   "status": "reproduced",
+   "how": "In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 research/verification/e8_exact/10_slice_z5_window_match.py (about 1 s), then 11_slice_product_vs_e8.py (311 s logged; needs 10's JSON beside it)",
+   "script": [
+    {
+     "path": "research/verification/e8_exact/10_slice_z5_window_match.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/11_slice_product_vs_e8.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_Z5MATCH_WINDOW_2026_12_12.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_Z5MATCH_GRAPH_2026_12_12.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 12 Dec 2026; log research/verification/e8_exact/e8x_slice_product_vs_e8.log."
   }
  ]
 }
