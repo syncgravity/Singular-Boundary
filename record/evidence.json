@@ -1185,6 +1185,37 @@
     }
    ],
    "note": "Run 12 Dec 2026; log research/verification/e8_exact/e8x_slice_product_vs_e8.log."
+  },
+  {
+   "id": "E-E8XGRAV",
+   "what": "E8-X-GRAV: exact depth, edge metrics, Ollivier-Ricci vs depth with degree control, site-resolved heat kernel (R <= 5.09, N = 12001)",
+   "status": "reproduced",
+   "how": "In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 research/verification/e8_exact/12_grav_metric_curvature.py (554 s logged) and 13_grav_heat_kernel.py (305 s logged); both import 12_grav_common.py and 02, 07 from the same folder; 7 GB memory limit with ulimit -v 7000000",
+   "script": [
+    {
+     "path": "research/verification/e8_exact/12_grav_metric_curvature.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/13_grav_heat_kernel.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/12_grav_common.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_GRAV_METRIC_CURVATURE_2026_12_12.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_GRAV_HEATKERNEL_2026_12_12.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 12 Dec 2026; logs e8x_grav_metric_curvature.log, e8x_grav_heat_kernel.log in research/verification/e8_exact."
   }
  ]
 }

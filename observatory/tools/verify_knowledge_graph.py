@@ -100,7 +100,8 @@ def main():
    check(node['PF-CYCLOTOMIC-DELONE']['status']=='conditional','3D Voronoi source/coupling assumptions retained')
    check(node['PF-VORONOI-HODGE-WEIGHTS']['status']=='open','metric action and Hodge source validation still open')
    check(g['ym_proof_interface'].get('nontrivial_4d_os_constructed') is False,'4D OS continuum remains OPEN')
-   check((root/'yang-mills-proof.html').is_file(),'YM proof-map page')
+   check((root/'yang-mills-proof.html').is_file(),'YM proof-map page (archive)')
+   check((root/'dissertation-map.html').is_file(),'dissertation map page')
   if g['version'] in ('v2.48-concepts','v2.49-ym-proof'):
    check(len(g.get('conceptual_program',{}).get('concept_ids',[]))==16,'16 conceptual nodes')
    check(g['conceptual_program']['primary_concept']=='CON-2D3D-PROBLEM','historical 2D→3D observation question')

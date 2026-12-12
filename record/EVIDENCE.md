@@ -57,6 +57,7 @@ As of 2026-12-01.
 | [E-E8XEXTRA](#e-e8xextra) | reproduced | Extra zero modes of the class-weighted D0 at R = 3.236: weight scan, representation content, radius check |
 | [E-E8XZW](#e-e8xzw) | reproduced | Slice windows W1, W2 versus the Z5 direct-builder height windows (shapes, similarity ratios) |
 | [E-E8XZ5M](#e-e8xz5m) | reproduced | Z5 convention match: C5-equivariant L-to-A4 identification, window shapes, E8 versus product graphs, Sturmian rule equivariance |
+| [E-E8XGRAV](#e-e8xgrav) | reproduced | E8-X-GRAV: exact depth, edge metrics, Ollivier-Ricci vs depth with degree control, site-resolved heat kernel (R <= 5.09, N = 12001) |
 
 ### E-LP
 
@@ -571,6 +572,19 @@ Z5 convention match: C5-equivariant L-to-A4 identification, window shapes, E8 ve
 - Data or record: [PF_E8X_Z5MATCH_WINDOW_2026_12_12.json](../research/evidence/PF_E8X_Z5MATCH_WINDOW_2026_12_12.json)
 - Data or record: [PF_E8X_Z5MATCH_GRAPH_2026_12_12.json](../research/evidence/PF_E8X_Z5MATCH_GRAPH_2026_12_12.json)
 - Note: Run 12 Dec 2026; log research/verification/e8_exact/e8x_slice_product_vs_e8.log.
+
+### E-E8XGRAV
+
+E8-X-GRAV: exact depth, edge metrics, Ollivier-Ricci vs depth with degree control, site-resolved heat kernel (R <= 5.09, N = 12001)
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 research/verification/e8_exact/12_grav_metric_curvature.py (554 s logged) and 13_grav_heat_kernel.py (305 s logged); both import 12_grav_common.py and 02, 07 from the same folder; 7 GB memory limit with ulimit -v 7000000
+- Script: [12_grav_metric_curvature.py](../research/verification/e8_exact/12_grav_metric_curvature.py)
+- Script: [13_grav_heat_kernel.py](../research/verification/e8_exact/13_grav_heat_kernel.py)
+- Script: [12_grav_common.py](../research/verification/e8_exact/12_grav_common.py)
+- Data or record: [PF_E8X_GRAV_METRIC_CURVATURE_2026_12_12.json](../research/evidence/PF_E8X_GRAV_METRIC_CURVATURE_2026_12_12.json)
+- Data or record: [PF_E8X_GRAV_HEATKERNEL_2026_12_12.json](../research/evidence/PF_E8X_GRAV_HEATKERNEL_2026_12_12.json)
+- Note: Run 12 Dec 2026; logs e8x_grav_metric_curvature.log, e8x_grav_heat_kernel.log in research/verification/e8_exact.
 
 ## Run of every verifier on `main`, 29 November
 
