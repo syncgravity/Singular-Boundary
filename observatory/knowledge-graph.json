@@ -13111,6 +13111,42 @@
       "importance": 3,
       "core": false,
       "route": null
+    },
+    {
+      "id": "E8-X-GRAV",
+      "title": "E8-X-GRAV: depth is G-invariant; Omega-scaled lengths are not a metric; curvature and heat kernel track degree, not depth",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Exact window depth Omega (2400 boundary sites); Omega-bar-scaled edge lengths violate the triangle inequality (27% / 64%); unweighted Ollivier-Ricci shows no robust depth dependence after degree control; local heat kernel falls 10% with depth tercile but is flat at equal degree; Lambda-proxy is a proxy only.",
+      "detail": "Exact window depth Omega (2400 boundary sites); Omega-bar-scaled edge lengths violate the triangle inequality (27% / 64%); unweighted Ollivier-Ricci shows no robust depth dependence after degree control; local heat kernel falls 10% with depth tercile but is flat at equal degree; Lambda-proxy is a proxy only. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
     }
   ],
   "edges": [
@@ -18332,6 +18368,20 @@
     {
       "from_id": "E8-X-SLICE",
       "to_id": "E8-X-Z5MATCH",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-WINDOW",
+      "to_id": "E8-X-GRAV",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-Z5MATCH",
+      "to_id": "E8-X-GRAV",
       "label": "follows",
       "kind": "follows",
       "status": "tracked"
