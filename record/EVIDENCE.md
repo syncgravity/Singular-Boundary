@@ -50,7 +50,8 @@ As of 2026-12-01.
 | [E-E8DWL](#e-e8dwl) | recorded | qc_boundary_interior full ladder jobs (E8, Z4 C1, C2 at 1.236, 1.618, 3.236, 4.236) and VERDICT.json under A1 |
 | [E-Z8KSR](#e-z8ksr) | recorded | Reduced-basis Kogut-Susskind spectra on 6 and 10 plaquette clusters of the product complex (j <= 1/2), and the 10-cluster 1/g^2 scan |
 | [E-E8XINF](#e-e8xinf) | reproduced | Exact phi-inflation algebra of the icosian lattice (M1, M2) |
-| [E-E8XZM](#e-e8xzm) | reproduced | Structure of the zero modes of D0: product modes, G-orbit count, spin-lift sector kernel count (phi^3 included) |
+| [E-E8XZM](#e-e8xzm) | reproduced | Structure of the zero modes of D0: product modes, orbit count, spin-lift sector count, G-representation content and equivariant-index lower bound |
+| [E-E8XWIN](#e-e8xwin) | reproduced | Exact acceptance window of the E8 model set: vertices, facets, exact vertex norms, proxy error, boundary sites, inflation anchor |
 
 ### E-LP
 
@@ -490,15 +491,27 @@ Exact phi-inflation algebra of the icosian lattice (M1, M2)
 
 ### E-E8XZM
 
-Structure of the zero modes of D0: product modes, G-orbit count, spin-lift sector kernel count (phi^3 included)
+Structure of the zero modes of D0: product modes, orbit count, spin-lift sector count, G-representation content and equivariant-index lower bound
 
 - Status: `reproduced`
-- How to re-run or obtain: In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/01_zero_modes_structure.py (about 90 s) and 02_zero_modes_symmetry.py (about 60 s, from log)
+- How to re-run or obtain: In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/01_zero_modes_structure.py (about 90 s) and 02_zero_modes_symmetry.py (about 60 s, from log); 03_zero_modes_representation.py (about 4 min, from log)
 - Script: [01_zero_modes_structure.py](../research/verification/e8_exact/01_zero_modes_structure.py)
 - Script: [02_zero_modes_symmetry.py](../research/verification/e8_exact/02_zero_modes_symmetry.py)
+- Script: [03_zero_modes_representation.py](../research/verification/e8_exact/03_zero_modes_representation.py)
 - Data or record: [PF_E8X_ZEROMODES_2026_12_11.json](../research/evidence/PF_E8X_ZEROMODES_2026_12_11.json)
 - Data or record: [PF_E8X_ZEROMODES_SYMMETRY_2026_12_11.json](../research/evidence/PF_E8X_ZEROMODES_SYMMETRY_2026_12_11.json)
+- Data or record: [PF_E8X_ZEROMODES_REP_2026_12_11.json](../research/evidence/PF_E8X_ZEROMODES_REP_2026_12_11.json)
 - Note: Run 11 Dec 2026; log research/verification/e8_exact/e8x_zero_modes.log.
+
+### E-E8XWIN
+
+Exact acceptance window of the E8 model set: vertices, facets, exact vertex norms, proxy error, boundary sites, inflation anchor
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the five e8_inputs arrays: python3 research/verification/e8_exact/04_window_exact.py; about 1.5 min
+- Script: [04_window_exact.py](../research/verification/e8_exact/04_window_exact.py)
+- Data or record: [PF_E8X_WINDOW_2026_12_11.json](../research/evidence/PF_E8X_WINDOW_2026_12_11.json)
+- Note: Run 11 Dec 2026; log research/verification/e8_exact/e8x_window_exact.log.
 
 ## Run of every verifier on `main`, 29 November
 

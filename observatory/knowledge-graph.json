@@ -12898,12 +12898,12 @@
     },
     {
       "id": "E8-X-ZEROMODES",
-      "title": "Zero modes of D0: 4 at every radius; product modes f (x) C^4 for R <= 3.236 (orbit count)",
+      "title": "Zero modes of D0: equivariant-index lower bound 4; observed exactly 4 (R up to 5.09)",
       "kind": "model",
       "status": "finite",
       "stage": "P0",
-      "summary": "4 exact zero modes at R = 1.236..phi^3; product modes f (x) C^4 for R <= 3.236, explained by the 2I x 2I orbit count; non-product at phi^3, unexplained.",
-      "detail": "4 exact zero modes at R = 1.236..phi^3; product modes f (x) C^4 for R <= 3.236, explained by the 2I x 2I orbit count; non-product at phi^3, unexplained. Scope: finite open patches, zero field. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "summary": "Kernel = (1x2)[chirality +] + (2x1)[chirality -] under 2I x 2I at R = 1.236..5.09; lower bound dim ker >= 4 from an equivariant-index count (origin contributes the difference); upper bound observed.",
+      "detail": "Kernel = (1x2)[chirality +] + (2x1)[chirality -] under 2I x 2I at R = 1.236..5.09; lower bound dim ker >= 4 from an equivariant-index count (origin contributes the difference); upper bound observed. Scope: finite open patches, zero field. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
@@ -12934,12 +12934,12 @@
     },
     {
       "id": "E8-X-WINDOW",
-      "title": "Exact target: window geometry beyond the support-polytope proxy",
+      "title": "Window geometry: 720 vertices, 1200 facets, exact vertex norms",
       "kind": "model",
-      "status": "open",
+      "status": "finite",
       "stage": "P0",
-      "summary": "Window is the projected E8 Voronoi cell; only a 1500-direction proxy is used.",
-      "detail": "Window is the projected E8 Voronoi cell; only a 1500-direction proxy is used. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "summary": "Window W: 720 vertices (orbits 120 + 600, exact |y|^2 in Q(sqrt5)), 1200 facets in one orbit; stored patches use the exact W; proxy is outer (x1.089); 2400 sites on the boundary at |x|^2 = 15.155.",
+      "detail": "Window W: 720 vertices (orbits 120 + 600, exact |y|^2 in Q(sqrt5)), 1200 facets in one orbit; stored patches use the exact W; proxy is outer (x1.089); 2400 sites on the boundary at |x|^2 = 15.155. Scope: geometry of the window and finite stored patches. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
