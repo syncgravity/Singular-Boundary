@@ -17,6 +17,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .badge{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:1px 8px;margin-right:8px}
 .theorem{color:var(--green)}.finite{color:var(--blue)}.conditional{color:var(--gold)}.obstruction{color:var(--red)}.open{color:var(--text)}.simulation{color:var(--muted)}
 .id{font:13px ui-monospace,monospace;color:var(--muted);margin-right:8px}.statement{white-space:pre-wrap;overflow-wrap:anywhere}.meta{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}.pcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}.pcard h3{font:400 20px/1.25 Georgia,serif;margin:0 0 6px}.pcard p{font-size:14px;color:#c0cbd0;margin:6px 0}.pcard button{background:none;color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:2px;font:12px ui-monospace,monospace;cursor:pointer}.pcard .go{color:var(--gold)}.pbadge{color:var(--gold)}
 .meta a.ref{margin-right:8px}code{overflow-wrap:anywhere}li{margin:5px 0}
 </style>
 </head>
@@ -27,11 +28,16 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 <p class="lead">Claims on the current proof frontier, what each rests on, and what it does not imply. Source links open the private GitHub repository.</p>
 <p class="warn">The Yang–Mills existence and mass-gap problem is open in this program. All proof gates are open. No row has been independently reviewed.</p>
 
+<h2>Three pillars</h2>
+<p class="meta">Every E8-line row has one primary pillar. The arc runs from the E8-THESIS re-centring to E8-X-GRAV-R2C. Filter the claims below by pillar, or open a row from its card.</p>
+<div class="pillars" id="pillars"></div>
+
 <h2>Next steps</h2>
 <ul id="next"></ul>
 
 <h2>Claims</h2>
 <div class="filters">
+<select id="pillar" aria-label="Pillar"><option value="">All pillars</option></select>
 <select id="track" aria-label="Track"><option value="">All tracks</option></select>
 <select id="cls" aria-label="Class"><option value="">All classes</option></select>
 <input id="q" type="search" placeholder="Search" aria-label="Search claims">
@@ -52,15 +58,17 @@ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textCont
 const link=(text,href,cls)=>{const a=el('a',text,cls);a.href=href;return a};
 const srcUrl=s=>D.repo+'/blob/'+s.ref.split('@').pop()+'/'+s.path;
 const sources=(label,list)=>{const p=el('p','', 'meta');p.append(label+': ');list.forEach(s=>p.append(link(s.path.split('/').pop()+(s.ref==='main'?'':' [branch]'),srcUrl(s),'ref'),' '));return p};
-function jump(id){$('track').value='';$('cls').value='';$('q').value='';draw();const n=$('c-'+id);if(n){n.open=true;n.scrollIntoView()}}
+function jump(id){$('pillar').value='';$('track').value='';$('cls').value='';$('q').value='';draw();const n=$('c-'+id);if(n){n.open=true;n.scrollIntoView()}}
 const refs=(label,ids,evidence)=>{const p=el('p','','meta');p.append(label+': ');ids.forEach(i=>{const a=link(i,'#'+(evidence?'e-':'c-')+i,'ref');a.addEventListener('click',ev=>{ev.preventDefault();if(evidence){const n=$('e-'+i);n.open=true;n.scrollIntoView()}else jump(i)});p.append(a,' ')});return p};
 [['Archive the GitHub Actions artifacts before 15 February 2027 (see E-ART).'],['Independent review of the link-polymer proof, then the unbounded-incidence test case (CUM-GINC).'],['Hall: parent-fibre path lifting, then capacity transport (HALL-LIFT, HALL-CAP).'],['Geometric L8: explicit collapse maps for the 64 graph-5 rows (L8-GEO).'],['Helical lift: define the source-derived map from reverse marks to Z5 displacements (HELIX-LIFT).'],['E8 line (10 December): exact cut-and-project algebraic and spectral properties (inflation algebra, origin of the 4 exact zero modes, window geometry, Fibonacci-coupling input) per E8-THESIS; see the E8 quasicrystalline line page. Finite-patch searches for an R^4 continuum limit are closed by that decision.'],['Record hygiene: re-run the p0_z8 scripts 19 to 24 and the stored Z8 results in a clean clone (E8-GAPS).']].forEach(x=>$('next').append(el('li',x[0])));
+const PL={};(D.pillars||[]).forEach(([n,t,b,rs])=>{rs.forEach(x=>PL[x]=n);const o=el('option','Pillar '+n+': '+t);o.value=n;$('pillar').append(o)});
+(D.pillars||[]).forEach(([n,t,b,rs])=>{const c=el('div','','pcard');c.append(el('h3','Pillar '+n+': '+t),el('p',b));const byid=Object.fromEntries(D.ledger.rows.map(r=>[r.id,r]));rs.forEach(x=>{if(!byid[x])return;const bt=el('button',x);bt.title=byid[x].title;bt.addEventListener('click',()=>jump(x));c.append(bt)});const g=el('button','Filter claims to this pillar','go');g.addEventListener('click',()=>{$('pillar').value=n;draw();$('claims').scrollIntoView()});c.append(el('br'),g);$('pillars').append(c)});
 D.tracks.forEach(([k,t])=>{const o=el('option',t);o.value=k;$('track').append(o)});
 Object.entries(D.classes).forEach(([k,t])=>{const o=el('option',t);o.value=k;$('cls').append(o)});
 function draw(){
- const t=$('track').value,c=$('cls').value,q=$('q').value.toLowerCase(),box=$('claims');box.textContent='';let n=0;
- D.ledger.rows.filter(r=>(!t||r.track===t)&&(!c||r.cls===c)&&(!q||(r.id+' '+r.title+' '+r.statement+' '+r.note).toLowerCase().includes(q))).forEach(r=>{
-  n++;const d=el('details');d.id='c-'+r.id;const s=el('summary');s.append(el('span',r.cls,'badge '+r.cls),el('span',r.id,'id'),r.title);d.append(s,el('p',r.statement,'statement'),el('p','Checked: '+r.check,'meta'));
+ const pl=$('pillar').value,t=$('track').value,c=$('cls').value,q=$('q').value.toLowerCase(),box=$('claims');box.textContent='';let n=0;
+ D.ledger.rows.filter(r=>(!pl||PL[r.id]===pl)&&(!t||r.track===t)&&(!c||r.cls===c)&&(!q||(r.id+' '+r.title+' '+r.statement+' '+r.note).toLowerCase().includes(q))).forEach(r=>{
+  n++;const d=el('details');d.id='c-'+r.id;const s=el('summary');s.append(el('span',r.cls,'badge '+r.cls),el('span',r.id,'id'),r.title);if(PL[r.id])s.prepend(el('span','P'+PL[r.id],'badge pbadge'));d.append(s,el('p',r.statement,'statement'),el('p','Checked: '+r.check,'meta'));
   if(r.depends_on.length)d.append(refs('Depends on',r.depends_on));
   if(r.does_not_imply.length)d.append(refs('Does not imply',r.does_not_imply));
   if(r.evidence.length)d.append(refs('Evidence',r.evidence,true));
@@ -69,7 +77,7 @@ function draw(){
  $('count').textContent=n+' of '+D.ledger.rows.length+' claims · ledger as of '+D.ledger.as_of;
 }
 D.evidence.items.forEach(e=>{const d=el('details');d.id='e-'+e.id;const s=el('summary');s.append(el('span',e.id,'id'),el('span',e.status,'badge'),e.what);d.append(s,el('p',e.how,'statement'));if(e.script.length)d.append(sources('Script',e.script));if(e.data.length)d.append(sources('Data or record',e.data));if(e.note)d.append(el('p','Note: '+e.note,'meta'));$('evidence').append(d)});
-['track','cls','q'].forEach(i=>$(i).addEventListener('input',draw));draw();
+['pillar','track','cls','q'].forEach(i=>$(i).addEventListener('input',draw));{const pp=new URLSearchParams(location.search).get('pillar');if(pp&&PL&&[...$('pillar').options].some(o=>o.value===pp))$('pillar').value=pp}draw();
 })();
 </script>
 </body>

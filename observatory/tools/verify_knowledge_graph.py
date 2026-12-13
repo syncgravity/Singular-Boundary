@@ -20,6 +20,15 @@ def main():
  g=json.loads((root/'knowledge-graph.json').read_text());m=json.loads((root/'data-manifest.json').read_text() if (root/'data-manifest.json').exists() else (root/'data_manifest.json').read_text())
  check(g['schema']=='singular-boundary.knowledge-graph.v1','graph schema');check(g['canon_status']=='OPEN','canonical status must remain open')
  repo_root=root.parent
+ import re as _re
+ _pl=json.loads((repo_root/'record'/'pillars.json').read_text(encoding='utf-8')) if (repo_root/'record'/'pillars.json').is_file() else []
+ _byid={n['id']:n for n in g['nodes']}
+ for _q in _pl:
+  check('PILLAR-'+_q['id'] in _byid,'pillar hub node '+_q['id'])
+  for _r in _q['rows']:
+   if _r in _byid: check(_byid[_r].get('pillar')==_q['id'] and 'pillar-'+_q['id'] in _byid[_r].get('tags',[]),'pillar tag on '+_r)
+ for _n in g['nodes']:
+  if _n.get('pillar'): check(not _re.search(r'\bPapers?\s*\d|Sharpe',_n['title']+' '+_n.get('summary','')+' '+_n.get('detail','')),'pillar node cites a paper directly: '+_n['id'])
  registry=json.loads((repo_root/'docs/research/THEOREM_INDEX_LIVE.json').read_text())
  check(registry.get('schema')=='singular-boundary-theorem-index-v1','source registry schema')
  registry_paths=[x['path'] for x in registry['theorems']]

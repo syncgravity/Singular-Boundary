@@ -1,0 +1,51 @@
+[
+ {
+  "id": "1",
+  "title": "Reflective gravitational field and conformal boundary",
+  "blurb": "How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: exact G-invariant depth, edge metrics, Delaunay/Regge and Forman/Ollivier-Ricci curvature, local moments and heat kernel. Outcome: the Euclidean-geometry constructions are refuted, depth is collinear with degree and shell, and the fixed-degree check is MIXED (higher moments only).",
+  "rows": [
+   "E8-X-GRAV",
+   "E8-X-GRAV-R2",
+   "E8-X-GRAV-R2B",
+   "E8-X-GRAV-R2C"
+  ]
+ },
+ {
+  "id": "2",
+  "title": "Window, degree and symmetry/index mechanisms",
+  "blurb": "Exact algebra of the model set: phi-inflation M1 in SL8(Z), window geometry (720 vertices, 1200 facets, N = 12001 completeness), the equivariant-index zero-mode bound dim ker D0 >= 4, the Fibonacci class input, the t = phi^2 28-mode crossing, and the Z5 slice ([E8 : A4+A4] = 5, inradius-decagon match).",
+  "rows": [
+   "E8-X-INFLATION",
+   "E8-X-WINDOW",
+   "E8-X-ZEROMODES",
+   "E8-X-FIBINPUT",
+   "E8-X-EXTRAMODES",
+   "E8-X-SLICE",
+   "E8-X-Z5MATCH"
+  ]
+ },
+ {
+  "id": "3",
+  "title": "Non-continuum spectral structure and epistemic boundaries",
+  "blurb": "Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed.",
+  "rows": [
+   "E8-THESIS",
+   "E8-PIVOT",
+   "E8-P1",
+   "E8-P2",
+   "E8-P3",
+   "E8-P4",
+   "E8-P5-QUENCH",
+   "E8-P5-S1",
+   "E8-P5-S2",
+   "E8-RG-M2",
+   "E8-DW-SPEC",
+   "E8-DW-G1",
+   "E8-DW-A1",
+   "E8-DW-LADDER",
+   "E8-GAPS",
+   "Z8-ZETA",
+   "GOAL"
+  ]
+ }
+]
