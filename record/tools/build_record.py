@@ -24,16 +24,10 @@ TRACKS = [('gates', 'Appendix A: P0-P5 gates and the Clay goal (archive; every g
           ('helical-observer', 'Helical observer'), ('r3-ir', 'R3-IR cubic and strip control'),
           ('sources', 'Dissertation and papers'), ('simulation', 'Simulations')]
 
-PILLARS = [
-    ('1', 'Reflective gravitational field and conformal boundary',
-     'How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: depth, edge metric, curvature, local heat kernel.',
-     ['E8-X-GRAV-R2C', 'E8-X-GRAV-R2B', 'E8-X-GRAV-R2', 'E8-X-GRAV', 'E8-X-WINDOW', 'E8-X-SLICE', 'E8-X-Z5MATCH', 'E8-DW-SPEC', 'E8-DW-A1', 'E8-DW-LADDER']),
-    ('2', 'Window, degree and index mechanisms',
-     'Exact algebra of the model set: window geometry, vertex degree, the equivariant-index zero modes and what class weights preserve.',
-     ['E8-X-INFLATION', 'E8-X-ZEROMODES', 'E8-X-EXTRAMODES', 'E8-X-WINDOW', 'E8-X-FIBINPUT', 'E8-X-Z5MATCH']),
-    ('3', 'Non-continuum spectral structure',
-     'Spectral objects of the quasicrystal that do not depend on a continuum limit: zeta ratios, inflation ladders, finite-patch nulls and bounds.',
-     ['E8-P2', 'E8-P4', 'E8-RG-M2', 'E8-P5-QUENCH', 'Z8-ZETA', 'E8-X-INFLATION'])]
+# One primary pillar per row; single source of truth shared with observatory/tools/add_e8_quasicrystal_line_graph.py.
+PILLARS = [(q['id'], q['title'], q['blurb'], q['rows'])
+           for q in json.loads((REC / 'pillars.json').read_text(encoding='utf-8'))]
+PAPER_RE = re.compile(r'\bPapers?\s*\d|Sharpe')
 
 def url(src):
     ref = src['ref'].split('@')[-1]
@@ -58,6 +52,17 @@ def validate(led, ev):
         errors += [f'duplicate {label} id {i}' for i in set(seq) if seq.count(i) > 1]
     tracks = {t for t, _ in TRACKS}
     errors += [f'pillar {n}: unknown row {x}' for n, _, _, rs in PILLARS for x in rs if x not in ids]
+    seen = {}
+    for n, _, _, rs in PILLARS:
+        for x in rs:
+            if x in seen: errors.append(f'row {x} in pillar {seen[x]} and pillar {n} (one primary pillar only)')
+            seen[x] = n
+    for r in led['rows']:
+        if (r['track'] == 'e8-quasicrystal' or r['id'] in seen) and r['id'] not in seen:
+            errors.append(f"{r['id']}: E8-line row has no pillar")
+        if r['id'] in seen:
+            for k in ('title', 'statement', 'note'):
+                if PAPER_RE.search(r.get(k, '')): errors.append(f"{r['id']}: pillar row {k} cites a paper directly")
     for r in led['rows']:
         if r['cls'] not in CLASSES: errors.append(f"{r['id']}: unknown class {r['cls']}")
         if r['check'] not in CHECKS: errors.append(f"{r['id']}: unknown check {r['check']}")
@@ -87,7 +92,7 @@ def render(led, ev):
            '`re-derived` (argument worked through again), `re-run` (script executed), `statement-read`, `status-line-read`, `read` (source consulted), `reported` (taken from a summary).', '',
            '| Class | Rows |', '|---|---:|']
     out += [f"| {v} | {sum(r['cls'] == k for r in led['rows'])} |" for k, v in CLASSES.items()]
-    out += ['', '## Dissertation pillars (E8-THESIS)', '',
+    out += ['', '## Three pillars (E8-THESIS to E8-X-GRAV-R2C)', '',
             'The record is organised around three pillars. The Clay Yang-Mills existence and mass-gap statement (GOAL) is open and unclaimed; the pillars say what the E8 quasicrystal does differently from a hypercubic lattice, not that a gap is proved. The P0-P5 gate material is kept in Appendix A and B.', '']
     byid = {r['id']: r for r in led['rows']}
     for n, title, blurb, rs in PILLARS:
