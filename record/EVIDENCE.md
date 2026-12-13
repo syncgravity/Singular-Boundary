@@ -59,6 +59,7 @@ As of 2026-12-01.
 | [E-E8XZ5M](#e-e8xz5m) | reproduced | Z5 convention match: C5-equivariant L-to-A4 identification, window shapes, E8 versus product graphs, Sturmian rule equivariance |
 | [E-E8XGRAV](#e-e8xgrav) | reproduced | E8-X-GRAV: exact depth, edge metrics, Ollivier-Ricci vs depth with degree control, site-resolved heat kernel (R <= 5.09, N = 12001) |
 | [E-E8XGRAVR2](#e-e8xgravr2) | reproduced | E8-X-GRAV-R2: Paper 4 N_aN^a variants, failure bands, exact moments, Delaunay/Regge/OR (G4, G5 fail), degree-stratified heat kernel, root-graph Forman/Ollivier-Ricci, orbit collinearity (R <= 5.09, N = 12001) |
+| [E-E8XGRAVR2B](#e-e8xgravr2b) | reproduced | E8-X-GRAV-R2B: exact local D0 moments m2..m8 for 14 G-classes of the infinite model set, fixed-degree check |
 
 ### E-LP
 
@@ -605,6 +606,16 @@ E8-X-GRAV-R2: Paper 4 N_aN^a variants, failure bands, exact moments, Delaunay/Re
 - Data or record: [PF_E8X_GRAV_R2_GRAPHCURV_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_GRAPHCURV_2026_12_12.json)
 - Data or record: [PF_E8X_GRAV_R2_ORBITS_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_ORBITS_2026_12_12.json)
 - Note: Run 12 Dec 2026; logs e8x_grav_r2_*.log in research/verification/e8_exact. The regge log and the stratified block of PF_E8X_GRAV_R2_DELAUNAY_REGGE are from the first (void-stats) run.
+
+### E-E8XGRAVR2B
+
+E8-X-GRAV-R2B: exact local D0 moments m2..m8 for 14 G-classes of the infinite model set, fixed-degree check
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 research/verification/e8_exact/19_r2_fixed_degree_moments.py (430 s logged); imports 12_grav_common.py and 02 from the same folder; 7 GB limit with ulimit -v 7000000
+- Script: [19_r2_fixed_degree_moments.py](../research/verification/e8_exact/19_r2_fixed_degree_moments.py)
+- Data or record: [PF_E8X_GRAV_R2B_MOMENTS_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2B_MOMENTS_2026_12_13.json)
+- Note: Run 13 Dec 2026 (UTC); log e8x_grav_r2b_moments.log in research/verification/e8_exact.
 
 ## Run of every verifier on `main`, 29 November
 
