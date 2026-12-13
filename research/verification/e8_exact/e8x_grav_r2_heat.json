@@ -1,0 +1,92 @@
+{
+ "scope": "finite patch; stochastic KPM; no continuum/OS/mass-gap statement",
+ "N": 12001,
+ "NM": 250,
+ "dbar": 52.43563036413632,
+ "t": {
+  "0.05": 0.00381420035596237,
+  "0.1": 0.00762840071192474,
+  "0.25": 0.019071001779811848,
+  "1.0": 0.07628400711924739
+ },
+ "K1": {
+  "N_sub": 241,
+  "mean_rel_err": {
+   "0.05": 1.3038484889538182e-05,
+   "0.1": 5.63001654496631e-05,
+   "0.25": 0.00025743291935675927,
+   "1.0": 0.0009097351845601676
+  },
+  "corr_slope": 0.9303516050118873,
+  "note_full_patch_degree_not_used_for_subpatch": true,
+  "met": true,
+  "slope_dense_vs_subpatch_degree_corr": 0.9998788701433651
+ },
+ "dense_subpatch_slope_stratified": {
+  "status": "NO_STRATA"
+ },
+ "n_interior": 1561,
+ "K2": {
+  "A": {
+   "slope_s": {
+    "status": "NO_STRATA"
+   },
+   "k_t0.05": {
+    "status": "NO_STRATA"
+   },
+   "k_t0.1": {
+    "status": "NO_STRATA"
+   },
+   "k_t0.25": {
+    "status": "NO_STRATA"
+   },
+   "k_t1.0": {
+    "status": "NO_STRATA"
+   },
+   "tercile_slope_diff_weighted": -0.13504533271406977,
+   "slope_mean_interior": 11.721612098596509,
+   "slope_vs_degree_corr": 0.7543018787527377
+  },
+  "B": {
+   "slope_s": {
+    "status": "NO_STRATA"
+   },
+   "k_t0.05": {
+    "status": "NO_STRATA"
+   },
+   "k_t0.1": {
+    "status": "NO_STRATA"
+   },
+   "k_t0.25": {
+    "status": "NO_STRATA"
+   },
+   "k_t1.0": {
+    "status": "NO_STRATA"
+   },
+   "tercile_slope_diff_weighted": -0.06629920575867104,
+   "slope_mean_interior": 11.635384920153149,
+   "slope_vs_degree_corr": 0.7724017047957289
+  },
+  "mean": {
+   "slope_s": {
+    "status": "NO_STRATA"
+   },
+   "k_t0.05": {
+    "status": "NO_STRATA"
+   },
+   "k_t0.1": {
+    "status": "NO_STRATA"
+   },
+   "k_t0.25": {
+    "status": "NO_STRATA"
+   },
+   "k_t1.0": {
+    "status": "NO_STRATA"
+   },
+   "tercile_slope_diff_weighted": -0.10036197771575632,
+   "slope_mean_interior": 11.669497213541192,
+   "slope_vs_degree_corr": 0.8543869953322463
+  }
+ },
+ "seconds": 155.7
+}

@@ -58,6 +58,7 @@ As of 2026-12-01.
 | [E-E8XZW](#e-e8xzw) | reproduced | Slice windows W1, W2 versus the Z5 direct-builder height windows (shapes, similarity ratios) |
 | [E-E8XZ5M](#e-e8xz5m) | reproduced | Z5 convention match: C5-equivariant L-to-A4 identification, window shapes, E8 versus product graphs, Sturmian rule equivariance |
 | [E-E8XGRAV](#e-e8xgrav) | reproduced | E8-X-GRAV: exact depth, edge metrics, Ollivier-Ricci vs depth with degree control, site-resolved heat kernel (R <= 5.09, N = 12001) |
+| [E-E8XGRAVR2](#e-e8xgravr2) | reproduced | E8-X-GRAV-R2: Paper 4 N_aN^a variants, failure bands, exact moments, Delaunay/Regge/OR (G4, G5 fail), degree-stratified heat kernel, root-graph Forman/Ollivier-Ricci, orbit collinearity (R <= 5.09, N = 12001) |
 
 ### E-LP
 
@@ -585,6 +586,25 @@ E8-X-GRAV: exact depth, edge metrics, Ollivier-Ricci vs depth with degree contro
 - Data or record: [PF_E8X_GRAV_METRIC_CURVATURE_2026_12_12.json](../research/evidence/PF_E8X_GRAV_METRIC_CURVATURE_2026_12_12.json)
 - Data or record: [PF_E8X_GRAV_HEATKERNEL_2026_12_12.json](../research/evidence/PF_E8X_GRAV_HEATKERNEL_2026_12_12.json)
 - Note: Run 12 Dec 2026; logs e8x_grav_metric_curvature.log, e8x_grav_heat_kernel.log in research/verification/e8_exact.
+
+### E-E8XGRAVR2
+
+E8-X-GRAV-R2: Paper 4 N_aN^a variants, failure bands, exact moments, Delaunay/Regge/OR (G4, G5 fail), degree-stratified heat kernel, root-graph Forman/Ollivier-Ricci, orbit collinearity (R <= 5.09, N = 12001)
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 research/verification/e8_exact/14_r2_conformal_Naa.py (34 s), 15_r2_delaunay_regge.py (417 s; its stratified block is void), 16_r2_heat_kernel.py (156 s), 17_r2_graph_curvature.py (46 s), 18_r2_orbit_collinearity.py; all import 12_grav_common.py and 14_r2_stats.py; 7 GB limit with ulimit -v 7000000
+- Script: [14_r2_stats.py](../research/verification/e8_exact/14_r2_stats.py)
+- Script: [14_r2_conformal_Naa.py](../research/verification/e8_exact/14_r2_conformal_Naa.py)
+- Script: [15_r2_delaunay_regge.py](../research/verification/e8_exact/15_r2_delaunay_regge.py)
+- Script: [16_r2_heat_kernel.py](../research/verification/e8_exact/16_r2_heat_kernel.py)
+- Script: [17_r2_graph_curvature.py](../research/verification/e8_exact/17_r2_graph_curvature.py)
+- Script: [18_r2_orbit_collinearity.py](../research/verification/e8_exact/18_r2_orbit_collinearity.py)
+- Data or record: [PF_E8X_GRAV_R2_NAA_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_NAA_2026_12_12.json)
+- Data or record: [PF_E8X_GRAV_R2_DELAUNAY_REGGE_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_DELAUNAY_REGGE_2026_12_12.json)
+- Data or record: [PF_E8X_GRAV_R2_HEATKERNEL_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_HEATKERNEL_2026_12_12.json)
+- Data or record: [PF_E8X_GRAV_R2_GRAPHCURV_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_GRAPHCURV_2026_12_12.json)
+- Data or record: [PF_E8X_GRAV_R2_ORBITS_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_ORBITS_2026_12_12.json)
+- Note: Run 12 Dec 2026; logs e8x_grav_r2_*.log in research/verification/e8_exact. The regge log and the stratified block of PF_E8X_GRAV_R2_DELAUNAY_REGGE are from the first (void-stats) run.
 
 ## Run of every verifier on `main`, 29 November
 

@@ -13147,6 +13147,42 @@
       "importance": 3,
       "core": false,
       "route": null
+    },
+    {
+      "id": "E8-X-GRAV-R2",
+      "title": "E8-X-GRAV-R2: Paper 4 N_aN^a not reproduced; Euclidean Delaunay/Regge fails (G4, G5); depth, degree and orbit shell collinear",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Verdict inconclusive: Omega, degree and (|x|^2,|y|^2) shell are almost one label on the patch, so no depth effect at fixed degree is testable; Regge on the exact point set is refuted as a construction (16% flat simplices, seed Spearman 0.007, alpha = 0 identically flat); N_aN^a profile fails the Paper 4 shape gate.",
+      "detail": "Verdict inconclusive: Omega, degree and (|x|^2,|y|^2) shell are almost one label on the patch, so no depth effect at fixed degree is testable; Regge on the exact point set is refuted as a construction (16% flat simplices, seed Spearman 0.007, alpha = 0 identically flat); N_aN^a profile fails the Paper 4 shape gate. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
     }
   ],
   "edges": [
@@ -18382,6 +18418,13 @@
     {
       "from_id": "E8-X-Z5MATCH",
       "to_id": "E8-X-GRAV",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV",
+      "to_id": "E8-X-GRAV-R2",
       "label": "follows",
       "kind": "follows",
       "status": "tracked"
