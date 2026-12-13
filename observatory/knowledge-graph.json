@@ -13219,6 +13219,42 @@
       "importance": 3,
       "core": false,
       "route": null
+    },
+    {
+      "id": "E8-X-GRAV-R2C",
+      "title": "E8-X-GRAV-R2C: multi-shell exact moments, 72 classes to |x|^2 <= 100; within fixed degree q6, q8 fall with depth, q4 does not (MIXED)",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Exact D0 moments on the infinite model set: 10 true-degree families with >= 3 classes; pooled within-degree rank correlation with Omega -0.22 (q4, p 0.34), -0.60 (q6, p 0.004), -0.70 (q8, p 0.0002); no |x| trend; Omega not separable from |y|^2; verdict MIXED.",
+      "detail": "Exact D0 moments on the infinite model set: 10 true-degree families with >= 3 classes; pooled within-degree rank correlation with Omega -0.22 (q4, p 0.34), -0.60 (q6, p 0.004), -0.70 (q8, p 0.0002); no |x| trend; Omega not separable from |y|^2; verdict MIXED. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
     }
   ],
   "edges": [
@@ -18468,6 +18504,13 @@
     {
       "from_id": "E8-X-GRAV-R2",
       "to_id": "E8-X-GRAV-R2B",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2B",
+      "to_id": "E8-X-GRAV-R2C",
       "label": "follows",
       "kind": "follows",
       "status": "tracked"
