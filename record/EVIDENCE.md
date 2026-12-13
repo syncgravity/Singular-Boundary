@@ -60,6 +60,7 @@ As of 2026-12-01.
 | [E-E8XGRAV](#e-e8xgrav) | reproduced | E8-X-GRAV: exact depth, edge metrics, Ollivier-Ricci vs depth with degree control, site-resolved heat kernel (R <= 5.09, N = 12001) |
 | [E-E8XGRAVR2](#e-e8xgravr2) | reproduced | E8-X-GRAV-R2: Paper 4 N_aN^a variants, failure bands, exact moments, Delaunay/Regge/OR (G4, G5 fail), degree-stratified heat kernel, root-graph Forman/Ollivier-Ricci, orbit collinearity (R <= 5.09, N = 12001) |
 | [E-E8XGRAVR2B](#e-e8xgravr2b) | reproduced | E8-X-GRAV-R2B: exact local D0 moments m2..m8 for 14 G-classes of the infinite model set, fixed-degree check |
+| [E-E8XGRAVR2C](#e-e8xgravr2c) | reproduced | E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exact D0 moments per G-class, pooled within-degree test |
 
 ### E-LP
 
@@ -616,6 +617,20 @@ E8-X-GRAV-R2B: exact local D0 moments m2..m8 for 14 G-classes of the infinite mo
 - Script: [19_r2_fixed_degree_moments.py](../research/verification/e8_exact/19_r2_fixed_degree_moments.py)
 - Data or record: [PF_E8X_GRAV_R2B_MOMENTS_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2B_MOMENTS_2026_12_13.json)
 - Note: Run 13 Dec 2026 (UTC); log e8x_grav_r2b_moments.log in research/verification/e8_exact.
+
+### E-E8XGRAVR2C
+
+E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exact D0 moments per G-class, pooled within-degree test
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 20_r2c_enumerate.py 100 (1724 s); python3 21_r2c_moments.py 0 2 and 1 2 (first run on the |x|^2 <= 60 classes), then 0 2 37 and 1 2 37 for the classes beyond; python3 22_r2c_within_degree.py (150 s); all in research/verification/e8_exact, ulimit -v 7000000 (3400000 per moments shard)
+- Script: [20_r2c_enumerate.py](../research/verification/e8_exact/20_r2c_enumerate.py)
+- Script: [21_r2c_moments.py](../research/verification/e8_exact/21_r2c_moments.py)
+- Script: [22_r2c_within_degree.py](../research/verification/e8_exact/22_r2c_within_degree.py)
+- Data or record: [PF_E8X_GRAV_R2C_ENUM_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2C_ENUM_2026_12_13.json)
+- Data or record: [PF_E8X_GRAV_R2C_MOMENTS_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2C_MOMENTS_2026_12_13.json)
+- Data or record: [PF_E8X_GRAV_R2C_WITHIN_DEGREE_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2C_WITHIN_DEGREE_2026_12_13.json)
+- Note: Run 13 Dec 2026 (UTC); logs e8x_grav_r2c_*.log in research/verification/e8_exact.
 
 ## Run of every verifier on `main`, 29 November
 

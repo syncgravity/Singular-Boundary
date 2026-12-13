@@ -1290,6 +1290,41 @@
     }
    ],
    "note": "Run 13 Dec 2026 (UTC); log e8x_grav_r2b_moments.log in research/verification/e8_exact."
+  },
+  {
+   "id": "E-E8XGRAVR2C",
+   "what": "E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exact D0 moments per G-class, pooled within-degree test",
+   "status": "reproduced",
+   "how": "In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 20_r2c_enumerate.py 100 (1724 s); python3 21_r2c_moments.py 0 2 and 1 2 (first run on the |x|^2 <= 60 classes), then 0 2 37 and 1 2 37 for the classes beyond; python3 22_r2c_within_degree.py (150 s); all in research/verification/e8_exact, ulimit -v 7000000 (3400000 per moments shard)",
+   "script": [
+    {
+     "path": "research/verification/e8_exact/20_r2c_enumerate.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/21_r2c_moments.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/22_r2c_within_degree.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_GRAV_R2C_ENUM_2026_12_13.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_GRAV_R2C_MOMENTS_2026_12_13.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_GRAV_R2C_WITHIN_DEGREE_2026_12_13.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 13 Dec 2026 (UTC); logs e8x_grav_r2c_*.log in research/verification/e8_exact."
   }
  ]
 }

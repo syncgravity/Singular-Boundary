@@ -3313,6 +3313,47 @@
    ]
   },
   {
+   "id": "E8-X-GRAV-R2C",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "E8-X-GRAV-R2C: multi-shell exact moments (72 classes, |x|^2 <= 100): within fixed true degree q6, q8 fall with window depth (pooled rho -0.60, -0.70), q4 does not; verdict MIXED; depth not separable from |y|^2 (13 Dec)",
+   "statement": "(Exact local moments of D0 on the infinite E8 model set; scripts 20-22, docstrings carry the pre-registered gates, verdict rule and amendments; no gate relaxed; no continuum claim.) Enumeration: breadth-first search with the window rule to |x|^2 <= 100 gives 184,321 sites in 72 G-classes (key |x|^2, |y|^2, Omega, failure-band degree); E1 PASSES (the BFS set restricted to |x| <= 5.09 equals the stored 12,001-site patch, 0 missing, 0 extra); E2 (count law N/R^4 within 3% from R = 5) FAILS: 19.20, 18.43, 17.69, 18.73 at R = 5, 6, 7, 7.746, so completeness beyond |x| = 5.09 is not independently verified (the moments use only the local window rule, so only the class list could be incomplete). A first run to |x|^2 <= 60 (37 classes) had only 3 families with >= 3 classes (INCOMPLETE) and was extended as the directive allows. Moments: m2, m4, m6, m8 per class from two representatives; D1 PASS (max relative spread 8.2e-16, below the 1e-14 target; no class had to be split), D2 PASS (max |m2 - d| = 1.4e-14). Families with >= 3 classes: 10 (degrees 46, 47, 49, 52, 57, 58, 67, 68, 88, 120 with 3, 3, 3, 7, 3, 5, 3, 4, 3, 4 classes). Pooled within-degree rank correlation with Omega (centred ranks inside families, 20000 within-family permutations): q4 = m4/m2^2 rho = -0.22 (p = 0.34; same sign as pooled in 70% of families); q6 = m6/m2^3 rho = -0.60 (p = 0.0037; 80%); q8 = m8/m2^4 rho = -0.70 (p = 0.0002; 90%). Controls: |y|^2 gives the mirror image (+0.29, +0.70, +0.81); |x|^2 gives no trend (-0.10, +0.03, +0.02; p >= 0.68). Within families Omega and |y|^2 are almost exactly rank-reversed (Spearman -1 in 7 of 10 families, -0.87 to -0.93 in the other three), so Omega cannot be separated from |y|^2. Family-level signs of q4 are not systematic (+0.8 in degrees 58 and 120, -1 in 67, 88 and 49; no family-level p below 0.08 because n = 3 to 7). VERDICT by the pre-registered rule (CONFIRMED needs all three ratios with |rho| >= 0.5, p < 0.01, >= 75% same-sign families and a common sign; REFUTED-BOUNDED needs all three p >= 0.05): MIXED. At fixed true degree the higher moment ratios q6 and q8 decrease with the window depth (equivalently increase with |y_perp|) with a resolved pooled rank correlation that is not a |x| shell effect, but q4 shows no resolved trend, the effect is not separable from |y|^2, and each family has only 3 to 7 classes. Neither Confirmed nor Refuted-Bounded is recorded. This answers the Stage 2 degree-control question: degree alone does not fix the higher D0 moments, and the residual dependence on depth is a partial, |y|-type effect; it does not establish any continuum curvature, Seeley-DeWitt coefficient or Yang-Mills statement. Open: whether q6, q8 are functions of a single perpendicular-radius variable, and the independent completeness check of the enumeration beyond |x| = 5.09.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/verification/e8_exact/20_r2c_enumerate.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/21_r2c_moments.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/22_r2c_within_degree.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/19_r2_fixed_degree_moments.py",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-X-GRAV-R2B",
+    "E8-X-GRAV-R2",
+    "E8-THESIS"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Written by Claude, no human review. Runtimes from logs: enumeration 1724 s, moments about 530 s per shard (two shards; the first 37 classes were computed in an earlier |x|^2 <= 60 run with identical class keys and are merged), within-degree test 150 s. A first background enumeration died silently during a session pause after printing the site count and was re-run unchanged.",
+   "evidence": [
+    "E-E8XGRAVR2C"
+   ]
+  },
+  {
    "id": "E8-X-EXTRAMODES",
    "track": "e8-quasicrystal",
    "cls": "finite",
