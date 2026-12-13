@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Idempotent overlay (2026-12-10): E8 -> H4 quasicrystalline line (p1-p5, rg_inflation_m2) as graph nodes.
 Mirrors record/ledger.json rows E8-PIVOT .. E8-RG-M2. Finite patches / quenched only.
-DOES NOT certify continuum Yang-Mills, OS positivity, a mass gap, or any P0-P5 / PF-G gate."""
+Node detail = summary + the domain stated in the ledger row (if any). Over-claim consistency is enforced by verify_knowledge_graph.py, not by repeated text."""
 from pathlib import Path
-import json,sys
+import json,sys,re
 G='research/geometry/'
 def src(t,p): return {'title':t,'path':p}
 NODES=[
@@ -47,18 +47,24 @@ HUBS={q['id']:'PILLAR-'+q['id'] for q in PILLARS}
 def pillar_of(nid):
     for q in PILLARS:
         if nid in q['rows']: return q['id']
+LEDGER={r['id']:r for r in json.loads((Path(__file__).resolve().parents[2]/'record'/'ledger.json').read_text(encoding='utf-8'))['rows']}
+def detail(id,summ):
+    r=LEDGER.get(id)
+    m=re.search(r'Domain: [^.]*\.',(r['statement']+' '+r['note'])) if r else None
+    return summ+(' '+m.group(0) if m else '')
 def attach(root):
     p=Path(root)/'knowledge-graph.json'; g=json.loads(p.read_text(encoding='utf-8'))
     by={n['id'] for n in g['nodes']}
     for id,title,kind,status,stage,summ,srcs in NODES:
         if id in by:
             for n in g['nodes']:
-                if n['id']==id and (n.get('summary')!=summ or n.get('title')!=title):
-                    n['summary']=summ; n['detail']=summ+' Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.'; n['title']=title
+                if n['id']==id:
+                    n['summary']=summ; n['detail']=detail(id,summ); n['title']=title
+                    n['checks']=[c for c in n.get('checks',[]) if not c['label'].startswith('Continuum limit')]
             continue
         g['nodes'].append({'id':id,'title':title,'kind':kind,'status':status,'stage':stage,'summary':summ,
-          'detail':summ+' Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.',
-          'checks':[{'label':'Pre-registered gates recorded in the script docstring','state':'met','note':'See ledger row'},{'label':'Continuum limit, OS positivity, mass gap','state':'open','note':'Not addressed'}],
+          'detail':detail(id,summ),
+          'checks':[{'label':'Pre-registered gates recorded in the script docstring','state':'met','note':'See ledger row'}],
           'sources':srcs,'tags':['E8','quasicrystal','finite','2026-12'],'importance':3,'core':False,'route':None})
     # three-pillar organisation: hub nodes, per-node pillar field/tag, chronological arc order, member-of edges
     order=[r for q in PILLARS for r in q['rows']]
@@ -66,8 +72,8 @@ def attach(root):
     for q in PILLARS:
         hid=HUBS[q['id']]; txt='Pillar '+q['id']+': '+q['title']+'. '+q['blurb']
         hub={'id':hid,'title':'Pillar '+q['id']+' - '+q['title'],'kind':'model','status':'open' if q['id']=='3' else 'finite','stage':'P0','summary':txt,
-          'detail':txt+' Scope: finite open patches or approximants; organising hub only. Does not establish continuum Yang-Mills, OS positivity or a mass gap.',
-          'checks':[{'label':'Member rows listed in record/pillars.json','state':'met','note':'One primary pillar per ledger row'},{'label':'Continuum limit, OS positivity, mass gap','state':'open','note':'Not addressed'}],
+          'detail':txt,
+          'checks':[{'label':'Member rows listed in record/pillars.json','state':'met','note':'One primary pillar per ledger row'}],
           'sources':[src('Record Atlas, pillar view','observatory/record.html')],'tags':['E8','pillar','pillar-'+q['id']],'importance':5,'core':True,'route':None,'pillar':q['id'],'hub':True,'arc':0}
         for i,n in enumerate(g['nodes']):
             if n['id']==hid: g['nodes'][i]=hub; break
