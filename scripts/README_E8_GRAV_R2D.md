@@ -1,6 +1,6 @@
 # E8-X-GRAV-R2D runbook: checkpointed boundary-to-interior hierarchy
 
-Scope: exact local moments of the zero-field Dirac operator on the infinite E8 -> H4+H4' model set, and statistics of its 2I x 2I orbit classes. No continuum Yang-Mills, OS positivity, mass-gap or gravity claim. The Clay problem is open and unclaimed. Every pre-registered definition of E8-X-GRAV-R2C is unchanged; the new gates and tests are fixed in the script docstring before any R2D run.
+Domain: exact local moments of the zero-field Dirac operator on the infinite E8 -> H4+H4' model set, and statistics of its 2I x 2I orbit classes. Every pre-registered definition of E8-X-GRAV-R2C is unchanged; the new gates and tests are fixed in the script docstring before any R2D run.
 
 Status: the script has been tested only on small radii (|x|^2 <= 18) in the cloud container. **No R2D result exists yet**, so nothing about R2D is in the ledger.
 

@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """E8-X-GRAV-R2D: checkpointed, resumable boundary-to-interior hierarchy of the exact E8 -> H4+H4' model set.
 
-SCOPE.  Exact local moments of a lattice operator (the zero-field Dirac operator D0 on the infinite model set) and combinatorial
-statistics of the 2I x 2I orbit classes.  NO continuum Yang-Mills, Osterwalder-Schrader positivity, mass-gap or gravity statement.
-The Clay Yang-Mills problem is open and unclaimed.  Nothing in this script relaxes any pre-registered E8-X-GRAV-R2C definition.
+DOMAIN.  Exact local moments of the zero-field Dirac operator D0 on the infinite E8 -> H4+H4' model set, and statistics of its 2I x 2I orbit classes.
+All R2C definitions are kept; new gates and tests below are fixed before any R2D run.
 
 PRE-REGISTERED DEFINITIONS (written before any R2D run; they may not be changed after a run, only amended in-file with a dated note).
  Model set: sites (x, y) in R^4 x R^4 reached from the origin by the 240 E8 roots (alpha_par, alpha_perp); the neighbour rule is
@@ -292,7 +291,7 @@ def analyse(cdir, nperm, state):
     rows = read_classes(cdir); tab = merged_class_table(cdir); rng = np.random.default_rng(SEED)
     q_names = ["q4", "q6", "q8"] + (["q10"] if state.get("with_m10") else [])
     rows = [dict(r, n_sites=tab.get((r["x2"], r["y2"], r["omega"], r["degree"]), {}).get("count", r["n_sites"])) for r in rows]
-    out = dict(scope="exact local moments and orbit-class statistics; no continuum Yang-Mills, OS positivity or mass-gap claim; Clay problem open and unclaimed",
+    out = dict(domain="exact local moments of D0 on the infinite E8 model set and orbit-class statistics",
                provisional=bool(nperm < 20000), nperm=nperm, n_classes_enumerated=len(tab), n_classes_with_moments=len(rows),
                n_sites=int(sum(c["count"] for c in tab.values())), max_x2_enumerated=state.get("x2_done"))
     un = [r for r in rows if not r["split"]]
@@ -349,7 +348,7 @@ def analyse(cdir, nperm, state):
             beta = np.linalg.lstsq(Xd[m], q[m], rcond=None)[0]; resid = q[m] - Xd[m] @ beta
             S2[n] = dict(resid_vs_y2_in_omega_bins=binned_test(om[m], y2[m], resid, 0.02, rng, nperm), resid_vs_omega_in_y2_bins=binned_test(y2[m], om[m], resid, 0.04, rng, nperm))
         out["cross_degree_S2"] = S2
-    out["interpretation_note"] = "Verdict labels follow the pre-registered R2C rule; they are not claims about continuum Yang-Mills. NOT_SEPARABLE or INSUFFICIENT mean the data cannot separate Omega from |y|^2."
+    out["interpretation_note"] = "Verdict labels follow the pre-registered R2C rule. NOT_SEPARABLE or INSUFFICIENT mean the data cannot separate Omega from |y|^2."
     return out
 
 
