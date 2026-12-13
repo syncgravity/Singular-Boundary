@@ -13183,6 +13183,42 @@
       "importance": 3,
       "core": false,
       "route": null
+    },
+    {
+      "id": "E8-X-GRAV-R2B",
+      "title": "E8-X-GRAV-R2B: exact fixed-degree moments; degree-61 pair is a truncation coincidence; shell effect at degree 68 not attributable to Omega",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Exact D0 moments from the window rule for 14 G-classes: moments are not functions of degree alone (q4 differs 3.2% at degree 68), but one pair cannot isolate Omega from the shell; no heat-kernel slope effect resolved.",
+      "detail": "Exact D0 moments from the window rule for 14 G-classes: moments are not functions of degree alone (q4 differs 3.2% at degree 68), but one pair cannot isolate Omega from the shell; no heat-kernel slope effect resolved. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null
     }
   ],
   "edges": [
@@ -18425,6 +18461,13 @@
     {
       "from_id": "E8-X-GRAV",
       "to_id": "E8-X-GRAV-R2",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2",
+      "to_id": "E8-X-GRAV-R2B",
       "label": "follows",
       "kind": "follows",
       "status": "tracked"

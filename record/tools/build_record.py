@@ -27,7 +27,7 @@ TRACKS = [('gates', 'Appendix A: P0-P5 gates and the Clay goal (archive; every g
 PILLARS = [
     ('1', 'Reflective gravitational field and conformal boundary',
      'How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: depth, edge metric, curvature, local heat kernel.',
-     ['E8-X-GRAV-R2', 'E8-X-GRAV', 'E8-X-WINDOW', 'E8-X-SLICE', 'E8-X-Z5MATCH', 'E8-DW-SPEC', 'E8-DW-A1', 'E8-DW-LADDER']),
+     ['E8-X-GRAV-R2B', 'E8-X-GRAV-R2', 'E8-X-GRAV', 'E8-X-WINDOW', 'E8-X-SLICE', 'E8-X-Z5MATCH', 'E8-DW-SPEC', 'E8-DW-A1', 'E8-DW-LADDER']),
     ('2', 'Window, degree and index mechanisms',
      'Exact algebra of the model set: window geometry, vertex degree, the equivariant-index zero modes and what class weights preserve.',
      ['E8-X-INFLATION', 'E8-X-ZEROMODES', 'E8-X-EXTRAMODES', 'E8-X-WINDOW', 'E8-X-FIBINPUT', 'E8-X-Z5MATCH']),

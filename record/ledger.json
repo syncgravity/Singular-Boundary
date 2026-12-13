@@ -3280,6 +3280,39 @@
    ]
   },
   {
+   "id": "E8-X-GRAV-R2B",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "E8-X-GRAV-R2B: exact fixed-degree moments: the degree-61 'pair' is a truncation coincidence (true degrees 61 and 67); at true degree 68 the higher D0 moments differ by 3-12% between two shells, not attributable to Omega alone (12 Dec)",
+   "statement": "(Exact local moments of D0 on the infinite E8 model set built from the window rule; script 19, docstring carries the gates and the amendment; no gate relaxed; no continuum claim.) The 'degree 61' stratum of the patch (2640 sites) is two shells: |x| = 3.371 (1200 sites, Omega 0.1246, complete neighbourhoods, failure-band degree 61) and |x| = 4.183 (1440 sites, Omega 0.2361) whose patch degree 61 is a truncation coincidence: its failure-band degree is 67. The same happens at |x| = 4.454 (patch 70, true 90), 4.614 (36, 53) and 4.861 (34, 68), so patch-degree matches across shells beyond |x| = 3.9 are not fixed-degree matches. Method: 14 G-classes (key |x|^2, |y|^2, Omega, failure-band degree), two random representatives each, 4-hop balls from the window rule, m_{2k} = ||H^k e||^2 summed over the spinor for k = 1..4. D1 PASS (representative spread <= 6.8e-16); D2 PASS (m2 equals the failure-band degree, max deviation 1.4e-14). D3 (fixed degree): the only true-degree pair among the 14 classes is degree 68: |x|^2 = 7.578, Omega 0.2918 (600 sites) vs |x|^2 = 23.628, Omega 0.3475 (1440 sites). Exact moment ratios differ: q4 = m4/m2^2 0.99644 vs 0.96410 (3.2%), q6 7.6%, q8 12.2%. Verdict D3: dependence of the moments on the shell at fixed degree EXISTS (so the moments are not functions of degree alone), but Omega, |x| and |y| all differ in the pair, there is a single pair and no statistic, so it is NOT attributed to Omega. Descriptive over the 14 classes: Spearman(q4, Omega) -0.98 raw and -0.07 after removing a quadratic fit in degree (q6 -0.99 / -0.05, slope +0.98 / +0.04), i.e. no residual Omega ordering after degree (low power, 14 classes). The heat-kernel diagonal from the moment series (t~ = 0.05, 0.1) differs by 7e-4 between the two degree-68 classes, which is below the series truncation scale (1.4e-3 to 1.6e-3), so no heat-kernel or slope difference is claimed. VERDICT: fixed-degree check = a noise-free shell dependence of the higher moments exists at degree 68 (one pair); single-patch/model-set collinearity still prevents separating Omega from the shell label, and no heat-kernel-slope effect is resolved. Degree 61 has no valid fixed-degree partner (its second shell is degree 67). The earlier E8-X-GRAV-R2 inconclusive verdict stands. Open: enough shells at equal degree to regress q4 on Omega at fixed degree (needs a larger patch or an enumeration of more E8 shells).",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "research/verification/e8_exact/19_r2_fixed_degree_moments.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/12_grav_common.py",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-X-GRAV-R2",
+    "E8-X-GRAV",
+    "E8-THESIS"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Written by Claude, no human review. First launch had doubled links (m2 = 4 x degree), killed after one class and fixed before any result was read. Runtime 430 s from the log. Stacked on record/e8x-grav-r2 (aed56cbd, not yet merged when this was written).",
+   "evidence": [
+    "E-E8XGRAVR2B"
+   ]
+  },
+  {
    "id": "E8-X-EXTRAMODES",
    "track": "e8-quasicrystal",
    "cls": "finite",
