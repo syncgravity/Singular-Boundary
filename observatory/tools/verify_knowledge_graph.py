@@ -21,6 +21,14 @@ def main():
  check(g['schema']=='singular-boundary.knowledge-graph.v1','graph schema');check(g['canon_status']=='OPEN','canonical status must remain open')
  repo_root=root.parent
  import re as _re
+ _OC=_re.compile(r'\b(prov(?:es|ed)|establish(?:es|ed)|derive[sd]?|solve[sd]?|settle[sd]?)\b[^.;]{0,80}\b(continuum|mass[- ]gap|OS positivity|Clay)',_re.I);_NG=_re.compile(r'\b(not|no|never|nor|neither|cannot|unverified|unproved|without)\b[^.;]{0,40}$',_re.I)
+ for _n in g['nodes']:
+  if 'E8' in _n.get('tags',[]):
+   _t=_n['title']+' '+_n.get('summary','')+' '+_n.get('detail','')
+   for _m in _OC.finditer(_t): check(bool(_NG.search(_t[max(0,_m.start()-45):_m.start()])),'E8 node may over-claim: '+_n['id']+': '+_m.group(0)[:60])
+ for _gid in ('THEOREM','G-GRAV'):
+  _x=[n for n in g['nodes'] if n['id']==_gid]
+  if _x: check(_x[0]['status'] in ('open','conditional'),'goal node '+_gid+' must not be marked proved')
  _pl=json.loads((repo_root/'record'/'pillars.json').read_text(encoding='utf-8')) if (repo_root/'record'/'pillars.json').is_file() else []
  _byid={n['id']:n for n in g['nodes']}
  for _q in _pl:
