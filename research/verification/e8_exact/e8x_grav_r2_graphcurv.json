@@ -1,0 +1,85 @@
+{
+ "scope": "finite patch; no continuum/OS/mass-gap statement",
+ "triangles_per_edge_mean": 22.14645308924485,
+ "forman": {
+  "node_F0": {
+   "unstratified_spearman_omega": -0.9479540765397707,
+   "exact_degree": {
+    "status": "NO_STRATA"
+   }
+  },
+  "node_F3": {
+   "unstratified_spearman_omega": -0.897501627859622,
+   "exact_degree": {
+    "status": "NO_STRATA"
+   }
+  },
+  "node_T_mean": {
+   "unstratified_spearman_omega": 0.9383226132964937,
+   "exact_degree": {
+    "status": "NO_STRATA"
+   }
+  },
+  "edge_F3": {
+   "unstratified_spearman_omega": -0.7597357090717063,
+   "degree_pair_exact": {
+    "status": "NO_STRATA"
+   }
+  },
+  "edge_T": {
+   "unstratified_spearman_omega": 0.4999241828673485,
+   "degree_pair_exact": {
+    "status": "NO_STRATA"
+   }
+  }
+ },
+ "ollivier_root_graph": {
+  "n_edges": 2400,
+  "kappa_mean": -0.03595532825114399,
+  "kappa_std": 0.0674307597460915,
+  "unstratified_spearman_omega": -0.4232848459428768,
+  "degree_pair_exact": {
+   "status": "NO_STRATA"
+  },
+  "degree_sum_deciles": {
+   "status": "RESOLVED",
+   "rho_weighted": 0.36689202805422316,
+   "perm_p": 0.0004997501249375312,
+   "n_strata": 5,
+   "n_in_strata": 1505,
+   "sign_consistency": 0.8,
+   "half_rho": [
+    0.5247639257668828,
+    0.5026601534794534
+   ],
+   "strata": [
+    {
+     "stratum": 1.0,
+     "n": 210,
+     "rho": 0.8393611641982901
+    },
+    {
+     "stratum": 5.0,
+     "n": 377,
+     "rho": 0.4749711043506442
+    },
+    {
+     "stratum": 7.0,
+     "n": 363,
+     "rho": -0.312364137153936
+    },
+    {
+     "stratum": 8.0,
+     "n": 228,
+     "rho": 0.42519498534854405
+    },
+    {
+     "stratum": 9.0,
+     "n": 327,
+     "rho": 0.652251610174871
+    }
+   ]
+  }
+ },
+ "seconds": 46.443039894104004
+}

@@ -1,0 +1,13 @@
+node_F0 exact_degree NO_STRATA {}
+node_F0 unstrat -0.9479540765397707
+node_F3 exact_degree NO_STRATA {}
+node_F3 unstrat -0.897501627859622
+node_T_mean exact_degree NO_STRATA {}
+node_T_mean unstrat 0.9383226132964937
+edge_F3 degree_pair_exact NO_STRATA {}
+edge_F3 unstrat -0.7597357090717063
+edge_T degree_pair_exact NO_STRATA {}
+edge_T unstrat 0.4999241828673485
+OR degree_pair_exact NO_STRATA {}
+OR degree_sum_deciles RESOLVED {'rho_weighted': 0.3669, 'perm_p': 0.0005, 'n_strata': 5, 'sign_consistency': 0.8, 'half_rho': [0.5247639257668828, 0.5026601534794534]}
+OR unstrat -0.4232848459428768 kappa mean -0.03595532825114399 seconds 46

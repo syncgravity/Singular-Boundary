@@ -18,11 +18,22 @@ CLASSES = {'theorem': 'Theorem (written proof, not independently reviewed)',
            'finite': 'Finite verified computation', 'conditional': 'Conditional result',
            'obstruction': 'Bounded obstruction', 'open': 'Open', 'simulation': 'Simulation record'}
 CHECKS = {'re-derived', 're-run', 'statement-read', 'status-line-read', 'read', 'reported'}
-TRACKS = [('gates', 'Goal and gates'), ('geometry', 'Geometry and regulator'), ('e8-quasicrystal', 'E8 quasicrystalline foundation (non-continuum)'), ('su2-finite-graph', 'Finite-graph SU(2)'),
+TRACKS = [('gates', 'Appendix A: P0-P5 gates and the Clay goal (archive; every gate OPEN)'), ('geometry', 'Appendix B: Z5 geometry and regulator (archive)'), ('e8-quasicrystal', 'E8 quasicrystalline foundation (non-continuum)'), ('su2-finite-graph', 'Finite-graph SU(2)'),
           ('pf-i16-cumulant', 'PF-I16 path cumulants'), ('pf-i16-dressed', 'PF-I16 dressed and interacting'),
           ('hall', 'Multivalued-pi Hall'), ('incidence-lift', 'Incidence lift L1-L8'),
           ('helical-observer', 'Helical observer'), ('r3-ir', 'R3-IR cubic and strip control'),
           ('sources', 'Dissertation and papers'), ('simulation', 'Simulations')]
+
+# One primary pillar per row; single source of truth shared with observatory/tools/add_e8_quasicrystal_line_graph.py.
+PILLARS = [(q['id'], q['title'], q['blurb'], q['rows'])
+           for q in json.loads((REC / 'pillars.json').read_text(encoding='utf-8'))]
+OVERCLAIM_RE = re.compile(r'\b(prov(?:es|ed)|establish(?:es|ed)|derive[sd]?|solve[sd]?|settle[sd]?)\b[^.;]{0,80}\b(continuum|mass[- ]gap|OS positivity|Clay)', re.I)
+NEG_RE = re.compile(r'\b(not|no|never|nor|neither|cannot|unverified|unproved|without)\b[^.;]{0,40}$', re.I)
+
+def overclaims(text):
+    return [m.group(0) for m in OVERCLAIM_RE.finditer(text) if not NEG_RE.search(text[max(0, m.start() - 45):m.start()])]
+
+PAPER_RE = re.compile(r'\bPapers?\s*\d|Sharpe')
 
 def url(src):
     ref = src['ref'].split('@')[-1]
@@ -46,6 +57,23 @@ def validate(led, ev):
     for label, seq in (('ledger', ids), ('evidence', eids)):
         errors += [f'duplicate {label} id {i}' for i in set(seq) if seq.count(i) > 1]
     tracks = {t for t, _ in TRACKS}
+    errors += [f'pillar {n}: unknown row {x}' for n, _, _, rs in PILLARS for x in rs if x not in ids]
+    seen = {}
+    errors += [f'GOAL must stay open (is {r["cls"]})' for r in led['rows'] if r['id'] == 'GOAL' and r['cls'] != 'open']
+    for n, _, _, rs in PILLARS:
+        for x in rs:
+            if x in seen: errors.append(f'row {x} in pillar {seen[x]} and pillar {n} (one primary pillar only)')
+            seen[x] = n
+    for r in led['rows']:
+        if (r['track'] == 'e8-quasicrystal' or r['id'] in seen) and r['id'] not in seen:
+            errors.append(f"{r['id']}: E8-line row has no pillar")
+        if r['id'] in seen or r['track'] == 'e8-quasicrystal':
+            if r['cls'] == 'theorem': errors.append(f"{r['id']}: E8-line row classed as theorem")
+            for k in ('title', 'statement', 'note'):
+                errors += [f"{r['id']}: {k} may over-claim ({x[:50]!r})" for x in overclaims(r.get(k, ''))]
+        if r['id'] in seen:
+            for k in ('title', 'statement', 'note'):
+                if PAPER_RE.search(r.get(k, '')): errors.append(f"{r['id']}: pillar row {k} cites a paper directly")
     for r in led['rows']:
         if r['cls'] not in CLASSES: errors.append(f"{r['id']}: unknown class {r['cls']}")
         if r['check'] not in CHECKS: errors.append(f"{r['id']}: unknown check {r['check']}")
@@ -75,6 +103,13 @@ def render(led, ev):
            '`re-derived` (argument worked through again), `re-run` (script executed), `statement-read`, `status-line-read`, `read` (source consulted), `reported` (taken from a summary).', '',
            '| Class | Rows |', '|---|---:|']
     out += [f"| {v} | {sum(r['cls'] == k for r in led['rows'])} |" for k, v in CLASSES.items()]
+    out += ['', '## Three pillars (E8-THESIS to E8-X-GRAV-R2C)', '',
+            'The record is organised around three pillars. The pillars say what the E8 quasicrystal does differently from a hypercubic lattice; the Yang-Mills existence and mass-gap statement (GOAL) is open. The P0-P5 gate material is kept in Appendix A and B.', '']
+    byid = {r['id']: r for r in led['rows']}
+    for n, title, blurb, rs in PILLARS:
+        out += [f'### Pillar {n}: {title}', '', blurb, '', '| ID | Class | Title |', '|---|---|---|']
+        out += [f"| [{x}](#{x.lower()}) | {byid[x]['cls']} | {byid[x]['title']} |" for x in rs if x in byid]
+        out.append('')
     for t, title in TRACKS:
         rows = [r for r in led['rows'] if r['track'] == t]
         out += ['', f'## {title}', '', '| ID | Class | Checked | Title |', '|---|---|---|---|']
@@ -103,7 +138,7 @@ def render(led, ev):
         eout.append(f"| {k} | {sum(x['outcome'] == k for x in runs)} |")
     eout += ['', 'Some files are helpers or builders and not verifiers. Exit 0 means the file ran without error, not that a claim was confirmed.',
              'Every Python step in the theorem-index CI workflow also passes.', '']
-    data = {'ledger': led, 'evidence': ev, 'classes': CLASSES, 'tracks': TRACKS, 'repo': REPO_URL}
+    data = {'ledger': led, 'evidence': ev, 'classes': CLASSES, 'tracks': TRACKS, 'pillars': PILLARS, 'repo': REPO_URL}
     js = 'window.SB_RECORD=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
     return {REC / 'LEDGER.md': '\n'.join(out) + '\n', REC / 'EVIDENCE.md': '\n'.join(eout),
             ROOT / 'observatory/record-data.js': js}

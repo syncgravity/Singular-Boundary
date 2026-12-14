@@ -56,6 +56,12 @@ As of 2026-12-01.
 | [E-E8XSL](#e-e8xsl) | reproduced | Z5 slice of E8: exact lattice facts, glue classes, window comparison, slice stabiliser |
 | [E-E8XEXTRA](#e-e8xextra) | reproduced | Extra zero modes of the class-weighted D0 at R = 3.236: weight scan, representation content, radius check |
 | [E-E8XZW](#e-e8xzw) | reproduced | Slice windows W1, W2 versus the Z5 direct-builder height windows (shapes, similarity ratios) |
+| [E-E8XZ5M](#e-e8xz5m) | reproduced | Z5 convention match: C5-equivariant L-to-A4 identification, window shapes, E8 versus product graphs, Sturmian rule equivariance |
+| [E-E8XGRAV](#e-e8xgrav) | reproduced | E8-X-GRAV: exact depth, edge metrics, Ollivier-Ricci vs depth with degree control, site-resolved heat kernel (R <= 5.09, N = 12001) |
+| [E-E8XGRAVR2](#e-e8xgravr2) | reproduced | E8-X-GRAV-R2: Paper 4 N_aN^a variants, failure bands, exact moments, Delaunay/Regge/OR (G4, G5 fail), degree-stratified heat kernel, root-graph Forman/Ollivier-Ricci, orbit collinearity (R <= 5.09, N = 12001) |
+| [E-E8XGRAVR2B](#e-e8xgravr2b) | reproduced | E8-X-GRAV-R2B: exact local D0 moments m2..m8 for 14 G-classes of the infinite model set, fixed-degree check |
+| [E-E8XGRAVR2C](#e-e8xgravr2c) | reproduced | E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exact D0 moments per G-class, pooled within-degree test |
+| [E-E8XNONCRYST](#e-e8xnoncryst) | reproduced | E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(sqrt5) |
 
 ### E-LP
 
@@ -558,6 +564,84 @@ Slice windows W1, W2 versus the Z5 direct-builder height windows (shapes, simila
 - Script: [09_z5_window_compare.py](../research/verification/e8_exact/09_z5_window_compare.py)
 - Data or record: [PF_E8X_Z5WINDOW_2026_12_12.json](../research/evidence/PF_E8X_Z5WINDOW_2026_12_12.json)
 - Note: Run 12 Dec 2026; log research/verification/e8_exact/e8x_z5_window_compare.log.
+
+### E-E8XZ5M
+
+Z5 convention match: C5-equivariant L-to-A4 identification, window shapes, E8 versus product graphs, Sturmian rule equivariance
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 research/verification/e8_exact/10_slice_z5_window_match.py (about 1 s), then 11_slice_product_vs_e8.py (311 s logged; needs 10's JSON beside it)
+- Script: [10_slice_z5_window_match.py](../research/verification/e8_exact/10_slice_z5_window_match.py)
+- Script: [11_slice_product_vs_e8.py](../research/verification/e8_exact/11_slice_product_vs_e8.py)
+- Data or record: [PF_E8X_Z5MATCH_WINDOW_2026_12_12.json](../research/evidence/PF_E8X_Z5MATCH_WINDOW_2026_12_12.json)
+- Data or record: [PF_E8X_Z5MATCH_GRAPH_2026_12_12.json](../research/evidence/PF_E8X_Z5MATCH_GRAPH_2026_12_12.json)
+- Note: Run 12 Dec 2026; log research/verification/e8_exact/e8x_slice_product_vs_e8.log.
+
+### E-E8XGRAV
+
+E8-X-GRAV: exact depth, edge metrics, Ollivier-Ricci vs depth with degree control, site-resolved heat kernel (R <= 5.09, N = 12001)
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 research/verification/e8_exact/12_grav_metric_curvature.py (554 s logged) and 13_grav_heat_kernel.py (305 s logged); both import 12_grav_common.py and 02, 07 from the same folder; 7 GB memory limit with ulimit -v 7000000
+- Script: [12_grav_metric_curvature.py](../research/verification/e8_exact/12_grav_metric_curvature.py)
+- Script: [13_grav_heat_kernel.py](../research/verification/e8_exact/13_grav_heat_kernel.py)
+- Script: [12_grav_common.py](../research/verification/e8_exact/12_grav_common.py)
+- Data or record: [PF_E8X_GRAV_METRIC_CURVATURE_2026_12_12.json](../research/evidence/PF_E8X_GRAV_METRIC_CURVATURE_2026_12_12.json)
+- Data or record: [PF_E8X_GRAV_HEATKERNEL_2026_12_12.json](../research/evidence/PF_E8X_GRAV_HEATKERNEL_2026_12_12.json)
+- Note: Run 12 Dec 2026; logs e8x_grav_metric_curvature.log, e8x_grav_heat_kernel.log in research/verification/e8_exact.
+
+### E-E8XGRAVR2
+
+E8-X-GRAV-R2: Paper 4 N_aN^a variants, failure bands, exact moments, Delaunay/Regge/OR (G4, G5 fail), degree-stratified heat kernel, root-graph Forman/Ollivier-Ricci, orbit collinearity (R <= 5.09, N = 12001)
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 research/verification/e8_exact/14_r2_conformal_Naa.py (34 s), 15_r2_delaunay_regge.py (417 s; its stratified block is void), 16_r2_heat_kernel.py (156 s), 17_r2_graph_curvature.py (46 s), 18_r2_orbit_collinearity.py; all import 12_grav_common.py and 14_r2_stats.py; 7 GB limit with ulimit -v 7000000
+- Script: [14_r2_stats.py](../research/verification/e8_exact/14_r2_stats.py)
+- Script: [14_r2_conformal_Naa.py](../research/verification/e8_exact/14_r2_conformal_Naa.py)
+- Script: [15_r2_delaunay_regge.py](../research/verification/e8_exact/15_r2_delaunay_regge.py)
+- Script: [16_r2_heat_kernel.py](../research/verification/e8_exact/16_r2_heat_kernel.py)
+- Script: [17_r2_graph_curvature.py](../research/verification/e8_exact/17_r2_graph_curvature.py)
+- Script: [18_r2_orbit_collinearity.py](../research/verification/e8_exact/18_r2_orbit_collinearity.py)
+- Data or record: [PF_E8X_GRAV_R2_NAA_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_NAA_2026_12_12.json)
+- Data or record: [PF_E8X_GRAV_R2_DELAUNAY_REGGE_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_DELAUNAY_REGGE_2026_12_12.json)
+- Data or record: [PF_E8X_GRAV_R2_HEATKERNEL_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_HEATKERNEL_2026_12_12.json)
+- Data or record: [PF_E8X_GRAV_R2_GRAPHCURV_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_GRAPHCURV_2026_12_12.json)
+- Data or record: [PF_E8X_GRAV_R2_ORBITS_2026_12_12.json](../research/evidence/PF_E8X_GRAV_R2_ORBITS_2026_12_12.json)
+- Note: Run 12 Dec 2026; logs e8x_grav_r2_*.log in research/verification/e8_exact. The regge log and the stratified block of PF_E8X_GRAV_R2_DELAUNAY_REGGE are from the first (void-stats) run.
+
+### E-E8XGRAVR2B
+
+E8-X-GRAV-R2B: exact local D0 moments m2..m8 for 14 G-classes of the infinite model set, fixed-degree check
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 research/verification/e8_exact/19_r2_fixed_degree_moments.py (430 s logged); imports 12_grav_common.py and 02 from the same folder; 7 GB limit with ulimit -v 7000000
+- Script: [19_r2_fixed_degree_moments.py](../research/verification/e8_exact/19_r2_fixed_degree_moments.py)
+- Data or record: [PF_E8X_GRAV_R2B_MOMENTS_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2B_MOMENTS_2026_12_13.json)
+- Note: Run 13 Dec 2026 (UTC); log e8x_grav_r2b_moments.log in research/verification/e8_exact.
+
+### E-E8XGRAVR2C
+
+E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exact D0 moments per G-class, pooled within-degree test
+
+- Status: `reproduced`
+- How to re-run or obtain: In a directory with the e8_inputs arrays and e8x_window_exact.json: python3 20_r2c_enumerate.py 100 (1724 s); python3 21_r2c_moments.py 0 2 and 1 2 (first run on the |x|^2 <= 60 classes), then 0 2 37 and 1 2 37 for the classes beyond; python3 22_r2c_within_degree.py (150 s); all in research/verification/e8_exact, ulimit -v 7000000 (3400000 per moments shard)
+- Script: [20_r2c_enumerate.py](../research/verification/e8_exact/20_r2c_enumerate.py)
+- Script: [21_r2c_moments.py](../research/verification/e8_exact/21_r2c_moments.py)
+- Script: [22_r2c_within_degree.py](../research/verification/e8_exact/22_r2c_within_degree.py)
+- Data or record: [PF_E8X_GRAV_R2C_ENUM_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2C_ENUM_2026_12_13.json)
+- Data or record: [PF_E8X_GRAV_R2C_MOMENTS_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2C_MOMENTS_2026_12_13.json)
+- Data or record: [PF_E8X_GRAV_R2C_WITHIN_DEGREE_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2C_WITHIN_DEGREE_2026_12_13.json)
+- Note: Run 13 Dec 2026 (UTC); logs e8x_grav_r2c_*.log in research/verification/e8_exact.
+
+### E-E8XNONCRYST
+
+E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(sqrt5)
+
+- Status: `reproduced`
+- How to re-run or obtain: cd research/verification/e8_exact; python3 23_noncrystallographic.py (8 s, sympy); writes e8x_noncrystallographic.json
+- Script: [23_noncrystallographic.py](../research/verification/e8_exact/23_noncrystallographic.py)
+- Data or record: [PF_E8X_NONCRYST_2026_12_13.json](../research/evidence/PF_E8X_NONCRYST_2026_12_13.json)
+- Note: Run 13 Dec 2026 (UTC); log e8x_noncrystallographic.log in research/verification/e8_exact.
 
 ## Run of every verifier on `main`, 29 November
 

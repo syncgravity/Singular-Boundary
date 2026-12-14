@@ -12183,17 +12183,12 @@
       "status": "open",
       "stage": "P0",
       "summary": "Geometry under test moved from Z5 graphs to the E8 to H4 cut-and-project model set over Z[phi]. Claim limited to: a lattice gauge theory can be defined on this geometry with the Fibonacci coupling as an explicit input.",
-      "detail": "Geometry under test moved from Z5 graphs to the E8 to H4 cut-and-project model set over Z[phi]. Claim limited to: a lattice gauge theory can be defined on this geometry with the Fibonacci coupling as an explicit input. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Geometry under test moved from Z5 graphs to the E8 to H4 cut-and-project model set over Z[phi]. Claim limited to: a lattice gauge theory can be defined on this geometry with the Fibonacci coupling as an explicit input. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12206,11 +12201,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 13
     },
     {
       "id": "E8-P1",
@@ -12219,17 +12217,12 @@
       "status": "finite",
       "stage": "P1",
       "summary": "NULL: no chiral or gap signal beyond random nulls; CHI structurally zero for E != 0.",
-      "detail": "NULL: no chiral or gap signal beyond random nulls; CHI structurally zero for E != 0. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "NULL: no chiral or gap signal beyond random nulls; CHI structurally zero for E != 0. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12242,11 +12235,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 14
     },
     {
       "id": "E8-P2",
@@ -12255,17 +12251,12 @@
       "status": "finite",
       "stage": "P1",
       "summary": "Exact M1 algebra; 4 exact zero modes; no boundary-specific window response; k(t) not converged.",
-      "detail": "Exact M1 algebra; 4 exact zero modes; no boundary-specific window response; k(t) not converged. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Exact M1 algebra; 4 exact zero modes; no boundary-specific window response; k(t) not converged. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12278,11 +12269,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 15
     },
     {
       "id": "E8-P3",
@@ -12291,17 +12285,12 @@
       "status": "finite",
       "stage": "P1",
       "summary": "INCONCLUSIVE: approximants too coarse (degree-histogram TV 0.92, 0.86); zero modes persist without boundary.",
-      "detail": "INCONCLUSIVE: approximants too coarse (degree-histogram TV 0.92, 0.86); zero modes persist without boundary. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "INCONCLUSIVE: approximants too coarse (degree-histogram TV 0.92, 0.86); zero modes persist without boundary. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12314,30 +12303,28 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 16
     },
     {
       "id": "E8-P4",
-      "title": "p4/p4b spectral-zeta benchmark vs Papers 1-3",
+      "title": "p4/p4b spectral-zeta benchmark vs the Z5 reference spectra",
       "kind": "result",
       "status": "finite",
       "stage": "P1",
       "summary": "Z5 ratio reproduced; E8 Laplacian ratio rule not met; Fibonacci-weighted hopping NULL.",
-      "detail": "Z5 ratio reproduced; E8 Laplacian ratio rule not met; Fibonacci-weighted hopping NULL. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Z5 ratio reproduced; E8 Laplacian ratio rule not met; Fibonacci-weighted hopping NULL. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12350,11 +12337,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 17
     },
     {
       "id": "E8-P5-QUENCH",
@@ -12363,17 +12353,12 @@
       "status": "finite",
       "stage": "P1",
       "summary": "Bounded NULL: no collective flips, shifts under 0.4%.",
-      "detail": "Bounded NULL: no collective flips, shifts under 0.4%. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Bounded NULL: no collective flips, shifts under 0.4%. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12386,11 +12371,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 18
     },
     {
       "id": "E8-P5-S1",
@@ -12399,17 +12387,12 @@
       "status": "finite",
       "stage": "P1",
       "summary": "Triggered by rule, shifts 0.6-1.4%; first-order response only.",
-      "detail": "Triggered by rule, shifts 0.6-1.4%; first-order response only. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Triggered by rule, shifts 0.6-1.4%; first-order response only. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12422,11 +12405,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 19
     },
     {
       "id": "E8-P5-S2",
@@ -12435,17 +12421,12 @@
       "status": "obstruction",
       "stage": "P1",
       "summary": "Model/computational stop (V2a fails, 48-70 s per force); not a physics result; p5 closed.",
-      "detail": "Model/computational stop (V2a fails, 48-70 s per force); not a physics result; p5 closed. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Model/computational stop (V2a fails, 48-70 s per force); not a physics result; p5 closed. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12458,11 +12439,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 20
     },
     {
       "id": "E8-RG-M2",
@@ -12471,17 +12455,12 @@
       "status": "finite",
       "stage": "P1",
       "summary": "No observable is a scale-invariance candidate in both series; t-tilde=4 dropped by the KPM gate.",
-      "detail": "No observable is a scale-invariance candidate in both series; t-tilde=4 dropped by the KPM gate. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "No observable is a scale-invariance candidate in both series; t-tilde=4 dropped by the KPM gate. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12494,11 +12473,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 21
     },
     {
       "id": "E8-DW-LADDER",
@@ -12507,17 +12489,12 @@
       "status": "finite",
       "stage": "P1",
       "summary": "Refuted-Bounded at all three heat times; signal largely degree; N=121 and degree-disjoint radii flagged.",
-      "detail": "Refuted-Bounded at all three heat times; signal largely degree; N=121 and degree-disjoint radii flagged. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Refuted-Bounded at all three heat times; signal largely degree; N=121 and degree-disjoint radii flagged. Domain: finite open patches, zero-field.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12530,11 +12507,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 25
     },
     {
       "id": "E8-THESIS",
@@ -12543,17 +12523,12 @@
       "status": "open",
       "stage": "P0",
       "summary": "No further finite-patch searches for an R^4 continuum limit; focus on exact algebraic and spectral properties. GOAL row unchanged.",
-      "detail": "No further finite-patch searches for an R^4 continuum limit; focus on exact algebraic and spectral properties. GOAL row unchanged. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "No further finite-patch searches for an R^4 continuum limit; focus on exact algebraic and spectral properties. GOAL row unchanged. Domain: program direction only.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12566,11 +12541,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 12
     },
     {
       "id": "Z8-PRODUCT",
@@ -12579,17 +12557,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "Exact finite counts and topology of the product complex; E8 model set is not the product set.",
-      "detail": "Exact finite counts and topology of the product complex; E8 model set is not the product set. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Exact finite counts and topology of the product complex; E8 model set is not the product set. Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12615,17 +12588,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "No discrimination; suppression weaker on the product; E8 ratios set by degree mismatch.",
-      "detail": "No discrimination; suppression weaker on the product; E8 ratios set by degree mismatch. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "No discrimination; suppression weaker on the product; E8 ratios set by degree mismatch. Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12638,11 +12606,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-3"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "3",
+      "arc": 27
     },
     {
       "id": "Z8-WILSON",
@@ -12651,17 +12622,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "Modulation acts as an independent-plaquette response; no collective effect, no string tension.",
-      "detail": "Modulation acts as an independent-plaquette response; no collective effect, no string tension. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Modulation acts as an independent-plaquette response; no collective effect, no string tension. Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12687,17 +12653,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "Local energy shifts only; no collective gap result at this size.",
-      "detail": "Local energy shifts only; no collective gap result at this size. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Local energy shifts only; no collective gap result at this size. Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12723,17 +12684,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "Angular shape approaches free Maxwell with patch size; position-confounded arrangement readings withdrawn.",
-      "detail": "Angular shape approaches free Maxwell with patch size; position-confounded arrangement readings withdrawn. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Angular shape approaches free Maxwell with patch size; position-confounded arrangement readings withdrawn. Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12759,17 +12715,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "No robust arrangement effect; sign depends on null definition.",
-      "detail": "No robust arrangement effect; sign depends on null definition. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "No robust arrangement effect; sign depends on null definition. Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12795,17 +12746,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "Signed real coupling; no robust arrangement effect.",
-      "detail": "Signed real coupling; no robust arrangement effect. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Signed real coupling; no robust arrangement effect. Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12831,17 +12777,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "No 5-sigma hysteresis; susceptibility peak moves with radius; transition region not decided.",
-      "detail": "No 5-sigma hysteresis; susceptibility peak moves with radius; transition region not decided. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "No 5-sigma hysteresis; susceptibility peak moves with radius; transition region not decided. Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12867,17 +12808,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof.",
-      "detail": "Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof. Domain: lattice algebra only.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12890,11 +12826,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-2"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "2",
+      "arc": 5
     },
     {
       "id": "E8-X-ZEROMODES",
@@ -12903,17 +12842,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "Kernel = (1x2)[chirality +] + (2x1)[chirality -] under 2I x 2I at R = 1.236..5.09; lower bound dim ker >= 4 from an equivariant-index count (origin contributes the difference); upper bound observed.",
-      "detail": "Kernel = (1x2)[chirality +] + (2x1)[chirality -] under 2I x 2I at R = 1.236..5.09; lower bound dim ker >= 4 from an equivariant-index count (origin contributes the difference); upper bound observed. Scope: finite open patches, zero field. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Kernel = (1x2)[chirality +] + (2x1)[chirality -] under 2I x 2I at R = 1.236..5.09; lower bound dim ker >= 4 from an equivariant-index count (origin contributes the difference); upper bound observed. Domain: finite open patches, zero field.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12926,11 +12860,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-2"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "2",
+      "arc": 7
     },
     {
       "id": "E8-X-WINDOW",
@@ -12939,17 +12876,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "Window W: 720 vertices (orbits 120 + 600, exact |y|^2 in Q(sqrt5)), 1200 facets in one orbit; stored patches use the exact W; proxy is outer (x1.089); 2400 sites on the boundary at |x|^2 = 15.155.",
-      "detail": "Window W: 720 vertices (orbits 120 + 600, exact |y|^2 in Q(sqrt5)), 1200 facets in one orbit; stored patches use the exact W; proxy is outer (x1.089); 2400 sites on the boundary at |x|^2 = 15.155. Scope: geometry of the window and finite stored patches. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Window W: 720 vertices (orbits 120 + 600, exact |y|^2 in Q(sqrt5)), 1200 facets in one orbit; stored patches use the exact W; proxy is outer (x1.089); 2400 sites on the boundary at |x|^2 = 15.155. Domain: geometry of the window and of stored finite patches.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12962,11 +12894,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-2"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "2",
+      "arc": 6
     },
     {
       "id": "E8-X-FIBINPUT",
@@ -12975,17 +12910,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "Root classes |x|^2 = 1 -+ sqrt5/5 (ratio phi^2) are the two G-orbits; class weights keep the index-protected zero modes; random and coordinate-Sturmian weights do not; the level rule stays author-side.",
-      "detail": "Root classes |x|^2 = 1 -+ sqrt5/5 (ratio phi^2) are the two G-orbits; class weights keep the index-protected zero modes; random and coordinate-Sturmian weights do not; the level rule stays author-side. Scope: finite patches and lattice algebra. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "Root classes |x|^2 = 1 -+ sqrt5/5 (ratio phi^2) are the two G-orbits; class weights keep the index-protected zero modes; random and coordinate-Sturmian weights do not; the level rule stays author-side. Domain: finite patches and lattice algebra only.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -12998,11 +12928,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-2"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "2",
+      "arc": 8
     },
     {
       "id": "E8-X-SLICE",
@@ -13011,17 +12944,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "E8 = 5-fold glue of A4 + A4 (index 5, 40 + 200 roots); E8 window lies inside W1 x W2 (45.6%); Z5 coupled graphs not rebuilt; model role open.",
-      "detail": "E8 = 5-fold glue of A4 + A4 (index 5, 40 + 200 roots); E8 window lies inside W1 x W2 (45.6%); Z5 coupled graphs not rebuilt; model role open. Scope: finite patches and lattice algebra. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "E8 = 5-fold glue of A4 + A4 (index 5, 40 + 200 roots); E8 window lies inside W1 x W2 (45.6%); Z5 coupled graphs not rebuilt; model role open. Domain: finite patches and lattice algebra only.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -13034,11 +12962,14 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-2"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "2",
+      "arc": 10
     },
     {
       "id": "E8-X-EXTRAMODES",
@@ -13047,17 +12978,12 @@
       "status": "finite",
       "stage": "P0",
       "summary": "dim ker 28 at class weight ratio phi^2 and R = 3.236 only (4 at 13 other weights, 4 at four other radii); extras = complete (2p x 3) and (3 x 2p) multiplets; not index-forced; tuned coincidence, larger symmetry not tested.",
-      "detail": "dim ker 28 at class weight ratio phi^2 and R = 3.236 only (4 at 13 other weights, 4 at four other radii); extras = complete (2p x 3) and (3 x 2p) multiplets; not index-forced; tuned coincidence, larger symmetry not tested. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "detail": "dim ker 28 at class weight ratio phi^2 and R = 3.236 only (4 at 13 other weights, 4 at four other radii); extras = complete (2p x 3) and (3 x 2p) multiplets; not index-forced; tuned coincidence, larger symmetry not tested. Domain: finite patches.",
       "checks": [
         {
           "label": "Pre-registered gates recorded in the script docstring",
           "state": "met",
           "note": "See ledger row"
-        },
-        {
-          "label": "Continuum limit, OS positivity, mass gap",
-          "state": "open",
-          "note": "Not addressed"
         }
       ],
       "sources": [
@@ -13070,11 +12996,389 @@
         "E8",
         "quasicrystal",
         "finite",
-        "2026-12"
+        "2026-12",
+        "pillar-2"
       ],
       "importance": 3,
       "core": false,
-      "route": null
+      "route": null,
+      "pillar": "2",
+      "arc": 9
+    },
+    {
+      "id": "E8-X-Z5MATCH",
+      "title": "Z5 match: W1 = decagon through the edge midpoints of the Z5 hull; E8 vs product graphs; Sturmian rule not G-equivariant",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "L = A4 identification fixes c = sqrt(2/5); W1 has circumradius phi cos 18 deg, rotated 18 deg from the Z5 hull; 200 glue roots = unit weight in one factor + norm-6/5 in the other; E8 mean degree 37-48 vs product 6; A4* Sturmian rule invariant under 0 of 7000 generic elements; D_w kernel stays 4.",
+      "detail": "L = A4 identification fixes c = sqrt(2/5); W1 has circumradius phi cos 18 deg, rotated 18 deg from the Z5 hull; 200 glue roots = unit weight in one factor + norm-6/5 in the other; E8 mean degree 37-48 vs product 6; A4* Sturmian rule invariant under 0 of 7000 generic elements; D_w kernel stays 4. Domain: finite patches and lattice algebra.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-2"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "2",
+      "arc": 11
+    },
+    {
+      "id": "E8-X-GRAV",
+      "title": "E8-X-GRAV: depth is G-invariant; Omega-scaled lengths are not a metric; curvature and heat kernel track degree, not depth",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Exact window depth Omega (2400 boundary sites); Omega-bar-scaled edge lengths violate the triangle inequality (27% / 64%); unweighted Ollivier-Ricci shows no robust depth dependence after degree control; local heat kernel falls 10% with depth tercile but is flat at equal degree; Lambda-proxy is a proxy only.",
+      "detail": "Exact window depth Omega (2400 boundary sites); Omega-bar-scaled edge lengths violate the triangle inequality (27% / 64%); unweighted Ollivier-Ricci shows no robust depth dependence after degree control; local heat kernel falls 10% with depth tercile but is flat at equal degree; Lambda-proxy is a proxy only. Domain: finite patches.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-1"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "1",
+      "arc": 1
+    },
+    {
+      "id": "E8-X-GRAV-R2",
+      "title": "E8-X-GRAV-R2: reference N_aN^a profile not reproduced; Euclidean Delaunay/Regge fails (G4, G5); depth, degree and orbit shell collinear",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Verdict inconclusive: Omega, degree and (|x|^2,|y|^2) shell are almost one label on the patch, so no depth effect at fixed degree is testable; Regge on the exact point set is refuted as a construction (16% flat simplices, seed Spearman 0.007, alpha = 0 identically flat); N_aN^a profile fails the reference shape gate.",
+      "detail": "Verdict inconclusive: Omega, degree and (|x|^2,|y|^2) shell are almost one label on the patch, so no depth effect at fixed degree is testable; Regge on the exact point set is refuted as a construction (16% flat simplices, seed Spearman 0.007, alpha = 0 identically flat); N_aN^a profile fails the reference shape gate.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-1"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "1",
+      "arc": 2
+    },
+    {
+      "id": "E8-X-GRAV-R2B",
+      "title": "E8-X-GRAV-R2B: exact fixed-degree moments; degree-61 pair is a truncation coincidence; shell effect at degree 68 not attributable to Omega",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Exact D0 moments from the window rule for 14 G-classes: moments are not functions of degree alone (q4 differs 3.2% at degree 68), but one pair cannot isolate Omega from the shell; no heat-kernel slope effect resolved.",
+      "detail": "Exact D0 moments from the window rule for 14 G-classes: moments are not functions of degree alone (q4 differs 3.2% at degree 68), but one pair cannot isolate Omega from the shell; no heat-kernel slope effect resolved.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-1"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "1",
+      "arc": 3
+    },
+    {
+      "id": "E8-X-GRAV-R2C",
+      "title": "E8-X-GRAV-R2C: multi-shell exact moments, 72 classes to |x|^2 <= 100; within fixed degree q6, q8 fall with depth, q4 does not (MIXED)",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Exact D0 moments on the infinite model set: 10 true-degree families with >= 3 classes; pooled within-degree rank correlation with Omega -0.22 (q4, p 0.34), -0.60 (q6, p 0.004), -0.70 (q8, p 0.0002); no |x| trend; Omega not separable from |y|^2; verdict MIXED.",
+      "detail": "Exact D0 moments on the infinite model set: 10 true-degree families with >= 3 classes; pooled within-degree rank correlation with Omega -0.22 (q4, p 0.34), -0.60 (q6, p 0.004), -0.70 (q8, p 0.0002); no |x| trend; Omega not separable from |y|^2; verdict MIXED.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-1"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "1",
+      "arc": 4
+    },
+    {
+      "id": "PILLAR-1",
+      "title": "Pillar 1 - Reflective gravitational field and conformal boundary",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Pillar 1: Reflective gravitational field and conformal boundary. How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: exact G-invariant depth, edge metrics, Delaunay/Regge and Forman/Ollivier-Ricci curvature, local moments and heat kernel. Outcome: the Euclidean-geometry constructions are refuted, depth is collinear with degree and shell, and the fixed-degree check is MIXED (higher moments only).",
+      "detail": "Pillar 1: Reflective gravitational field and conformal boundary. How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: exact G-invariant depth, edge metrics, Delaunay/Regge and Forman/Ollivier-Ricci curvature, local moments and heat kernel. Outcome: the Euclidean-geometry constructions are refuted, depth is collinear with degree and shell, and the fixed-degree check is MIXED (higher moments only).",
+      "checks": [
+        {
+          "label": "Member rows listed in record/pillars.json",
+          "state": "met",
+          "note": "One primary pillar per ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Record Atlas, pillar view",
+          "path": "observatory/record.html"
+        }
+      ],
+      "tags": [
+        "E8",
+        "pillar",
+        "pillar-1"
+      ],
+      "importance": 5,
+      "core": true,
+      "route": null,
+      "pillar": "1",
+      "hub": true,
+      "arc": 0
+    },
+    {
+      "id": "PILLAR-2",
+      "title": "Pillar 2 - Window, degree and symmetry/index mechanisms",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Pillar 2: Window, degree and symmetry/index mechanisms. Exact algebra of the model set: phi-inflation M1 in SL8(Z), window geometry (720 vertices, 1200 facets, N = 12001 completeness), the equivariant-index zero-mode bound dim ker D0 >= 4, the Fibonacci class input, the t = phi^2 28-mode crossing, and the Z5 slice ([E8 : A4+A4] = 5, inradius-decagon match).",
+      "detail": "Pillar 2: Window, degree and symmetry/index mechanisms. Exact algebra of the model set: phi-inflation M1 in SL8(Z), window geometry (720 vertices, 1200 facets, N = 12001 completeness), the equivariant-index zero-mode bound dim ker D0 >= 4, the Fibonacci class input, the t = phi^2 28-mode crossing, and the Z5 slice ([E8 : A4+A4] = 5, inradius-decagon match).",
+      "checks": [
+        {
+          "label": "Member rows listed in record/pillars.json",
+          "state": "met",
+          "note": "One primary pillar per ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Record Atlas, pillar view",
+          "path": "observatory/record.html"
+        }
+      ],
+      "tags": [
+        "E8",
+        "pillar",
+        "pillar-2"
+      ],
+      "importance": 5,
+      "core": true,
+      "route": null,
+      "pillar": "2",
+      "hub": true,
+      "arc": 0
+    },
+    {
+      "id": "PILLAR-3",
+      "title": "Pillar 3 - Non-continuum spectral structure and epistemic boundaries",
+      "kind": "model",
+      "status": "open",
+      "stage": "P0",
+      "summary": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM-COMMITTEE) and kept separate from this record's results.",
+      "detail": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM-COMMITTEE) and kept separate from this record's results.",
+      "checks": [
+        {
+          "label": "Member rows listed in record/pillars.json",
+          "state": "met",
+          "note": "One primary pillar per ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Record Atlas, pillar view",
+          "path": "observatory/record.html"
+        }
+      ],
+      "tags": [
+        "E8",
+        "pillar",
+        "pillar-3"
+      ],
+      "importance": 5,
+      "core": true,
+      "route": null,
+      "pillar": "3",
+      "hub": true,
+      "arc": 0
+    },
+    {
+      "id": "SRC-YM-COMMITTEE",
+      "title": "External claim: committee statement on a proof of Yang-Mills existence (source-asserted, unverified)",
+      "kind": "result",
+      "status": "conditional",
+      "stage": "P0",
+      "summary": "October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills.",
+      "detail": "October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills. Domain: external claim about standard 4D Yang-Mills.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Source note",
+          "path": "record/sources/YM_COMMITTEE_STATEMENT_2026-10.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 29
+    },
+    {
+      "id": "E8-X-NONCRYST",
+      "title": "Exact: 2I has irrational traces on R^4, so no rank-4 lattice is invariant",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "The 120 unit icosians act on R^4 with traces including 2*phi and 2/phi (exact Q(sqrt5)); an invariant rank-4 lattice would force integer traces, so none exists for 2I or 2I x 2I. On R^8 the traces are all integers.",
+      "detail": "The 120 unit icosians act on R^4 with traces including 2*phi and 2/phi (exact Q(sqrt5)); an invariant rank-4 lattice would force integer traces, so none exists for 2I or 2I x 2I. On R^8 the traces are all integers. Domain: the symmetry group only.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Script",
+          "path": "research/verification/e8_exact/23_noncrystallographic.py"
+        },
+        {
+          "title": "Evidence",
+          "path": "research/evidence/PF_E8X_NONCRYST_2026_12_13.json"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 30
+    },
+    {
+      "id": "E8-X-SCALING-CRITERIA",
+      "title": "Open (proposal): what would show that the E8 model has or lacks a scaling limit",
+      "kind": "result",
+      "status": "open",
+      "stage": "P0",
+      "summary": "Proposed criteria, not applied: name the scale parameter and the observables, require a rate for existence and a proved obstruction for absence. Finite-patch non-convergence cannot prove absence. Current data: N(R)/R^4 oscillates and depth effects at fixed degree are MIXED.",
+      "detail": "Proposed criteria, not applied: name the scale parameter and the observables, require a rate for existence and a proved obstruction for absence. Finite-patch non-convergence cannot prove absence. Current data: N(R)/R^4 oscillates and depth effects at fixed degree are MIXED. Domain: the E8 cut-and-project model only.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ledger row",
+          "path": "record/ledger.json"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 31
     }
   ],
   "edges": [
@@ -18291,6 +18595,286 @@
       "to_id": "E8-X-EXTRAMODES",
       "label": "follows",
       "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SLICE",
+      "to_id": "E8-X-Z5MATCH",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-WINDOW",
+      "to_id": "E8-X-GRAV",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-Z5MATCH",
+      "to_id": "E8-X-GRAV",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV",
+      "to_id": "E8-X-GRAV-R2",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2",
+      "to_id": "E8-X-GRAV-R2B",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2B",
+      "to_id": "E8-X-GRAV-R2C",
+      "label": "follows",
+      "kind": "follows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-PIVOT",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P1",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P2",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P3",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P4",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P5-QUENCH",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P5-S1",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-P5-S2",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-RG-M2",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-DW-LADDER",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-THESIS",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "Z8-ZETA",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-INFLATION",
+      "to_id": "PILLAR-2",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-ZEROMODES",
+      "to_id": "PILLAR-2",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-WINDOW",
+      "to_id": "PILLAR-2",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-FIBINPUT",
+      "to_id": "PILLAR-2",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SLICE",
+      "to_id": "PILLAR-2",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-EXTRAMODES",
+      "to_id": "PILLAR-2",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-Z5MATCH",
+      "to_id": "PILLAR-2",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV",
+      "to_id": "PILLAR-1",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2",
+      "to_id": "PILLAR-1",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2B",
+      "to_id": "PILLAR-1",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2C",
+      "to_id": "PILLAR-1",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "PILLAR-1",
+      "to_id": "PILLAR-2",
+      "label": "degree and window explain",
+      "kind": "degree-and-window-explain",
+      "status": "tracked"
+    },
+    {
+      "from_id": "PILLAR-2",
+      "to_id": "PILLAR-3",
+      "label": "bounds what finite patches show",
+      "kind": "bounds-what-finite-patches-show",
+      "status": "tracked"
+    },
+    {
+      "from_id": "PILLAR-3",
+      "to_id": "THEOREM",
+      "label": "leaves open",
+      "kind": "leaves-open",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM-COMMITTEE",
+      "to_id": "THEOREM",
+      "label": "source asserted existence only",
+      "kind": "source-asserted-existence-only",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM-COMMITTEE",
+      "to_id": "THEOREM",
+      "label": "leaves open mass gap",
+      "kind": "leaves-open-mass-gap",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM-COMMITTEE",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-NONCRYST",
+      "to_id": "E8-THESIS",
+      "label": "supports retiring hypercubic limit",
+      "kind": "supports-retiring-hypercubic-limit",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SCALING-CRITERIA",
+      "to_id": "E8-X-GRAV-R2C",
+      "label": "applies to",
+      "kind": "applies-to",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SCALING-CRITERIA",
+      "to_id": "THEOREM",
+      "label": "relates to",
+      "kind": "relates-to",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-NONCRYST",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SCALING-CRITERIA",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
       "status": "tracked"
     }
   ],
