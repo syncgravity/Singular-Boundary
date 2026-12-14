@@ -59,6 +59,9 @@ def detail(id,summ):
     return summ+(' '+m.group(0) if m else '')
 def attach(root):
     p=Path(root)/'knowledge-graph.json'; g=json.loads(p.read_text(encoding='utf-8'))
+    RETIRED={'SRC-YM-COMMITTEE'}  # renamed SRC-YM
+    g['nodes']=[n for n in g['nodes'] if n['id'] not in RETIRED]
+    g['edges']=[e for e in g['edges'] if not (RETIRED & {e.get('from_id'),e.get('to_id')})]
     by={n['id'] for n in g['nodes']}
     for id,title,kind,status,stage,summ,srcs in NODES:
         if id in by:

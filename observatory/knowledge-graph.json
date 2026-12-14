@@ -12188,7 +12188,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 13
+      "arc": 14
     },
     {
       "id": "E8-P1",
@@ -12222,7 +12222,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 14
+      "arc": 15
     },
     {
       "id": "E8-P2",
@@ -12256,7 +12256,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 15
+      "arc": 16
     },
     {
       "id": "E8-P3",
@@ -12290,7 +12290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 16
+      "arc": 17
     },
     {
       "id": "E8-P4",
@@ -12324,7 +12324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 17
+      "arc": 18
     },
     {
       "id": "E8-P5-QUENCH",
@@ -12358,7 +12358,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 18
+      "arc": 19
     },
     {
       "id": "E8-P5-S1",
@@ -12392,7 +12392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 19
+      "arc": 20
     },
     {
       "id": "E8-P5-S2",
@@ -12426,7 +12426,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 20
+      "arc": 21
     },
     {
       "id": "E8-RG-M2",
@@ -12460,7 +12460,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 21
+      "arc": 22
     },
     {
       "id": "E8-DW-LADDER",
@@ -12494,7 +12494,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 25
+      "arc": 26
     },
     {
       "id": "E8-THESIS",
@@ -12528,7 +12528,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 12
+      "arc": 13
     },
     {
       "id": "Z8-PRODUCT",
@@ -12593,7 +12593,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 27
+      "arc": 28
     },
     {
       "id": "Z8-WILSON",
@@ -12813,7 +12813,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 5
+      "arc": 6
     },
     {
       "id": "E8-X-ZEROMODES",
@@ -12847,7 +12847,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 7
+      "arc": 8
     },
     {
       "id": "E8-X-WINDOW",
@@ -12881,7 +12881,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 6
+      "arc": 7
     },
     {
       "id": "E8-X-FIBINPUT",
@@ -12915,7 +12915,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 8
+      "arc": 9
     },
     {
       "id": "E8-X-SLICE",
@@ -12949,7 +12949,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 10
+      "arc": 11
     },
     {
       "id": "E8-X-EXTRAMODES",
@@ -12983,7 +12983,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 9
+      "arc": 10
     },
     {
       "id": "E8-X-Z5MATCH",
@@ -13017,7 +13017,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 11
+      "arc": 12
     },
     {
       "id": "E8-X-GRAV",
@@ -13161,8 +13161,8 @@
       "kind": "model",
       "status": "finite",
       "stage": "P0",
-      "summary": "Pillar 1: Reflective gravitational field and conformal boundary. How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: exact G-invariant depth, edge metrics, Delaunay/Regge and Forman/Ollivier-Ricci curvature, local moments and heat kernel. Outcome: the Euclidean-geometry constructions are refuted, depth is collinear with degree and shell, and the fixed-degree check is MIXED (higher moments only).",
-      "detail": "Pillar 1: Reflective gravitational field and conformal boundary. How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: exact G-invariant depth, edge metrics, Delaunay/Regge and Forman/Ollivier-Ricci curvature, local moments and heat kernel. Outcome: the Euclidean-geometry constructions are refuted, depth is collinear with degree and shell, and the fixed-degree check is MIXED (higher moments only).",
+      "summary": "Pillar 1: Reflective gravitational field and conformal boundary. How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: exact G-invariant depth, edge metrics, Delaunay/Regge and Forman/Ollivier-Ricci curvature, local moments and heat kernel. Outcome: the Euclidean-geometry constructions are refuted, depth is collinear with degree and shell, and the fixed-degree check is MIXED at 72 classes and again at 257 classes (all three moment ratios fall with depth within degree, but the cross-degree test leans to the perpendicular radius |y| rather than depth).",
+      "detail": "Pillar 1: Reflective gravitational field and conformal boundary. How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: exact G-invariant depth, edge metrics, Delaunay/Regge and Forman/Ollivier-Ricci curvature, local moments and heat kernel. Outcome: the Euclidean-geometry constructions are refuted, depth is collinear with degree and shell, and the fixed-degree check is MIXED at 72 classes and again at 257 classes (all three moment ratios fall with depth within degree, but the cross-degree test leans to the perpendicular radius |y| rather than depth).",
       "checks": [
         {
           "label": "Member rows listed in record/pillars.json",
@@ -13227,8 +13227,8 @@
       "kind": "model",
       "status": "open",
       "stage": "P0",
-      "summary": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM-COMMITTEE) and kept separate from this record's results.",
-      "detail": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM-COMMITTEE) and kept separate from this record's results.",
+      "summary": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM) and kept separate from this record's results.",
+      "detail": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM) and kept separate from this record's results.",
       "checks": [
         {
           "label": "Member rows listed in record/pillars.json",
@@ -13253,40 +13253,6 @@
       "pillar": "3",
       "hub": true,
       "arc": 0
-    },
-    {
-      "id": "SRC-YM-COMMITTEE",
-      "title": "External claim: committee statement on a proof of Yang-Mills existence (source-asserted, unverified)",
-      "kind": "result",
-      "status": "conditional",
-      "stage": "P0",
-      "summary": "October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills.",
-      "detail": "October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills. Domain: external claim about standard 4D Yang-Mills.",
-      "checks": [
-        {
-          "label": "Pre-registered gates recorded in the script docstring",
-          "state": "met",
-          "note": "See ledger row"
-        }
-      ],
-      "sources": [
-        {
-          "title": "Source note",
-          "path": "record/sources/YM_COMMITTEE_STATEMENT_2026-10.md"
-        }
-      ],
-      "tags": [
-        "E8",
-        "quasicrystal",
-        "finite",
-        "2026-12",
-        "pillar-3"
-      ],
-      "importance": 3,
-      "core": false,
-      "route": null,
-      "pillar": "3",
-      "arc": 29
     },
     {
       "id": "E8-X-NONCRYST",
@@ -13324,7 +13290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 30
+      "arc": 31
     },
     {
       "id": "E8-X-SCALING-CRITERIA",
@@ -13358,7 +13324,109 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 31
+      "arc": 32
+    },
+    {
+      "id": "E8-X-GRAV-R2D",
+      "title": "E8-X-GRAV-R2D: 257 classes to |x|^2 <= 250; within fixed degree q4, q6, q8 all fall with depth, q4 below the 0.5 floor (MIXED); cross-degree test leans to |y|^2",
+      "kind": "model",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Exact D0 moments on 1,109,761 sites: pooled within-degree rank correlation with Omega -0.42, -0.69, -0.75 (p at the 5e-4 permutation floor); |y|^2 mirror image; partial correlation given |y|^2 and |x|^2 about 0; residual after degree keeps a |y|^2 association inside Omega bins but none with Omega inside |y|^2 bins; verdict MIXED at 3, 4 and 5 classes; count law not converged.",
+      "detail": "Exact D0 moments on 1,109,761 sites: pooled within-degree rank correlation with Omega -0.42, -0.69, -0.75 (p at the 5e-4 permutation floor); |y|^2 mirror image; partial correlation given |y|^2 and |x|^2 about 0; residual after degree keeps a |y|^2 association inside Omega bins but none with Omega inside |y|^2 bins; verdict MIXED at 3, 4 and 5 classes; count law not converged.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-1"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "1",
+      "arc": 5
+    },
+    {
+      "id": "E8-X-MTHEORY-LINK",
+      "title": "Open (question): any correspondence between this E8 cut-and-project and heterotic / Horava-Witten E8 structures, or an extension beyond rank 8?",
+      "kind": "result",
+      "status": "open",
+      "stage": "P0",
+      "summary": "No map in the record between the single E8 cut and project to H4 + H4' and the E8 x E8 / boundary-wall E8 structures; a real connection needs an explicit identification, an implication for a computed quantity, and a possible difference.",
+      "detail": "No map in the record between the single E8 cut and project to H4 + H4' and the E8 x E8 / boundary-wall E8 structures; a real connection needs an explicit identification, an implication for a computed quantity, and a possible difference. Domain: the E8 cut-and-project model only.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 33
+    },
+    {
+      "id": "SRC-YM",
+      "title": "External claim: committee statement on a proof of Yang-Mills existence (source-asserted, unverified)",
+      "kind": "result",
+      "status": "conditional",
+      "stage": "P0",
+      "summary": "October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills.",
+      "detail": "October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills. Domain: external claim about standard 4D Yang-Mills.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Source note",
+          "path": "record/sources/YM_COMMITTEE_STATEMENT_2026-10.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 30
     }
   ],
   "edges": [
@@ -18802,27 +18870,6 @@
       "status": "tracked"
     },
     {
-      "from_id": "SRC-YM-COMMITTEE",
-      "to_id": "THEOREM",
-      "label": "source asserted existence only",
-      "kind": "source-asserted-existence-only",
-      "status": "tracked"
-    },
-    {
-      "from_id": "SRC-YM-COMMITTEE",
-      "to_id": "THEOREM",
-      "label": "leaves open mass gap",
-      "kind": "leaves-open-mass-gap",
-      "status": "tracked"
-    },
-    {
-      "from_id": "SRC-YM-COMMITTEE",
-      "to_id": "PILLAR-3",
-      "label": "member of",
-      "kind": "member-of",
-      "status": "tracked"
-    },
-    {
       "from_id": "E8-X-NONCRYST",
       "to_id": "E8-THESIS",
       "label": "supports retiring hypercubic limit",
@@ -18852,6 +18899,62 @@
     },
     {
       "from_id": "E8-X-SCALING-CRITERIA",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2D",
+      "to_id": "E8-X-GRAV-R2C",
+      "label": "extends",
+      "kind": "extends",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-MTHEORY-LINK",
+      "to_id": "E8-THESIS",
+      "label": "asks about",
+      "kind": "asks-about",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-MTHEORY-LINK",
+      "to_id": "E8-X-GRAV-R2D",
+      "label": "carries open question from",
+      "kind": "carries-open-question-from",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM",
+      "to_id": "THEOREM",
+      "label": "source asserted existence only",
+      "kind": "source-asserted-existence-only",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM",
+      "to_id": "THEOREM",
+      "label": "leaves open mass gap",
+      "kind": "leaves-open-mass-gap",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2D",
+      "to_id": "PILLAR-1",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-MTHEORY-LINK",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM",
       "to_id": "PILLAR-3",
       "label": "member of",
       "kind": "member-of",
