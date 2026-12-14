@@ -13407,8 +13407,8 @@
       "kind": "model",
       "status": "open",
       "stage": "P0",
-      "summary": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed.",
-      "detail": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. Scope: finite open patches or approximants; organising hub only. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "summary": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM-COMMITTEE) and kept separate from this record's results.",
+      "detail": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM-COMMITTEE) and kept separate from this record's results. Scope: finite open patches or approximants; organising hub only. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
       "checks": [
         {
           "label": "Member rows listed in record/pillars.json",
@@ -13438,6 +13438,45 @@
       "pillar": "3",
       "hub": true,
       "arc": 0
+    },
+    {
+      "id": "SRC-YM-COMMITTEE",
+      "title": "External claim: committee statement on a proof of Yang-Mills existence (source-asserted, unverified)",
+      "kind": "result",
+      "status": "conditional",
+      "stage": "P0",
+      "summary": "October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills.",
+      "detail": "October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills. Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        },
+        {
+          "label": "Continuum limit, OS positivity, mass gap",
+          "state": "open",
+          "note": "Not addressed"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Source note",
+          "path": "record/sources/YM_COMMITTEE_STATEMENT_2026-10.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 29
     }
   ],
   "edges": [
@@ -18878,6 +18917,27 @@
       "to_id": "THEOREM",
       "label": "leaves open",
       "kind": "leaves-open",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM-COMMITTEE",
+      "to_id": "THEOREM",
+      "label": "source asserted existence only",
+      "kind": "source-asserted-existence-only",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM-COMMITTEE",
+      "to_id": "THEOREM",
+      "label": "leaves open mass gap",
+      "kind": "leaves-open-mass-gap",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM-COMMITTEE",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
       "status": "tracked"
     }
   ],

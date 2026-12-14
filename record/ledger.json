@@ -3385,6 +3385,26 @@
    "evidence": [
     "E-E8XEXTRA"
    ]
+  },
+  {
+   "id": "SRC-YM-COMMITTEE",
+   "track": "sources",
+   "cls": "conditional",
+   "title": "External claim (source-asserted, unverified): committee statement on a proof of quantum Yang-Mills existence, October 2026",
+   "statement": "Statement by Douglas, Gross (chair), Jaffe, Klebanov and Nekrasov on an OpenAI-generated manuscript (1147 pages, not available to this record). It asserts that the manuscript proves existence of quantum Yang-Mills theory including coupling to fermions, with a continuum limit, building on lattice regularization and Balaban-type renormalization-group work. It states that confinement and the mass gap remain open, and that the committee wanted to be convinced of correctness (first checking the Lean formalization) before release. The statement does not list its assumptions.",
+   "check": "reported",
+   "sources": [
+    {
+     "path": "record/sources/YM_COMMITTEE_STATEMENT_2026-10.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "GOAL"
+   ],
+   "note": "Source-asserted: https://www.kitp.ucsb.edu/sites/default/files/YM_working_group.pdf, retrieved 2026-12-13 and read as a statement page only; the manuscript was not seen and nothing in this record depends on it. Relation to the record: GOAL joins existence and a mass gap. If existence is verified for the standard lattice theory, it concerns a different lattice model from the E8 cut-and-project patches here and neither supports nor contradicts the E8 rows; the mass gap stays open on both sides. Domain: external claim about standard 4D Yang-Mills.",
+   "evidence": []
   }
  ]
 }
