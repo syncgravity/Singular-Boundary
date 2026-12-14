@@ -640,11 +640,11 @@ E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exa
 E8-X-GRAV-R2D: checkpointed boundary-to-interior hierarchy, 10 blocks to |x|^2 <= 250 (1,109,761 sites), exact D0 moments per class, within-degree and cross-degree tests
 
 - Status: `recorded`
-- How to re-run or obtain: python3 scripts/run_e8_boundary_hierarchy_r2d.py --checkpoint-dir R2D_RUN --max-x2 250 --step-x2 25 --time-limit-sec 36000 (needs numpy, scipy and scripts/e8_r2d_inputs.json); statistics with --analyze-only --nperm 20000 for a non-provisional p-value floor
+- How to re-run or obtain: python3 scripts/run_e8_boundary_hierarchy_r2d.py --checkpoint-dir R2D_RUN --max-x2 250 --step-x2 25 --time-limit-sec 36000 (needs numpy, scipy and scripts/e8_r2d_inputs.json); statistics recomputed with --analyze-only --nperm 20000 (14 Dec 2026)
 - Script: [run_e8_boundary_hierarchy_r2d.py](../scripts/run_e8_boundary_hierarchy_r2d.py)
 - Data or record: [PF_E8X_GRAV_R2D_SUMMARY_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_SUMMARY_2026_12_14.json)
 - Data or record: [PF_E8X_GRAV_R2D_STATE_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_STATE_2026_12_14.json)
-- Note: Run locally by the author, 14 Dec 2026; 4,536 s from state.json. The summary and state files are stored; the per-block site and class files are not. Provisional (nperm 2000).
+- Note: Run locally by the author, 14 Dec 2026; 4,536 s from state.json. The summary and state files are stored; the per-block site and class files are not. Statistics final (nperm 20000).
 
 ### E-E8XGRAVR2E
 
