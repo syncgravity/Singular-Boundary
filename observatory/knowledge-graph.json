@@ -469,7 +469,7 @@
       "kind": "result",
       "status": "conditional",
       "stage": "P0",
-      "summary": "Dissertation reports spectral-dimension reductions, ζ′(0) QC/periodic~0.646±0.006, and cavity observables. These are source claims; scalar spectra do not certify interacting YM mass gap or gravity.",
+      "summary": "source program reports spectral-dimension reductions, ζ′(0) QC/periodic~0.646±0.006, and cavity observables. These are source claims; scalar spectra do not certify interacting YM mass gap or gravity.",
       "detail": "Concept-first source/layer classification. See the conceptual Atlas and provenance for source assertion versus independently verified toy calculations. No certified physical 3D Z5 observer or quantum mass gap.",
       "checks": [
         {
@@ -659,7 +659,7 @@
       "status": "archived",
       "stage": "P0",
       "summary": "Archived source studies: graph spectral dimension, zeta functions, complex structure, boundary regularization and quasiperiodic response.",
-      "detail": "The original source archive is cryptographically identified in the evidence manifest. Titles here name mathematical objects, not chapters or authors.",
+      "detail": "The original source archive is cryptographically identified in the evidence manifest. Titles here name mathematical objects, not sources or authors.",
       "checks": [],
       "sources": [
         {
@@ -1208,7 +1208,7 @@
         "bytes": 7004477,
         "sha256": "c405acd6daa5a0a923429ab659b122b22231787d7a30e97db7f2974f278354d1",
         "library_path": "/The Singular Boundary/Data/Original Uploads/Sharpe_dissertation_v10.7.tar.gz",
-        "kind": "dissertation",
+        "kind": "source archive",
         "upload_verified": true,
         "git_lfs_status": "pending"
       }
@@ -1960,7 +1960,7 @@
       "kind": "model",
       "status": "unresolved",
       "stage": "P0",
-      "summary": "The original coupled-Z5 Penrose 2D cut-and-project geometry is the primary hypothesis. Paper 2's claimed compact perpendicular torus is obstructed: the projected lattice subgroup is dense. The alternative H-3D projected-window construction changes the acceptance rule and breaks C5; it is not the original model. Physical 3D SU(2) regulator remains OPEN.",
+      "summary": "The original coupled-Z5 Penrose 2D cut-and-project geometry is the primary hypothesis. the source construction's claimed compact perpendicular torus is obstructed: the projected lattice subgroup is dense. The alternative H-3D projected-window construction changes the acceptance rule and breaks C5; it is not the original model. Physical 3D SU(2) regulator remains OPEN.",
       "detail": "Do not transfer the H-3D Voronoi diagnostic to the original Penrose acceptance set. The alternative has a finite 7,383-cell Voronoi sample but still lacks exact source-equivalent refinement, incidence/Hodge data and physical SU(2) dynamics.",
       "checks": [],
       "sources": [
@@ -2008,7 +2008,7 @@
       "kind": "gate",
       "status": "open",
       "stage": "P0",
-      "summary": "Primary: authenticate coupled-ℤ⁵ Penrose–Fibonacci source model. The Paper 2 perpendicular-torus quotient is obstructed by a dense projected subgroup; a separate projected-window 3D candidate changes the source and is not canonical. Cubic SU(2) remains control only.",
+      "summary": "Primary: authenticate coupled-ℤ⁵ Penrose–Fibonacci source model. The the source construction perpendicular-torus quotient is obstructed by a dense projected subgroup; a separate projected-window 3D candidate changes the source and is not canonical. Cubic SU(2) remains control only.",
       "detail": "The original 2D Penrose model set remains a valid source geometry, but the claimed compact perpendicular torus is not a Hausdorff quotient. The H-3D projected-window candidate has a finite buffered Voronoi diagnostic; it changes the acceptance rule and breaks C5. Neither construction yet supplies the canonical source-compatible 3D gauge cellulation, physical action, or continuum mass gap.",
       "checks": [
         {
@@ -2363,7 +2363,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "34:55",
         "chirality",
         "observer-parity"
@@ -2423,14 +2422,13 @@
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer covariance alias and Gauss-invariant SU2 conditional protocol (research review)",
+          "title": "Helical-observer covariance alias and Gauss-invariant SU2 conditional protocol (research review)",
           "path": "research/geometry/PF_HELICAL_OBSERVER_COVARIANCE_ALIAS_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-helical-observer-gauge-covariance-alias/research/geometry/PF_HELICAL_OBSERVER_COVARIANCE_ALIAS_2026_11_07.md",
           "review_only": true
         }
       ],
       "tags": [
-        "Paper-3",
         "PF-primary",
         "gauge-covariance",
         "helical",
@@ -2491,7 +2489,7 @@
       ],
       "sources": [
         {
-          "title": "Source-authenticated PDF audit: dissertation 34:55 double spiral and fixed-sum/basis-step incompatibility",
+          "title": "Source-authenticated PDF audit: source program 34:55 double spiral and fixed-sum/basis-step incompatibility",
           "path": "research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-z5-quotient-double-spiral-source-fidelity/research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "review_only": true
@@ -2514,24 +2512,24 @@
       "kind": "model",
       "stage": "P0",
       "status": "unresolved",
-      "summary": "The dissertation explicitly discusses a 34-clockwise/55-counterclockwise Fibonacci double spiral in its phyllotaxis analogy and relates this to five Conway-worm families. An explicit Penrose vertex-to-arm map and a physical double-strand 3D observer are not supplied.",
+      "summary": "The source program explicitly discusses a 34-clockwise/55-counterclockwise Fibonacci double spiral in its phyllotaxis analogy and relates this to five Conway-worm families. An explicit Penrose vertex-to-arm map and a physical double-strand 3D observer are not supplied.",
       "detail": "Source-qualified research obligation; no physical 3D SU(2) spectral or mass-gap result is certified.",
       "checks": [
         {
           "label": "Source-faithful geometry, physical operator and h/R quantifiers independently certified",
           "state": "open",
-          "note": "Paper 3 kinematic ratios are not a quantum mass spectrum."
+          "note": "Kinematic ratios are not a quantum mass spectrum."
         }
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer primary-mechanism source audit",
+          "title": "Helical-observer primary-mechanism source audit",
           "path": "research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-paper3-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-the source construction-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
           "review_only": true
         },
         {
-          "title": "Source-authenticated PDF audit: dissertation 34:55 double spiral and fixed-sum/basis-step incompatibility",
+          "title": "Source-authenticated PDF audit: source program 34:55 double spiral and fixed-sum/basis-step incompatibility",
           "path": "research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-z5-quotient-double-spiral-source-fidelity/research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "review_only": true
@@ -2539,7 +2537,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "observer",
         "Conway-worm",
         "helical"
@@ -2554,7 +2551,7 @@
       "kind": "result",
       "status": "conditional",
       "stage": "P0",
-      "summary": "Original dissertation Introduction and Chapter 2 §2.2 explicitly discuss 34 clockwise and 55 counterclockwise arms and five Conway worm families; exact Penrose vertex-to-arm map and 3D helical strands are not provided. Corrects earlier overly broad no-source wording.",
+      "summary": "Original source program introduction and framework section explicitly discuss 34 clockwise and 55 counterclockwise arms and five Conway worm families; exact Penrose vertex-to-arm map and 3D helical strands are not provided. Corrects earlier overly broad no-source wording.",
       "detail": "Exact formal source-identity statement or deliberately provisional quotient experiment. Source-specific coupled-Z5 physical 3D SU2 and true helical observer remain OPEN.",
       "checks": [
         {
@@ -2565,7 +2562,7 @@
       ],
       "sources": [
         {
-          "title": "Source-authenticated PDF audit: dissertation 34:55 double spiral and fixed-sum/basis-step incompatibility",
+          "title": "Source-authenticated PDF audit: source program 34:55 double spiral and fixed-sum/basis-step incompatibility",
           "path": "research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-z5-quotient-double-spiral-source-fidelity/research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "review_only": true
@@ -2610,20 +2607,20 @@
           "review_only": true
         },
         {
-          "title": "Source-authenticated PDF audit: dissertation 34:55 double spiral and fixed-sum/basis-step incompatibility",
+          "title": "Source-authenticated PDF audit: source program 34:55 double spiral and fixed-sum/basis-step incompatibility",
           "path": "research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-z5-quotient-double-spiral-source-fidelity/research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "review_only": true
         },
         {
-          "title": "PF-I2 Paper 1 pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
+          "title": "PF-I2 Pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
           "path": "research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
           "git_blob_sha": "3c3187631e523c30895400d92f14b8f0949f4f62",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
           "review_only": true
         },
         {
-          "title": "PF-I3 revised Paper2/Paper4 source-moment, determinant, and mode-count audit",
+          "title": "PF-I3 revised Source-construction source-moment, determinant, and mode-count audit",
           "path": "research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
           "git_blob_sha": "1411543dd01e15214c13cbf84de5a1c7dedde7b8",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
@@ -2789,7 +2786,7 @@
       "kind": "interface",
       "status": "open",
       "stage": "P2",
-      "summary": "Compare PF and cubic under matched physical domains, boundary conditions, operators, coupling, units and refinement. Distinguish scalar, Hodge/gauge-covariant and interacting spectra. Paper 3 helical observer/conway-worm subroute PF-H0..H6 is conditional and separately authenticated.",
+      "summary": "Compare PF and cubic under matched physical domains, boundary conditions, operators, coupling, units and refinement. Distinguish scalar, Hodge/gauge-covariant and interacting spectra. Helical-observer/conway-worm subroute PF-H0..H6 is conditional and separately authenticated.",
       "detail": "Research review only. Specify a source-faithful physical operator, h/R quantifiers and exact tests before certifying this step.",
       "checks": [
         {
@@ -2826,7 +2823,7 @@
       "kind": "work",
       "status": "open",
       "stage": "P3",
-      "summary": "Find a PF-specific h- and R-uniform interacting covariance, signed non-Abelian curvature or spectral inequality and certify a meaningful contrast with cubic controls. Paper 3 helical observer/conway-worm subroute PF-H0..H6 is conditional and separately authenticated.",
+      "summary": "Find a PF-specific h- and R-uniform interacting covariance, signed non-Abelian curvature or spectral inequality and certify a meaningful contrast with cubic controls. Helical-observer/conway-worm subroute PF-H0..H6 is conditional and separately authenticated.",
       "detail": "Research review only. Specify a source-faithful physical operator, h/R quantifiers and exact tests before certifying this step.",
       "checks": [
         {
@@ -2911,14 +2908,13 @@
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer covariance alias and Gauss-invariant SU2 conditional protocol (research review)",
+          "title": "Helical-observer covariance alias and Gauss-invariant SU2 conditional protocol (research review)",
           "path": "research/geometry/PF_HELICAL_OBSERVER_COVARIANCE_ALIAS_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-helical-observer-gauge-covariance-alias/research/geometry/PF_HELICAL_OBSERVER_COVARIANCE_ALIAS_2026_11_07.md",
           "review_only": true
         }
       ],
       "tags": [
-        "Paper-3",
         "PF-primary",
         "gauge-covariance",
         "helical",
@@ -2971,24 +2967,24 @@
       "kind": "work",
       "stage": "P0",
       "status": "open",
-      "summary": "Dissertation Introduction/Chapter 2 §2.2 explicitly contains the 34:55 Fibonacci double-spiral claim. Recover its actual vertex/arm labeling and five Conway-worm families; no source-authenticated 3D two-strand helical lift yet. Need determine whether 34:55 is a source-defined arm mapping or a phyllotactic analogy, and whether the measured patch is reflection fixed.",
+      "summary": "source program introduction and framework section explicitly contains the 34:55 Fibonacci double-spiral claim. Recover its actual vertex/arm labeling and five Conway-worm families; no source-authenticated 3D two-strand helical lift yet. Need determine whether 34:55 is a source-defined arm mapping or a phyllotactic analogy, and whether the measured patch is reflection fixed.",
       "detail": "Source-qualified research obligation; no physical 3D SU(2) spectral or mass-gap result is certified.",
       "checks": [
         {
           "label": "Source-faithful geometry, physical operator and h/R quantifiers independently certified",
           "state": "open",
-          "note": "Paper 3 kinematic ratios are not a quantum mass spectrum."
+          "note": "Kinematic ratios are not a quantum mass spectrum."
         }
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer primary-mechanism source audit",
+          "title": "Helical-observer primary-mechanism source audit",
           "path": "research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-paper3-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-the source construction-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
           "review_only": true
         },
         {
-          "title": "Source-authenticated PDF audit: dissertation 34:55 double spiral and fixed-sum/basis-step incompatibility",
+          "title": "Source-authenticated PDF audit: source program 34:55 double spiral and fixed-sum/basis-step incompatibility",
           "path": "research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-z5-quotient-double-spiral-source-fidelity/research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "review_only": true
@@ -2996,7 +2992,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "observer",
         "Conway-worm",
         "helical"
@@ -3011,26 +3006,25 @@
       "kind": "interface",
       "stage": "P0",
       "status": "open",
-      "summary": "The paper’s z₂=A exp(2πipτ) is a 2D circular orbit. A physical 3D helix needs a separate longitudinal coordinate, justified metric/clock and Lorentzian relation; p=du/dv cannot be inferred as constant from circle derivatives. Paper 3 projected complex circle has infinitely many 3D lifts with different curvature and torsion; no physical lift is source-certified. The continuous oriented J-circle has a chosen winding sign, but actual 3D torsion needs independent longitudinal slope.",
+      "summary": "The paper’s z₂=A exp(2πipτ) is a 2D circular orbit. A physical 3D helix needs a separate longitudinal coordinate, justified metric/clock and Lorentzian relation; p=du/dv cannot be inferred as constant from circle derivatives. Projected complex circle has infinitely many 3D lifts with different curvature and torsion; no physical lift is source-certified. The continuous oriented J-circle has a chosen winding sign, but actual 3D torsion needs independent longitudinal slope.",
       "detail": "Source-qualified research obligation; no physical 3D SU(2) spectral or mass-gap result is certified.",
       "checks": [
         {
           "label": "Source-faithful geometry, physical operator and h/R quantifiers independently certified",
           "state": "open",
-          "note": "Paper 3 kinematic ratios are not a quantum mass spectrum."
+          "note": "Kinematic ratios are not a quantum mass spectrum."
         }
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer primary-mechanism source audit",
+          "title": "Helical-observer primary-mechanism source audit",
           "path": "research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-paper3-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-the source construction-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
           "review_only": true
         }
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "observer",
         "Conway-worm",
         "helical"
@@ -3051,20 +3045,19 @@
         {
           "label": "Source-faithful geometry, physical operator and h/R quantifiers independently certified",
           "state": "open",
-          "note": "Paper 3 kinematic ratios are not a quantum mass spectrum."
+          "note": "Kinematic ratios are not a quantum mass spectrum."
         }
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer primary-mechanism source audit",
+          "title": "Helical-observer primary-mechanism source audit",
           "path": "research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-paper3-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-the source construction-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
           "review_only": true
         }
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "observer",
         "Conway-worm",
         "helical"
@@ -3079,26 +3072,25 @@
       "kind": "result",
       "stage": "P0",
       "status": "conditional",
-      "summary": "Paper 3 §7: m=10 angular structure sampled at p=3/13,5/13,8/13 gives f=10p and ratios 3:5:8 algebraically. This is kinematic, NOT interacting SU(2) mass eigenvalues or source-CV replication. 3:5:8 needs a physical continuous/finer observer clock; 13-step folded bins are 4:2:2.",
+      "summary": "the source construction: m=10 angular structure sampled at p=3/13,5/13,8/13 gives f=10p and ratios 3:5:8 algebraically. This is kinematic, NOT interacting SU(2) mass eigenvalues or source-CV replication. 3:5:8 needs a physical continuous/finer observer clock; 13-step folded bins are 4:2:2.",
       "detail": "Source-qualified research obligation; no physical 3D SU(2) spectral or mass-gap result is certified.",
       "checks": [
         {
           "label": "Source-faithful geometry, physical operator and h/R quantifiers independently certified",
           "state": "open",
-          "note": "Paper 3 kinematic ratios are not a quantum mass spectrum."
+          "note": "Kinematic ratios are not a quantum mass spectrum."
         }
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer primary-mechanism source audit",
+          "title": "Helical-observer primary-mechanism source audit",
           "path": "research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-paper3-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-the source construction-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
           "review_only": true
         }
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "observer",
         "Conway-worm",
         "helical"
@@ -3119,20 +3111,19 @@
         {
           "label": "Source-faithful geometry, physical operator and h/R quantifiers independently certified",
           "state": "open",
-          "note": "Paper 3 kinematic ratios are not a quantum mass spectrum."
+          "note": "Kinematic ratios are not a quantum mass spectrum."
         }
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer primary-mechanism source audit",
+          "title": "Helical-observer primary-mechanism source audit",
           "path": "research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-paper3-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-the source construction-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
           "review_only": true
         }
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "observer",
         "Conway-worm",
         "helical"
@@ -3153,18 +3144,18 @@
         {
           "label": "Source-faithful geometry, physical operator and h/R quantifiers independently certified",
           "state": "open",
-          "note": "Paper 3 kinematic ratios are not a quantum mass spectrum."
+          "note": "Kinematic ratios are not a quantum mass spectrum."
         }
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer primary-mechanism source audit",
+          "title": "Helical-observer primary-mechanism source audit",
           "path": "research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-paper3-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-the source construction-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
           "review_only": true
         },
         {
-          "title": "Source-authenticated PDF audit: dissertation 34:55 double spiral and fixed-sum/basis-step incompatibility",
+          "title": "Source-authenticated PDF audit: source program 34:55 double spiral and fixed-sum/basis-step incompatibility",
           "path": "research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-z5-quotient-double-spiral-source-fidelity/research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "review_only": true
@@ -3172,7 +3163,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "observer",
         "Conway-worm",
         "helical"
@@ -3187,26 +3177,25 @@
       "kind": "interface",
       "stage": "P5",
       "status": "open",
-      "summary": "Source Paper 3 Remark 6: kinematic sampling only. Prove genuine Lorentzian three-extended-space lift, gauge-field evolution and OS reconstruction before associating Fourier readout with physical excitation masses or gravity.",
+      "summary": "Source remark: kinematic sampling only. Prove genuine Lorentzian three-extended-space lift, gauge-field evolution and OS reconstruction before associating Fourier readout with physical excitation masses or gravity.",
       "detail": "Source-qualified research obligation; no physical 3D SU(2) spectral or mass-gap result is certified.",
       "checks": [
         {
           "label": "Source-faithful geometry, physical operator and h/R quantifiers independently certified",
           "state": "open",
-          "note": "Paper 3 kinematic ratios are not a quantum mass spectrum."
+          "note": "Kinematic ratios are not a quantum mass spectrum."
         }
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer primary-mechanism source audit",
+          "title": "Helical-observer primary-mechanism source audit",
           "path": "research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
-          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-paper3-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
+          "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-the source construction-helical-observer-primary-hypothesis/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
           "review_only": true
         }
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "observer",
         "Conway-worm",
         "helical"
@@ -3232,7 +3221,7 @@
       ],
       "sources": [
         {
-          "title": "Paper 3 harmonic-triad and interacting SU2 rotor null audit (research review)",
+          "title": "Harmonic-triad and interacting SU2 rotor null audit (research review)",
           "path": "research/geometry/PF_HELICAL_HARMONIC_TRIAD_AND_INTERACTING_NULL_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-helical-triad-quantum-null/research/geometry/PF_HELICAL_HARMONIC_TRIAD_AND_INTERACTING_NULL_2026_11_07.md",
           "review_only": true
@@ -3240,7 +3229,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "harmonic-triad",
         "helical-observer",
         "null-control"
@@ -3266,7 +3254,7 @@
       ],
       "sources": [
         {
-          "title": "Paper 3 harmonic-triad and interacting SU2 rotor null audit (research review)",
+          "title": "Harmonic-triad and interacting SU2 rotor null audit (research review)",
           "path": "research/geometry/PF_HELICAL_HARMONIC_TRIAD_AND_INTERACTING_NULL_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-helical-triad-quantum-null/research/geometry/PF_HELICAL_HARMONIC_TRIAD_AND_INTERACTING_NULL_2026_11_07.md",
           "review_only": true
@@ -3274,7 +3262,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "harmonic-triad",
         "helical-observer",
         "null-control"
@@ -3289,11 +3276,11 @@
       "kind": "result",
       "status": "conditional",
       "stage": "P0",
-      "summary": "The quotient by the all-ones vector has five generators with one primitive length-five relation. Every odd closed nearest-basis walk has length at least five; accepted windows can preserve pentagonal loops, unlike the planar rhombus-edge graph. This is a conditional quotient-model theorem, not authenticated Paper 2 adjacency.",
+      "summary": "The quotient by the all-ones vector has five generators with one primitive length-five relation. Every odd closed nearest-basis walk has length at least five; accepted windows can preserve pentagonal loops, unlike the planar rhombus-edge graph. This is a conditional quotient-model theorem, not authenticated the source construction adjacency.",
       "detail": "Exact integer/C5 proof and deterministic 3,961-assertion script; illustrative W radius 1.65 gives 241 vertices, 650 edges, 1,260 five-cycles; C5 covariance and SU2 Wilson trace verified. No original source generator or mass-gap gate certified.",
       "checks": [
         {
-          "label": "Match original Paper 2 integer-sum/quotient convention and accepted nearest-neighbour edge list",
+          "label": "Match original the source construction integer-sum/quotient convention and accepted nearest-neighbour edge list",
           "state": "open",
           "note": "Source PDF is ambiguous; numerical witness uses illustrative window and is NOT original reproduction."
         }
@@ -3324,11 +3311,11 @@
       "kind": "work",
       "status": "open",
       "stage": "P0",
-      "summary": "Paper1 source P3 graph identity is now clarified by exact 4-sum-layer ceiling theorem (PF-I2): no quotient pentagonal cycles on genuine rhombus-edge graph. Remains OPEN for Paper2's possible *augmented* coupled Z5 operator and original zeta numerical generator.",
+      "summary": "the source construction source P3 graph identity is now clarified by exact 4-sum-layer ceiling theorem (PF-I2): no quotient pentagonal cycles on genuine rhombus-edge graph. Remains OPEN for the source construction's possible *augmented* coupled Z5 operator and original zeta numerical generator.",
       "detail": "Source-defined coupling could involve an augmented graph; distinguish literal fixed-sum (no one-step edges), full Z5 (diagonal projection duplicates), and quotient (odd cycles). Test Fibonacci hopping C5 covariance with the real implementation. Do not impose a three-dimensional spatial regulator at intrinsic source-audit stage.",
       "checks": [
         {
-          "label": "Locate and execute the original Paper 2 coupled-operator generator or fully source-authenticate its rules",
+          "label": "Locate and execute the original the source construction coupled-operator generator or fully source-authenticate its rules",
           "state": "open"
         },
         {
@@ -3349,7 +3336,7 @@
           "review_only": true
         },
         {
-          "title": "PF-I2 Paper 1 pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
+          "title": "PF-I2 Pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
           "path": "research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
           "git_blob_sha": "3c3187631e523c30895400d92f14b8f0949f4f62",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
@@ -3369,11 +3356,11 @@
     },
     {
       "id": "PF-I1-DENSE-INTERNAL-TOPOLOGY",
-      "title": "Exact Z5 internal Fourier image is dense: Paper 2 T2 identification fails",
+      "title": "Exact Z5 internal Fourier image is dense: the source construction T2 identification fails",
       "kind": "result",
       "status": "obstruction",
       "stage": "P0",
-      "summary": "For z2(m)=sum m_j*zeta^(2j), the additive image is Z[zeta_5] containing Z[phi]+zeta^2 Z[phi] and is dense in C. Its quotient has indiscrete topology, not T2; the fixed-sum zero sublattice still projects densely. The joint (z1,z2) image modulo diagonal is instead a rank-4 lattice with covolume 5sqrt(5)/4 and a real T4 quotient. This is a precise correction to Paper2 §3 Eq.(9), not a claim about the accepted tiling hull.",
+      "summary": "For z2(m)=sum m_j*zeta^(2j), the additive image is Z[zeta_5] containing Z[phi]+zeta^2 Z[phi] and is dense in C. Its quotient has indiscrete topology, not T2; the fixed-sum zero sublattice still projects densely. The joint (z1,z2) image modulo diagonal is instead a rank-4 lattice with covolume 5sqrt(5)/4 and a real T4 quotient. This is a precise correction to the source construction not a claim about the accepted tiling hull.",
       "detail": "Self-contained arithmetic/topological proof and 6,425 deterministic exact/high-precision checks. Recovered original paper PDF SHA256 and complete provenance. T2 source claim requires reconstruction; no continuum or mass-gap certificate.",
       "checks": [
         {
@@ -3384,7 +3371,7 @@
       ],
       "sources": [
         {
-          "title": "PF-I1 exact dense internal Z5 Fourier image; Paper 2 T2 source correction",
+          "title": "PF-I1 exact dense internal Z5 Fourier image; the source construction T2 source correction",
           "path": "research/geometry/PF_I1_DENSE_INTERNAL_PROJECTION_AND_TORUS_CORRECTION_2026_11_07.md",
           "git_blob_sha": "4e7fc80ab348802e6f7420d44f236de853b2d9f9",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I1_DENSE_INTERNAL_PROJECTION_AND_TORUS_CORRECTION_2026_11_07.md",
@@ -3410,10 +3397,10 @@
       "status": "open",
       "stage": "P0",
       "summary": "The displayed R2_perp / projection(Z5) is not T2. Recover the actual source's phason sampling rule, window boundary, acceptance conventions, and the precise translation-hull/torus parametrization before interpreting configuration-space CV=0.124% or integrating physical observables.",
-      "detail": "The joint Fourier lattice yields a real T4 as a superspace quotient, not necessarily the tiling hull or physical spacetime. Paper3 constant J descends as a tangent complex structure, but the point-rotation e^(pi J/2) does not preserve the lattice automatically. The original Paper2 graph-zeta code is not in dissertation tar (PDFs only).",
+      "detail": "The joint Fourier lattice yields a real T4 as a superspace quotient, not necessarily the tiling hull or physical spacetime. the source construction constant J descends as a tangent complex structure, but the point-rotation e^(pi J/2) does not preserve the lattice automatically. The original the source construction graph-zeta code is not in source program tar (PDFs only).",
       "checks": [
         {
-          "label": "Recover source generator and the 20 phason configurations from original Paper2 calculation",
+          "label": "Recover source generator and the 20 phason configurations from original the source construction calculation",
           "state": "open"
         },
         {
@@ -3427,7 +3414,7 @@
       ],
       "sources": [
         {
-          "title": "PF-I1 exact dense internal Z5 Fourier image; Paper 2 T2 source correction",
+          "title": "PF-I1 exact dense internal Z5 Fourier image; the source construction T2 source correction",
           "path": "research/geometry/PF_I1_DENSE_INTERNAL_PROJECTION_AND_TORUS_CORRECTION_2026_11_07.md",
           "git_blob_sha": "4e7fc80ab348802e6f7420d44f236de853b2d9f9",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I1_DENSE_INTERNAL_PROJECTION_AND_TORUS_CORRECTION_2026_11_07.md",
@@ -3765,7 +3752,7 @@
       "status": "open",
       "stage": "P1",
       "summary": "PF-I11 FINITE SU2 milestone achieved: gauge-invariant Haar measure, complete free-face collapses all original/corrected source complexes, flat noncommuting Wilson sectors on original r>0 cores and exact product over all plaquette partition factors. But physical coupled 2+2 interaction, source-derived time/reflection positivity, nontrivial 4D continuum and physical mass gap remain OPEN. Next PF-I12.",
-      "detail": "Source-reference dissertation unpublished. Scalar spectra do NOT define non-Abelian quantum Yang–Mills measure/physical Hilbert space or mass gap. Need explicit gauge field variables, Wilson loops, covariance, OS-compatible reflection or constructive alternative, volume/time scaling and uniform estimates; never infer all from R(-1/2).",
+      "detail": "Source-reference source program unpublished. Scalar spectra do NOT define non-Abelian quantum Yang–Mills measure/physical Hilbert space or mass gap. Need explicit gauge field variables, Wilson loops, covariance, OS-compatible reflection or constructive alternative, volume/time scaling and uniform estimates; never infer all from R(-1/2).",
       "checks": [
         {
           "label": "Identify exact source link holonomy and face Wilson action respecting local SU(2) gauge covariance on cut-project faces",
@@ -4835,7 +4822,7 @@
       "status": "open",
       "stage": "P1",
       "summary": "PF-I15 exactly derives SU2 pure-electric spin-network cycle gap Δ=(3/4)min_cycle Σepsilon_e on genuine source Z5 accepted edges; eight original source girth4 graphs give Δ=3epsilon, or 3phi^-2 if one externally chooses the source scalar Fibonacci weights as kinetic coefficients. An auxiliary one-plaquette kappa0.71 Wilson quantum model gives gap3.0580857 and finite interacting gauge Hamiltonians have simple vacuum and finite gap. BUT C5 additive clock is trivial, J helix remains source-kinematic, phase-invariant measures and electric/heat scales are nonunique, and global extensive perturbation bound fails uniformly; physical source dynamics and continuum positive gap still OPEN, next PF-I16.",
-      "detail": "The source dissertation is unpublished reference. Require source-defined phason dynamics, kinetic coupling and finite-volume exhaustion, nonfactorizing gauge-invariant correlators, reflection positivity or constructive alternative and physically normalized uniform positive mass gap.",
+      "detail": "The source source program is unpublished reference. Require source-defined phason dynamics, kinetic coupling and finite-volume exhaustion, nonfactorizing gauge-invariant correlators, reflection positivity or constructive alternative and physically normalized uniform positive mass gap.",
       "checks": [
         {
           "label": "Derive/falsify physical meaning and source-invariant measure for reflected decorated hull phases",
@@ -5342,7 +5329,7 @@
       "status": "open",
       "stage": "P1",
       "summary": "PF-I16 has exact finite source coefficients and factorization identities; an exact all-orders temporal projection/tree injection (C_time=2); exact reference support-sensitive trees for m=2,3; a conditional Dobrushin–Föllmer tree bound for the complete third-order coefficient; and a conditional four-support cut-interpolation tree bound for the complete fourth-order coefficient. All-orders coefficient growth/activity summability, source physical kinetic/time, interacting-vacuum Poincare inequality, continuum existence and physical mass gap remain OPEN.",
-      "detail": "The original dissertation is unpublished reference, not proof authority; PF-I12 commutator failed naive reflection and PF-I13/14 conditional heat seams are not physical OS. A finite volume-independent electric reference number is not a continuum Yang-Mills mass gap. The new third- and fourth-order spatial tree estimates are conditional on the corrected pointwise derivative-flow, face-map metric/pullback and finite-product Kato–Bochner hypotheses; they apply to the dressed reference measure and do not establish mixing of the true interacting Wilson vacuum. Exact fourth-order factorization cancellation applies only to genuinely independent tensor-product subsystems, not merely disjoint supports on a connected graph. Uniform growth across all orders and every physical gate remain open.",
+      "detail": "The original source program is unpublished reference, not proof authority; PF-I12 commutator failed naive reflection and PF-I13/14 conditional heat seams are not physical OS. A finite volume-independent electric reference number is not a continuum Yang-Mills mass gap. The new third- and fourth-order spatial tree estimates are conditional on the corrected pointwise derivative-flow, face-map metric/pullback and finite-product Kato–Bochner hypotheses; they apply to the dressed reference measure and do not establish mixing of the true interacting Wilson vacuum. Exact fourth-order factorization cancellation applies only to genuinely independent tensor-product subsystems, not merely disjoint supports on a connected graph. Uniform growth across all orders and every physical gate remain open.",
       "checks": [
         {
           "label": "Uniform growth of connected coefficient constants and all-orders activity summability",
@@ -5495,15 +5482,15 @@
     },
     {
       "id": "PF-I2-COUPLED-BOND-DICTIONARY",
-      "title": "Open Paper 2 'cross-direction' interpretation, accepted graph identity and normalizations",
+      "title": "Open the source construction 'cross-direction' interpretation, accepted graph identity and normalizations",
       "kind": "work",
       "status": "open",
       "stage": "P0",
-      "summary": "Paper2 §8.2 may call existing P3 inter-family nearest-basis edges 'cross-direction bonds', or may use a genuinely different accepted graph. If it uses identical P3 labels and original-basis rule, graph adjacency is exactly P3 (PF-I2-SAME-VERTEX-BASIS-EQUIVALENCE). Recover actual Paper2 accepted vertices, weighting and source code before asserting any extra bonds.",
+      "summary": "the source construction may call existing P3 inter-family nearest-basis edges 'cross-direction bonds', or may use a genuinely different accepted graph. If it uses identical P3 labels and original-basis rule, graph adjacency is exactly P3 (PF-I2-SAME-VERTEX-BASIS-EQUIVALENCE). Recover actual the source construction accepted vertices, weighting and source code before asserting any extra bonds.",
       "detail": "Do NOT assume extra bonds exist. PF-I2 source code on two independent finite P3 patches verifies all nearest-basis neighbours are already rhombus edges (345/345 and 1185/1185). Coupled relative to tensor-product u-QC need not add adjacency edges; physical operator comparison remains unproved.",
       "checks": [
         {
-          "label": "Determine if Paper2 'cross-direction' means existing P3 inter-family connectivity or a distinct accepted graph",
+          "label": "Determine if the source construction 'cross-direction' means existing P3 inter-family connectivity or a distinct accepted graph",
           "state": "open"
         },
         {
@@ -5517,7 +5504,7 @@
       ],
       "sources": [
         {
-          "title": "PF-I2 Paper 1 pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
+          "title": "PF-I2 Pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
           "path": "research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
           "git_blob_sha": "3c3187631e523c30895400d92f14b8f0949f4f62",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
@@ -5541,8 +5528,8 @@
       "kind": "work",
       "status": "open",
       "stage": "P0",
-      "summary": "Paper1 says D is degree matrix and W is weighted adjacency without defining D. On same 186-site P3 patch L_weighted has exact zero mode and first positive scalar eigenvalue .03834; D_unweighted−W has bottom eigenvalue .49931, with different heat and zeta. Must recover source diagonal before zeta replication.",
-      "detail": "The two interpretations are inequivalent operators; neither tiny-graph scalar eigenvalue implies YM gap. Both source variants are calculated and saved in evidence. Reconstruct exact source published operator and its mass parameter m before claims of matching Paper2 ratio. PF-I6: predecessor original Python definitively uses D=diag(sum W); this narrows earlier ambiguity for those scripts, NOT automatically merged final bytes. Same-operator per-source eigenspectrum and comparator remain OPEN.",
+      "summary": "the source construction says D is degree matrix and W is weighted adjacency without defining D. On same 186-site P3 patch L_weighted has exact zero mode and first positive scalar eigenvalue .03834; D_unweighted−W has bottom eigenvalue .49931, with different heat and zeta. Must recover source diagonal before zeta replication.",
+      "detail": "The two interpretations are inequivalent operators; neither tiny-graph scalar eigenvalue implies YM gap. Both source variants are calculated and saved in evidence. Reconstruct exact source published operator and its mass parameter m before claims of matching the source construction ratio. PF-I6: predecessor original Python definitively uses D=diag(sum W); this narrows earlier ambiguity for those scripts, NOT automatically merged final bytes. Same-operator per-source eigenspectrum and comparator remain OPEN.",
       "checks": [
         {
           "label": "Recover original source code or source statement defining D and mass m² for numerical zeta",
@@ -5551,7 +5538,7 @@
       ],
       "sources": [
         {
-          "title": "PF-I2 Paper 1 pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
+          "title": "PF-I2 Pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
           "path": "research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
           "git_blob_sha": "3c3187631e523c30895400d92f14b8f0949f4f62",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
@@ -5576,7 +5563,7 @@
       "status": "finite",
       "stage": "P0",
       "summary": "With sum gamma_j=0 and generic five-grid cells, original Z5 integer labels have S(K) in {1,2,3,4}; rhombus lower corners have S in {1,2}. z1 is injective on these labels and every original-basis edge flips parity, so genuine P3 graph has no odd cycle. PF-I0 quotient five-cycles arise from different adjacency/identification, not from the source P3 graph.",
-      "detail": "All-order exact combinatorial theorem from published Paper1 equations. Does not assert whether Paper2 coupled operator explicitly augments P3 edges.",
+      "detail": "All-order exact combinatorial theorem from published the source construction equations. Does not assert whether the source construction coupled operator explicitly augments P3 edges.",
       "checks": [
         {
           "label": "Independent review of ceiling-sum proof and compatibility with original numerical graph conventions",
@@ -5585,7 +5572,7 @@
       ],
       "sources": [
         {
-          "title": "PF-I2 Paper 1 pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
+          "title": "PF-I2 Pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
           "path": "research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
           "git_blob_sha": "3c3187631e523c30895400d92f14b8f0949f4f62",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
@@ -5605,22 +5592,22 @@
     },
     {
       "id": "PF-I2-P3-PENTAGRID-PUBLISHED",
-      "title": "Paper 1 published P3 pentagrid edges and Fibonacci level hopping reconstructed",
+      "title": "the source construction published P3 pentagrid edges and Fibonacci level hopping reconstructed",
       "kind": "result",
       "status": "partial",
       "stage": "P0",
-      "summary": "Only the printed Paper1 pentagrid formulas are independently reconstructed. PF-I2 actual generate() uses de Bruijn grid intersections with user-independent artificial offsets/crop; original 7–8 publication cut-and-project scripts NOT located or reviewed. Finite P3 186/616 graph results are ILLUSTRATIVE CONTROLS, not source-code reproduction.",
+      "summary": "Only the printed Pentagrid formulas are independently reconstructed. PF-I2 actual generate() uses de Bruijn grid intersections with user-independent artificial offsets/crop; original 7–8 publication cut-and-project scripts NOT located or reviewed. Finite P3 186/616 graph results are ILLUSTRATIVE CONTROLS, not source-code reproduction.",
       "detail": "Published mathematical definitions are source-authenticated, executable is independently reconstructed (not original archived code). 3,382 and 11,305 finite checks including 150 random SU2 Wilson gauge tests per sample. Grid center cutoffs are new test parameters; not original Ngrid procedure. PF-I5 SOURCE-IDENTITY ERRATUM: user has stated original geometry is cut-and-project, not de Bruijn; do NOT equate PF-I2 verifier with author numerical script.",
       "checks": [
         {
-          "label": "Recover original numerical code and Ngrid/window/normalization choices underlying source Paper2 coupled Z5 zeta",
+          "label": "Recover original numerical code and Ngrid/window/normalization choices underlying source the source construction coupled Z5 zeta",
           "state": "open",
-          "note": "Paper1 P3 reconstructed from printed formulas; coupled operator remains unidentified."
+          "note": "the source construction P3 reconstructed from printed formulas; coupled operator remains unidentified."
         }
       ],
       "sources": [
         {
-          "title": "PF-I2 Paper 1 pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
+          "title": "PF-I2 Pentagrid original definitions, four-layer theorem, source Fibonacci hopping and two Laplacian conventions",
           "path": "research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
           "git_blob_sha": "3c3187631e523c30895400d92f14b8f0949f4f62",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
@@ -5652,17 +5639,17 @@
       "kind": "result",
       "status": "finite",
       "stage": "P0",
-      "summary": "Paper1 defines accepted P3 edges as all pairs m,n on its accepted vertex set differing by ±e_j. If Paper2's phrase 'all Z5 nearest neighbours' uses the same accepted vertex set and criterion, its adjacency is IDENTICAL to P3 (cross-direction may mean inter-family coupling). Independently reconstructed 186- and 616-site P3 patches contain zero extra nearest-basis pairs beyond rhombus edges. A different coupled graph requires different accepted vertices/edge rules, not presumed additional bonds.",
-      "detail": "Conditional equality by definition, not a claim that Paper2 original code used the same vertex set. Source code checker enumerates all basis-neighbour pairs separately from rhombus-edge generation: exact 345/345 and 1185/1185. P3 source hopping rules recovered; scalar diagonal and Paper2 model identity remain open.",
+      "summary": "the source construction defines accepted P3 edges as all pairs m,n on its accepted vertex set differing by ±e_j. If the source construction's phrase 'all Z5 nearest neighbours' uses the same accepted vertex set and criterion, its adjacency is IDENTICAL to P3 (cross-direction may mean inter-family coupling). Independently reconstructed 186- and 616-site P3 patches contain zero extra nearest-basis pairs beyond rhombus edges. A different coupled graph requires different accepted vertices/edge rules, not presumed additional bonds.",
+      "detail": "Conditional equality by definition, not a claim that the source construction original code used the same vertex set. Source code checker enumerates all basis-neighbour pairs separately from rhombus-edge generation: exact 345/345 and 1185/1185. P3 source hopping rules recovered; scalar diagonal and the source construction model identity remain open.",
       "checks": [
         {
-          "label": "Recover numerical Paper2 accepted vertex set and compare its basis adjacency to Paper1 P3",
+          "label": "Recover numerical the source construction accepted vertex set and compare its basis adjacency to the source construction P3",
           "state": "open"
         }
       ],
       "sources": [
         {
-          "title": "PF-I2 revised Paper1 pentagrid original definitions, four-layer and same-vertex edge equivalence",
+          "title": "PF-I2 revised Pentagrid original definitions, four-layer and same-vertex edge equivalence",
           "path": "research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
           "git_blob_sha": "3c3187631e523c30895400d92f14b8f0949f4f62",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I2_SOURCE_PENTAGRID_GENERATOR_RECOVERY_2026_11_07.md",
@@ -5686,18 +5673,18 @@
       "kind": "result",
       "status": "finite",
       "stage": "P0",
-      "summary": "For finite L=D-W zero-diagonal weighted adjacency, zeta_{L,m}(-1)=m²+Tr D/N and zeta(-2)=m⁴+2m²TrD/N+(sum_v D_v²+2sum_e w_e²)/N; full regulated zeta(0)=1. Weighted-strength and ordinary-count diagonal imply different fingerprints, so Paper2's R(-1) is a direct normalization test, not spectral-gap evidence.",
-      "detail": "PF-I3 source-equation verifier evaluated 186/616 P3 patches with N-matched triangular and square controls, two D conventions, three normalization choices and strict trace identities. 12 local regression tests and exact byte-for-byte replay of full Library evidence. The original Paper2 numerical generator remains unrecovered.",
+      "summary": "For finite L=D-W zero-diagonal weighted adjacency, zeta_{L,m}(-1)=m²+Tr D/N and zeta(-2)=m⁴+2m²TrD/N+(sum_v D_v²+2sum_e w_e²)/N; full regulated zeta(0)=1. Weighted-strength and ordinary-count diagonal imply different fingerprints, so the source construction's R(-1) is a direct normalization test, not spectral-gap evidence.",
+      "detail": "PF-I3 source-equation verifier evaluated 186/616 P3 patches with N-matched triangular and square controls, two D conventions, three normalization choices and strict trace identities. 12 local regression tests and exact byte-for-byte replay of full Library evidence. The original the source construction numerical generator remains unrecovered.",
       "checks": [
         {
-          "label": "Independently verify exact trace identities and identify Paper2 original D and m²",
+          "label": "Independently verify exact trace identities and identify the source construction original D and m²",
           "state": "open",
-          "note": "The trace identities themselves are proved; Paper2 source matrix normalization is not."
+          "note": "The trace identities themselves are proved; the source construction source matrix normalization is not."
         }
       ],
       "sources": [
         {
-          "title": "PF-I3 revised Paper2/Paper4 source-moment, determinant, and mode-count audit",
+          "title": "PF-I3 revised Source-construction source-moment, determinant, and mode-count audit",
           "path": "research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
           "git_blob_sha": "1411543dd01e15214c13cbf84de5a1c7dedde7b8",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
@@ -5716,13 +5703,13 @@
       "route": null
     },
     {
-      "id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
-      "title": "Open: exact Paper2 graph and comparator from two independent spectral moments",
+      "id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
+      "title": "Open: exact the source construction graph and comparator from two independent spectral moments",
       "kind": "work",
       "status": "open",
       "stage": "P0",
-      "summary": "Recover Paper2 AND Paper4 authentic coupled graph, mass, D, comparator, and zero-mode filtering. Paper4 already reports a distinct zeta'(0) ratio 0.646±0.006 and mass-relative Gamma ratios; source-mode count discrepancies up to 5 and one-scale P3 control nonuniqueness mean source authentication remains OPEN.",
-      "detail": "Preserve separately Paper1 P3 authentic published equations, provisional quotient PF-I0, topology PF-I1, and Paper2 generator still missing. Full evidence JSON and executable archive stored in user Library, summary on GitHub. OS/YM continuum and gravity gates OPEN.",
+      "summary": "Recover the source construction AND source zeta authentic coupled graph, mass, D, comparator, and zero-mode filtering. source zeta already reports a distinct zeta'(0) ratio 0.646±0.006 and mass-relative Gamma ratios; source-mode count discrepancies up to 5 and one-scale P3 control nonuniqueness mean source authentication remains OPEN.",
+      "detail": "Preserve separately the source construction P3 authentic published equations, provisional quotient PF-I0, topology PF-I1, and the source construction generator still missing. Full evidence JSON and executable archive stored in user Library, summary on GitHub. OS/YM continuum and gravity gates OPEN.",
       "checks": [
         {
           "label": "Recover actual 8-size source adjacency, weight/degree diagonal and mass from original code or sufficient data",
@@ -5737,13 +5724,13 @@
           "state": "open"
         },
         {
-          "label": "Reconcile Paper4 published retained N values and independently reproduce already-reported zeta'(0) / relative Gamma results",
+          "label": "Reconcile source zeta published retained N values and independently reproduce already-reported zeta'(0) / relative Gamma results",
           "state": "open"
         }
       ],
       "sources": [
         {
-          "title": "PF-I3 revised Paper2/Paper4 source-moment, determinant, and mode-count audit",
+          "title": "PF-I3 revised Source-construction source-moment, determinant, and mode-count audit",
           "path": "research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
           "git_blob_sha": "1411543dd01e15214c13cbf84de5a1c7dedde7b8",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
@@ -5762,13 +5749,13 @@
       "route": null
     },
     {
-      "id": "PF-I3-PAPER2-PAPER4-MODE-COUNT-GATE",
-      "title": "Open: Paper2 Nint versus Paper4 zeta-prime retained-mode discrepancies",
+      "id": "PF-I3-SOURCE-MODE-COUNT-GATE",
+      "title": "Open: the source construction Nint versus source zeta zeta-prime retained-mode discrepancies",
       "kind": "work",
       "status": "open",
       "stage": "P0",
-      "summary": "Reported Paper2/Paper4 retained-mode differences [0,0,0,1,3,1,1,5] cannot all be zero-mode removal from identical nonempty positive weighted-degree source graphs: nullity at least 1, exactly 1 if connected. Exact 35%-neighbor algorithm, operator D and source eigenmode selection unverified; PF-I4 supplies conditional exclusion, not a corrected source table.",
-      "detail": "Resolve denominator N, zero-mode spectrum, connected components, eigensolver threshold and whether graph vertex selection changed before reproducing Paper4 zeta-prime ratio 0.646±0.006 or mass flow.",
+      "summary": "Reported Source-construction retained-mode differences [0,0,0,1,3,1,1,5] cannot all be zero-mode removal from identical nonempty positive weighted-degree source graphs: nullity at least 1, exactly 1 if connected. Exact 35%-neighbor algorithm, operator D and source eigenmode selection unverified; PF-I4 supplies conditional exclusion, not a corrected source table.",
+      "detail": "Resolve denominator N, zero-mode spectrum, connected components, eigensolver threshold and whether graph vertex selection changed before reproducing source zeta zeta-prime ratio 0.646±0.006 or mass flow.",
       "checks": [
         {
           "label": "Recover per-size full adjacency and eigenvalue/zero-mode filters for both published tables",
@@ -5781,7 +5768,7 @@
       ],
       "sources": [
         {
-          "title": "PF-I3 revised Paper2/Paper4 source-moment, determinant, and mode-count audit",
+          "title": "PF-I3 revised Source-construction source-moment, determinant, and mode-count audit",
           "path": "research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
           "git_blob_sha": "1411543dd01e15214c13cbf84de5a1c7dedde7b8",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
@@ -5792,7 +5779,6 @@
         "PF-primary",
         "source-identification",
         "zero-modes",
-        "paper-crosscheck",
         "2026-11-07"
       ],
       "importance": 5,
@@ -5800,8 +5786,8 @@
       "route": null
     },
     {
-      "id": "PF-I3-PAPER2-RMINUS1-NORMALIZATION-EXCLUSION",
-      "title": "Conditional Paper2 R(-1) benchmark conflict under unit triangular weights",
+      "id": "PF-I3-SOURCE-RMINUS1-NORMALIZATION-EXCLUSION",
+      "title": "Conditional the source construction R(-1) benchmark conflict under unit triangular weights",
       "kind": "result",
       "status": "conditional",
       "stage": "P0",
@@ -5809,14 +5795,14 @@
       "detail": "Source value R(-1)=0.7371. At fixed count QC and m²=1e-4, matching requires effective triangular conductance ~0.88184 rather than1; forcing unit triangle instead would require m²~1.98783. A single calibrated triangle conductance on independently reconstructed 186/616 P3 patches predicts R(-1/2)~0.8357, demonstrating one source ratio does not uniquely certify a coupled operator.",
       "checks": [
         {
-          "label": "Obtain actual Paper2 numerical triangular/square comparator and hopping/physical scale",
+          "label": "Obtain actual the source construction numerical triangular/square comparator and hopping/physical scale",
           "state": "open",
           "note": "Conditional formula not proof of errors in original numerical results."
         }
       ],
       "sources": [
         {
-          "title": "PF-I3 revised Paper2/Paper4 source-moment, determinant, and mode-count audit",
+          "title": "PF-I3 revised Source-construction source-moment, determinant, and mode-count audit",
           "path": "research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
           "git_blob_sha": "1411543dd01e15214c13cbf84de5a1c7dedde7b8",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
@@ -5842,22 +5828,22 @@
       "route": null
     },
     {
-      "id": "PF-I3-PAPER4-ONE-SCALE-CONTROL",
-      "title": "Paper4 mass-flow ratios mimicked by one-calibrated ordinary P3 control",
+      "id": "PF-I3-ZETA-ONE-SCALE-CONTROL",
+      "title": "source zeta mass-flow ratios mimicked by one-calibrated ordinary P3 control",
       "kind": "result",
       "status": "conditional",
       "stage": "P0",
-      "summary": "On reconstructed P3 186 and 616-site source-equation patches, a single triangular bond-scale fitted to Paper2 R(-1)=0.7371 gives Paper4 reported relative Gamma ratios (0.959,0.927,0.816,0.739) within absolute 0.00151 and 0.00370 respectively, with no Paper4 ratio fitted. This is nonuniqueness/sensitivity evidence, not source reproduction.",
-      "detail": "Both finite connected graphs have one zero mode removed before Paper4 Gamma_rel. Candidate P3 at 616 also gives zeta'(0) ratio ~0.654 at borrowed Paper1 m²=1e-4 versus source 0.646±0.006; small model gives ~0.626. Original graph/coupling normalization unrecovered, physical continuum inference OPEN.",
+      "summary": "On reconstructed P3 186 and 616-site source-equation patches, a single triangular bond-scale fitted to the source construction R(-1)=0.7371 gives source zeta reported relative Gamma ratios (0.959,0.927,0.816,0.739) within absolute 0.00151 and 0.00370 respectively, with no source zeta ratio fitted. This is nonuniqueness/sensitivity evidence, not source reproduction.",
+      "detail": "Both finite connected graphs have one zero mode removed before source zeta Gamma_rel. Candidate P3 at 616 also gives zeta'(0) ratio ~0.654 at borrowed the source construction m²=1e-4 versus source 0.646±0.006; small model gives ~0.626. Original graph/coupling normalization unrecovered, physical continuum inference OPEN.",
       "checks": [
         {
-          "label": "Independent source-matched reproduction of Paper4 four mass-flow ratios without calibrating to earlier source ratio",
+          "label": "Independent source-matched reproduction of source zeta four mass-flow ratios without calibrating to earlier source ratio",
           "state": "open"
         }
       ],
       "sources": [
         {
-          "title": "PF-I3 revised Paper2/Paper4 source-moment, determinant, and mode-count audit",
+          "title": "PF-I3 revised Source-construction source-moment, determinant, and mode-count audit",
           "path": "research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
           "git_blob_sha": "1411543dd01e15214c13cbf84de5a1c7dedde7b8",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
@@ -5869,7 +5855,7 @@
         "negative-control",
         "source-sensitivity",
         "finite-calibration",
-        "Paper4",
+        "source zeta",
         "2026-11-07"
       ],
       "importance": 5,
@@ -5877,22 +5863,22 @@
       "route": null
     },
     {
-      "id": "PF-I3-PAPER4-RELATIVE-LOGDET-ENDPOINTS",
-      "title": "Exact Paper4 gamma-mass flow identity: generic relative logdet endpoints",
+      "id": "PF-I3-ZETA-RELATIVE-LOGDET-ENDPOINTS",
+      "title": "Exact source zeta gamma-mass flow identity: generic relative logdet endpoints",
       "kind": "result",
       "status": "finite",
       "stage": "P0",
-      "summary": "Paper4 Eq.(2) with zeta_m(s)=mean(lambda+m²)^(-s) equals Gamma_rel(m²)=0.5 mean log(1+lambda/m²). With retained positive modes, the ratio of any two such finite models tends 1 as m²→0 and to the first trace-moment ratio as m²→∞. The endpoints are generic, not an independent signature of Penrose geometry or an RG proof.",
-      "detail": "Paper4 already reports zeta prime ratio 0.646±0.006 over eight sizes, unlike 0.8332 at s=-1/2. The logdet equals a mass-relative rather than unnormalized absolute determinant. Finite positive eigenmode assumption explicit; source zero-mode handling not authenticated. Exact proof in revised PF-I3 §8 and regression checks.",
+      "summary": "source zeta Eq.(2) with zeta_m(s)=mean(lambda+m²)^(-s) equals Gamma_rel(m²)=0.5 mean log(1+lambda/m²). With retained positive modes, the ratio of any two such finite models tends 1 as m²→0 and to the first trace-moment ratio as m²→∞. The endpoints are generic, not an independent signature of Penrose geometry or an RG proof.",
+      "detail": "source zeta already reports zeta prime ratio 0.646±0.006 over eight sizes, unlike 0.8332 at s=-1/2. The logdet equals a mass-relative rather than unnormalized absolute determinant. Finite positive eigenmode assumption explicit; source zero-mode handling not authenticated. Exact proof in revised PF-I3 §8 and regression checks.",
       "checks": [
         {
-          "label": "Identify actual Paper4 normalized determinant, eigenmode selection and physical counterterm convention",
+          "label": "Identify actual source zeta normalized determinant, eigenmode selection and physical counterterm convention",
           "state": "open"
         }
       ],
       "sources": [
         {
-          "title": "PF-I3 revised Paper2/Paper4 source-moment, determinant, and mode-count audit",
+          "title": "PF-I3 revised Source-construction source-moment, determinant, and mode-count audit",
           "path": "research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
           "git_blob_sha": "1411543dd01e15214c13cbf84de5a1c7dedde7b8",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
@@ -5904,7 +5890,7 @@
         "zeta-prime",
         "relative-determinant",
         "finite-theorem",
-        "Paper4",
+        "source zeta",
         "2026-11-07"
       ],
       "importance": 5,
@@ -5917,7 +5903,7 @@
       "kind": "result",
       "status": "obstruction",
       "stage": "P0",
-      "summary": "Paper2 §8.1 one-loop logdet through zeta'(0) is distinct from reported 16.7% at zeta(-1/2). Paper4 independently reports zeta'(0) QC/Per ~0.646±0.006 and relative determinant Gamma(m²). A two-mode exact counterexample shows one square-root moment cannot fix the logdet; physical gravity bridge remains open.",
+      "summary": "the source construction one-loop logdet through zeta'(0) is distinct from reported 16.7% at zeta(-1/2). source zeta independently reports zeta'(0) QC/Per ~0.646±0.006 and relative determinant Gamma(m²). A two-mode exact counterexample shows one square-root moment cannot fix the logdet; physical gravity bridge remains open.",
       "detail": "This is a logical nonimplication for finite positive spectra, not disproof of source spectral numbers or of a separate physical vacuum-energy observable. An interacting gravitational fluctuation operator, renormalization prescription and continuum limit remain necessary.",
       "checks": [
         {
@@ -5927,7 +5913,7 @@
       ],
       "sources": [
         {
-          "title": "PF-I3 revised Paper2/Paper4 source-moment, determinant, and mode-count audit",
+          "title": "PF-I3 revised Source-construction source-moment, determinant, and mode-count audit",
           "path": "research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
           "git_blob_sha": "1411543dd01e15214c13cbf84de5a1c7dedde7b8",
           "url": "https://github.com/syncgravity/singular-boundary/blob/main/research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
@@ -5947,11 +5933,11 @@
     },
     {
       "id": "PF-I4-DEGREE-DISTRIBUTION-EXCLUSION",
-      "title": "Paper4 published degree percentages force mean >=3.771, not reported 3.748",
+      "title": "source zeta published degree percentages force mean >=3.771, not reported 3.748",
       "kind": "result",
       "status": "obstruction",
       "stage": "P0",
-      "summary": "Paper4 §6.1–6.2: fractions 28.6% degree3,65.9% degree4,5% degree5,remainder0.5% degree>=6 yield mean>=3.774; rounded to 0.1 percentage point still >=3.771, incompatible with cited mean3.748 on same unweighted vertex population. Paper4's D=0.786 likewise implies mean3.706776 when D=sqrt(mean/6).",
+      "summary": "the source construction–6.2: fractions 28.6% degree3,65.9% degree4,5% degree5,remainder0.5% degree>=6 yield mean>=3.774; rounded to 0.1 percentage point still >=3.771, incompatible with cited mean3.748 on same unweighted vertex population. source zeta's D=0.786 likewise implies mean3.706776 when D=sqrt(mean/6).",
       "detail": "Exact rational inequality with source native PDF. Conditional on all numbers referring to one population and unweighted degree; differing populations or strength weighting could resolve it. Original eigenvalues not reproduced and no physical gate closed.",
       "checks": [
         {
@@ -5970,7 +5956,7 @@
       ],
       "tags": [
         "PF-primary",
-        "paper4",
+        "source zeta",
         "degree-normalization",
         "conditional-falsification",
         "2026-11-07"
@@ -5985,7 +5971,7 @@
       "kind": "result",
       "status": "finite",
       "stage": "P0",
-      "summary": "Paper1 §7.2 specifies 35% max tile distance then all retained neighbors must be interior. On a finite connected graph every nonempty fully neighbor-closed subset is the whole graph, so a proper interior cannot be produced by iterated closure. Source does not state implementation. Independent P3 controls: 186/345 graph yields 28 candidate/14 one-pass core, 616/1185 yields96/68; both final cores connected but not neighbor-closed.",
+      "summary": "the source construction specifies 35% max tile distance then all retained neighbors must be interior. On a finite connected graph every nonempty fully neighbor-closed subset is the whole graph, so a proper interior cannot be produced by iterated closure. Source does not state implementation. Independent P3 controls: 186/345 graph yields 28 candidate/14 one-pass core, 616/1185 yields96/68; both final cores connected but not neighbor-closed.",
       "detail": "Finite graph-theoretic path proof, exact. BFS interpretation of 'tile distance' is illustrative, not original source implementation and not reproduction of Ngrid/Nint. PF-I6: predecessor source selects vertices via a one-pass 'all incident tile IDs are interior' test relative to the preexisting pentagrid enumeration. It does not require iterated neighbor-closure on the retained graph.",
       "checks": [
         {
@@ -6004,7 +5990,7 @@
       ],
       "tags": [
         "PF-primary",
-        "paper1",
+        "the source construction",
         "boundary-selection",
         "finite-theorem",
         "2026-11-07"
@@ -6015,7 +6001,7 @@
     },
     {
       "id": "PF-I4-NULLITY-MODE-COUNT-EXCLUSION",
-      "title": "Paper2/Paper4 retained-N deltas cannot all be weighted-Laplacian zero-mode deletion on same graphs",
+      "title": "Source-construction retained-N deltas cannot all be weighted-Laplacian zero-mode deletion on same graphs",
       "kind": "result",
       "status": "obstruction",
       "stage": "P0",
@@ -6023,7 +6009,7 @@
       "detail": "Exact quadratic-form identity proves zero-nullity rules; finite P3 samples connected and give nullity1 with weighted strength D but0 with ordinary count D and weights<=1. Does NOT assert whether source retained-mode count differences are misprints, different N selections, eigenvalue thresholds, or distinct graphs.",
       "checks": [
         {
-          "label": "Recover per-size actual Paper4 N and zero-mode filtering thresholds and original input matrices",
+          "label": "Recover per-size actual source zeta N and zero-mode filtering thresholds and original input matrices",
           "state": "open"
         }
       ],
@@ -6056,15 +6042,15 @@
     },
     {
       "id": "PF-I4-PDF-NATIVE-BYTE-PROVENANCE",
-      "title": "Original dissertation PDF byte-digest erratum and unlocated historical source ids",
+      "title": "Original source program PDF byte-digest erratum and unlocated historical source ids",
       "kind": "result",
       "status": "partial",
       "stage": "P0",
-      "summary": "Tar-native PDF SHA256 Paper1=2b114...,Paper2=2bfc...,Paper4=871bf...; three currently mounted processed PDFs have pixel-identical renders and extracted text but different bytes. PF-I2 cited Paper1 SHA 7c058... unlocated; PF-I3 cited Paper4 SHA03152... unlocated. Preserve original record with explicit errata rather than silently treating processed hash as native source.",
+      "summary": "Tar-native PDF SHA256 the source construction=2b114...,the source construction=2bfc...,source zeta=871bf...; three currently mounted processed PDFs have pixel-identical renders and extracted text but different bytes. PF-I2 cited the source construction SHA 7c058... unlocated; PF-I3 cited source zeta SHA03152... unlocated. Preserve original record with explicit errata rather than silently treating processed hash as native source.",
       "detail": "PDFs were rendered per-page at 1.2x and all text compared; provenance evidence JSON and a pinned source archive validation script. Cannot claim content equivalence to *unlocated* hashes.",
       "checks": [
         {
-          "label": "Recover and independently byte-verify old PF-I2 Paper1 and PF-I3 Paper4 cited PDF source objects, if available",
+          "label": "Recover and independently byte-verify old PF-I2 the source construction and PF-I3 source zeta cited PDF source objects, if available",
           "state": "open"
         }
       ],
@@ -6089,19 +6075,19 @@
     },
     {
       "id": "PF-I4-SOURCE-MATRIX-CONTRACT",
-      "title": "Open: obtain archived Paper2/4 finite matrices, exact selection and retained-mode rule",
+      "title": "Open: obtain archived the source construction/4 finite matrices, exact selection and retained-mode rule",
       "kind": "work",
       "status": "open",
       "stage": "P0",
-      "summary": "A source-authenticated eight-size operator record needs integer labels, 35% core order, actual coupled versus tile P3 vertices and edges, D and Fibonacci level weights, periodic comparator and mass, eigensolver zero-mode exclusions, graph components, and exact zeta trace fingerprint. No original Paper2/4 graph-zeta executable or full sparse matrices yet located.",
-      "detail": "Current main Git tree surveyed 3315 entries/697 Python scripts by filename; later PhaseIII cutproject and Stage7/26 code are different simulations and not source-certified Paper2 generator. Source-controlled P3 test retains 186/616 finite samples and 9 tests. Gate remains OPEN, no source spectral reproduction.",
+      "summary": "A source-authenticated eight-size operator record needs integer labels, 35% core order, actual coupled versus tile P3 vertices and edges, D and Fibonacci level weights, periodic comparator and mass, eigensolver zero-mode exclusions, graph components, and exact zeta trace fingerprint. No original the source construction/4 graph-zeta executable or full sparse matrices yet located.",
+      "detail": "Current main Git tree surveyed 3315 entries/697 Python scripts by filename; later PhaseIII cutproject and Stage7/26 code are different simulations and not source-certified the source construction generator. Source-controlled P3 test retains 186/616 finite samples and 9 tests. Gate remains OPEN, no source spectral reproduction.",
       "checks": [
         {
           "label": "Recover source original Ngrid graphs/edge lists or original executable and calculate TrL/N and component count per size",
           "state": "open"
         },
         {
-          "label": "Reproduce Paper2 R(-1),R(-1/2) and Paper4 zeta-prime/Gamma on the same source matrices",
+          "label": "Reproduce the source construction R(-1),R(-1/2) and source zeta zeta-prime/Gamma on the same source matrices",
           "state": "open"
         },
         {
@@ -6136,7 +6122,7 @@
       "status": "finite",
       "stage": "P0",
       "summary": "Archive4 PhaseIII direct_cut_project.py selects Z5 vertices using four hypersimplex-slice perpendicular windows and constructs basis-neighbour squares; test_direct.py passed all six unit tests, including identical face label sets with independently audited pentagrid at matched offsets and disk crop. Different gamma/selection from PF-I2 and original publication scripts not located.",
-      "detail": "Library Archive4 bundle SHA256 b9c228..., source script SHA256 2eea2d...; PhaseIII README explicitly calls phase2/legacy_phase2 unverified. Cross-method agreement within later implementation is useful but not original Paper2 spectral generator verification.",
+      "detail": "Library Archive4 bundle SHA256 b9c228..., source script SHA256 2eea2d...; PhaseIII README explicitly calls phase2/legacy_phase2 unverified. Cross-method agreement within later implementation is useful but not original the source construction spectral generator verification.",
       "checks": [
         {
           "label": "Match source-original cut-project window and phason/boundary rules to PhaseIII four-slice model",
@@ -6182,7 +6168,7 @@
           "state": "open"
         },
         {
-          "label": "Verify final merged-publication model and reproduce original paper2/paper4 per-size matrices and spectral/determinant values",
+          "label": "Verify final merged-publication model and reproduce original Source-construction per-size matrices and spectral/determinant values",
           "state": "open"
         }
       ],
@@ -6266,7 +6252,7 @@
       "status": "open",
       "stage": "P0",
       "summary": "Source-coupled finite scalar operator now identified: PF-I9 source accepted cut-project graph and PF-I10 actual weighted D/periodic control reconstruct exact source 3-size and stochastic 5-size sqrt/zeta-prime/mass-flow. Other original manuscript branches, nonlinear physical gauge action and continuum existence remain unverified.",
-      "detail": "Eight predecessor papers ≠ eight final merged dissertation papers, not necessarily source-state identical. Nine scripts cover paper1/2/3/5/6 and zeta validation; Paper4/7/8 have no separate named compute script in this ZIP. Remainder includes missing external /home/claude data. Different experimental Stage26 SU2 work remains separate. PF-I6 USER CORRECTION: Do not infer manuscript chronology or script associations from raw paper-numbered filenames. Tie all comparisons to manuscript content titles, full bytes, functions and inputs, output/operator hashes.",
+      "detail": "Eight predecessor papers ≠ eight final merged source program papers, not necessarily source-state identical. Nine scripts cover the source construction/2/3/5/6 and zeta validation; source zeta/7/8 have no separate named compute script in this ZIP. Remainder includes missing external /home/claude data. Different experimental Stage26 SU2 work remains separate. PF-I6 USER CORRECTION: Do not infer manuscript chronology or script associations from raw paper-numbered filenames. Tie all comparisons to manuscript content titles, full bytes, functions and inputs, output/operator hashes.",
       "checks": [
         {
           "label": "Construct crosswalk of merged-paper equation versions against original predecessor functions/parameters",
@@ -6329,10 +6315,10 @@
       "status": "partial",
       "stage": "P0",
       "summary": "Author-supplied Archive(1).zip contains eight predecessor manuscript PDFs, one appendix, nine Python source programs, two Markdown result summaries and JSON handoff; raw numbered filenames are ONLY LOCATORS (do not infer chronological sequence or ownership). Scripts' implemented algorithms and manuscript CONTENT TITLES are independently SHA256 indexed in PF-I6-TITLE-FIRST-CONTENT-IDENTITY. Some finite source functions executed; full merged-final eigendata/operator remain unverified.",
-      "detail": "9 scripts syntactically parsed, version/execution dependencies inventoried; relevant geometry functions executed directly from original AST without top-level main plotting/external data. Machine artifact lists SHA256 of all 21 archive substantive files. Original ZIP durably in Library / The Singular Boundary/Source/Predecessor Eight Papers 2026-11-07.",
+      "detail": "9 scripts syntactically parsed, version/execution dependencies inventoried; relevant geometry functions executed directly from original AST without top-level main plotting/external data. Machine artifact lists SHA256 of all 21 archive substantive files. Original ZIP durably in Library / The Singular Boundary/Source/Predecessor Eight the source constructions026-11-07.",
       "checks": [
         {
-          "label": "Recover exact final merged-dissertation numerical source version and reconcile predecessor revision provenance",
+          "label": "Recover exact final merged-source program numerical source version and reconcile predecessor revision provenance",
           "state": "open"
         },
         {
@@ -6407,7 +6393,7 @@
       "kind": "result",
       "status": "partial",
       "stage": "P0",
-      "summary": "User correction: raw predecessor draft names paper1..paper8 and paperN_compute are ARCHIVAL LOCATORS, NOT scientific chronology or source-code assignment. Nine full manuscript/appendix PDF titles and nine Python script function inventories are SHA256 indexed independently from original Archive(1).zip. Associations between manuscript claims and numerical operators require source-defined code/IO, actual graph matrices and outputs, not matching suffix numbers.",
+      "summary": "User correction: raw predecessor draft names the source construction..the source construction and paperN_compute are ARCHIVAL LOCATORS, NOT scientific chronology or source-code assignment. Nine full manuscript/appendix PDF titles and nine Python script function inventories are SHA256 indexed independently from original Archive(1).zip. Associations between manuscript claims and numerical operators require source-defined code/IO, actual graph matrices and outputs, not matching suffix numbers.",
       "detail": "Title-first JSON stores exact raw-member hash, extracted first-page manuscript title, script function identifiers and source header notes. PF-I6/PF-I5 theorem records have explicit provenance errata; earlier computed 36/96/186/296 central patch matches and finite edge-crop results refer to direct source functions, independent of filename ordering. Final merged operator/large eigendata remain open.",
       "checks": [
         {
@@ -6735,7 +6721,7 @@
       "status": "open",
       "stage": "P0",
       "summary": "Finite source scalar spectral component is now reproduced by PF-I10: R(-1/2) eight-size arithmetic mean0.833184687 and zeta prime mean0.64635774, 3 exact eigenspectra plus5 SLQ; four mass-relative Gamma flow points reproduced. Still OPEN for deterministic five-large spectral errors and, crucially, physical interacting SU2/gauge continuum time/evolution and mass gap.",
-      "detail": "The absence of a source-unique extra basis interaction after completion limits interpretations of finite coupled-only edges, not the possibility of an SU2 gauge theory on the intrinsic accepted graph. Negative-control cubic/periodic geometries are not imposed physical regulators; dissertation remains unpublished reference.",
+      "detail": "The absence of a source-unique extra basis interaction after completion limits interpretations of finite coupled-only edges, not the possibility of an SU2 gauge theory on the intrinsic accepted graph. Negative-control cubic/periodic geometries are not imposed physical regulators; source program remains unpublished reference.",
       "checks": [
         {
           "label": "Compute source-identical sparse R(-1/2) and zeta prime without importing new normalization",
@@ -6817,7 +6803,7 @@
       "kind": "result",
       "status": "conditional",
       "stage": "P0",
-      "summary": "Reflection conjugates J to −J. The chosen continuous Paper 3 circle z2=A exp(2πipt) has projected oriented winding Im(conj(z2)zdot2)=2πpA²; both positive/negative branches exist, and integer-step H3 aliases the sign. Planar winding does NOT fix 3D helical torsion.",
+      "summary": "Reflection conjugates J to −J. The chosen continuous the source construction circle z2=A exp(2πipt) has projected oriented winding Im(conj(z2)zdot2)=2πpA²; both positive/negative branches exist, and integer-step H3 aliases the sign. Planar winding does NOT fix 3D helical torsion.",
       "detail": "Exact conditional symmetry statement or explicit open source/physical-law gate. No 3D coupled-Z5 physical SU2 model or continuum mass gap established.",
       "checks": [
         {
@@ -6836,7 +6822,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "34:55",
         "chirality",
         "observer-parity"
@@ -6907,7 +6892,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "34:55",
         "chirality",
         "observer-parity"
@@ -6941,7 +6925,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "34:55",
         "chirality",
         "observer-parity"
@@ -6993,7 +6976,7 @@
       "kind": "result",
       "status": "obstruction",
       "stage": "P0",
-      "summary": "For any real F_j=μ+A cos(2π10j/13+φ), Δ=T5−T8 with offsets {0,a,3a} vanishes identically. The Paper 3 leading m=10 mode alone cannot produce static directional three-point chirality.",
+      "summary": "For any real F_j=μ+A cos(2π10j/13+φ), Δ=T5−T8 with offsets {0,a,3a} vanishes identically. The the source construction leading m=10 mode alone cannot produce static directional three-point chirality.",
       "detail": "Exact finite conditional theorem or constructed non-Penrose null; source-authenticated 3D coupled-Z5 SU2 and physical continuum remain OPEN.",
       "checks": [
         {
@@ -7004,7 +6987,7 @@
       ],
       "sources": [
         {
-          "title": "Paper 3 harmonic-triad and interacting SU2 rotor null audit (research review)",
+          "title": "Harmonic-triad and interacting SU2 rotor null audit (research review)",
           "path": "research/geometry/PF_HELICAL_HARMONIC_TRIAD_AND_INTERACTING_NULL_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-helical-triad-quantum-null/research/geometry/PF_HELICAL_HARMONIC_TRIAD_AND_INTERACTING_NULL_2026_11_07.md",
           "review_only": true
@@ -7012,7 +6995,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "harmonic-triad",
         "helical-observer",
         "null-control"
@@ -7038,7 +7020,7 @@
       ],
       "sources": [
         {
-          "title": "Paper 3 harmonic-triad and interacting SU2 rotor null audit (research review)",
+          "title": "Harmonic-triad and interacting SU2 rotor null audit (research review)",
           "path": "research/geometry/PF_HELICAL_HARMONIC_TRIAD_AND_INTERACTING_NULL_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-helical-triad-quantum-null/research/geometry/PF_HELICAL_HARMONIC_TRIAD_AND_INTERACTING_NULL_2026_11_07.md",
           "review_only": true
@@ -7046,7 +7028,6 @@
       ],
       "tags": [
         "PF-primary",
-        "Paper-3",
         "harmonic-triad",
         "helical-observer",
         "null-control"
@@ -7106,14 +7087,13 @@
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer covariance alias and Gauss-invariant SU2 conditional protocol (research review)",
+          "title": "Helical-observer covariance alias and Gauss-invariant SU2 conditional protocol (research review)",
           "path": "research/geometry/PF_HELICAL_OBSERVER_COVARIANCE_ALIAS_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-helical-observer-gauge-covariance-alias/research/geometry/PF_HELICAL_OBSERVER_COVARIANCE_ALIAS_2026_11_07.md",
           "review_only": true
         }
       ],
       "tags": [
-        "Paper-3",
         "PF-primary",
         "gauge-covariance",
         "helical",
@@ -7174,7 +7154,7 @@
       ],
       "sources": [
         {
-          "title": "Source-authenticated PDF audit: dissertation 34:55 double spiral and fixed-sum/basis-step incompatibility",
+          "title": "Source-authenticated PDF audit: source program 34:55 double spiral and fixed-sum/basis-step incompatibility",
           "path": "research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-z5-quotient-double-spiral-source-fidelity/research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "review_only": true
@@ -7208,7 +7188,7 @@
       ],
       "sources": [
         {
-          "title": "Source-authenticated PDF audit: dissertation 34:55 double spiral and fixed-sum/basis-step incompatibility",
+          "title": "Source-authenticated PDF audit: source program 34:55 double spiral and fixed-sum/basis-step incompatibility",
           "path": "research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-z5-quotient-double-spiral-source-fidelity/research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "review_only": true
@@ -7242,7 +7222,7 @@
       ],
       "sources": [
         {
-          "title": "Source-authenticated PDF audit: dissertation 34:55 double spiral and fixed-sum/basis-step incompatibility",
+          "title": "Source-authenticated PDF audit: source program 34:55 double spiral and fixed-sum/basis-step incompatibility",
           "path": "research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "url": "https://github.com/syncgravity/singular-boundary/blob/research/2026-11-07-z5-quotient-double-spiral-source-fidelity/research/geometry/PF_G0_QUOTIENT_DOUBLE_SPIRAL_SOURCE_AUDIT_2026_11_07.md",
           "review_only": true
@@ -7270,7 +7250,7 @@
       "checks": [],
       "sources": [
         {
-          "title": "Dissertation evolution plan",
+          "title": "source program evolution plan",
           "url": "https://github.com/syncgravity/singular-boundary/pull/57",
           "review_only": true
         }
@@ -11459,7 +11439,7 @@
       "status": "conditional",
       "stage": "P0",
       "summary": "An illustrative finite 3+2 projected-Z5 cubical 2-skeleton has four-link square faces and maximum link-face incidence r=8. Under the product radius-two SU(2) metric and isolated reference action, the conditional full-Hessian reference energy matrix has λ_min(Q₈)>0.1972. The selected 3-cells are non-manifoldly incident; no source-authenticated 3D regulator or refinement family is established.",
-      "detail": "The finite screened patch has 903 vertices, 2,620 links, 2,810 square faces and 1,360 selected cubes; 1,700 square faces meet more than two selected cubes, with incidence up to six. The r=8 calculation applies only to an independent product-link reference model on the finite 2-skeleton. It does not provide a 3D cellulation, compatible refinement maps, a true interacting Wilson-vacuum estimate, physical time/kinetic normalization or continuum transfer. The later source audit explicitly keeps the historical dissertation's coupled-Z5 model distinct from this illustrative 3+2 split.",
+      "detail": "The finite screened patch has 903 vertices, 2,620 links, 2,810 square faces and 1,360 selected cubes; 1,700 square faces meet more than two selected cubes, with incidence up to six. The r=8 calculation applies only to an independent product-link reference model on the finite 2-skeleton. It does not provide a 3D cellulation, compatible refinement maps, a true interacting Wilson-vacuum estimate, physical time/kinetic normalization or continuum transfer. The later source audit explicitly keeps the historical source program's coupled-Z5 model distinct from this illustrative 3+2 split.",
       "checks": [
         {
           "label": "Finite projected-Z5 2-skeleton inventory",
@@ -11479,7 +11459,7 @@
         {
           "label": "Source-authenticated physical 3D regulator and refinement maps",
           "state": "open",
-          "note": "The illustrative 3+2 split is not the historical dissertation's physical model and supplies no fixed-domain refinement."
+          "note": "The illustrative 3+2 split is not the historical source program's physical model and supplies no fixed-domain refinement."
         },
         {
           "label": "True interacting-vacuum Poincaré and continuum mass gap",
@@ -11591,7 +11571,7 @@
       "id": "PF-HELICAL-LIFT-ACTION",
       "title": "Helical observer: projected circle, lift freedom and action-level gate",
       "status": "open",
-      "summary": "Paper 3 specifies a complementary-plane circle and rational sampling rates 3/13, 5/13, 8/13; a unique 3D helical lift, physical clock and dynamical action are not determined.",
+      "summary": "the source construction specifies a complementary-plane circle and rational sampling rates 3/13, 5/13, 8/13; a unique 3D helical lift, physical clock and dynamical action are not determined.",
       "detail": "The real C5 decomposition is retained. The complex circle is a two-real-coordinate orbit; infinitely many longitudinal lifts have different curvature and torsion. The 3:5:8 relation is a conditional kinematic frequency ratio if the m=10 mode occurs, not a derived mass spectrum or Lorentz action.",
       "checks": [
         {
@@ -11612,7 +11592,7 @@
       ],
       "sources": [
         {
-          "title": "Paper 3 helical observer primary hypothesis",
+          "title": "Helical-observer primary hypothesis",
           "path": "research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
           "url": "https://github.com/syncgravity/Singular-Boundary/blob/main/research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md"
         },
@@ -14415,7 +14395,7 @@
       "from_id": "M-PENROSE-2D",
       "to_id": "M-Z5",
       "kind": "proposed-extension",
-      "label": "Paper 2 kinematic construction, no interacting equivalence",
+      "label": "the source construction kinematic construction, no interacting equivalence",
       "status": "open"
     },
     {
@@ -14576,7 +14556,7 @@
       "from_id": "M-Z5",
       "to_id": "PF-I2-P3-PENTAGRID-PUBLISHED",
       "kind": "source-specified",
-      "label": "paper1 pentagrid projection and local Fibonacci hopping",
+      "label": "Pentagrid projection and local Fibonacci hopping",
       "status": "partial"
     },
     {
@@ -14876,7 +14856,7 @@
     {
       "from_id": "PF-DOUBLE-SPIRAL-SOURCE",
       "to_id": "PF-DOUBLE-SPIRAL",
-      "label": "correct original dissertation provenance",
+      "label": "correct original source program provenance",
       "kind": "source-fidelity-check",
       "status": "open"
     },
@@ -15374,12 +15354,12 @@
       "from_id": "PF-I1-PHASON-HULL-CONFIGURATION-BRIDGE",
       "to_id": "PF-I2-COUPLED-BOND-DICTIONARY",
       "kind": "requires-matching",
-      "label": "Paper2 selection and phason must map to one accepted graph",
+      "label": "the source construction selection and phason must map to one accepted graph",
       "status": "open"
     },
     {
       "from_id": "PF-I1-PHASON-HULL-CONFIGURATION-BRIDGE",
-      "to_id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+      "to_id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
       "kind": "source-dependency",
       "label": "same 20 phason configurations and accepted graph not authenticated",
       "status": "open"
@@ -16095,7 +16075,7 @@
       "from_id": "PF-I2-FOUR-SUM-LAYERS",
       "to_id": "PF-I0-RHOMBUS-OPERATOR-BRIDGE",
       "kind": "source-resolution",
-      "label": "resolves P3 vertex-sheet ambiguity but not Paper2 augmented operator",
+      "label": "resolves P3 vertex-sheet ambiguity but not the source construction augmented operator",
       "status": "partial"
     },
     {
@@ -16137,7 +16117,7 @@
       "from_id": "PF-I2-P3-PENTAGRID-PUBLISHED",
       "to_id": "PF-I4-INTERIOR-CLOSURE-LEMMA",
       "kind": "source-selection-audit",
-      "label": "Paper1 35% neighbor requirement needs one-pass/ambient interpretation",
+      "label": "the source construction 35% neighbor requirement needs one-pass/ambient interpretation",
       "status": "finite"
     },
     {
@@ -16151,7 +16131,7 @@
       "from_id": "PF-I2-SAME-VERTEX-BASIS-EQUIVALENCE",
       "to_id": "PF-G0",
       "kind": "conditional-not-closure",
-      "label": "finite adjacency identity does not authenticate Paper2 numerical graph",
+      "label": "finite adjacency identity does not authenticate the source construction numerical graph",
       "status": "open"
     },
     {
@@ -16163,7 +16143,7 @@
     },
     {
       "from_id": "PF-I2-SAME-VERTEX-BASIS-EQUIVALENCE",
-      "to_id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+      "to_id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
       "kind": "conditional-source-interface",
       "label": "same original-basis adjacency only if vertex sets coincide",
       "status": "open"
@@ -16177,21 +16157,21 @@
     },
     {
       "from_id": "PF-I3-EXACT-TRACE-MOMENTS",
-      "to_id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+      "to_id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
       "kind": "blocks-gate",
       "label": "do not fit one zeta value without reproducing trace and matrix operator",
       "status": "open"
     },
     {
       "from_id": "PF-I3-EXACT-TRACE-MOMENTS",
-      "to_id": "PF-I3-PAPER2-RMINUS1-NORMALIZATION-EXCLUSION",
+      "to_id": "PF-I3-SOURCE-RMINUS1-NORMALIZATION-EXCLUSION",
       "kind": "conditional-exclusion",
       "label": "reported degree and unit triangular normalization cannot yield R(-1)=0.7371",
       "status": "conditional"
     },
     {
       "from_id": "PF-I3-EXACT-TRACE-MOMENTS",
-      "to_id": "PF-I3-PAPER4-RELATIVE-LOGDET-ENDPOINTS",
+      "to_id": "PF-I3-ZETA-RELATIVE-LOGDET-ENDPOINTS",
       "kind": "analytic-endpoint",
       "label": "large m² mass-relative determinant ratio approaches first moment",
       "status": "finite"
@@ -16204,78 +16184,78 @@
       "status": "finite"
     },
     {
-      "from_id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+      "from_id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
       "to_id": "PF-G0",
       "kind": "blocks",
       "label": "coupled graph and source normalization still unresolved",
       "status": "open"
     },
     {
-      "from_id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+      "from_id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
       "to_id": "PF-I4-SOURCE-MATRIX-CONTRACT",
       "kind": "requires-evidence",
       "label": "source scalar spectral moments still need actual matrices",
       "status": "open"
     },
     {
-      "from_id": "PF-I3-PAPER2-PAPER4-MODE-COUNT-GATE",
+      "from_id": "PF-I3-SOURCE-MODE-COUNT-GATE",
       "to_id": "PF-G0",
       "kind": "blocks",
       "label": "source true accepted graph/mode selection remains unresolved",
       "status": "open"
     },
     {
-      "from_id": "PF-I3-PAPER2-PAPER4-MODE-COUNT-GATE",
-      "to_id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+      "from_id": "PF-I3-SOURCE-MODE-COUNT-GATE",
+      "to_id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
       "kind": "required-source-reconciliation",
       "label": "original count and zero-mode discrepancy before source normalization",
       "status": "open"
     },
     {
-      "from_id": "PF-I3-PAPER2-PAPER4-MODE-COUNT-GATE",
+      "from_id": "PF-I3-SOURCE-MODE-COUNT-GATE",
       "to_id": "PF-I9-SOURCE-CONNECTED-COMPONENTS-RECONCILIATION",
       "kind": "source-evidence",
       "label": "last five count differences equal source graph component counts",
       "status": "partial"
     },
     {
-      "from_id": "PF-I3-PAPER2-RMINUS1-NORMALIZATION-EXCLUSION",
-      "to_id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+      "from_id": "PF-I3-SOURCE-RMINUS1-NORMALIZATION-EXCLUSION",
+      "to_id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
       "kind": "requires-source-recovery",
       "label": "source comparator weight and m² needed to test conditional mismatch",
       "status": "open"
     },
     {
-      "from_id": "PF-I3-PAPER2-RMINUS1-NORMALIZATION-EXCLUSION",
+      "from_id": "PF-I3-SOURCE-RMINUS1-NORMALIZATION-EXCLUSION",
       "to_id": "PF-I9-SOURCE-RMINUS1-NO-FIT-REPRODUCTION",
       "kind": "corrects-source-assumption",
       "label": "unit edge conditional exclusion remains valid but source periodic edge conductance differs",
       "status": "finite"
     },
     {
-      "from_id": "PF-I3-PAPER4-ONE-SCALE-CONTROL",
+      "from_id": "PF-I3-ZETA-ONE-SCALE-CONTROL",
       "to_id": "M-Z5",
       "kind": "negative-control",
       "label": "near match to published ratios does not certify Z5-specific mechanism",
       "status": "open"
     },
     {
-      "from_id": "PF-I3-PAPER4-ONE-SCALE-CONTROL",
-      "to_id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+      "from_id": "PF-I3-ZETA-ONE-SCALE-CONTROL",
+      "to_id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
       "kind": "does-not-imply",
       "label": "similar flow does not identify original coupled generator or mode filtering",
       "status": "open"
     },
     {
-      "from_id": "PF-I3-PAPER4-RELATIVE-LOGDET-ENDPOINTS",
+      "from_id": "PF-I3-ZETA-RELATIVE-LOGDET-ENDPOINTS",
       "to_id": "PF-GRAV-SEPARATE",
       "kind": "does-not-imply",
       "label": "generic relative determinant flow does not prove gravitational UV finiteness",
       "status": "open"
     },
     {
-      "from_id": "PF-I3-PAPER4-RELATIVE-LOGDET-ENDPOINTS",
-      "to_id": "PF-I3-PAPER4-ONE-SCALE-CONTROL",
+      "from_id": "PF-I3-ZETA-RELATIVE-LOGDET-ENDPOINTS",
+      "to_id": "PF-I3-ZETA-ONE-SCALE-CONTROL",
       "kind": "conditional-control",
       "label": "finite ordinary P3 with one comparator scale mimics source mass flow",
       "status": "conditional"
@@ -16296,16 +16276,16 @@
     },
     {
       "from_id": "PF-I3-ZETA-LOGDET-NONIMPLICATION",
-      "to_id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+      "to_id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
       "kind": "requires-correct-observable",
       "label": "must distinguish zeta(-1/2) from zeta prime(0)",
       "status": "open"
     },
     {
       "from_id": "PF-I3-ZETA-LOGDET-NONIMPLICATION",
-      "to_id": "PF-I3-PAPER4-RELATIVE-LOGDET-ENDPOINTS",
+      "to_id": "PF-I3-ZETA-RELATIVE-LOGDET-ENDPOINTS",
       "kind": "source-correction",
-      "label": "Paper4 independently reports zeta prime and mass-normalized logdet; not implied by zeta(-1/2)",
+      "label": "source zeta independently reports zeta prime and mass-normalized logdet; not implied by zeta(-1/2)",
       "status": "finite"
     },
     {
@@ -16331,7 +16311,7 @@
     },
     {
       "from_id": "PF-I4-NULLITY-MODE-COUNT-EXCLUSION",
-      "to_id": "PF-I3-PAPER2-PAPER4-MODE-COUNT-GATE",
+      "to_id": "PF-I3-SOURCE-MODE-COUNT-GATE",
       "kind": "strengthens-conditional-obstruction",
       "label": "mode-count deltas not uniformly weighted zero-mode removal",
       "status": "open"
@@ -16354,14 +16334,14 @@
       "from_id": "PF-I4-PDF-NATIVE-BYTE-PROVENANCE",
       "to_id": "PF-I2-P3-PENTAGRID-PUBLISHED",
       "kind": "corrects-provenance",
-      "label": "original native Paper1 PDF hash, historical cited hash unlocated",
+      "label": "original native the source construction PDF hash, historical cited hash unlocated",
       "status": "partial"
     },
     {
       "from_id": "PF-I4-PDF-NATIVE-BYTE-PROVENANCE",
       "to_id": "PF-I3-EXACT-TRACE-MOMENTS",
       "kind": "corrects-provenance",
-      "label": "native Papers1/2/4 source bytes distinguished from processed copies",
+      "label": "native the source constructions source bytes distinguished from processed copies",
       "status": "partial"
     },
     {
@@ -16403,7 +16383,7 @@
       "from_id": "PF-I5-PUBLICATION-CODE-IDENTITY",
       "to_id": "PF-I4-SOURCE-MATRIX-CONTRACT",
       "kind": "source-identity-prerequisite",
-      "label": "exact original generator needed for Paper2/Paper4 finite matrices",
+      "label": "exact original generator needed for Source-construction finite matrices",
       "status": "open"
     },
     {
@@ -16422,7 +16402,7 @@
     },
     {
       "from_id": "PF-I6-FINITE-CROP-LAPLACIAN-DIFFERENCE",
-      "to_id": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+      "to_id": "PF-I3-SOURCE-MOMENT-REPRODUCTION-GATE",
       "kind": "numerical-normalization-correction",
       "label": "different finite connected components and comparator N change spectral zeta",
       "status": "open"
@@ -18992,7 +18972,7 @@
     "approved_deployment": false,
     "helical_observer": {
       "status": "open",
-      "paper": "Paper 3 §7, Remark 6",
+      "paper": "the source construction, Remark 6",
       "source": "research/geometry/PF_PAPER3_HELICAL_OBSERVER_PRIMARY_HYPOTHESIS_2026_11_07.md",
       "geometry": "circle in z2; 3D helix and double strands unverified",
       "pitches": [
@@ -19027,8 +19007,8 @@
     },
     "source_identity": {
       "status": "open",
-      "double_spiral_source": "dissertation Introduction and Chapter 2 §2.2 (34:55 phyllotaxis)",
-      "original_generator": "Paper1 equations reconstructed; Paper2 coupled graph numerical generator remains unrecovered",
+      "double_spiral_source": "source program introduction and framework section (34:55 phyllotaxis)",
+      "original_generator": "the source construction equations reconstructed; the source construction coupled graph numerical generator remains unrecovered",
       "strict_slice_basis_step": "incompatible under literal integer slice",
       "diagonal_quotient": "conditional candidate",
       "toy_graph": "231 vertices / 610 edges, not authenticated",
@@ -19057,7 +19037,7 @@
       },
       "paper1_pentagrid": {
         "status": "partial",
-        "source": "Paper1 §§6.1–7.1 Eqs12–14",
+        "source": "the source construction §§6.1–7.1 Eqs12–14",
         "offsets": "gamma_j = frac(j sqrt2+j^2 sqrt3) minus mean",
         "labels": "K_j(r)=ceil(r·e_j−gamma_j)",
         "sum_layers": [
@@ -19084,16 +19064,16 @@
         "mass_parameter": "unrecovered",
         "paper2_zeta_ratio_reproduced": false,
         "same_vertex_equivalence": "PF-I2-SAME-VERTEX-BASIS-EQUIVALENCE",
-        "trace_moment_gate": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+        "trace_moment_gate": "PF-I3-the source construction-MOMENT-REPRODUCTION-GATE",
         "original_8size_reproduced": false
       },
       "paper2_spectral_moment_audit": {
         "status": "partial",
         "report": "research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
         "exact_trace_node": "PF-I3-EXACT-TRACE-MOMENTS",
-        "conditional_benchmark_node": "PF-I3-PAPER2-RMINUS1-NORMALIZATION-EXCLUSION",
+        "conditional_benchmark_node": "PF-I3-the source construction-RMINUS1-NORMALIZATION-EXCLUSION",
         "one_loop_nonimplication": "PF-I3-ZETA-LOGDET-NONIMPLICATION",
-        "reproduction_gate": "PF-I3-PAPER2-MOMENT-REPRODUCTION-GATE",
+        "reproduction_gate": "PF-I3-the source construction-MOMENT-REPRODUCTION-GATE",
         "paper2_ratio_minus_half": 0.8332,
         "paper2_ratio_minus_one": 0.7371,
         "conditional_unit_triangle_ratio_minus_one": 0.6500058332361128,
@@ -19105,9 +19085,9 @@
           "status": "partial",
           "report": "research/geometry/PF_I3_PAPER2_SPECTRAL_OPERATOR_MOMENT_AND_DETERMINANT_AUDIT_2026_11_07.md",
           "original_Paper4_zeta_prime_8size_ratio": "0.646 +/- 0.006 (reported, not reproduced)",
-          "relative_determinant_node": "PF-I3-PAPER4-RELATIVE-LOGDET-ENDPOINTS",
-          "single_scale_source_control": "PF-I3-PAPER4-ONE-SCALE-CONTROL",
-          "mode_count_gate": "PF-I3-PAPER2-PAPER4-MODE-COUNT-GATE",
+          "relative_determinant_node": "PF-I3-source zeta-RELATIVE-LOGDET-ENDPOINTS",
+          "single_scale_source_control": "PF-I3-source zeta-ONE-SCALE-CONTROL",
+          "mode_count_gate": "PF-I3-Source-construction-MODE-COUNT-GATE",
           "source_Nint_difference": [
             0,
             0,
@@ -19192,7 +19172,7 @@
         "indexed_source_claims": 24,
         "open_questions_in_source": 11,
         "independent_proof_certification_from_extraction": false,
-        "archive_location": "Library / The Singular Boundary / Reference Corpus / Unpublished Dissertation — March 2026",
+        "archive_location": "Library / The Singular Boundary / Reference Corpus / Unpublished source program — March 2026",
         "raw_verbatim_extraction_committed_to_git": false,
         "source_assignment_rule": "content, hash, actual mathematical implementation; not draft filename number",
         "research_policy": "Keep historical draft claims separate from verified mathematics, executable evidence, and ongoing proof obligations.",

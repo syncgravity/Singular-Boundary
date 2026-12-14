@@ -26,6 +26,16 @@ def main():
   if 'E8' in _n.get('tags',[]):
    _t=_n['title']+' '+_n.get('summary','')+' '+_n.get('detail','')
    for _m in _OC.finditer(_t): check(bool(_NG.search(_t[max(0,_m.start()-45):_m.start()])),'E8 node may over-claim: '+_n['id']+': '+_m.group(0)[:60])
+ _DOC=_re.compile(r'(?i)\bpapers?[\s-]?\d|\bdissertation\b|\bchapter\b|\bCH0\d\b|\bSharpe\b')
+ def _lab(o,k=''):
+  if isinstance(o,str): return [o] if k not in ('path','url','filename','library_path','href') else []
+  if isinstance(o,dict): return [t for kk,v in o.items() if kk!='asset' for t in _lab(v,kk)]
+  if isinstance(o,list): return [t for v in o for t in _lab(v,k)]
+  return []
+ for _n in g['nodes']:
+  _txt=' '.join(_lab({k:v for k,v in _n.items() if k!='id'}))
+  check(not _DOC.search(_txt),'node carries a document-level label: '+_n['id']+': '+_DOC.search(_txt).group(0) if _DOC.search(_txt) else '')
+  check(not _DOC.search(_n['id']),'node id carries a document-level label: '+_n['id'])
  for _gid in ('THEOREM','G-GRAV'):
   _x=[n for n in g['nodes'] if n['id']==_gid]
   if _x: check(_x[0]['status'] in ('open','conditional'),'goal node '+_gid+' must not be marked proved')
