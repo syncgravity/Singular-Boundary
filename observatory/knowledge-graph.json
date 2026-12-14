@@ -12188,7 +12188,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 14
+      "arc": 15
     },
     {
       "id": "E8-P1",
@@ -12222,7 +12222,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 15
+      "arc": 16
     },
     {
       "id": "E8-P2",
@@ -12256,7 +12256,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 16
+      "arc": 17
     },
     {
       "id": "E8-P3",
@@ -12290,7 +12290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 17
+      "arc": 18
     },
     {
       "id": "E8-P4",
@@ -12324,7 +12324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 18
+      "arc": 19
     },
     {
       "id": "E8-P5-QUENCH",
@@ -12358,7 +12358,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 19
+      "arc": 20
     },
     {
       "id": "E8-P5-S1",
@@ -12392,7 +12392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 20
+      "arc": 21
     },
     {
       "id": "E8-P5-S2",
@@ -12426,7 +12426,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 21
+      "arc": 22
     },
     {
       "id": "E8-RG-M2",
@@ -12460,7 +12460,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 22
+      "arc": 23
     },
     {
       "id": "E8-DW-LADDER",
@@ -12494,7 +12494,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 26
+      "arc": 27
     },
     {
       "id": "E8-THESIS",
@@ -12528,7 +12528,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 13
+      "arc": 14
     },
     {
       "id": "Z8-PRODUCT",
@@ -12593,7 +12593,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 28
+      "arc": 29
     },
     {
       "id": "Z8-WILSON",
@@ -12813,7 +12813,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 6
+      "arc": 7
     },
     {
       "id": "E8-X-ZEROMODES",
@@ -12847,7 +12847,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 8
+      "arc": 9
     },
     {
       "id": "E8-X-WINDOW",
@@ -12881,7 +12881,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 7
+      "arc": 8
     },
     {
       "id": "E8-X-FIBINPUT",
@@ -12915,7 +12915,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 9
+      "arc": 10
     },
     {
       "id": "E8-X-SLICE",
@@ -12949,7 +12949,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 11
+      "arc": 12
     },
     {
       "id": "E8-X-EXTRAMODES",
@@ -12983,7 +12983,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 10
+      "arc": 11
     },
     {
       "id": "E8-X-Z5MATCH",
@@ -13017,7 +13017,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 12
+      "arc": 13
     },
     {
       "id": "E8-X-GRAV",
@@ -13290,7 +13290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 31
+      "arc": 32
     },
     {
       "id": "E8-X-SCALING-CRITERIA",
@@ -13324,7 +13324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 32
+      "arc": 33
     },
     {
       "id": "E8-X-GRAV-R2D",
@@ -13392,7 +13392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 33
+      "arc": 34
     },
     {
       "id": "SRC-YM",
@@ -13426,7 +13426,41 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 30
+      "arc": 31
+    },
+    {
+      "id": "E8-X-GRAV-R2E",
+      "title": "E8-X-GRAV-R2E: q4, q6, q8 are not functions of |y|^2 alone, nor of (|y|^2, Omega)",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Exact tie test on the 257-class table: 74 groups of classes with equal |y|^2 all differ in q (spreads up to 16%, 33%, 49%); 18 groups sharing |y|^2 and Omega differ by up to 23%; isotonic R^2 on |y|^2 0.96-0.97, on Omega about 0.95, on degree about 0.92, so no single variable is a clean carrier.",
+      "detail": "Exact tie test on the 257-class table: 74 groups of classes with equal |y|^2 all differ in q (spreads up to 16%, 33%, 49%); 18 groups sharing |y|^2 and Omega differ by up to 23%; isotonic R^2 on |y|^2 0.96-0.97, on Omega about 0.95, on degree about 0.92, so no single variable is a clean carrier.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-1"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "1",
+      "arc": 6
     }
   ],
   "edges": [
@@ -18956,6 +18990,20 @@
     {
       "from_id": "SRC-YM",
       "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2E",
+      "to_id": "E8-X-GRAV-R2D",
+      "label": "tests question from",
+      "kind": "tests-question-from",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GRAV-R2E",
+      "to_id": "PILLAR-1",
       "label": "member of",
       "kind": "member-of",
       "status": "tracked"

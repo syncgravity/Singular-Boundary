@@ -62,6 +62,7 @@ As of 2026-12-01.
 | [E-E8XGRAVR2B](#e-e8xgravr2b) | reproduced | E8-X-GRAV-R2B: exact local D0 moments m2..m8 for 14 G-classes of the infinite model set, fixed-degree check |
 | [E-E8XGRAVR2C](#e-e8xgravr2c) | reproduced | E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exact D0 moments per G-class, pooled within-degree test |
 | [E-E8XGRAVR2D](#e-e8xgravr2d) | recorded | E8-X-GRAV-R2D: checkpointed boundary-to-interior hierarchy, 10 blocks to |x|^2 <= 250 (1,109,761 sites), exact D0 moments per class, within-degree and cross-degree tests |
+| [E-E8XGRAVR2E](#e-e8xgravr2e) | reproduced | E8-X-GRAV-R2E: exact tie test and isotonic diagnostic of q4, q6, q8 against |y|^2, Omega, degree and |x|^2 on the 257-class table of R2D |
 | [E-E8XNONCRYST](#e-e8xnoncryst) | reproduced | E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(sqrt5) |
 
 ### E-LP
@@ -644,6 +645,17 @@ E8-X-GRAV-R2D: checkpointed boundary-to-interior hierarchy, 10 blocks to |x|^2 <
 - Data or record: [PF_E8X_GRAV_R2D_SUMMARY_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_SUMMARY_2026_12_14.json)
 - Data or record: [PF_E8X_GRAV_R2D_STATE_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_STATE_2026_12_14.json)
 - Note: Run locally by the author, 14 Dec 2026; 4,536 s from state.json. The summary and state files are stored; the per-block site and class files are not. Provisional (nperm 2000).
+
+### E-E8XGRAVR2E
+
+E8-X-GRAV-R2E: exact tie test and isotonic diagnostic of q4, q6, q8 against |y|^2, Omega, degree and |x|^2 on the 257-class table of R2D
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 scripts/run_e8_y2_function_test.py research/evidence/PF_E8X_GRAV_R2D_CLASSES_2026_12_14.jsonl --nperm 20000 --out e8x_y2_function_test.json (6 s)
+- Script: [run_e8_y2_function_test.py](../scripts/run_e8_y2_function_test.py)
+- Data or record: [PF_E8X_GRAV_R2D_CLASSES_2026_12_14.jsonl](../research/evidence/PF_E8X_GRAV_R2D_CLASSES_2026_12_14.jsonl)
+- Data or record: [PF_E8X_GRAV_R2E_Y2_FUNCTION_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2E_Y2_FUNCTION_2026_12_14.json)
+- Note: Run 14 Dec 2026 (UTC); log PF_E8X_GRAV_R2E_Y2_FUNCTION_2026_12_14.log in research/evidence. Input is the class table produced by the author's local R2D run.
 
 ### E-E8XNONCRYST
 
