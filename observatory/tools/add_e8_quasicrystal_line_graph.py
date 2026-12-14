@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Idempotent overlay (2026-12-10): E8 -> H4 quasicrystalline line (p1-p5, rg_inflation_m2) as graph nodes.
 Mirrors record/ledger.json rows E8-PIVOT .. E8-RG-M2. Finite patches / quenched only.
-DOES NOT certify continuum Yang-Mills, OS positivity, a mass gap, or any P0-P5 / PF-G gate."""
+Node detail = summary + the domain stated in the ledger row (if any). Over-claim consistency is enforced by verify_knowledge_graph.py, not by repeated text."""
 from pathlib import Path
-import json,sys
+import json,sys,re
 G='research/geometry/'
 def src(t,p): return {'title':t,'path':p}
 NODES=[
+ ('E8-X-NONCRYST','Exact: 2I has irrational traces on R^4, so no rank-4 lattice is invariant','result','finite','P0','The 120 unit icosians act on R^4 with traces including 2*phi and 2/phi (exact Q(sqrt5)); an invariant rank-4 lattice would force integer traces, so none exists for 2I or 2I x 2I. On R^8 the traces are all integers.',[src('Script','research/verification/e8_exact/23_noncrystallographic.py'),src('Evidence','research/evidence/PF_E8X_NONCRYST_2026_12_13.json')]),
+ ('E8-X-SCALING-CRITERIA','Open (proposal): what would show that the E8 model has or lacks a scaling limit','result','open','P0','Proposed criteria, not applied: name the scale parameter and the observables, require a rate for existence and a proved obstruction for absence. Finite-patch non-convergence cannot prove absence. Current data: N(R)/R^4 oscillates and depth effects at fixed degree are MIXED.',[src('Ledger row','record/ledger.json')]),
+ ('SRC-YM-COMMITTEE','External claim: committee statement on a proof of Yang-Mills existence (source-asserted, unverified)','result','conditional','P0','October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills.',[src('Source note','record/sources/YM_COMMITTEE_STATEMENT_2026-10.md')]),
  ('E8-X-INFLATION','Exact target: phi-inflation algebra (M1, M2)','model','finite','P0','Integer M1, det 1, M1^2 = M1 + I; numerically checked, no written proof.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
  ('E8-X-ZEROMODES','Zero modes of D0: equivariant-index lower bound 4; observed exactly 4 (R up to 5.09)','model','finite','P0','Kernel = (1x2)[chirality +] + (2x1)[chirality -] under 2I x 2I at R = 1.236..5.09; lower bound dim ker >= 4 from an equivariant-index count (origin contributes the difference); upper bound observed.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
  ('E8-X-WINDOW','Window geometry: 720 vertices, 1200 facets, exact vertex norms','model','finite','P0','Window W: 720 vertices (orbits 120 + 600, exact |y|^2 in Q(sqrt5)), 1200 facets in one orbit; stored patches use the exact W; proxy is outer (x1.089); 2400 sites on the boundary at |x|^2 = 15.155.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
@@ -15,7 +18,7 @@ NODES=[
  ('E8-X-EXTRAMODES','Extra zero modes at R = 3.236 (28 = 4 + 24): full G-irrep multiplets at weight phi^2 only','model','finite','P0','dim ker 28 at class weight ratio phi^2 and R = 3.236 only (4 at 13 other weights, 4 at four other radii); extras = complete (2p x 3) and (3 x 2p) multiplets; not index-forced; tuned coincidence, larger symmetry not tested.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
  ('E8-X-Z5MATCH','Z5 match: W1 = decagon through the edge midpoints of the Z5 hull; E8 vs product graphs; Sturmian rule not G-equivariant','model','finite','P0','L = A4 identification fixes c = sqrt(2/5); W1 has circumradius phi cos 18 deg, rotated 18 deg from the Z5 hull; 200 glue roots = unit weight in one factor + norm-6/5 in the other; E8 mean degree 37-48 vs product 6; A4* Sturmian rule invariant under 0 of 7000 generic elements; D_w kernel stays 4.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
  ('E8-X-GRAV','E8-X-GRAV: depth is G-invariant; Omega-scaled lengths are not a metric; curvature and heat kernel track degree, not depth','model','finite','P0','Exact window depth Omega (2400 boundary sites); Omega-bar-scaled edge lengths violate the triangle inequality (27% / 64%); unweighted Ollivier-Ricci shows no robust depth dependence after degree control; local heat kernel falls 10% with depth tercile but is flat at equal degree; Lambda-proxy is a proxy only.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
- ('E8-X-GRAV-R2','E8-X-GRAV-R2: Paper 4 N_aN^a not reproduced; Euclidean Delaunay/Regge fails (G4, G5); depth, degree and orbit shell collinear','model','finite','P0','Verdict inconclusive: Omega, degree and (|x|^2,|y|^2) shell are almost one label on the patch, so no depth effect at fixed degree is testable; Regge on the exact point set is refuted as a construction (16% flat simplices, seed Spearman 0.007, alpha = 0 identically flat); N_aN^a profile fails the Paper 4 shape gate.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
+ ('E8-X-GRAV-R2','E8-X-GRAV-R2: reference N_aN^a profile not reproduced; Euclidean Delaunay/Regge fails (G4, G5); depth, degree and orbit shell collinear','model','finite','P0','Verdict inconclusive: Omega, degree and (|x|^2,|y|^2) shell are almost one label on the patch, so no depth effect at fixed degree is testable; Regge on the exact point set is refuted as a construction (16% flat simplices, seed Spearman 0.007, alpha = 0 identically flat); N_aN^a profile fails the reference shape gate.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
  ('E8-X-GRAV-R2B','E8-X-GRAV-R2B: exact fixed-degree moments; degree-61 pair is a truncation coincidence; shell effect at degree 68 not attributable to Omega','model','finite','P0','Exact D0 moments from the window rule for 14 G-classes: moments are not functions of degree alone (q4 differs 3.2% at degree 68), but one pair cannot isolate Omega from the shell; no heat-kernel slope effect resolved.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
  ('E8-X-GRAV-R2C','E8-X-GRAV-R2C: multi-shell exact moments, 72 classes to |x|^2 <= 100; within fixed degree q6, q8 fall with depth, q4 does not (MIXED)','model','finite','P0','Exact D0 moments on the infinite model set: 10 true-degree families with >= 3 classes; pooled within-degree rank correlation with Omega -0.22 (q4, p 0.34), -0.60 (q6, p 0.004), -0.70 (q8, p 0.0002); no |x| trend; Omega not separable from |y|^2; verdict MIXED.',[src('E8-THESIS ledger row','record/LEDGER.md')]),
  ('Z8-PRODUCT','Z5 x Z5 product complex: counts, Euler characteristic 1, H_1 = 0','result','finite','P0','Exact finite counts and topology of the product complex; E8 model set is not the product set.',[src('P0-Z8 extension note',G+'PF_P0_Z8_NATURAL_EXTENSION_MODEL_2026_12_02.md')]),
@@ -32,7 +35,7 @@ NODES=[
  ('E8-P1','p1 chiral Dirac with flux on E8 patches','result','finite','P1','NULL: no chiral or gap signal beyond random nulls; CHI structurally zero for E != 0.',[src('p1 note',G+'PF_P1_CHIRAL_DIRAC_PILOT_2026_12_06.md')]),
  ('E8-P2','p2 zero-field D0: inflation algebra, 4 exact zero modes','result','finite','P1','Exact M1 algebra; 4 exact zero modes; no boundary-specific window response; k(t) not converged.',[src('p0/p1/p2 synthesis',G+'PF_SYNTHESIS_P0_P1_P2_2026_12_07.md')]),
  ('E8-P3','p3 periodic approximants k=1,2','result','finite','P1','INCONCLUSIVE: approximants too coarse (degree-histogram TV 0.92, 0.86); zero modes persist without boundary.',[src('p3 note',G+'PF_P3_PERIODIC_APPROXIMANTS_2026_12_07.md')]),
- ('E8-P4','p4/p4b spectral-zeta benchmark vs Papers 1-3','result','finite','P1','Z5 ratio reproduced; E8 Laplacian ratio rule not met; Fibonacci-weighted hopping NULL.',[src('p4 note',G+'PF_P4_LAPIDUS_ZETA_BENCHMARK_2026_12_07.md')]),
+ ('E8-P4','p4/p4b spectral-zeta benchmark vs the Z5 reference spectra','result','finite','P1','Z5 ratio reproduced; E8 Laplacian ratio rule not met; Fibonacci-weighted hopping NULL.',[src('p4 note',G+'PF_P4_LAPIDUS_ZETA_BENCHMARK_2026_12_07.md')]),
  ('E8-P5-QUENCH','p5 quenched phason ensemble on dW','result','finite','P1','Bounded NULL: no collective flips, shifts under 0.4%.',[src('p5 ensemble note',G+'PF_P5_PHASON_ENSEMBLE_PILOT_2026_12_08.md')]),
  ('E8-P5-S1','p5 Stage 1 reweighting and linear response','result','finite','P1','Triggered by rule, shifts 0.6-1.4%; first-order response only.',[src('p5 stage 1 note',G+'PF_P5_STAGE1_BACKREACTION_2026_12_08.md')]),
  ('E8-P5-S2','p5 Stage 2 annealed smooth HMC: validation stop','result','obstruction','P1','Model/computational stop (V2a fails, 48-70 s per force); not a physics result; p5 closed.',[src('p5 stage 2 note',G+'PF_P5_STAGE2_VALIDATION_STOP_2026_12_09.md')]),
@@ -40,23 +43,54 @@ NODES=[
  ('E8-THESIS','Thesis re-centred on exact cut-and-project properties (user decision 10 Dec)','model','open','P0','No further finite-patch searches for an R^4 continuum limit; focus on exact algebraic and spectral properties. GOAL row unchanged.',[src('ladder results',G+'PF_QC_DW_LADDER_RESULTS_2026_12_10.md')]),
  ('E8-RG-M2','rg_inflation_m2 phi-ladder','result','finite','P1','No observable is a scale-invariance candidate in both series; t-tilde=4 dropped by the KPM gate.',[src('rg_inflation_m2 results (branch record/rg-inflation-m2-run)',G+'PF_RG_INFLATION_M2_RESULTS_2026_12_09.md')]),
 ]
-EDGES=[('E8-PIVOT','E8-P1','tests-geometry'),('E8-P1','E8-P2','follows'),('E8-P2','E8-P3','removes-boundary-confound'),('E8-P3','E8-P4','follows'),
+EDGES=[('E8-X-NONCRYST','E8-THESIS','supports-retiring-hypercubic-limit'),('E8-X-SCALING-CRITERIA','E8-X-GRAV-R2C','applies-to'),('E8-X-SCALING-CRITERIA','THEOREM','relates-to'),('SRC-YM-COMMITTEE','THEOREM','source-asserted-existence-only'),('SRC-YM-COMMITTEE','THEOREM','leaves-open-mass-gap'),('E8-PIVOT','E8-P1','tests-geometry'),('E8-P1','E8-P2','follows'),('E8-P2','E8-P3','removes-boundary-confound'),('E8-P3','E8-P4','follows'),
  ('E8-P2','E8-P5-QUENCH','adds-phason-field'),('E8-P5-QUENCH','E8-P5-S1','back-reaction'),('E8-P5-S1','E8-P5-S2','annealed'),('E8-P2','E8-RG-M2','multi-radius-ladder'),('E8-P5-S2','E8-RG-M2','closed-then-replaced-by'),('E8-RG-M2','E8-DW-LADDER','follows'),('E8-DW-LADDER','E8-THESIS','motivates'),('Z8-PRODUCT','E8-PIVOT','precedes'),('Z8-ZETA','E8-PIVOT','precedes'),('Z8-WILSON','E8-PIVOT','precedes'),('Z8-KS','E8-PIVOT','precedes'),('Z8-PHOTON','E8-PIVOT','precedes'),('Z8-ARRANGE','E8-PIVOT','precedes'),('Z8-TWIST','E8-PIVOT','precedes'),('Z8-BETASCAN','E8-PIVOT','precedes'),('P0','Z8-PRODUCT','extends'),('E8-THESIS','E8-X-INFLATION','requires'),('E8-THESIS','E8-X-ZEROMODES','requires'),('E8-THESIS','E8-X-WINDOW','requires'),('E8-THESIS','E8-X-FIBINPUT','requires'),('E8-X-FIBINPUT','E8-X-EXTRAMODES','follows'),('E8-X-SLICE','E8-X-Z5MATCH','follows'),('E8-X-WINDOW','E8-X-GRAV','follows'),('E8-X-Z5MATCH','E8-X-GRAV','follows'),('E8-X-GRAV','E8-X-GRAV-R2','follows'),('E8-X-GRAV-R2','E8-X-GRAV-R2B','follows'),('E8-X-GRAV-R2B','E8-X-GRAV-R2C','follows'),('E8-X-ZEROMODES','E8-X-EXTRAMODES','follows'),('E8-THESIS','E8-X-SLICE','requires')]
+PILLARS=json.loads((Path(__file__).resolve().parents[2]/'record'/'pillars.json').read_text(encoding='utf-8'))
+HUBS={q['id']:'PILLAR-'+q['id'] for q in PILLARS}
+def pillar_of(nid):
+    for q in PILLARS:
+        if nid in q['rows']: return q['id']
+LEDGER={r['id']:r for r in json.loads((Path(__file__).resolve().parents[2]/'record'/'ledger.json').read_text(encoding='utf-8'))['rows']}
+def detail(id,summ):
+    r=LEDGER.get(id)
+    m=re.search(r'Domain: [^.]*\.',(r['statement']+' '+r['note'])) if r else None
+    return summ+(' '+m.group(0) if m else '')
 def attach(root):
     p=Path(root)/'knowledge-graph.json'; g=json.loads(p.read_text(encoding='utf-8'))
     by={n['id'] for n in g['nodes']}
     for id,title,kind,status,stage,summ,srcs in NODES:
         if id in by:
             for n in g['nodes']:
-                if n['id']==id and n.get('summary')!=summ:
-                    n['summary']=summ; n['detail']=summ+' Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.'; n['title']=title
+                if n['id']==id:
+                    n['summary']=summ; n['detail']=detail(id,summ); n['title']=title
+                    n['checks']=[c for c in n.get('checks',[]) if not c['label'].startswith('Continuum limit')]
             continue
         g['nodes'].append({'id':id,'title':title,'kind':kind,'status':status,'stage':stage,'summary':summ,
-          'detail':summ+' Scope: finite open patches or approximants, zero-field or quenched. Does not establish continuum Yang-Mills, OS positivity or a mass gap.',
-          'checks':[{'label':'Pre-registered gates recorded in the script docstring','state':'met','note':'See ledger row'},{'label':'Continuum limit, OS positivity, mass gap','state':'open','note':'Not addressed'}],
+          'detail':detail(id,summ),
+          'checks':[{'label':'Pre-registered gates recorded in the script docstring','state':'met','note':'See ledger row'}],
           'sources':srcs,'tags':['E8','quasicrystal','finite','2026-12'],'importance':3,'core':False,'route':None})
+    # three-pillar organisation: hub nodes, per-node pillar field/tag, chronological arc order, member-of edges
+    order=[r for q in PILLARS for r in q['rows']]
+    ids0={n['id'] for n in g['nodes']}
+    for q in PILLARS:
+        hid=HUBS[q['id']]; txt='Pillar '+q['id']+': '+q['title']+'. '+q['blurb']
+        hub={'id':hid,'title':'Pillar '+q['id']+' - '+q['title'],'kind':'model','status':'open' if q['id']=='3' else 'finite','stage':'P0','summary':txt,
+          'detail':txt,
+          'checks':[{'label':'Member rows listed in record/pillars.json','state':'met','note':'One primary pillar per ledger row'}],
+          'sources':[src('Record Atlas, pillar view','observatory/record.html')],'tags':['E8','pillar','pillar-'+q['id']],'importance':5,'core':True,'route':None,'pillar':q['id'],'hub':True,'arc':0}
+        for i,n in enumerate(g['nodes']):
+            if n['id']==hid: g['nodes'][i]=hub; break
+        else: g['nodes'].append(hub)
+    for n in g['nodes']:
+        pid=pillar_of(n['id'])
+        if pid and not n.get('hub'):
+            n['pillar']=pid; n['arc']=order.index(n['id'])+1
+            n['tags']=[t for t in n.get('tags',[]) if not t.startswith('pillar-')]+['pillar-'+pid]
     have={(e['from_id'],e['to_id'],e['kind']) for e in g['edges']}
     ids={n['id'] for n in g['nodes']}
+    for n in list(g['nodes']):
+        if n.get('pillar') and not n.get('hub'): EDGES.append((n['id'],HUBS[n['pillar']],'member-of'))
+    EDGES.extend([(HUBS['1'],HUBS['2'],'degree-and-window-explain'),(HUBS['2'],HUBS['3'],'bounds-what-finite-patches-show'),(HUBS['3'],'THEOREM','leaves-open')])
     for a,b,k in EDGES:
         assert a in ids and b in ids
         if (a,b,k) not in have: g['edges'].append({'from_id':a,'to_id':b,'label':k.replace('-',' '),'kind':k,'status':'tracked'})

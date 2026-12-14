@@ -20,6 +20,23 @@ def main():
  g=json.loads((root/'knowledge-graph.json').read_text());m=json.loads((root/'data-manifest.json').read_text() if (root/'data-manifest.json').exists() else (root/'data_manifest.json').read_text())
  check(g['schema']=='singular-boundary.knowledge-graph.v1','graph schema');check(g['canon_status']=='OPEN','canonical status must remain open')
  repo_root=root.parent
+ import re as _re
+ _OC=_re.compile(r'\b(prov(?:es|ed)|establish(?:es|ed)|derive[sd]?|solve[sd]?|settle[sd]?)\b[^.;]{0,80}\b(continuum|mass[- ]gap|OS positivity|Clay)',_re.I);_NG=_re.compile(r'\b(not|no|never|nor|neither|cannot|unverified|unproved|without)\b[^.;]{0,40}$',_re.I)
+ for _n in g['nodes']:
+  if 'E8' in _n.get('tags',[]):
+   _t=_n['title']+' '+_n.get('summary','')+' '+_n.get('detail','')
+   for _m in _OC.finditer(_t): check(bool(_NG.search(_t[max(0,_m.start()-45):_m.start()])),'E8 node may over-claim: '+_n['id']+': '+_m.group(0)[:60])
+ for _gid in ('THEOREM','G-GRAV'):
+  _x=[n for n in g['nodes'] if n['id']==_gid]
+  if _x: check(_x[0]['status'] in ('open','conditional'),'goal node '+_gid+' must not be marked proved')
+ _pl=json.loads((repo_root/'record'/'pillars.json').read_text(encoding='utf-8')) if (repo_root/'record'/'pillars.json').is_file() else []
+ _byid={n['id']:n for n in g['nodes']}
+ for _q in _pl:
+  check('PILLAR-'+_q['id'] in _byid,'pillar hub node '+_q['id'])
+  for _r in _q['rows']:
+   if _r in _byid: check(_byid[_r].get('pillar')==_q['id'] and 'pillar-'+_q['id'] in _byid[_r].get('tags',[]),'pillar tag on '+_r)
+ for _n in g['nodes']:
+  if _n.get('pillar'): check(not _re.search(r'\bPapers?\s*\d|Sharpe',_n['title']+' '+_n.get('summary','')+' '+_n.get('detail','')),'pillar node cites a paper directly: '+_n['id'])
  registry=json.loads((repo_root/'docs/research/THEOREM_INDEX_LIVE.json').read_text())
  check(registry.get('schema')=='singular-boundary-theorem-index-v1','source registry schema')
  registry_paths=[x['path'] for x in registry['theorems']]

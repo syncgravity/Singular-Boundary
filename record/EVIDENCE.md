@@ -61,6 +61,7 @@ As of 2026-12-01.
 | [E-E8XGRAVR2](#e-e8xgravr2) | reproduced | E8-X-GRAV-R2: Paper 4 N_aN^a variants, failure bands, exact moments, Delaunay/Regge/OR (G4, G5 fail), degree-stratified heat kernel, root-graph Forman/Ollivier-Ricci, orbit collinearity (R <= 5.09, N = 12001) |
 | [E-E8XGRAVR2B](#e-e8xgravr2b) | reproduced | E8-X-GRAV-R2B: exact local D0 moments m2..m8 for 14 G-classes of the infinite model set, fixed-degree check |
 | [E-E8XGRAVR2C](#e-e8xgravr2c) | reproduced | E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exact D0 moments per G-class, pooled within-degree test |
+| [E-E8XNONCRYST](#e-e8xnoncryst) | reproduced | E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(sqrt5) |
 
 ### E-LP
 
@@ -631,6 +632,16 @@ E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exa
 - Data or record: [PF_E8X_GRAV_R2C_MOMENTS_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2C_MOMENTS_2026_12_13.json)
 - Data or record: [PF_E8X_GRAV_R2C_WITHIN_DEGREE_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2C_WITHIN_DEGREE_2026_12_13.json)
 - Note: Run 13 Dec 2026 (UTC); logs e8x_grav_r2c_*.log in research/verification/e8_exact.
+
+### E-E8XNONCRYST
+
+E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(sqrt5)
+
+- Status: `reproduced`
+- How to re-run or obtain: cd research/verification/e8_exact; python3 23_noncrystallographic.py (8 s, sympy); writes e8x_noncrystallographic.json
+- Script: [23_noncrystallographic.py](../research/verification/e8_exact/23_noncrystallographic.py)
+- Data or record: [PF_E8X_NONCRYST_2026_12_13.json](../research/evidence/PF_E8X_NONCRYST_2026_12_13.json)
+- Note: Run 13 Dec 2026 (UTC); log e8x_noncrystallographic.log in research/verification/e8_exact.
 
 ## Run of every verifier on `main`, 29 November
 

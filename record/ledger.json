@@ -1941,7 +1941,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Classification of this row is open because it is a program statement, not a result. It records the pivot so that the previous Z5 results (Papers 1-4, P0-Z8M) are not read as results about E8. Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
+   "note": "Written by Claude, no human review. Classification of this row is open because it is a program statement, not a result. It records the pivot so that the previous Z5 results (the Z5 line and P0-Z8M) are not read as results about E8. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
    "evidence": [
     "E-E8P1",
     "E-E8P2",
@@ -1993,7 +1993,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. NULL / structural. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
+   "note": "Written by Claude, no human review. NULL / structural. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
    "evidence": [
     "E-E8P1"
    ]
@@ -2064,7 +2064,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. The 40x figure compares open E8 patches with open Z4 balls of different degree and is boundary-confounded (the motivation for p3). Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit. Update 11 Dec: E8-X-ZEROMODES finds dim ker D0 = 4 also at R = 4.236 (symmetry-sector method, exact-zero eigenvalues ~1e-15, next level 1.2e-3), so 'undetermined' above is resolved: 4. At R <= 3.236 they are product modes f (x) C^4; at 4.236 they are not.",
+   "note": "Written by Claude, no human review. The 40x figure compares open E8 patches with open Z4 balls of different degree and is boundary-confounded (the motivation for p3). Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit. Update 11 Dec: E8-X-ZEROMODES finds dim ker D0 = 4 also at R = 4.236 (symmetry-sector method, exact-zero eigenvalues ~1e-15, next level 1.2e-3), so 'undetermined' above is resolved: 4. At R <= 3.236 they are product modes f (x) C^4; at 4.236 they are not.",
    "evidence": [
     "E-E8P2"
    ]
@@ -2099,7 +2099,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. INCONCLUSIVE under its pre-registered rules. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
+   "note": "Written by Claude, no human review. INCONCLUSIVE under its pre-registered rules. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
    "evidence": [
     "E-E8P3"
    ]
@@ -2108,7 +2108,7 @@
    "id": "E8-P4",
    "track": "e8-quasicrystal",
    "cls": "finite",
-   "title": "p4/p4b: spectral-zeta benchmark against Papers 1-3: Z5 ratio reproduced; E8 Laplacian ratio rule not met; Fibonacci-weighted E8 hopping NULL (7 Dec)",
+   "title": "p4/p4b: spectral-zeta benchmark against the Z5 reference spectra: Z5 ratio reproduced; E8 Laplacian ratio rule not met; Fibonacci-weighted E8 hopping NULL (7 Dec)",
    "statement": "Part A (gate passed): the coupled-Z5 R(-1/2) = 0.83382 / 0.83035 / 0.83546 at N_grid 7 / 10 / 12 is reproduced from the reference code to <1e-5, with R = H_eff x D_eff exact to 1e-10 (D_eff 0.800 to 0.805, H_eff 1.035 to 1.043). Part B: on E8 patches (N = 121, 241, 961) the mean-normalised scalar-Laplacian ratio to Z4 is 1.052 / 1.030 / 1.016, outside the pre-registered [0.78, 0.89]; no Z5-equivalence claim. Dirac^2 normalised 0.63 to 0.74, not converged. p4b: Fibonacci weights phi^2 : 1 from the two projected root lengths (ratio phi) give H_eff(-1/2) within 1.4% of 1 in both orientations, R(-1/2) vs degree-matched random geometric graphs about 1.00; verdict NULL. Interpretation limited to what was measured: once degree is matched, D_eff is about 1, so the Z5 degree factor (0.80) is a coordination-deficit effect. Correction of record: E8 open-patch degree is 33.7 to 37.5 (61.0 in the open bulk), not 46 to 48.",
    "check": "re-run",
    "sources": [
@@ -2147,7 +2147,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Reproduction audits the computation, not the physical interpretation (Laplacian vs Laplace-Beltrami, comparator). Fibonacci weights by position (level-based as in Z5) were not tested. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
+   "note": "Written by Claude, no human review. Reproduction audits the computation, not the physical interpretation (Laplacian vs Laplace-Beltrami, comparator). Fibonacci weights by position (level-based as in Z5) were not tested. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
    "evidence": [
     "E-E8P4"
    ]
@@ -2198,7 +2198,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Quenched: the phason field does not feel the fermion determinant. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
+   "note": "Written by Claude, no human review. Quenched: the phason field does not feel the fermion determinant. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
    "evidence": [
     "E-E8P5"
    ]
@@ -2237,7 +2237,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Triggered by a pre-registered rule that the size of the effect does not support reading as physics; first-order response only. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
+   "note": "Written by Claude, no human review. Triggered by a pre-registered rule that the size of the effect does not support reading as physics; first-order response only. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
    "evidence": [
     "E-E8P5"
    ]
@@ -2272,7 +2272,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Open: whether annealed back-reaction matters is untested. A redesign (hard window, or smaller eta) was explicitly not attempted. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
+   "note": "Written by Claude, no human review. Open: whether annealed back-reaction matters is untested. A redesign (hard window, or smaller eta) was explicitly not attempted. Needs the five input arrays; builders and SHA-256 manifest in research/verification/e8_inputs/ (added 2026-12-10). Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
    "evidence": [
     "E-E8P5"
    ]
@@ -2336,7 +2336,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. The result files are on branch record/rg-inflation-m2-run (unmerged at this commit); links point to the branch commit. Three-point ladders are weak evidence and the labels are not extrapolations. Open: a t-tilde = 4 re-validation at NM = 800 would be a gate amendment needing the user's approval; not done. Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
+   "note": "Written by Claude, no human review. The result files are on branch record/rg-inflation-m2-run (unmerged at this commit); links point to the branch commit. Three-point ladders are weak evidence and the labels are not extrapolations. Open: a t-tilde = 4 re-validation at NM = 800 would be a gate amendment needing the user's approval; not done. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
    "evidence": [
     "E-E8RG"
    ]
@@ -2372,7 +2372,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Housekeeping row; no mathematical content. Scope: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
+   "note": "Written by Claude, no human review. Housekeeping row; no mathematical content. Domain: finite open patches or approximants of the E8 to H4 model set, zero-field or quenched, no continuum limit.",
    "evidence": [
     "E-Z8P",
     "E-Z8KSR"
@@ -2401,7 +2401,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Awaiting approval of the docstring; the verdict aggregation (mode `verdict`) is deliberately a stub until then. Scope: finite open patches, zero-field; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Awaiting approval of the docstring; the verdict aggregation (mode `verdict`) is deliberately a stub until then. Domain: finite open patches, zero-field.",
    "evidence": []
   },
   {
@@ -2426,7 +2426,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Single run. The control degeneracy is a design finding; any change needs a recorded amendment approved before it is run. Scope: finite open patches, zero-field; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Single run. The control degeneracy is a design finding; any change needs a recorded amendment approved before it is run. Domain: finite open patches, zero-field.",
    "evidence": [
     "E-E8DW"
    ]
@@ -2453,7 +2453,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Single run. Amendment disclosed as written after seeing the first-run results at the same two radii. Scope: finite open patches, zero-field; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Single run. Amendment disclosed as written after seeing the first-run results at the same two radii. Domain: finite open patches, zero-field.",
    "evidence": [
     "E-E8DWA1"
    ]
@@ -2480,7 +2480,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Single run; three-point ladders; amendment A1 was written after the first two radii were seen (disclosed in the docstring). Scope: finite open patches, zero-field; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Single run; three-point ladders; amendment A1 was written after the first two radii were seen (disclosed in the docstring). Domain: finite open patches, zero-field.",
    "evidence": [
     "E-E8DWL"
    ]
@@ -2508,7 +2508,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude at the user's direction, no human review of the wording. The rationale is the user's statement and is not checked against the literature here. Scope: program direction only; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude at the user's direction, no human review of the wording. The rationale is the user's statement and is not checked against the literature here. Domain: program direction only.",
    "evidence": []
   },
   {
@@ -2561,7 +2561,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated).  Scope: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated).  Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
    "evidence": [
     "E-Z8P"
    ]
@@ -2571,7 +2571,7 @@
    "track": "geometry",
    "cls": "finite",
    "title": "Product and E8 spectral-zeta comparisons: no discrimination, weaker suppression on the product, degree-set ratios on E8 (PR #128, 2-3 Dec)",
-   "statement": "Scalar Laplacian on the Cartesian product of two coupled-Z5 graphs (N_grid 7, 10) with the product comparator: R(s = -1/2) = 0.845 and 0.842 against 0.834 and 0.830 on the factor (suppression about 15.5 to 15.8% against 16.7%, weaker); identical at s = -1 (a trace). The 0.833 figure does not carry over to the product with the same weights, and the 4D Laplacian weights are not supplied by the source. Paper 3's 11.9% was Penrose x the 1D u-QC chain (sampled pairs), not a 2D x 2D product. Class-weight test on the E8 root graph (weight 1 on the 40 A4+A4 roots, alpha on the 200 class-changing roots; N = 1681 and 6121): mean degree about 46 to 48, R(-1/2) 1.50 to 2.79 against D4 and Z4 comparators at every alpha, set by the degree mismatch; weighted versus uniform changes at most 1.1%. Sturmian level rule on the E8 graph: H_eff(-1/2) against the mean link weight 0.998 to 1.000 (E8) versus 0.988 (Z5), about ten times weaker; the Z5 1.04 is largely a reference-weight effect. Level rule, intra-root rule and wrap links are the author-side choices, not the source's.",
+   "statement": "Scalar Laplacian on the Cartesian product of two coupled-Z5 graphs (N_grid 7, 10) with the product comparator: R(s = -1/2) = 0.845 and 0.842 against 0.834 and 0.830 on the factor (suppression about 15.5 to 15.8% against 16.7%, weaker); identical at s = -1 (a trace). The 0.833 figure does not carry over to the product with the same weights, and the 4D Laplacian weights are not supplied by the source. The earlier 11.9% reference figure was Penrose x the 1D u-QC chain (sampled pairs), not a 2D x 2D product. Class-weight test on the E8 root graph (weight 1 on the 40 A4+A4 roots, alpha on the 200 class-changing roots; N = 1681 and 6121): mean degree about 46 to 48, R(-1/2) 1.50 to 2.79 against D4 and Z4 comparators at every alpha, set by the degree mismatch; weighted versus uniform changes at most 1.1%. Sturmian level rule on the E8 graph: H_eff(-1/2) against the mean link weight 0.998 to 1.000 (E8) versus 0.988 (Z5), about ten times weaker; the Z5 1.04 is largely a reference-weight effect. Level rule, intra-root rule and wrap links are the author-side choices, not the source's.",
    "check": "statement-read",
    "sources": [
     {
@@ -2616,7 +2616,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated). Does not discriminate between models. The \"mean degree 46 to 48\" figure is for the larger root-graph patches and differs from the open-patch degrees of the later E8 runs (33.7 to 37.5, ledger E8-P4). Scope: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated). Does not discriminate between models. The \"mean degree 46 to 48\" figure is for the larger root-graph patches and differs from the open-patch degrees of the later E8 runs (33.7 to 37.5, ledger E8-P4). Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
    "evidence": [
     "E-Z8P"
    ]
@@ -2651,7 +2651,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated).  Scope: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated).  Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
    "evidence": [
     "E-Z8P"
    ]
@@ -2714,7 +2714,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated). The KS_REDUCED files were not linked from any evidence item before 10 Dec (now E-Z8KSR). Scope: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated). The KS_REDUCED files were not linked from any evidence item before 10 Dec (now E-Z8KSR). Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
    "evidence": [
     "E-Z8P",
     "E-Z8KSR"
@@ -2770,7 +2770,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated). No statement on non-abelian dynamics, confinement, gap or the continuum limit. Scope: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated). No statement on non-abelian dynamics, confinement, gap or the continuum limit. Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
    "evidence": [
     "E-Z8P"
    ]
@@ -2825,7 +2825,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated).  Scope: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated).  Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
    "evidence": [
     "E-Z8P"
    ]
@@ -2876,7 +2876,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated).  Scope: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated).  Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
    "evidence": [
     "E-Z8P"
    ]
@@ -2915,7 +2915,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated). Small volumes (radius 4: 13,505 plaquettes); not a statement about the existence of a confined weak-coupling window. Scope: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Split out of the aggregate row P0-Z8M on 10 Dec 2026 from its recorded statement and the stored evidence; not re-run for this entry (check = statement-read unless stated). Small volumes (radius 4: 13,505 plaquettes); not a statement about the existence of a confined weak-coupling window. Domain: finite patches or clusters of the Z5 x Z5 product complex or the E8 root graph.",
    "evidence": [
     "E-Z8P"
    ]
@@ -2947,7 +2947,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Exact computer algebra from a stored basis; the basis itself comes from the e8_inputs builder (hash-checked), whose lattice is not independently proved here to be E8 with the stated quadratic form (that was checked numerically in p1/p2). Scope: lattice algebra only; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Exact computer algebra from a stored basis; the basis itself comes from the e8_inputs builder (hash-checked), whose lattice is not independently proved here to be E8 with the stated quadratic form (that was checked numerically in p1/p2). Domain: lattice algebra only.",
    "evidence": [
     "E-E8XINF"
    ]
@@ -2996,7 +2996,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Gates S1-S5 (script 01), T1-T3 (script 02) and R0-R2 (script 03; R3 explicitly added after the R2 table) are pre-registered in the script docstrings and all met as stated; the phi^3 kernel count was explicitly not predicted. The earlier 'absent at phi^3' wording in commit 451f899 was an error and is corrected here. Scope: finite open patches, zero field; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Gates S1-S5 (script 01), T1-T3 (script 02) and R0-R2 (script 03; R3 explicitly added after the R2 table) are pre-registered in the script docstrings and all met as stated; the phi^3 kernel count was explicitly not predicted. The earlier 'absent at phi^3' wording in commit 451f899 was an error and is corrected here. Domain: finite open patches, zero field.",
    "evidence": [
     "E-E8XZM"
    ]
@@ -3037,7 +3037,7 @@
     "P1",
     "PF-G"
    ],
-   "note": "Written by Claude, no human review. Gates W1-W6 pre-registered in the script docstring; W3 was amended after a first run (float residual 5.7e-8 against a 1e-8 first written; replaced by an exact rational check, amendment recorded in the docstring); W4 not met at R = 4.6 (reported, not relaxed); the completeness follow-up C1 (script 05, 12 Dec) is met. W5c and the inradius identification were added after seeing results and are report-only. Scope: geometry of the window and of stored finite patches; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "note": "Written by Claude, no human review. Gates W1-W6 pre-registered in the script docstring; W3 was amended after a first run (float residual 5.7e-8 against a 1e-8 first written; replaced by an exact rational check, amendment recorded in the docstring); W4 not met at R = 4.6 (reported, not relaxed); the completeness follow-up C1 (script 05, 12 Dec) is met. W5c and the inradius identification were added after seeing results and are report-only. Domain: geometry of the window and of stored finite patches.",
    "evidence": [
     "E-E8XWIN"
    ]
@@ -3047,7 +3047,7 @@
    "track": "e8-quasicrystal",
    "cls": "finite",
    "title": "Fibonacci input: the two root classes (x^2 = 1 -+ sqrt5/5, ratio exactly phi^2) are the two G-orbits, so class weights keep D0 G-equivariant and keep the index-protected zero modes; non-invariant rules do not (12 Dec)",
-   "statement": "(Exact, sympy on integer lattice coordinates.) The 240 roots form two classes of 120 by projected length: |x|^2 = 1 - sqrt5/5 = 0.5528 (|y|^2 = 1 + sqrt5/5) and |x|^2 = 1 + sqrt5/5 = 1.4472 (|y|^2 = 1 - sqrt5/5); |x|^2 + |y|^2 = 2 in both; the ratio of the long to the short |x|^2 is exactly phi^2 (so the projected lengths are in ratio phi), and the |y|^2 ratio is phi^2 with the roles reversed (a Galois swap). The two classes are exactly the two orbits of the 2I x 2I action on the roots (120 + 120, 0 missing images). (Argument, exact given equivariance.) A link weight that depends only on the root class is G-invariant, so D_w = (i/2) sum w gamma.n_hat commutes with the spin-lifted G action and the equivariant-index bound of E8-X-ZEROMODES applies unchanged: dim ker D_w >= 4 on any G-invariant patch containing the origin. (Numerical, dense, |E| < 1e-9; R = 1.236, 2.0, phi^2, 3.236; N = 121, 241, 961, 1681.) With weights (short 1, long phi^2) and (short phi^2, long 1) dim ker D_w >= 4 in all 8 runs and equals 4 in 7; in the run (short phi^2, long 1) at R = 3.236 it is 28 (24 additional exact zero modes, next level 0.0029), unexplained, so the pre-registered 'equals 4' was NOT met there. Unweighted D0: 4 at all four radii. Controls (report only): i.i.d. random link weights with the same two values and class fractions give 0 zero modes at all four radii; a coordinate-Sturmian rule (weight phi^2 where floor((m+1)/phi) != floor(m/phi), m the first lattice coordinate of the lower-index site; not G-invariant) gives 4, 4, 0, 0. Cross-tabulation with the A4 + A4 slice (E8-X-SLICE): the two length classes are balanced in every glue class (20 + 20 roots in L + L'; 25 + 25 in each of the four glue class pairs), so a class-length weighting and a glue-class weighting are independent splits of the roots. NOT established: the repository's Sturmian A4*-level rule of p0_z8/12 was not re-implemented or tested here, and its equivariance under G is not shown (it is defined through the slice lattices, so at most a subgroup of the slice stabiliser, effective order 100, could preserve it); the coordinate-Sturmian control is a proxy, not that rule. What is intrinsic to the geometry is the root-class weighting; the Sturmian level rule remains an author-side choice, now with an exact statement of what an intrinsic rule preserves. Weights phi^2 : 1 were taken from p4b; no gauge action is built with them. Scope: no continuum Yang-Mills, OS positivity or mass-gap claim; finite patches and lattice algebra only. Follow-up: the 28-mode run is analysed in E8-X-EXTRAMODES (complete G-irrep multiplets at t = phi^2 and R = 3.236 only).",
+   "statement": "(Exact, sympy on integer lattice coordinates.) The 240 roots form two classes of 120 by projected length: |x|^2 = 1 - sqrt5/5 = 0.5528 (|y|^2 = 1 + sqrt5/5) and |x|^2 = 1 + sqrt5/5 = 1.4472 (|y|^2 = 1 - sqrt5/5); |x|^2 + |y|^2 = 2 in both; the ratio of the long to the short |x|^2 is exactly phi^2 (so the projected lengths are in ratio phi), and the |y|^2 ratio is phi^2 with the roles reversed (a Galois swap). The two classes are exactly the two orbits of the 2I x 2I action on the roots (120 + 120, 0 missing images). (Argument, exact given equivariance.) A link weight that depends only on the root class is G-invariant, so D_w = (i/2) sum w gamma.n_hat commutes with the spin-lifted G action and the equivariant-index bound of E8-X-ZEROMODES applies unchanged: dim ker D_w >= 4 on any G-invariant patch containing the origin. (Numerical, dense, |E| < 1e-9; R = 1.236, 2.0, phi^2, 3.236; N = 121, 241, 961, 1681.) With weights (short 1, long phi^2) and (short phi^2, long 1) dim ker D_w >= 4 in all 8 runs and equals 4 in 7; in the run (short phi^2, long 1) at R = 3.236 it is 28 (24 additional exact zero modes, next level 0.0029), unexplained, so the pre-registered 'equals 4' was NOT met there. Unweighted D0: 4 at all four radii. Controls (report only): i.i.d. random link weights with the same two values and class fractions give 0 zero modes at all four radii; a coordinate-Sturmian rule (weight phi^2 where floor((m+1)/phi) != floor(m/phi), m the first lattice coordinate of the lower-index site; not G-invariant) gives 4, 4, 0, 0. Cross-tabulation with the A4 + A4 slice (E8-X-SLICE): the two length classes are balanced in every glue class (20 + 20 roots in L + L'; 25 + 25 in each of the four glue class pairs), so a class-length weighting and a glue-class weighting are independent splits of the roots. NOT established: the repository's Sturmian A4*-level rule of p0_z8/12 was not re-implemented or tested here, and its equivariance under G is not shown (it is defined through the slice lattices, so at most a subgroup of the slice stabiliser, effective order 100, could preserve it); the coordinate-Sturmian control is a proxy, not that rule. What is intrinsic to the geometry is the root-class weighting; the Sturmian level rule remains an author-side choice, now with an exact statement of what an intrinsic rule preserves. Weights phi^2 : 1 were taken from p4b; no gauge action is built with them. Domain: finite patches and lattice algebra only. Follow-up: the 28-mode run is analysed in E8-X-EXTRAMODES (complete G-irrep multiplets at t = phi^2 and R = 3.236 only).",
    "check": "re-run",
    "sources": [
     {
@@ -3080,7 +3080,7 @@
    "track": "e8-quasicrystal",
    "cls": "finite",
    "title": "Z5 slice: E8 = a 5-fold glue of L + L' (both A4); the E8 window W lies strictly inside W1 x W2 (45.6% of its volume), so the E8 slice set is a proper subset of the product-window set (12 Dec); W1 and W2 are regular decagons similar to the hull of the Z5 height-1 and height-4 pentagons (12 Dec)",
-   "statement": "(Exact, integer arithmetic.) With g = (u,v) in 2I x 2I, u and v of order 5, the two rational 4-dimensional invariant subspaces S1 = Pa + Q, S2 = Pb + Q' (physical planes of rotation angle 2pi/5 and 4pi/5 with their Galois-partner y-planes; the only one of the four y-plane pairings for which both slices have rank 4) give L = E8 n S1 and L' = E8 n S2 with rank 4, Gram determinant 5, exactly 20 roots each, generated by those roots (so A4), and [E8 : L + L'] = 5 (integer determinant of the combined basis). The 240 roots split 40 in L + L' (20 + 20) and 200 outside, 50 in each of the four nonzero glue classes; E8/(L + L') is Z5 and E8 uses only the five class pairs (0,0), (1,4), (2,3), (3,2), (4,1) of the 25 pairs of L* + L'*. Each root-length class is balanced: 20 + 20 in the slice and 25 + 25 in each glue class (E8-X-FIBINPUT). (Numerical, windows from the 720 exact vertices of E8-X-WINDOW.) With Q1, Q2 the orthogonal y-planes of S1, S2, W1 = W n Q1 and W2 = W n Q2 are decagons with 10 vertices and area 2.78379 each and coincide with the projections pi1(W), pi2(W) (also 10 vertices, area 2.78379); W lies inside W1 x W2 and vol(W)/(area W1 * area W2) = 0.4555, while W1 x W2 is NOT inside W (max violation 0.4546). Hence the E8 slice set {lambda in L + L' : y in W} is a proper subset of the product-window set {(l1,l2) : y1 in W1, y2 in W2}, with the E8 window cutting the product window to 45.6%; with the index-5 gluing (E8 has index 5 in L* + L'*) a counting expectation is that the E8 set has about 9.1% (= 0.4555/5) of the sites of the product-window set on L* + L'* (arithmetic, not measured). The subgroup of G preserving both L and L' has effective order 100 (200 pairs) and another 100 swap them. Stored patch (R = 5.09, complete by E8-X-WINDOW): 12,001 sites, by glue class pair (0,0) 2201 and 2450 in each of the other four. Window comparison with the Z5 factor (numerical, script 09; the PF-I9 direct-builder windows read from their definition, perp vectors at angles 4 pi j/5): the Z5 factor accepts labels of height sum(m) = 1..4 with window the convex hull of the sums of h of the five perp vectors, a regular pentagon of circumradius 1 (area 2.3776) for h = 1 and 4 and a regular pentagon of circumradius phi (area 6.2247, opposite orientation) for h = 2 and 3. W1 and W2 are regular decagons (circumradius 0.97325, edge 0.60150, area 2.78379): so neither equals any single Z5 height window. (Superseded by E8-X-Z5MATCH: with the explicit C5-equivariant identification of L with A4 the scale and orientation are fixed; the similarity ratios quoted from the raw E8 y-units, 0.97325 and 0.60150, depend on the unit mismatch.) NOT established: the L* (+) L'* labels were not mapped one-to-one onto Z5 product labels; the inclusion of the E8 set in the Z5 product vertex set is not shown (see E8-X-Z5MATCH for the window and graph comparison); the model role of the Z5 product against the E8 model set therefore remains open, now with exact numbers for the relation. The 2201-versus-2450 class counts are not explained (finite size). Scope: no continuum Yang-Mills, OS positivity or mass-gap claim; finite patches and lattice algebra only.",
+   "statement": "(Exact, integer arithmetic.) With g = (u,v) in 2I x 2I, u and v of order 5, the two rational 4-dimensional invariant subspaces S1 = Pa + Q, S2 = Pb + Q' (physical planes of rotation angle 2pi/5 and 4pi/5 with their Galois-partner y-planes; the only one of the four y-plane pairings for which both slices have rank 4) give L = E8 n S1 and L' = E8 n S2 with rank 4, Gram determinant 5, exactly 20 roots each, generated by those roots (so A4), and [E8 : L + L'] = 5 (integer determinant of the combined basis). The 240 roots split 40 in L + L' (20 + 20) and 200 outside, 50 in each of the four nonzero glue classes; E8/(L + L') is Z5 and E8 uses only the five class pairs (0,0), (1,4), (2,3), (3,2), (4,1) of the 25 pairs of L* + L'*. Each root-length class is balanced: 20 + 20 in the slice and 25 + 25 in each glue class (E8-X-FIBINPUT). (Numerical, windows from the 720 exact vertices of E8-X-WINDOW.) With Q1, Q2 the orthogonal y-planes of S1, S2, W1 = W n Q1 and W2 = W n Q2 are decagons with 10 vertices and area 2.78379 each and coincide with the projections pi1(W), pi2(W) (also 10 vertices, area 2.78379); W lies inside W1 x W2 and vol(W)/(area W1 * area W2) = 0.4555, while W1 x W2 is NOT inside W (max violation 0.4546). Hence the E8 slice set {lambda in L + L' : y in W} is a proper subset of the product-window set {(l1,l2) : y1 in W1, y2 in W2}, with the E8 window cutting the product window to 45.6%; with the index-5 gluing (E8 has index 5 in L* + L'*) a counting expectation is that the E8 set has about 9.1% (= 0.4555/5) of the sites of the product-window set on L* + L'* (arithmetic, not measured). The subgroup of G preserving both L and L' has effective order 100 (200 pairs) and another 100 swap them. Stored patch (R = 5.09, complete by E8-X-WINDOW): 12,001 sites, by glue class pair (0,0) 2201 and 2450 in each of the other four. Window comparison with the Z5 factor (numerical, script 09; the PF-I9 direct-builder windows read from their definition, perp vectors at angles 4 pi j/5): the Z5 factor accepts labels of height sum(m) = 1..4 with window the convex hull of the sums of h of the five perp vectors, a regular pentagon of circumradius 1 (area 2.3776) for h = 1 and 4 and a regular pentagon of circumradius phi (area 6.2247, opposite orientation) for h = 2 and 3. W1 and W2 are regular decagons (circumradius 0.97325, edge 0.60150, area 2.78379): so neither equals any single Z5 height window. (Superseded by E8-X-Z5MATCH: with the explicit C5-equivariant identification of L with A4 the scale and orientation are fixed; the similarity ratios quoted from the raw E8 y-units, 0.97325 and 0.60150, depend on the unit mismatch.) NOT established: the L* (+) L'* labels were not mapped one-to-one onto Z5 product labels; the inclusion of the E8 set in the Z5 product vertex set is not shown (see E8-X-Z5MATCH for the window and graph comparison); the model role of the Z5 product against the E8 model set therefore remains open, now with exact numbers for the relation. The 2201-versus-2450 class counts are not explained (finite size). Domain: finite patches and lattice algebra only.",
    "check": "re-run",
    "sources": [
     {
@@ -3124,7 +3124,7 @@
    "track": "e8-quasicrystal",
    "cls": "finite",
    "title": "Z5 convention match: W1 is the regular decagon inscribed in the Z5 hull decagon through its edge midpoints (circumradius phi cos 18 deg, rotated 18 deg); E8 and product graphs differ in degree, triangles and zero modes; the A4* Sturmian level rule is not 2I x 2I-equivariant (12 Dec)",
-   "statement": "(Numerical, exact lattice data; scripts 10 and 11.) (1) Identification: choosing a simple system of four roots of L (Cartan A4) and composing with all 240 isometries of A4 (S5 x +-1), exactly 20 give a complex-linear match of both the Q1 coordinate with the Z5 perp coordinate z2 = sum m_j w^(2j) (up to complex conjugation) and the P1 coordinate with z1, with the same constant of modulus sqrt(2/5) = 0.632456 for x and y (residuals below 1e-15). (2) In z2 units the window W1 is a regular decagon of circumradius 1.53884 = phi cos 18 deg (the inradius of the Z5 decagonal hull of all four height windows, whose circumradius is phi) and every one of the 20 solutions rotates it by 18 deg mod 36 deg relative to the hull vertices: W1 is the decagon through the midpoints of the edges of the hull, area ratio cos^2 18 deg = 0.904508 (the exact equalities are numerical identifications to 1e-8). It is not equal to the hull (circumradius phi), nor to the hull of heights 1 and 4 (radius 1); the raw-unit ratio 0.97325 of E8-X-SLICE was a unit mismatch. The Z5 height windows are pentagons (radius 1 for h = 1, 4; phi for h = 2, 3), E8 uses the single decagon pi1(W) = W1 for every L*-class, with marginal density f(y1)/f(0) falling to 0.70 at half radius and to about 1e-5 at the boundary, against the uniform indicator of each Z5 pentagon. (3) Roots: of the 240 roots, 40 are intra (20 in L, 20 in L') and the 200 glue roots have squared-norm pairs (0.8, 1.2) for 100 and (1.2, 0.8) for 100: each glue root has a component equal to one of the ten unit weights +-w_j (norm 4/5) in exactly one factor (100 per factor, none in both) and a component of norm 6/5 in the other, so the directive statement is confirmed with that second component being nonzero. (4) Matched patches (E8 R = 2.618: 961 sites; R = 3.236: 1681 sites; Z5 x Z5 product with 4D positions (c z1(a), c z1(b)), c = sqrt(2/5) for both factors, same radius; the product uses the repository PF-I9 factor with the source's generic phason offset): E8 mean degree 37.5 (R = 2.618) and 47.5 (3.236), degrees 29 to 120 and 33 to 120, triangles per link 12 to 36 (no triangle-free links); intra-only graph (40 roots) has 5 components (the five glue cosets), mean degree 6.2 and 7.9; glue-only (200 roots) is connected with mean degree 31 and 40; the product has mean degree 6.2 (896 vertices at R = 2.0) and 6.4 (1996 at R = 2.618), degrees 2 to 14, no triangles, 2125 and 5065 mixed squares, link 4D length 0.6325. D0 kernels: E8 full 4 and glue-only 4 at both radii; intra-only 52 (5 components); product 48 at R = 2.0 (complete) and at least 60 at R = 2.618 (the 60 requested modes were all zero, so the count is a lower bound). (5) The canonical A4* integer-lift Sturmian rule (script 12 convention, both choices of simplex sign) at R = 3.236 (1681 sites, 39960 links; 3 distinct weights, tA fraction 0.487): of the 7200 effective group elements, only 50 of the 100 that preserve L and L' leave every link weight unchanged (the others change 1.3 to 2.7 percent of links), none of the 100 that swap L and L' (1.3 percent change) and none of the 7000 others (51 to 58 percent) do; the rule is therefore NOT 2I x 2I-equivariant, and not equivariant under the full slice stabiliser; sign +1 and -1 give identical statistics. Even so, D_w keeps a 4-dimensional kernel at R = 2.618 and 3.236 (next level 7.3e-4 and 9.4e-4): the zero modes do not require the G-equivariance in this case, so the index argument of E8-X-ZEROMODES does not explain them for this weighting. NOT established: the L' window fit was not run separately (c is assumed equal for both factors, supported only by the equal-scale structure); the product graph was not matched vertex-by-vertex to an E8 subset; the 50 invariant elements were not shown to form a subgroup; whether the 4 modes of D_w are the same space as the unweighted ones was not tested. Scope: finite patches and lattice algebra; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "statement": "(Numerical, exact lattice data; scripts 10 and 11.) (1) Identification: choosing a simple system of four roots of L (Cartan A4) and composing with all 240 isometries of A4 (S5 x +-1), exactly 20 give a complex-linear match of both the Q1 coordinate with the Z5 perp coordinate z2 = sum m_j w^(2j) (up to complex conjugation) and the P1 coordinate with z1, with the same constant of modulus sqrt(2/5) = 0.632456 for x and y (residuals below 1e-15). (2) In z2 units the window W1 is a regular decagon of circumradius 1.53884 = phi cos 18 deg (the inradius of the Z5 decagonal hull of all four height windows, whose circumradius is phi) and every one of the 20 solutions rotates it by 18 deg mod 36 deg relative to the hull vertices: W1 is the decagon through the midpoints of the edges of the hull, area ratio cos^2 18 deg = 0.904508 (the exact equalities are numerical identifications to 1e-8). It is not equal to the hull (circumradius phi), nor to the hull of heights 1 and 4 (radius 1); the raw-unit ratio 0.97325 of E8-X-SLICE was a unit mismatch. The Z5 height windows are pentagons (radius 1 for h = 1, 4; phi for h = 2, 3), E8 uses the single decagon pi1(W) = W1 for every L*-class, with marginal density f(y1)/f(0) falling to 0.70 at half radius and to about 1e-5 at the boundary, against the uniform indicator of each Z5 pentagon. (3) Roots: of the 240 roots, 40 are intra (20 in L, 20 in L') and the 200 glue roots have squared-norm pairs (0.8, 1.2) for 100 and (1.2, 0.8) for 100: each glue root has a component equal to one of the ten unit weights +-w_j (norm 4/5) in exactly one factor (100 per factor, none in both) and a component of norm 6/5 in the other, so the directive statement is confirmed with that second component being nonzero. (4) Matched patches (E8 R = 2.618: 961 sites; R = 3.236: 1681 sites; Z5 x Z5 product with 4D positions (c z1(a), c z1(b)), c = sqrt(2/5) for both factors, same radius; the product uses the repository PF-I9 factor with the source's generic phason offset): E8 mean degree 37.5 (R = 2.618) and 47.5 (3.236), degrees 29 to 120 and 33 to 120, triangles per link 12 to 36 (no triangle-free links); intra-only graph (40 roots) has 5 components (the five glue cosets), mean degree 6.2 and 7.9; glue-only (200 roots) is connected with mean degree 31 and 40; the product has mean degree 6.2 (896 vertices at R = 2.0) and 6.4 (1996 at R = 2.618), degrees 2 to 14, no triangles, 2125 and 5065 mixed squares, link 4D length 0.6325. D0 kernels: E8 full 4 and glue-only 4 at both radii; intra-only 52 (5 components); product 48 at R = 2.0 (complete) and at least 60 at R = 2.618 (the 60 requested modes were all zero, so the count is a lower bound). (5) The canonical A4* integer-lift Sturmian rule (script 12 convention, both choices of simplex sign) at R = 3.236 (1681 sites, 39960 links; 3 distinct weights, tA fraction 0.487): of the 7200 effective group elements, only 50 of the 100 that preserve L and L' leave every link weight unchanged (the others change 1.3 to 2.7 percent of links), none of the 100 that swap L and L' (1.3 percent change) and none of the 7000 others (51 to 58 percent) do; the rule is therefore NOT 2I x 2I-equivariant, and not equivariant under the full slice stabiliser; sign +1 and -1 give identical statistics. Even so, D_w keeps a 4-dimensional kernel at R = 2.618 and 3.236 (next level 7.3e-4 and 9.4e-4): the zero modes do not require the G-equivariance in this case, so the index argument of E8-X-ZEROMODES does not explain them for this weighting. NOT established: the L' window fit was not run separately (c is assumed equal for both factors, supported only by the equal-scale structure); the product graph was not matched vertex-by-vertex to an E8 subset; the 50 invariant elements were not shown to form a subgroup; whether the 4 modes of D_w are the same space as the unweighted ones was not tested. Domain: finite patches and lattice algebra.",
    "check": "re-run",
    "sources": [
     {
@@ -3167,7 +3167,7 @@
    "track": "e8-quasicrystal",
    "cls": "finite",
    "title": "E8-X-GRAV: exact window depth Omega is G-invariant but Omega-scaled edge lengths are not a metric; Ollivier-Ricci and the local heat kernel fall with depth only through vertex degree (R <= 5.09, N = 12001) (12 Dec)",
-   "statement": "(Numerical, exact window; verified-complete patch R <= 5.09, N = 12001, 314640 links; scripts 12 and 13, docstrings fix every definition before the run.) STEP 1. Omega = d(y, dW)/r_in from the 720-vertex hull with r_in = 0.90918: range 0 to 1, 2400 sites exactly on dW (all at |x|^2 = 15.155), median 0.125; Omega is 2I x 2I-invariant (max deviation 1.2e-15 over 60 random elements), so every Omega-based link weight is G-equivariant and the weighted zero-field Dirac operator keeps a 4-dimensional kernel for all four variants (V0 unweighted, V1 = Omega-bar, V2 = Omega-bar^2, V3 = exp(-2(1 - Omega-bar))) at R = 2.618 and for V0, V1, V3 at R = 3.236 (next level 5e-2 to 6.6e-5). Metric check on 663,998 sampled root triangles: unweighted lengths violate the triangle inequality in none (worst ratio 0.809); V1 (the directed g-tilde = Omega-bar^2 |dx|^2) violates it in 27.5% (worst 1.618) and has 14,400 zero-length links (links between two boundary sites), V2 in 64.3% (worst 3.236, 14,400 zero-length), V3 in 5.7% (worst 1.316, no zero-length). So the Omega-bar-scaled edge lengths are not a path metric on this graph (an edge is often longer than a two-edge detour) and degenerate on the boundary; only the exponential weight keeps positive lengths. STEP 2. Ollivier-Ricci curvature (idleness 0.5, exact W1 by linear programming, ground distance inside the induced subgraph on N[i] u N[j] (an approximation), 2400 interior links stratified over 10 Omega-bar deciles, seed 20261212; interior degrees 51 to 120, not 33 to 61): unweighted kappa has mean -0.036, range -0.103 to 0.103, and falls from +0.012 (shallowest decile) to -0.07 (deepest); raw Spearman with Omega-bar -0.42, but Omega-bar and degree are almost the same variable (Spearman 0.93) and after controlling degree sum, degree difference, link class and shell jump the Omega-bar coefficient changes sign (+0.008 per SD, partial R^2 0.08) and the Spearman inside the three degree-sum tertiles is -0.21, +0.17, +0.67, i.e. inconsistent in sign: no robust depth dependence of kappa; the link class (short versus long root) dominates (+0.063 per SD). For V1, V2, V3 kappa rises with Omega-bar (raw Spearman 0.81, 0.89, 0.96) but the weights contain Omega-bar, so this is largely mechanical (partial R^2 after controls 0.0006, 0.005, 0.42); the formal OLS t statistics are not calibrated because kappa is nearly a deterministic function of link and neighbourhood type. Regge deficit angles were NOT computed: no simplicial 4-complex was built. STEP 3. Heat-kernel diagonal of D0 by Jackson-damped Chebyshev expansion (NM = 250, two independent blocks of 32 probes; validation against dense diagonalisation on the |x| <= 2.0 sub-patch: mean error <= 0.09%, tercile error <= 0.45%, gate K1 met), interior |x| <= 3.0 (1561 sites): at t~ = 1 the diagonal k is 2.648, 2.532, 2.370 (block A) and 2.653, 2.542, 2.382 (block B) over depth terciles (mean Omega 0.056, 0.182, 0.345; mean degree 51.0, 59.2, 72.5), a 10% fall with depth that is reproducible across blocks. Degree explains most of it: the lowest four Omega deciles all have degree 51 and k = 2.645 to 2.652 (spread 0.004 to 0.007), the deciles 7 to 9 all have degree 68 and k = 2.400 to 2.404 (block A), i.e. k is a step function of the degree class with no resolved Omega dependence inside an equal-degree stratum (descriptive, taken from the stored decile table after the run, not a pre-registered test). The pre-registered OLS of k on standardised Omega and degree gives an Omega coefficient of -0.023/-0.029 (t~ = 0.25) and -0.054/-0.069 (t~ = 1) against raw -0.10 and -0.133, and -0.005/-0.025 at t~ = 4 (blocks differ by more than the effect): the literal gate K2 criterion is met at t~ = 0.25 and 1 for k and not at t~ = 4, but a linear degree control is crude and the equal-degree strata show no effect, so the reading is Indeterminate leaning degree-confounded. The a1-proxy (-d ln k/dt between t~ = 0.25 and 1) rises with depth (4.26, 4.63, 5.13 over terciles; Lambda-proxy = a1/median 0.92, 1.00, 1.11); the residual after degree is +0.21/+0.29 per SD (V0) and +0.06 (V1, t < 2). The Lambda-proxy is a bookkeeping quantity on a graph with no continuum limit, not a derived cosmological constant, and no Seeley-DeWitt coefficient is extracted. Caveats: single patch, stochastic estimator, interior depth range is narrow (Omega <= 0.35 in terciles), degree and depth are almost collinear in this model, the Ricci subgraph distance is approximate, the Omega-bar-scaled lengths are not a metric. Scope: finite patches; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "statement": "(Numerical, exact window; verified-complete patch R <= 5.09, N = 12001, 314640 links; scripts 12 and 13, docstrings fix every definition before the run.) STEP 1. Omega = d(y, dW)/r_in from the 720-vertex hull with r_in = 0.90918: range 0 to 1, 2400 sites exactly on dW (all at |x|^2 = 15.155), median 0.125; Omega is 2I x 2I-invariant (max deviation 1.2e-15 over 60 random elements), so every Omega-based link weight is G-equivariant and the weighted zero-field Dirac operator keeps a 4-dimensional kernel for all four variants (V0 unweighted, V1 = Omega-bar, V2 = Omega-bar^2, V3 = exp(-2(1 - Omega-bar))) at R = 2.618 and for V0, V1, V3 at R = 3.236 (next level 5e-2 to 6.6e-5). Metric check on 663,998 sampled root triangles: unweighted lengths violate the triangle inequality in none (worst ratio 0.809); V1 (the directed g-tilde = Omega-bar^2 |dx|^2) violates it in 27.5% (worst 1.618) and has 14,400 zero-length links (links between two boundary sites), V2 in 64.3% (worst 3.236, 14,400 zero-length), V3 in 5.7% (worst 1.316, no zero-length). So the Omega-bar-scaled edge lengths are not a path metric on this graph (an edge is often longer than a two-edge detour) and degenerate on the boundary; only the exponential weight keeps positive lengths. STEP 2. Ollivier-Ricci curvature (idleness 0.5, exact W1 by linear programming, ground distance inside the induced subgraph on N[i] u N[j] (an approximation), 2400 interior links stratified over 10 Omega-bar deciles, seed 20261212; interior degrees 51 to 120, not 33 to 61): unweighted kappa has mean -0.036, range -0.103 to 0.103, and falls from +0.012 (shallowest decile) to -0.07 (deepest); raw Spearman with Omega-bar -0.42, but Omega-bar and degree are almost the same variable (Spearman 0.93) and after controlling degree sum, degree difference, link class and shell jump the Omega-bar coefficient changes sign (+0.008 per SD, partial R^2 0.08) and the Spearman inside the three degree-sum tertiles is -0.21, +0.17, +0.67, i.e. inconsistent in sign: no robust depth dependence of kappa; the link class (short versus long root) dominates (+0.063 per SD). For V1, V2, V3 kappa rises with Omega-bar (raw Spearman 0.81, 0.89, 0.96) but the weights contain Omega-bar, so this is largely mechanical (partial R^2 after controls 0.0006, 0.005, 0.42); the formal OLS t statistics are not calibrated because kappa is nearly a deterministic function of link and neighbourhood type. Regge deficit angles were NOT computed: no simplicial 4-complex was built. STEP 3. Heat-kernel diagonal of D0 by Jackson-damped Chebyshev expansion (NM = 250, two independent blocks of 32 probes; validation against dense diagonalisation on the |x| <= 2.0 sub-patch: mean error <= 0.09%, tercile error <= 0.45%, gate K1 met), interior |x| <= 3.0 (1561 sites): at t~ = 1 the diagonal k is 2.648, 2.532, 2.370 (block A) and 2.653, 2.542, 2.382 (block B) over depth terciles (mean Omega 0.056, 0.182, 0.345; mean degree 51.0, 59.2, 72.5), a 10% fall with depth that is reproducible across blocks. Degree explains most of it: the lowest four Omega deciles all have degree 51 and k = 2.645 to 2.652 (spread 0.004 to 0.007), the deciles 7 to 9 all have degree 68 and k = 2.400 to 2.404 (block A), i.e. k is a step function of the degree class with no resolved Omega dependence inside an equal-degree stratum (descriptive, taken from the stored decile table after the run, not a pre-registered test). The pre-registered OLS of k on standardised Omega and degree gives an Omega coefficient of -0.023/-0.029 (t~ = 0.25) and -0.054/-0.069 (t~ = 1) against raw -0.10 and -0.133, and -0.005/-0.025 at t~ = 4 (blocks differ by more than the effect): the literal gate K2 criterion is met at t~ = 0.25 and 1 for k and not at t~ = 4, but a linear degree control is crude and the equal-degree strata show no effect, so the reading is Indeterminate leaning degree-confounded. The a1-proxy (-d ln k/dt between t~ = 0.25 and 1) rises with depth (4.26, 4.63, 5.13 over terciles; Lambda-proxy = a1/median 0.92, 1.00, 1.11); the residual after degree is +0.21/+0.29 per SD (V0) and +0.06 (V1, t < 2). The Lambda-proxy is a bookkeeping quantity on a graph with no continuum limit, not a derived cosmological constant, and no Seeley-DeWitt coefficient is extracted. Caveats: single patch, stochastic estimator, interior depth range is narrow (Omega <= 0.35 in terciles), degree and depth are almost collinear in this model, the Ricci subgraph distance is approximate, the Omega-bar-scaled lengths are not a metric. Domain: finite patches.",
    "check": "re-run",
    "sources": [
     {
@@ -3213,8 +3213,8 @@
    "id": "E8-X-GRAV-R2",
    "track": "e8-quasicrystal",
    "cls": "finite",
-   "title": "E8-X-GRAV-R2: Paper 4 non-constant N_aN^a not reproduced; Euclidean Delaunay/Regge on the exact E8 point set fails (G4, G5); window depth, degree and orbit shell are collinear so no depth effect at fixed degree is testable (R <= 5.09, N = 12001) (12 Dec)",
-   "statement": "(Numerical + exact algebraic; verified-complete patch R <= 5.09, N = 12001; scripts 14-18, docstrings carry the pre-registered gates and the amendments; no gate relaxed.) STEP 1 (Paper 4 N_aN^a, failure bands, exact moments). Paper 4 Eq. 11 defines N_aN^a over LATTICE neighbours, sum W_ij (Omega_j - Omega_i)^2 / sum W_ij, with no 1/|dy_perp| factor and no Delaunay/Voronoi construction; the ~0.70 'degree-normalised' quantity is not specified in the text and is not reproduced. Variants on the E8 root graph (P4 W=1, P4F class weights, P1 = (dOmega/|dy_perp|)^2) and over perp-space Delaunay neighbours (P3); continuum value of |grad Omega|^2 for a distance function is 1/r_in^2 = 1.21. Six-bin profile (r_perp/R_W = 0.11 ... 0.88, r_par <= 4.2) for P4: 0.584, 0.305, 0.132, 0.082, 0.037, 0.068 (CV 58%); P1: 1.056, 0.548, 0.204, 0.119, 0.060, 0.104. Gate G1 (interior minimum and both end bins >= 2x the minimum) FAILS for all four variants: there is a minimum at r_perp/R_W ~ 0.75 and a rise of about 1.8x towards dW (not 2x), the core bin is 8-16x the minimum, and the minimum is not at mid-radius as in Paper 4 (0.42); at r_par <= 3.8 the rise is 1.3x. The six bins contain only 8 to 10 distinct G-orbit shells (counts 1, 120, 120, 720, 2160, 4440). G2 PASSES: #{roots alpha : y + alpha_perp in W} equals the graph degree at all 3601 sites with r_par <= 3.8 (0 mismatches). The 3601 failure-band signatures are all distinct as labelled sets, but that is a labelling effect: up to 2I x 2I there are 8 classes (degrees 51, 58, 61, 68, 83, 88, 108, 120 with 720, 120, 1200, 600, 720, 120, 120, 1 sites), and Omega is constant on each class. m2 = (H^2)_xx equals the degree exactly; m4/m2^2 = 1.141 +- 0.112 on the 961 sites with r_par <= 2.6. STEP 2 (Euclidean Delaunay/Regge, FAILED). Qhull on the exact point set gives 16.0% zero-volume simplices (9.6% inside r_par <= 4.2); a 1e-4 Gaussian perturbation (seed 1) gives a manifold-like complex (313,265 simplices, 97.4% closed hinges) but G4 (all Gram min-eig ratios > 1e-12, boundary-site simplices included) FAILS: min ratio 5e-17 at alpha = 0 and negative at alpha = 0.25, 0.5 (13.5% and 17.4% of simplices are not Euclidean simplices, because Omega-bar-scaled lengths violate the triangle inequality). G5 FAILS: Spearman between R_Regge of two perturbation seeds = 0.007 (7561 common valid vertices), so the Regge curvature is tie-breaking noise. R_Regge(alpha = 0) is the curvature of flat Euclidean R^4 and vanishes identically (|delta| ~ 1e-6, a design oversight of the pre-registration, so its Omega test is uninformative). Regge at alpha = 0.25, 0.5 correlates with Omega (unstratified rho 0.69, 0.73), but that is built in by the conformal factor and G4 fails there, so it is not counted. Exact Voronoi volumes were computed (mean 0.2336, CV 27%; CV within exact Delaunay-degree strata, median 7.7%) but the stratified Regge/Ollivier-Ricci tests of this run used a faulty stats helper and are VOID. STEP 3 (heat kernel). KPM at t~ = 0.05, 0.1, 0.25, 1.0 validated against dense diagonalisation on |x| <= 2 (mean relative error <= 9e-4; slope correlation 0.93). Small-t slope in the interior |x| <= 3.0 tracks the degree (corr 0.75 to 0.85 per block, 64 probes); within exact degree classes Omega is constant, so the degree-stratified Omega test has NO informative stratum (NO_STRATA for the slope and k at every t~), and the tercile slope differences (-0.14, -0.07) are noise. STEP 4 (graph-native curvature on the unperturbed root graph; no Delaunay). Mean triangles per edge 22.1; Forman F0 = 4 - d_i - d_j and augmented F3 = F0 + 3T; node Forman correlates with Omega at -0.95 / -0.90 unstratified and is constant in Omega within degree classes (NO_STRATA); edge F3 and T: NO_STRATA at exact degree pair. Ollivier-Ricci (idleness 0.5, 2400 edges, hop metric): mean kappa -0.036, unstratified rho(kappa, Omega-bar) = -0.42; exact degree-pair strata NO_STRATA; the pre-registered fallback to degree-sum deciles reports RESOLVED (weighted rho 0.37, 5 strata, sign consistency 0.8) but a degree-sum decile does not fix the degree class, so this is a contrast between degree classes and is not an Omega effect at fixed degree. DIAGNOSTIC (script 18). At r_par <= 3.8: 8 degrees, 8 Omega values, 8 (|x|^2, |y|^2) shells, eta^2(Omega | degree) = 1.0; full patch 13 shells, 12 Omega values, eta^2 = 0.976; the only exact-degree class with spread in Omega is degree 61 (2640 sites, two shells, the outer one with truncated neighbourhoods). VERDICT (pre-registered rule): Confirmed requires a RESOLVED primary at fixed degree/volume, Refuted-Bounded requires all primaries BOUNDED; neither holds. E8-X-GRAV-R2 = INCONCLUSIVE (untestable on this patch): Omega, degree and orbit shell are collinear, so no observable can separate a depth effect from a degree/orbit effect. Supported separately: (a) a Euclidean Delaunay/Regge discretisation of the exact E8 -> H4 point set is refuted as a well-defined curvature construction (G4, G5, alpha = 0 identically flat); (b) Paper 4's non-monotonic N_aN^a profile is not reproduced (G1 fails); (c) no continuum-style curvature or Seeley-DeWitt coefficient is claimed. A Refuted-Bounded verdict for the heat kernel or Ollivier-Ricci is NOT recorded because the bound itself is untestable here. Open: a patch or weighting in which Omega varies at fixed orbit/degree.",
+   "title": "E8-X-GRAV-R2: reference non-constant N_aN^a profile not reproduced; Euclidean Delaunay/Regge on the exact E8 point set fails (G4, G5); window depth, degree and orbit shell are collinear so no depth effect at fixed degree is testable (R <= 5.09, N = 12001) (12 Dec)",
+   "statement": "(Numerical + exact algebraic; verified-complete patch R <= 5.09, N = 12001; scripts 14-18, docstrings carry the pre-registered gates and the amendments; no gate relaxed.) STEP 1 (reference N_aN^a, failure bands, exact moments). The reference definition of N_aN^a is over LATTICE neighbours, sum W_ij (Omega_j - Omega_i)^2 / sum W_ij, with no 1/|dy_perp| factor and no Delaunay/Voronoi construction; the ~0.70 'degree-normalised' quantity is not specified in the text and is not reproduced. Variants on the E8 root graph (P4 W=1, P4F class weights, P1 = (dOmega/|dy_perp|)^2) and over perp-space Delaunay neighbours (P3); continuum value of |grad Omega|^2 for a distance function is 1/r_in^2 = 1.21. Six-bin profile (r_perp/R_W = 0.11 ... 0.88, r_par <= 4.2) for P4: 0.584, 0.305, 0.132, 0.082, 0.037, 0.068 (CV 58%); P1: 1.056, 0.548, 0.204, 0.119, 0.060, 0.104. Gate G1 (interior minimum and both end bins >= 2x the minimum) FAILS for all four variants: there is a minimum at r_perp/R_W ~ 0.75 and a rise of about 1.8x towards dW (not 2x), the core bin is 8-16x the minimum, and the minimum is not at mid-radius as in the reference profile (0.42); at r_par <= 3.8 the rise is 1.3x. The six bins contain only 8 to 10 distinct G-orbit shells (counts 1, 120, 120, 720, 2160, 4440). G2 PASSES: #{roots alpha : y + alpha_perp in W} equals the graph degree at all 3601 sites with r_par <= 3.8 (0 mismatches). The 3601 failure-band signatures are all distinct as labelled sets, but that is a labelling effect: up to 2I x 2I there are 8 classes (degrees 51, 58, 61, 68, 83, 88, 108, 120 with 720, 120, 1200, 600, 720, 120, 120, 1 sites), and Omega is constant on each class. m2 = (H^2)_xx equals the degree exactly; m4/m2^2 = 1.141 +- 0.112 on the 961 sites with r_par <= 2.6. STEP 2 (Euclidean Delaunay/Regge, FAILED). Qhull on the exact point set gives 16.0% zero-volume simplices (9.6% inside r_par <= 4.2); a 1e-4 Gaussian perturbation (seed 1) gives a manifold-like complex (313,265 simplices, 97.4% closed hinges) but G4 (all Gram min-eig ratios > 1e-12, boundary-site simplices included) FAILS: min ratio 5e-17 at alpha = 0 and negative at alpha = 0.25, 0.5 (13.5% and 17.4% of simplices are not Euclidean simplices, because Omega-bar-scaled lengths violate the triangle inequality). G5 FAILS: Spearman between R_Regge of two perturbation seeds = 0.007 (7561 common valid vertices), so the Regge curvature is tie-breaking noise. R_Regge(alpha = 0) is the curvature of flat Euclidean R^4 and vanishes identically (|delta| ~ 1e-6, a design oversight of the pre-registration, so its Omega test is uninformative). Regge at alpha = 0.25, 0.5 correlates with Omega (unstratified rho 0.69, 0.73), but that is built in by the conformal factor and G4 fails there, so it is not counted. Exact Voronoi volumes were computed (mean 0.2336, CV 27%; CV within exact Delaunay-degree strata, median 7.7%) but the stratified Regge/Ollivier-Ricci tests of this run used a faulty stats helper and are VOID. STEP 3 (heat kernel). KPM at t~ = 0.05, 0.1, 0.25, 1.0 validated against dense diagonalisation on |x| <= 2 (mean relative error <= 9e-4; slope correlation 0.93). Small-t slope in the interior |x| <= 3.0 tracks the degree (corr 0.75 to 0.85 per block, 64 probes); within exact degree classes Omega is constant, so the degree-stratified Omega test has NO informative stratum (NO_STRATA for the slope and k at every t~), and the tercile slope differences (-0.14, -0.07) are noise. STEP 4 (graph-native curvature on the unperturbed root graph; no Delaunay). Mean triangles per edge 22.1; Forman F0 = 4 - d_i - d_j and augmented F3 = F0 + 3T; node Forman correlates with Omega at -0.95 / -0.90 unstratified and is constant in Omega within degree classes (NO_STRATA); edge F3 and T: NO_STRATA at exact degree pair. Ollivier-Ricci (idleness 0.5, 2400 edges, hop metric): mean kappa -0.036, unstratified rho(kappa, Omega-bar) = -0.42; exact degree-pair strata NO_STRATA; the pre-registered fallback to degree-sum deciles reports RESOLVED (weighted rho 0.37, 5 strata, sign consistency 0.8) but a degree-sum decile does not fix the degree class, so this is a contrast between degree classes and is not an Omega effect at fixed degree. DIAGNOSTIC (script 18). At r_par <= 3.8: 8 degrees, 8 Omega values, 8 (|x|^2, |y|^2) shells, eta^2(Omega | degree) = 1.0; full patch 13 shells, 12 Omega values, eta^2 = 0.976; the only exact-degree class with spread in Omega is degree 61 (2640 sites, two shells, the outer one with truncated neighbourhoods). VERDICT (pre-registered rule): Confirmed requires a RESOLVED primary at fixed degree/volume, Refuted-Bounded requires all primaries BOUNDED; neither holds. E8-X-GRAV-R2 = INCONCLUSIVE (untestable on this patch): Omega, degree and orbit shell are collinear, so no observable can separate a depth effect from a degree/orbit effect. Supported separately: (a) a Euclidean Delaunay/Regge discretisation of the exact E8 -> H4 point set is refuted as a well-defined curvature construction (G4, G5, alpha = 0 identically flat); (b) the reference non-monotonic N_aN^a profile is not reproduced (G1 fails); (c) no continuum-style curvature or Seeley-DeWitt coefficient is claimed. A Refuted-Bounded verdict for the heat kernel or Ollivier-Ricci is NOT recorded because the bound itself is untestable here. Open: a patch or weighting in which Omega varies at fixed orbit/degree.",
    "check": "re-run",
    "sources": [
     {
@@ -3358,7 +3358,7 @@
    "track": "e8-quasicrystal",
    "cls": "finite",
    "title": "Extra zero modes of the class-weighted Dirac operator at R = 3.236 (28 = 4 + 24): complete G-irrep multiplets, present only at weight ratio phi^2 exactly and only at that radius (12 Dec)",
-   "statement": "(Numerical, exact dense/sector diagonalisation, |E| < 1e-9, N = 1681 sites, R = 3.236.) D_w is the zero-field graph Dirac operator with class weights short = t, long = 1 (the two G-orbits of roots, E8-X-FIBINPUT). (1) dim ker D_w = 28 at t = phi^2 exactly and 4 at each of 13 other weights (1/phi^2, 0.5, 1/phi, 1, 1.5, 2, phi^2 -+ 0.05, phi^2 -+ 0.01, 3, 4, phi^3), with the next level 1.8e-3 to 7.8e-2 above zero (2.9e-3 at t = phi^2 itself). (2) At t = phi^2 the dim ker is 4 at R = 1.236, 2.0, 2.618 and 3.8 (next levels 0.382, 0.307, 0.0191, 0.00151), so the extra modes need R = 3.236 as well as t = phi^2. (3) The 28-dimensional kernel is invariant under 2I x 2I (deviation 1.2e-11), splits 14 + 14 in chirality, and decomposes as (1x2) + (2x1) + 2 (2'x3) + 2 (3x2'): the 4 index-forced modes of E8-X-ZEROMODES plus 24 modes forming complete irreducible multiplets (one copy of each of (2'x3), (3x2') in each chirality). (4) They are not product modes f x C^4: the common kernel of the four weighted antisymmetric matrices has dimension 1 at t = 1 and t = phi^2 (smallest nonzero eigenvalue 0.37 and 0.19). (5) The equivariant-index lower bound is 4 for every class weighting, so the extras are not index-forced. Reading: a tuned coincidence at one point of (t, R); the multiplets are full G-irreps, so there is no symmetry-breaking pattern in them, but whether a larger symmetry exists exactly at (t = phi^2, R = 3.236) was NOT tested (no outer automorphism, no extra reflection, no exact-arithmetic kernel proof). The weight phi^2 is the exact class ratio of E8-X-FIBINPUT, so the coincidence sits at the geometrically natural weight; whether it persists at other radii of the same family, or as R varies continuously, was not scanned. Scope: finite patches; no continuum Yang-Mills, OS positivity or mass-gap claim.",
+   "statement": "(Numerical, exact dense/sector diagonalisation, |E| < 1e-9, N = 1681 sites, R = 3.236.) D_w is the zero-field graph Dirac operator with class weights short = t, long = 1 (the two G-orbits of roots, E8-X-FIBINPUT). (1) dim ker D_w = 28 at t = phi^2 exactly and 4 at each of 13 other weights (1/phi^2, 0.5, 1/phi, 1, 1.5, 2, phi^2 -+ 0.05, phi^2 -+ 0.01, 3, 4, phi^3), with the next level 1.8e-3 to 7.8e-2 above zero (2.9e-3 at t = phi^2 itself). (2) At t = phi^2 the dim ker is 4 at R = 1.236, 2.0, 2.618 and 3.8 (next levels 0.382, 0.307, 0.0191, 0.00151), so the extra modes need R = 3.236 as well as t = phi^2. (3) The 28-dimensional kernel is invariant under 2I x 2I (deviation 1.2e-11), splits 14 + 14 in chirality, and decomposes as (1x2) + (2x1) + 2 (2'x3) + 2 (3x2'): the 4 index-forced modes of E8-X-ZEROMODES plus 24 modes forming complete irreducible multiplets (one copy of each of (2'x3), (3x2') in each chirality). (4) They are not product modes f x C^4: the common kernel of the four weighted antisymmetric matrices has dimension 1 at t = 1 and t = phi^2 (smallest nonzero eigenvalue 0.37 and 0.19). (5) The equivariant-index lower bound is 4 for every class weighting, so the extras are not index-forced. Reading: a tuned coincidence at one point of (t, R); the multiplets are full G-irreps, so there is no symmetry-breaking pattern in them, but whether a larger symmetry exists exactly at (t = phi^2, R = 3.236) was NOT tested (no outer automorphism, no extra reflection, no exact-arithmetic kernel proof). The weight phi^2 is the exact class ratio of E8-X-FIBINPUT, so the coincidence sits at the geometrically natural weight; whether it persists at other radii of the same family, or as R varies continuously, was not scanned. Domain: finite patches.",
    "check": "re-run",
    "sources": [
     {
@@ -3385,6 +3385,80 @@
    "evidence": [
     "E-E8XEXTRA"
    ]
+  },
+  {
+   "id": "SRC-YM-COMMITTEE",
+   "track": "sources",
+   "cls": "conditional",
+   "title": "External claim (source-asserted, unverified): committee statement on a proof of quantum Yang-Mills existence, October 2026",
+   "statement": "Statement by Douglas, Gross (chair), Jaffe, Klebanov and Nekrasov on an OpenAI-generated manuscript (1147 pages, not available to this record). It claims the manuscript gives existence of quantum Yang-Mills theory including coupling to fermions, with a continuum limit, building on lattice regularization and Balaban-type renormalization-group work. It states that confinement and the mass gap remain open, and that the committee wanted to be convinced of correctness (first checking the Lean formalization) before release. The statement does not list its assumptions.",
+   "check": "reported",
+   "sources": [
+    {
+     "path": "record/sources/YM_COMMITTEE_STATEMENT_2026-10.md",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [],
+   "does_not_imply": [
+    "GOAL"
+   ],
+   "note": "Source-asserted: https://www.kitp.ucsb.edu/sites/default/files/YM_working_group.pdf, retrieved 2026-12-13 and read as a statement page only; the manuscript was not seen and nothing in this record depends on it. Relation to the record: GOAL joins existence and a mass gap. If existence is verified for the standard lattice theory, it concerns a different lattice model from the E8 cut-and-project patches here and neither supports nor contradicts the E8 rows; the mass gap stays open on both sides. Domain: external claim about standard 4D Yang-Mills.",
+   "evidence": []
+  },
+  {
+   "id": "E8-X-NONCRYST",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "check": "re-run",
+   "title": "Exact: the 4-dimensional action of the binary icosahedral group 2I has irrational traces (2phi, 2/phi), so no rank-4 lattice is invariant under it or under 2I x 2I (13 Dec)",
+   "statement": "In exact Q(sqrt5) arithmetic (sympy): the 120 unit icosians are closed under quaternion multiplication; left multiplication L_a on R^4 has trace 4 Re(a), and the set of traces contains 1 +- sqrt5 and -1 +- sqrt5 (that is +-2phi and +-2/phi), which are not rational. A finite group preserving a rank-4 lattice would be integer matrices in a Z-basis, with integer traces; hence no rank-4 lattice is invariant under 2I x {1}, and so none under the action x -> a x b^-1 of 2I x 2I. On R^8 = R^4 + R^4' the traces 4Re(a) + 4Re(sigma a) are all integers (-8 to 8), consistent with the invariant rank-8 icosian lattice (a consistency check only). The argument is the standard one; this row checks its inputs exactly.",
+   "sources": [
+    {
+     "path": "research/verification/e8_exact/23_noncrystallographic.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_NONCRYST_2026_12_13.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-THESIS"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Written by Claude, no human review. Domain: the symmetry group only. It says no hypercubic or other rank-4 periodic lattice has this symmetry; it does not say whether any particular model set has a scaling limit.",
+   "evidence": [
+    "E-E8XNONCRYST"
+   ]
+  },
+  {
+   "id": "E8-X-SCALING-CRITERIA",
+   "track": "e8-quasicrystal",
+   "cls": "open",
+   "check": "statement-read",
+   "title": "Open (proposal, not applied): what would count as showing that the E8 model has, or lacks, a scaling limit",
+   "statement": "Proposed criteria, to be fixed by the author before any claim. (1) Scale parameter: a quasicrystal has no lattice spacing, so state which sequence of patches or inflation steps plays the role of the scale (|x| <= R, or powers of the phi step M1). (2) Object: state which observables are to have a limit (local moment distributions of D0 over the orbit classes, the count N(R)/R^4, a correlation function). (3) For existence of a limit: a convergence statement in R or in the inflation step, with a rate. (4) For absence: a proved obstruction (for example unbounded oscillation of a normalized observable that is shown to persist), not the failure of finite patches to converge, since finite data cannot prove it. Present state: N(R)/R^4 oscillates at 3 to 8 percent up to |x|^2 <= 100 (E8-X-GRAV-R2C gate E2 fails) and local moments depend on depth at fixed degree (MIXED); neither is a proved obstruction or a convergence.",
+   "sources": [
+    {
+     "path": "record/ledger.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-THESIS",
+    "E8-X-GRAV-R2C"
+   ],
+   "does_not_imply": [
+    "GOAL"
+   ],
+   "note": "Written by Claude from the author's request to state what a no-scaling-limit determination would need. A proposal for the author to edit, not a result. Domain: the E8 cut-and-project model only.",
+   "evidence": []
   }
  ]
 }
