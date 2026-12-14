@@ -1,0 +1,34 @@
+{
+ "scope": "symmetry group 2I only",
+ "elements": 120,
+ "unit_norm": true,
+ "closure_checked_on_30_left_factors_times_all": true,
+ "traces_R4": [
+  "-4",
+  "-sqrt(5) - 1",
+  "-2",
+  "1 - sqrt(5)",
+  "0",
+  "-1 + sqrt(5)",
+  "2",
+  "1 + sqrt(5)",
+  "4"
+ ],
+ "irrational_traces_R4": [
+  "-sqrt(5) - 1",
+  "1 - sqrt(5)",
+  "-1 + sqrt(5)",
+  "1 + sqrt(5)"
+ ],
+ "traces_R8": [
+  "-8",
+  "-4",
+  "-2",
+  "0",
+  "2",
+  "4",
+  "8"
+ ],
+ "R8_all_integer": true,
+ "verdict": "no rank-4 lattice invariant under 2I (left multiplication) or 2I x 2I"
+}

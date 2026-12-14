@@ -1325,6 +1325,25 @@
     }
    ],
    "note": "Run 13 Dec 2026 (UTC); logs e8x_grav_r2c_*.log in research/verification/e8_exact."
+  },
+  {
+   "id": "E-E8XNONCRYST",
+   "what": "E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(sqrt5)",
+   "status": "reproduced",
+   "how": "cd research/verification/e8_exact; python3 23_noncrystallographic.py (8 s, sympy); writes e8x_noncrystallographic.json",
+   "script": [
+    {
+     "path": "research/verification/e8_exact/23_noncrystallographic.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_NONCRYST_2026_12_13.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 13 Dec 2026 (UTC); log e8x_noncrystallographic.log in research/verification/e8_exact."
   }
  ]
 }
