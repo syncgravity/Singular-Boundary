@@ -8,11 +8,11 @@ Every result in the record sits in one pillar. The same grouping organises the o
 
 | Pillar | Question | Where it stands |
 |---|---|---|
-| 1. Reflective gravitational field and conformal boundary | Does the distance to the window boundary act as a conformal or curvature field on the point set? | Depth is exactly G-invariant, with 2,400 sites on the boundary. Refuted: scaled edge metrics, Euclidean Delaunay/Regge, the reference N_aN^a profile. At fixed degree, higher moments (m6, m8) depend on depth and m4 does not (E8-X-GRAV-R2C, MIXED). |
+| 1. Reflective gravitational field and conformal boundary | Does the distance to the window boundary act as a conformal or curvature field on the point set? | Depth is exactly G-invariant, with 2,400 sites on the boundary. Refuted: scaled edge metrics, Euclidean Delaunay/Regge, the reference N_aN^a profile. At fixed degree all three moment ratios fall with depth, but depth is nearly collinear with the perpendicular radius and the cross-degree test leans to the radius (E8-X-GRAV-R2D, MIXED). |
 | 2. Window, degree and symmetry/index mechanisms | What exact algebra governs the model set? | M1 in SL8(Z) with M1^2 = M1 + I; the window and N = 12,001 completeness; dim ker D0 >= 4 from the equivariant index; the 28-mode crossing at t = phi^2; [E8 : A4+A4] = 5 and the Z5 slice. |
-| 3. Non-continuum spectral structure and epistemic boundaries | Why were smooth R^4 limits retired, and what does the finite-patch evidence bound? | E8-THESIS; 2I has irrational traces on R^4 so no rank-4 lattice carries this symmetry (E8-X-NONCRYST); null and bounded finite-patch ladders; E8-X-SCALING-CRITERIA states what a proof either way would need. Open: whether the model has any scaling limit. |
+| 3. Non-continuum spectral structure and epistemic boundaries | Why were smooth R^4 limits retired, and what does the finite-patch evidence bound? | E8-THESIS; 2I has irrational traces on R^4 so no rank-4 lattice carries this symmetry (E8-X-NONCRYST); null and bounded finite-patch ladders; E8-X-SCALING-CRITERIA states what a proof either way would need. Open: whether the model has any scaling limit, and whether it corresponds to any E8 structure beyond this record (E8-X-MTHEORY-LINK). |
 
-External claims about Yang-Mills existence are kept apart as labelled sources (for example SRC-YM-COMMITTEE, source-asserted and unverified). No result here depends on them.
+External claims about Yang-Mills existence are kept apart as labelled sources (for example SRC-YM, source-asserted and unverified). No result here depends on them.
 
 ## Start here
 
@@ -38,7 +38,7 @@ python3 record/tools/build_record.py --check          # ledger, pillars, evidenc
 python3 observatory/tools/verify_knowledge_graph.py   # nodes, edges, pillar tags, goal status
 python3 observatory/tools/verify_local_links.py       # local links
 ```
-Pillar membership is set in `record/pillars.json`; `build_record.py` and the graph tool both read it. To extend the boundary hierarchy on your own machine, see [scripts/README_E8_GRAV_R2D.md](scripts/README_E8_GRAV_R2D.md) (checkpointed, resumable; not yet run at scale).
+Pillar membership is set in `record/pillars.json`; `build_record.py` and the graph tool both read it. To extend the boundary hierarchy on your own machine, see [scripts/README_E8_GRAV_R2D.md](scripts/README_E8_GRAV_R2D.md) (checkpointed, resumable; first full run recorded as E8-X-GRAV-R2D).
 
 ## Layout
 

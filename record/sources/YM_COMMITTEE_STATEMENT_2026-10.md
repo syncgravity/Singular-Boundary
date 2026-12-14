@@ -1,6 +1,6 @@
 # External source note: committee statement on a claimed proof of quantum Yang-Mills existence
 
-Status: source-asserted, unverified. Recorded as ledger row SRC-YM-COMMITTEE. Nothing in this record depends on it.
+Status: source-asserted, unverified. Recorded as ledger row SRC-YM. Nothing in this record depends on it.
 
 - Document: "Proof by OpenAI of the Existence of Quantum Yang-Mills theory: Statement by the shepherding committee", dated October 2026.
 - Authors of the statement: Michael R. Douglas, David J. Gross (chair), Arthur Jaffe, Igor R. Klebanov, Nikita Nekrasov.

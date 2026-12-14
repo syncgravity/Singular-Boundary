@@ -61,6 +61,7 @@ As of 2026-12-01.
 | [E-E8XGRAVR2](#e-e8xgravr2) | reproduced | E8-X-GRAV-R2: Paper 4 N_aN^a variants, failure bands, exact moments, Delaunay/Regge/OR (G4, G5 fail), degree-stratified heat kernel, root-graph Forman/Ollivier-Ricci, orbit collinearity (R <= 5.09, N = 12001) |
 | [E-E8XGRAVR2B](#e-e8xgravr2b) | reproduced | E8-X-GRAV-R2B: exact local D0 moments m2..m8 for 14 G-classes of the infinite model set, fixed-degree check |
 | [E-E8XGRAVR2C](#e-e8xgravr2c) | reproduced | E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exact D0 moments per G-class, pooled within-degree test |
+| [E-E8XGRAVR2D](#e-e8xgravr2d) | recorded | E8-X-GRAV-R2D: checkpointed boundary-to-interior hierarchy, 10 blocks to |x|^2 <= 250 (1,109,761 sites), exact D0 moments per class, within-degree and cross-degree tests |
 | [E-E8XNONCRYST](#e-e8xnoncryst) | reproduced | E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(sqrt5) |
 
 ### E-LP
@@ -632,6 +633,17 @@ E8-X-GRAV-R2C: BFS enumeration of the infinite E8 model set to |x|^2 <= 100, exa
 - Data or record: [PF_E8X_GRAV_R2C_MOMENTS_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2C_MOMENTS_2026_12_13.json)
 - Data or record: [PF_E8X_GRAV_R2C_WITHIN_DEGREE_2026_12_13.json](../research/evidence/PF_E8X_GRAV_R2C_WITHIN_DEGREE_2026_12_13.json)
 - Note: Run 13 Dec 2026 (UTC); logs e8x_grav_r2c_*.log in research/verification/e8_exact.
+
+### E-E8XGRAVR2D
+
+E8-X-GRAV-R2D: checkpointed boundary-to-interior hierarchy, 10 blocks to |x|^2 <= 250 (1,109,761 sites), exact D0 moments per class, within-degree and cross-degree tests
+
+- Status: `recorded`
+- How to re-run or obtain: python3 scripts/run_e8_boundary_hierarchy_r2d.py --checkpoint-dir R2D_RUN --max-x2 250 --step-x2 25 --time-limit-sec 36000 (needs numpy, scipy and scripts/e8_r2d_inputs.json); statistics with --analyze-only --nperm 20000 for a non-provisional p-value floor
+- Script: [run_e8_boundary_hierarchy_r2d.py](../scripts/run_e8_boundary_hierarchy_r2d.py)
+- Data or record: [PF_E8X_GRAV_R2D_SUMMARY_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_SUMMARY_2026_12_14.json)
+- Data or record: [PF_E8X_GRAV_R2D_STATE_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_STATE_2026_12_14.json)
+- Note: Run locally by the author, 14 Dec 2026; 4,536 s from state.json. The summary and state files are stored; the per-block site and class files are not. Provisional (nperm 2000).
 
 ### E-E8XNONCRYST
 
