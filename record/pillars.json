@@ -2,12 +2,13 @@
  {
   "id": "1",
   "title": "Reflective gravitational field and conformal boundary",
-  "blurb": "How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: exact G-invariant depth, edge metrics, Delaunay/Regge and Forman/Ollivier-Ricci curvature, local moments and heat kernel. Outcome: the Euclidean-geometry constructions are refuted, depth is collinear with degree and shell, and the fixed-degree check is MIXED (higher moments only).",
+  "blurb": "How the window boundary and the Galois (perpendicular) coordinate act as a reflective conformal structure on the parallel-space graph: exact G-invariant depth, edge metrics, Delaunay/Regge and Forman/Ollivier-Ricci curvature, local moments and heat kernel. Outcome: the Euclidean-geometry constructions are refuted, depth is collinear with degree and shell, and the fixed-degree check is MIXED at 72 classes and again at 257 classes (all three moment ratios fall with depth within degree, but the cross-degree test leans to the perpendicular radius |y| rather than depth).",
   "rows": [
    "E8-X-GRAV",
    "E8-X-GRAV-R2",
    "E8-X-GRAV-R2B",
-   "E8-X-GRAV-R2C"
+   "E8-X-GRAV-R2C",
+   "E8-X-GRAV-R2D"
   ]
  },
  {
@@ -27,7 +28,7 @@
  {
   "id": "3",
   "title": "Non-continuum spectral structure and epistemic boundaries",
-  "blurb": "Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM-COMMITTEE) and kept separate from this record's results.",
+  "blurb": "Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM) and kept separate from this record's results.",
   "rows": [
    "E8-THESIS",
    "E8-PIVOT",
@@ -46,9 +47,10 @@
    "E8-GAPS",
    "Z8-ZETA",
    "GOAL",
-   "SRC-YM-COMMITTEE",
+   "SRC-YM",
    "E8-X-NONCRYST",
-   "E8-X-SCALING-CRITERIA"
+   "E8-X-SCALING-CRITERIA",
+   "E8-X-MTHEORY-LINK"
   ]
  }
 ]

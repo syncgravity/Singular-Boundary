@@ -12,7 +12,7 @@ Every result in the record sits in one pillar. The same grouping organises the o
 | 2. Window, degree and symmetry/index mechanisms | What exact algebra governs the model set? | M1 in SL8(Z) with M1^2 = M1 + I; the window and N = 12,001 completeness; dim ker D0 >= 4 from the equivariant index; the 28-mode crossing at t = phi^2; [E8 : A4+A4] = 5 and the Z5 slice. |
 | 3. Non-continuum spectral structure and epistemic boundaries | Why were smooth R^4 limits retired, and what does the finite-patch evidence bound? | E8-THESIS; 2I has irrational traces on R^4 so no rank-4 lattice carries this symmetry (E8-X-NONCRYST); null and bounded finite-patch ladders; E8-X-SCALING-CRITERIA states what a proof either way would need. Open: whether the model has any scaling limit. |
 
-External claims about Yang-Mills existence are kept apart as labelled sources (for example SRC-YM-COMMITTEE, source-asserted and unverified). No result here depends on them.
+External claims about Yang-Mills existence are kept apart as labelled sources (for example SRC-YM, source-asserted and unverified). No result here depends on them.
 
 ## Start here
 
