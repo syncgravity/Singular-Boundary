@@ -1350,6 +1350,29 @@
    "note": "Run locally by the author, 14 Dec 2026; 4,536 s from state.json. The summary and state files are stored; the per-block site and class files are not. Provisional (nperm 2000)."
   },
   {
+   "id": "E-E8XGRAVR2E",
+   "what": "E8-X-GRAV-R2E: exact tie test and isotonic diagnostic of q4, q6, q8 against |y|^2, Omega, degree and |x|^2 on the 257-class table of R2D",
+   "status": "reproduced",
+   "how": "python3 scripts/run_e8_y2_function_test.py research/evidence/PF_E8X_GRAV_R2D_CLASSES_2026_12_14.jsonl --nperm 20000 --out e8x_y2_function_test.json (6 s)",
+   "script": [
+    {
+     "path": "scripts/run_e8_y2_function_test.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_GRAV_R2D_CLASSES_2026_12_14.jsonl",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_GRAV_R2E_Y2_FUNCTION_2026_12_14.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 14 Dec 2026 (UTC); log PF_E8X_GRAV_R2E_Y2_FUNCTION_2026_12_14.log in research/evidence. Input is the class table produced by the author's local R2D run."
+  },
+  {
    "id": "E-E8XNONCRYST",
    "what": "E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(sqrt5)",
    "status": "reproduced",
