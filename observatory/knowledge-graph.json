@@ -13247,8 +13247,8 @@
       "kind": "model",
       "status": "open",
       "stage": "P0",
-      "summary": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed.",
-      "detail": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed.",
+      "summary": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM-COMMITTEE) and kept separate from this record's results.",
+      "detail": "Pillar 3: Non-continuum spectral structure and epistemic boundaries. Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM-COMMITTEE) and kept separate from this record's results.",
       "checks": [
         {
           "label": "Member rows listed in record/pillars.json",
@@ -13273,6 +13273,112 @@
       "pillar": "3",
       "hub": true,
       "arc": 0
+    },
+    {
+      "id": "SRC-YM-COMMITTEE",
+      "title": "External claim: committee statement on a proof of Yang-Mills existence (source-asserted, unverified)",
+      "kind": "result",
+      "status": "conditional",
+      "stage": "P0",
+      "summary": "October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills.",
+      "detail": "October 2026 statement on an OpenAI-generated manuscript: asserts existence of quantum Yang-Mills theory with fermions and a continuum limit; says confinement and the mass gap remain open; says correctness was not yet confirmed. Not a premise of any row. Domain: external claim about standard 4D Yang-Mills. Domain: external claim about standard 4D Yang-Mills.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Source note",
+          "path": "record/sources/YM_COMMITTEE_STATEMENT_2026-10.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 29
+    },
+    {
+      "id": "E8-X-NONCRYST",
+      "title": "Exact: 2I has irrational traces on R^4, so no rank-4 lattice is invariant",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "The 120 unit icosians act on R^4 with traces including 2*phi and 2/phi (exact Q(sqrt5)); an invariant rank-4 lattice would force integer traces, so none exists for 2I or 2I x 2I. On R^8 the traces are all integers.",
+      "detail": "The 120 unit icosians act on R^4 with traces including 2*phi and 2/phi (exact Q(sqrt5)); an invariant rank-4 lattice would force integer traces, so none exists for 2I or 2I x 2I. On R^8 the traces are all integers. Domain: the symmetry group only.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Script",
+          "path": "research/verification/e8_exact/23_noncrystallographic.py"
+        },
+        {
+          "title": "Evidence",
+          "path": "research/evidence/PF_E8X_NONCRYST_2026_12_13.json"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 30
+    },
+    {
+      "id": "E8-X-SCALING-CRITERIA",
+      "title": "Open (proposal): what would show that the E8 model has or lacks a scaling limit",
+      "kind": "result",
+      "status": "open",
+      "stage": "P0",
+      "summary": "Proposed criteria, not applied: name the scale parameter and the observables, require a rate for existence and a proved obstruction for absence. Finite-patch non-convergence cannot prove absence. Current data: N(R)/R^4 oscillates and depth effects at fixed degree are MIXED.",
+      "detail": "Proposed criteria, not applied: name the scale parameter and the observables, require a rate for existence and a proved obstruction for absence. Finite-patch non-convergence cannot prove absence. Current data: N(R)/R^4 oscillates and depth effects at fixed degree are MIXED. Domain: the E8 cut-and-project model only.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ledger row",
+          "path": "record/ledger.json"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 31
     }
   ],
   "edges": [
@@ -18713,6 +18819,62 @@
       "to_id": "THEOREM",
       "label": "leaves open",
       "kind": "leaves-open",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM-COMMITTEE",
+      "to_id": "THEOREM",
+      "label": "source asserted existence only",
+      "kind": "source-asserted-existence-only",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM-COMMITTEE",
+      "to_id": "THEOREM",
+      "label": "leaves open mass gap",
+      "kind": "leaves-open-mass-gap",
+      "status": "tracked"
+    },
+    {
+      "from_id": "SRC-YM-COMMITTEE",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-NONCRYST",
+      "to_id": "E8-THESIS",
+      "label": "supports retiring hypercubic limit",
+      "kind": "supports-retiring-hypercubic-limit",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SCALING-CRITERIA",
+      "to_id": "E8-X-GRAV-R2C",
+      "label": "applies to",
+      "kind": "applies-to",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SCALING-CRITERIA",
+      "to_id": "THEOREM",
+      "label": "relates to",
+      "kind": "relates-to",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-NONCRYST",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SCALING-CRITERIA",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
       "status": "tracked"
     }
   ],

@@ -27,7 +27,7 @@
  {
   "id": "3",
   "title": "Non-continuum spectral structure and epistemic boundaries",
-  "blurb": "Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed.",
+  "blurb": "Why smooth R^4 continuum limits are retired (E8-THESIS), what finite-patch spectral nulls and bounds do and do not show (zeta ratios, quenched ensembles, dW/W0 ladder, phi-ladder), and which caveats remain. The Clay Yang-Mills existence and mass-gap problem is open and unclaimed. External claims about Yang-Mills existence are recorded as sources (SRC-YM-COMMITTEE) and kept separate from this record's results.",
   "rows": [
    "E8-THESIS",
    "E8-PIVOT",
@@ -45,7 +45,10 @@
    "E8-DW-LADDER",
    "E8-GAPS",
    "Z8-ZETA",
-   "GOAL"
+   "GOAL",
+   "SRC-YM-COMMITTEE",
+   "E8-X-NONCRYST",
+   "E8-X-SCALING-CRITERIA"
   ]
  }
 ]
