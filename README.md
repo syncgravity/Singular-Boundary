@@ -2,8 +2,6 @@
 
 A research program on Yang-Mills existence and mass gap that asks what a cut-and-project quasicrystal does differently from the hypercubic lattice Z^4. The working model is the E8 icosian lattice projected to H4 + H4' over Z[phi], with an acceptance window W of 720 vertices and 1,200 facets.
 
-**Status: the Yang-Mills existence and mass-gap problem is open in this record, and nothing here has been independently reviewed. The repository is private until a proof is complete.**
-
 ## The program in three pillars
 
 Every result in the record sits in one pillar. The same grouping organises the observatory, the Record Atlas and the Proof Atlas (knowledge graph).
@@ -20,7 +18,7 @@ External claims about Yang-Mills existence are kept apart as labelled sources (f
 
 **[record/README.md](record/README.md)**, then **[record/STATE.md](record/STATE.md)**.
 
-| You want | Go to |
+| Research | Go to |
 |---|---|
 | The three pillars, arc and open items | [observatory/dissertation-map.html](observatory/dissertation-map.html) |
 | Where things stand and what to do next | [record/STATE.md](record/STATE.md) |
