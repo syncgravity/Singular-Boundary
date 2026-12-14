@@ -1,7 +1,7 @@
 {
  "domain": "exact local moments of D0 on the infinite E8 model set and orbit-class statistics",
- "provisional": true,
- "nperm": 2000,
+ "provisional": false,
+ "nperm": 20000,
  "n_classes_enumerated": 256,
  "n_classes_with_moments": 257,
  "n_sites": 1109761,
@@ -883,51 +883,51 @@
    "pooled_omega": {
     "q4": {
      "pooled_rho": -0.4223844068106945,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.8484848484848485
     },
     "q6": {
      "pooled_rho": -0.6877687869869467,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9090909090909091
     },
     "q8": {
      "pooled_rho": -0.7526850092929912,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9393939393939394
     }
    },
    "pooled_y2_control": {
     "q4": {
      "pooled_rho": 0.4573061422516289,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9090909090909091
     },
     "q6": {
      "pooled_rho": 0.7302146464985687,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9393939393939394
     },
     "q8": {
      "pooled_rho": 0.7852502492261221,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9696969696969697
     }
    },
    "pooled_x2_control": {
     "q4": {
      "pooled_rho": -0.022695093908269424,
-     "perm_p": 0.8135932033983009,
+     "perm_p": 0.8110094495275236,
      "share_families_same_sign": 0.5151515151515151
     },
     "q6": {
      "pooled_rho": 0.019858207169735746,
-     "perm_p": 0.8305847076461769,
+     "perm_p": 0.8379081045947703,
      "share_families_same_sign": 0.42424242424242425
     },
     "q8": {
      "pooled_rho": 0.0045390187816538845,
-     "perm_p": 0.95952023988006,
+     "perm_p": 0.9657517124143793,
      "share_families_same_sign": 0.42424242424242425
     }
    },
@@ -935,19 +935,19 @@
     "q4": {
      "status": "OK",
      "partial_rho": 0.04436757498818222,
-     "perm_p": 0.6626686656671664,
+     "perm_p": 0.6548172591370431,
      "covariate_R2_of_omega": 0.9096087865338824
     },
     "q6": {
      "status": "OK",
      "partial_rho": 0.04602837187766364,
-     "perm_p": 0.6381809095452274,
+     "perm_p": 0.6296185190740463,
      "covariate_R2_of_omega": 0.9096087865338824
     },
     "q8": {
      "status": "OK",
      "partial_rho": -0.021888624536117517,
-     "perm_p": 0.8140929535232384,
+     "perm_p": 0.8125093745312735,
      "covariate_R2_of_omega": 0.9096087865338824
     }
    },
@@ -1455,51 +1455,51 @@
    "pooled_omega": {
     "q4": {
      "pooled_rho": -0.42005936509018915,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.8518518518518519
     },
     "q6": {
      "pooled_rho": -0.6866631841947232,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9259259259259259
     },
     "q8": {
      "pooled_rho": -0.7520185480572817,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9629629629629629
     }
    },
    "pooled_y2_control": {
     "q4": {
      "pooled_rho": 0.4558709416674745,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9259259259259259
     },
     "q6": {
      "pooled_rho": 0.7300790268809929,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9629629629629629
     },
     "q8": {
      "pooled_rho": 0.7854919107678915,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 1.0
     }
    },
    "pooled_x2_control": {
     "q4": {
      "pooled_rho": -0.021708140079403547,
-     "perm_p": 0.8270864567716142,
+     "perm_p": 0.8210089495525223,
      "share_families_same_sign": 0.5185185185185185
     },
     "q6": {
      "pooled_rho": 0.020565606391013885,
-     "perm_p": 0.8250874562718641,
+     "perm_p": 0.831908404579771,
      "share_families_same_sign": 0.4074074074074074
     },
     "q8": {
      "pooled_rho": 0.005141401597753471,
-     "perm_p": 0.9630184907546226,
+     "perm_p": 0.9592020398980051,
      "share_families_same_sign": 0.4074074074074074
     }
    },
@@ -1507,19 +1507,19 @@
     "q4": {
      "status": "OK",
      "partial_rho": 0.04789685389975967,
-     "perm_p": 0.631184407796102,
+     "perm_p": 0.6261186940652967,
      "covariate_R2_of_omega": 0.9093866946291344
     },
     "q6": {
      "status": "OK",
      "partial_rho": 0.05079606855519408,
-     "perm_p": 0.5997001499250375,
+     "perm_p": 0.5903704814759262,
      "covariate_R2_of_omega": 0.9093866946291344
     },
     "q8": {
      "status": "OK",
      "partial_rho": -0.01711717042857788,
-     "perm_p": 0.856071964017991,
+     "perm_p": 0.856607169641518,
      "covariate_R2_of_omega": 0.9093866946291344
     }
    },
@@ -1955,51 +1955,51 @@
    "pooled_omega": {
     "q4": {
      "pooled_rho": -0.4196490541602776,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 9.99950002499875e-05,
      "share_families_same_sign": 0.8695652173913043
     },
     "q6": {
      "pooled_rho": -0.6893194387212889,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9565217391304348
     },
     "q8": {
      "pooled_rho": -0.7554265416320334,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 1.0
     }
    },
    "pooled_y2_control": {
     "q4": {
      "pooled_rho": 0.45304946225015225,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9130434782608695
     },
     "q6": {
      "pooled_rho": 0.7304266840359598,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 0.9565217391304348
     },
     "q8": {
      "pooled_rho": 0.7864799976051751,
-     "perm_p": 0.0004997501249375312,
+     "perm_p": 4.999750012499375e-05,
      "share_families_same_sign": 1.0
     }
    },
    "pooled_x2_control": {
     "q4": {
      "pooled_rho": -0.01906968399777427,
-     "perm_p": 0.8530734632683659,
+     "perm_p": 0.8495075246237688,
      "share_families_same_sign": 0.5217391304347826
     },
     "q6": {
      "pooled_rho": 0.02369263769420439,
-     "perm_p": 0.8225887056471765,
+     "perm_p": 0.808159592020399,
      "share_families_same_sign": 0.391304347826087
     },
     "q8": {
      "pooled_rho": 0.008090168968752719,
-     "perm_p": 0.927536231884058,
+     "perm_p": 0.9316534173291335,
      "share_families_same_sign": 0.391304347826087
     }
    },
@@ -2007,19 +2007,19 @@
     "q4": {
      "status": "OK",
      "partial_rho": 0.044203361795308024,
-     "perm_p": 0.655672163918041,
+     "perm_p": 0.6566671666416679,
      "covariate_R2_of_omega": 0.9135279582123736
     },
     "q6": {
      "status": "OK",
      "partial_rho": 0.04931578541710868,
-     "perm_p": 0.624687656171914,
+     "perm_p": 0.6171191440427979,
      "covariate_R2_of_omega": 0.9135279582123736
     },
     "q8": {
      "status": "OK",
      "partial_rho": -0.021094381076709096,
-     "perm_p": 0.8330834582708646,
+     "perm_p": 0.8295085245737713,
      "covariate_R2_of_omega": 0.9135279582123736
     }
    },
@@ -2039,14 +2039,14 @@
     "eligible_bins": 30,
     "classes": 238,
     "pooled_rho": 0.2357402360553319,
-    "perm_p": 0.005997001499250375
+    "perm_p": 0.005549722513874306
    },
    "resid_vs_omega_in_y2_bins": {
     "status": "OK",
     "eligible_bins": 22,
     "classes": 255,
     "pooled_rho": 0.10271836218192462,
-    "perm_p": 0.15092453773113443
+    "perm_p": 0.15404229788510573
    }
   },
   "q6": {
@@ -2055,14 +2055,14 @@
     "eligible_bins": 30,
     "classes": 238,
     "pooled_rho": 0.23207588005447183,
-    "perm_p": 0.004997501249375313
+    "perm_p": 0.006849657517124144
    },
    "resid_vs_omega_in_y2_bins": {
     "status": "OK",
     "eligible_bins": 22,
     "classes": 255,
     "pooled_rho": -0.00625005907456155,
-    "perm_p": 0.9380309845077461
+    "perm_p": 0.9290535473226339
    }
   },
   "q8": {
@@ -2071,14 +2071,14 @@
     "eligible_bins": 30,
     "classes": 238,
     "pooled_rho": 0.2127362233832658,
-    "perm_p": 0.014492753623188406
+    "perm_p": 0.013949302534873257
    },
    "resid_vs_omega_in_y2_bins": {
     "status": "OK",
     "eligible_bins": 22,
     "classes": 255,
     "pooled_rho": -0.040217771436309106,
-    "perm_p": 0.5657171414292853
+    "perm_p": 0.5723713814309285
    }
   }
  },
