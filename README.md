@@ -18,7 +18,7 @@ External claims about Yang-Mills existence are kept apart as labelled sources (f
 
 **[record/README.md](record/README.md)**, then **[record/STATE.md](record/STATE.md)**.
 
-| You want | Go to |
+| Research | Go to |
 |---|---|
 | The three pillars, arc and open items | [observatory/dissertation-map.html](observatory/dissertation-map.html) |
 | Where things stand and what to do next | [record/STATE.md](record/STATE.md) |
