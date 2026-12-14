@@ -13307,6 +13307,78 @@
       "route": null,
       "pillar": "3",
       "arc": 29
+    },
+    {
+      "id": "E8-X-NONCRYST",
+      "title": "Exact: 2I has irrational traces on R^4, so no rank-4 lattice is invariant",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "The 120 unit icosians act on R^4 with traces including 2*phi and 2/phi (exact Q(sqrt5)); an invariant rank-4 lattice would force integer traces, so none exists for 2I or 2I x 2I. On R^8 the traces are all integers.",
+      "detail": "The 120 unit icosians act on R^4 with traces including 2*phi and 2/phi (exact Q(sqrt5)); an invariant rank-4 lattice would force integer traces, so none exists for 2I or 2I x 2I. On R^8 the traces are all integers. Domain: the symmetry group only.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Script",
+          "path": "research/verification/e8_exact/23_noncrystallographic.py"
+        },
+        {
+          "title": "Evidence",
+          "path": "research/evidence/PF_E8X_NONCRYST_2026_12_13.json"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 30
+    },
+    {
+      "id": "E8-X-SCALING-CRITERIA",
+      "title": "Open (proposal): what would show that the E8 model has or lacks a scaling limit",
+      "kind": "result",
+      "status": "open",
+      "stage": "P0",
+      "summary": "Proposed criteria, not applied: name the scale parameter and the observables, require a rate for existence and a proved obstruction for absence. Finite-patch non-convergence cannot prove absence. Current data: N(R)/R^4 oscillates and depth effects at fixed degree are MIXED.",
+      "detail": "Proposed criteria, not applied: name the scale parameter and the observables, require a rate for existence and a proved obstruction for absence. Finite-patch non-convergence cannot prove absence. Current data: N(R)/R^4 oscillates and depth effects at fixed degree are MIXED. Domain: the E8 cut-and-project model only.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ledger row",
+          "path": "record/ledger.json"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-3"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "3",
+      "arc": 31
     }
   ],
   "edges": [
@@ -18765,6 +18837,41 @@
     },
     {
       "from_id": "SRC-YM-COMMITTEE",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-NONCRYST",
+      "to_id": "E8-THESIS",
+      "label": "supports retiring hypercubic limit",
+      "kind": "supports-retiring-hypercubic-limit",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SCALING-CRITERIA",
+      "to_id": "E8-X-GRAV-R2C",
+      "label": "applies to",
+      "kind": "applies-to",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SCALING-CRITERIA",
+      "to_id": "THEOREM",
+      "label": "relates to",
+      "kind": "relates-to",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-NONCRYST",
+      "to_id": "PILLAR-3",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SCALING-CRITERIA",
       "to_id": "PILLAR-3",
       "label": "member of",
       "kind": "member-of",
