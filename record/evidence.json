@@ -1490,6 +1490,29 @@
     }
    ],
    "note": "Run 15 Dec 2026 (UTC). Reads the E8-X-INVARIANTS table."
+  },
+  {
+   "id": "E-E8XORBSIG",
+   "what": "E8-X-ORBIT-SIGNATURES: stabilizer orders, facet-depth spectrum and active-facet signatures of y and their power on the equal-|y|^2 residual",
+   "status": "reproduced",
+   "how": "python3 scripts/run_e8_orbit_signatures.py (36 s)",
+   "script": [
+    {
+     "path": "scripts/run_e8_orbit_signatures.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.log",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC)."
   }
  ]
 }

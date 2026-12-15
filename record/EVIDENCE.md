@@ -68,6 +68,7 @@ As of 2026-12-01.
 | [E-E8XINVARIANTS](#e-e8xinvariants) | reproduced | E8-X-INVARIANTS: orbit-invariant table (neighbour-degree, depth profile) and cross-validated explanatory tests on q4, q6, q8 |
 | [E-E8XSYMMETRY](#e-e8xsymmetry) | reproduced | E8-X-SYMMETRY: block-diagonal root-system symmetries, window action, reflection planes, affine reflections and inflation of the E8 model set |
 | [E-E8XTIEABL](#e-e8xtieabl) | reproduced | E8-X-TIE-ABLATION: within-tie-group ablation of the orbit invariants and origin sensitivity |
+| [E-E8XORBSIG](#e-e8xorbsig) | reproduced | E8-X-ORBIT-SIGNATURES: stabilizer orders, facet-depth spectrum and active-facet signatures of y and their power on the equal-|y|^2 residual |
 
 ### E-LP
 
@@ -716,6 +717,17 @@ E8-X-TIE-ABLATION: within-tie-group ablation of the orbit invariants and origin 
 - Data or record: [PF_E8X_TIE_ABLATION_2026_12_14.json](../research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json)
 - Data or record: [PF_E8X_TIE_ABLATION_2026_12_14.log](../research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.log)
 - Note: Run 15 Dec 2026 (UTC). Reads the E8-X-INVARIANTS table.
+
+### E-E8XORBSIG
+
+E8-X-ORBIT-SIGNATURES: stabilizer orders, facet-depth spectrum and active-facet signatures of y and their power on the equal-|y|^2 residual
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 scripts/run_e8_orbit_signatures.py (36 s)
+- Script: [run_e8_orbit_signatures.py](../scripts/run_e8_orbit_signatures.py)
+- Data or record: [PF_E8X_ORBIT_SIGNATURES_2026_12_14.json](../research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.json)
+- Data or record: [PF_E8X_ORBIT_SIGNATURES_2026_12_14.log](../research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.log)
+- Note: Run 15 Dec 2026 (UTC).
 
 ## Run of every verifier on `main`, 29 November
 

@@ -1,0 +1,9 @@
+Stab order 14400
+O1 non-integer / <1: 2 [[207.7536, 0.2464, 74, 1.0833333333333333], [243.6421, 0.3579, 71, 1.8333333333333333]] | O2 failures: 0 []
+orbits per class key: {'1': 253, '2': 0}
+g_site distribution {14400: 1, 120: 15, 20: 7, 24: 6, 12: 4, 6: 41, 10: 38, 4: 43, 2: 93, 1: 7} | g_y distribution {14400: 1, 120: 15, 20: 7, 24: 6, 12: 4, 6: 41, 10: 38, 4: 43, 2: 93, 1: 7}
+q4: W ALL 0.408 | ORB alone 0.111 | +ORB 0.403 (gain -0.006, p 0.068) | +STAB 0.399 (gain -0.009, p 0.733) | +SPEC 0.368 (gain -0.040, p 0.986) | +ACT 0.453 (gain +0.045, p 0.004) -> NO_GAIN; max resid spread 0.201
+q6: W ALL 0.580 | ORB alone -0.027 | +ORB 0.609 (gain +0.029, p 0.006) | +STAB 0.577 (gain -0.003, p 0.317) | +SPEC 0.563 (gain -0.017, p 0.860) | +ACT 0.620 (gain +0.040, p 0.004) -> NO_GAIN; max resid spread 0.356
+q8: W ALL 0.680 | ORB alone -0.128 | +ORB 0.720 (gain +0.040, p 0.002) | +STAB 0.676 (gain -0.004, p 0.531) | +SPEC 0.683 (gain +0.003, p 0.118) | +ACT 0.702 (gain +0.022, p 0.002) -> NO_GAIN; max resid spread 0.479
+17-subgroup check: {'n': 17, 'spec_differs': 15, 'act_differs': 17, 'gy_differs': 13}
+wrote /home/claude/singular-boundary/research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.json 36 s
