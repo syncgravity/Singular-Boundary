@@ -1,0 +1,8 @@
+Z1 PASS {'A_W': 7.6942088, 'q_single': 0.4, 'Q_k1': 0.0763932, 'Q_k2': 0.2291796, 'Q_k3': 0.2291796, 'Q_k4': 0.0763932} | ratio k2/k1 3.000000000000003 -> NOT_REPRODUCED
+vol W 3.530056647916494 facets 1200
+v1 for 240 roots in 9 s
+V1 PASS [{'perp_norm2': np.float64(1.447214), 'v1_over_V': np.float64(0.110924861), 'n': 120}, {'perp_norm2': np.float64(0.552786), 'v1_over_V': np.float64(0.369208977), 'n': 120}]
+pair classes: 25
+all classes evaluated in 11 s; SPLIT classes: 0
+partner pairs: 25 | evaluated {'R1': 25, 'R2': 25, 'R3': 22, 'R4': 22} | matches {'R1': 0, 'R2': 0, 'R3': 0, 'R4': 0} | {'R1': 'NOT_HELD', 'R2': 'NOT_HELD', 'R3': 'NOT_HELD', 'R4': 'NOT_HELD'}
+wrote PF_E8X_WINDOW_OVERLAP 12 s

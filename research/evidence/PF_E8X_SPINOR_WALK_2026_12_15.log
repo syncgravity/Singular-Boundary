@@ -1,0 +1,9 @@
+E3 Clifford 0.0
+exact 4-walk decomposition for 255 classes in 60 s
+E1 max rel err m4: 1.03e-14; q4 table check 1.05e-14; E2 3.61e-15 on 31 classes -> EXACT_IDENTITY
+E4 locality max rel 4.2382533377759473e-16
+within-tie variance shares of q4: {'T2': -0.0027972486277427775, 'L': 1.002797248627745, 'note': 'share_X = sum(dm(X) * dm(q4)) / sum(dm(q4)^2); shares of T2 and L sum to 1 because q4 = 1/4 + T2 + L'}
+q4: W base 0.987 -> +EXACT 0.997 (gain +0.010, p 0.002); EXACT alone 1.000; ALL+EXACT 0.999 -> CLOSES_GAP
+q6: W base 0.930 -> +EXACT 0.960 (gain +0.030, p 0.002); EXACT alone 0.947; ALL+EXACT 0.960 -> CLOSES_GAP
+q8: W base 0.829 -> +EXACT 0.884 (gain +0.055, p 0.002); EXACT alone 0.837; ALL+EXACT 0.869 -> IMPROVES
+wrote PF_E8X_SPINOR_WALK_2026_12_15.json 114 s
