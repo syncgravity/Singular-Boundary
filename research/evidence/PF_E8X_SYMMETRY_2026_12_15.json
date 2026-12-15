@@ -1,0 +1,128 @@
+{
+ "schema": "E8-X-SYMMETRY/1",
+ "S1": {
+  "n_A_preserving_parallel_parts": 14400,
+  "stab_order": 14400,
+  "det_pairs": {
+   "1,1": 7200,
+   "-1,-1": 7200
+  },
+  "has_minus_one": true,
+  "effective_order": 7200,
+  "n_reflections": 60,
+  "det_A_equals_det_B_always": true
+ },
+ "S2": {
+  "n_elements": 14400,
+  "n_window_preserving": 14400,
+  "verdict": "W_INVARIANT",
+  "patch_images_are_sites_20_elements": 20,
+  "patch_sites_tested": 3601
+ },
+ "S3": {
+  "-1": {
+   "roots_mapped_to_roots": 240,
+   "verdict": "ROOTS_PRESERVED"
+  },
+  "-x only": {
+   "roots_mapped_to_roots": 0,
+   "verdict": "NOT_PRESERVED"
+  },
+  "-y only": {
+   "roots_mapped_to_roots": 0,
+   "verdict": "NOT_PRESERVED"
+  },
+  "swap": {
+   "roots_mapped_to_roots": 0,
+   "verdict": "NOT_PRESERVED"
+  },
+  "rescaled swap (c y, x/c)": {
+   "roots_mapped_to_roots": 24,
+   "verdict": "NOT_PRESERVED"
+  },
+  "rescaled swap (y/c, c x)": {
+   "roots_mapped_to_roots": 24,
+   "verdict": "NOT_PRESERVED"
+  }
+ },
+ "S4": {
+  "normal": [
+   0.3090169943749474,
+   1.1102230246251565e-16,
+   0.8090169943749475,
+   -0.5000000000000002
+  ],
+  "n_sites": 3601,
+  "sites_on_plane": 375,
+  "links_total_counted_from_each_site": 241080,
+  "link_classes": {
+   "same_side": 192730,
+   "both_on_plane": 7170,
+   "one_on_plane": 36324,
+   "crossing": 4856
+  },
+  "crossing_fraction": 0.020142691222830595,
+  "off_plane_strip_counts": {
+   "0.02": 0,
+   "0.05": 0,
+   "0.1": 0
+  },
+  "min_positive_abs_u": 0.3717480344601838,
+  "reflection_maps_patch_to_itself": true,
+  "standard_sufficient_condition": "NOT_MET"
+ },
+ "S5": {
+  "n_roots_tried": 4,
+  "results": [
+   {
+    "root": 50,
+    "par_norm2": 1.4472135954999577,
+    "plane_offset": 0.6015009550075456,
+    "fraction_image_is_site": 0.42710358233823936
+   },
+   {
+    "root": 51,
+    "par_norm2": 0.5527864045000419,
+    "plane_offset": 0.37174803446018445,
+    "fraction_image_is_site": 0.13079700083310192
+   },
+   {
+    "root": 188,
+    "par_norm2": 0.5527864045000419,
+    "plane_offset": 0.37174803446018445,
+    "fraction_image_is_site": 0.13079700083310192
+   },
+   {
+    "root": 189,
+    "par_norm2": 1.4472135954999577,
+    "plane_offset": 0.6015009550075456,
+    "fraction_image_is_site": 0.42710358233823936
+   }
+  ],
+  "reference_through_origin": 1.0
+ },
+ "S6": {
+  "root_basis_gram_det_is_1": true,
+  "variants": {
+   "(phi, -1/phi)": {
+    "maps_lattice_to_itself": true,
+    "fraction_site_image_is_site": 1.0,
+    "fraction_site_preimage_is_site": 0.26687031380172177
+   },
+   "(phi, +1/phi)": {
+    "maps_lattice_to_itself": false
+   },
+   "(1/phi, -phi)": {
+    "maps_lattice_to_itself": true,
+    "fraction_site_image_is_site": 0.26687031380172177,
+    "fraction_site_preimage_is_site": 1.0
+   },
+   "(-phi, 1/phi)": {
+    "maps_lattice_to_itself": true,
+    "fraction_site_image_is_site": 1.0,
+    "fraction_site_preimage_is_site": 0.26687031380172177
+   }
+  }
+ },
+ "seconds": 34.42878198623657
+}

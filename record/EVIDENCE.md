@@ -66,6 +66,8 @@ As of 2026-12-01.
 | [E-E8XNONCRYST](#e-e8xnoncryst) | reproduced | E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(sqrt5) |
 | [E-E8XNSCALE](#e-e8xnscale) | reproduced | E8-X-NSCALE-AUDIT: N(R), N/R^4, shell densities and dW / near / deep counts from the R2D tables |
 | [E-E8XINVARIANTS](#e-e8xinvariants) | reproduced | E8-X-INVARIANTS: orbit-invariant table (neighbour-degree, depth profile) and cross-validated explanatory tests on q4, q6, q8 |
+| [E-E8XSYMMETRY](#e-e8xsymmetry) | reproduced | E8-X-SYMMETRY: block-diagonal root-system symmetries, window action, reflection planes, affine reflections and inflation of the E8 model set |
+| [E-E8XTIEABL](#e-e8xtieabl) | reproduced | E8-X-TIE-ABLATION: within-tie-group ablation of the orbit invariants and origin sensitivity |
 
 ### E-LP
 
@@ -692,6 +694,28 @@ E8-X-INVARIANTS: orbit-invariant table (neighbour-degree, depth profile) and cro
 - Data or record: [PF_E8X_INVARIANTS_2026_12_14.log](../research/evidence/PF_E8X_INVARIANTS_2026_12_14.log)
 - Data or record: [PF_E8X_GRAV_R2D_REPS_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_REPS_2026_12_14.json)
 - Note: Run 15 Dec 2026 (UTC). Needs the representatives file extracted from the local R2D block files.
+
+### E-E8XSYMMETRY
+
+E8-X-SYMMETRY: block-diagonal root-system symmetries, window action, reflection planes, affine reflections and inflation of the E8 model set
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 scripts/verify_e8_symmetry_actions.py (34 s)
+- Script: [verify_e8_symmetry_actions.py](../scripts/verify_e8_symmetry_actions.py)
+- Data or record: [PF_E8X_SYMMETRY_2026_12_15.json](../research/evidence/PF_E8X_SYMMETRY_2026_12_15.json)
+- Data or record: [PF_E8X_SYMMETRY_2026_12_15.log](../research/evidence/PF_E8X_SYMMETRY_2026_12_15.log)
+- Note: Run 15 Dec 2026 (UTC).
+
+### E-E8XTIEABL
+
+E8-X-TIE-ABLATION: within-tie-group ablation of the orbit invariants and origin sensitivity
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 scripts/run_e8_tie_ablation.py (598 s, 2 cores)
+- Script: [run_e8_tie_ablation.py](../scripts/run_e8_tie_ablation.py)
+- Data or record: [PF_E8X_TIE_ABLATION_2026_12_14.json](../research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json)
+- Data or record: [PF_E8X_TIE_ABLATION_2026_12_14.log](../research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.log)
+- Note: Run 15 Dec 2026 (UTC). Reads the E8-X-INVARIANTS table.
 
 ## Run of every verifier on `main`, 29 November
 
