@@ -1,0 +1,5 @@
+walk formulas for 255 classes in 22 s
+A1 PASS 3.83690693739002e-14
+A2 GALOIS_CONJUGATE_SUMS denominators a: {'1': 21, '2': 15, '5': 110, '10': 109} b: {'1': 28, '2': 21, '5': 103, '10': 103} | b*sqrt5/a {'min': 0.18056425839052828, 'max': 0.4104228564475006, 'mean': 0.2683837000200967, 'std': 0.053744057951773554}
+B1 {'d_window': 57.61606056, 'd_patch': 58.496783652574486, 'rel_d': 0.015055923378715941, 'd2_window': 3464.4232878070366, 'd2_patch': 3574.9131990681362, 'rel_d2': 0.030907019306063377, 'patch_sites': 1100161.0, 'label': 'DISAGREES'}
+verdict NOT_ESTABLISHED
