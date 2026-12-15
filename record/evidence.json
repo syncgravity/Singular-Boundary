@@ -1513,6 +1513,37 @@
     }
    ],
    "note": "Run 15 Dec 2026 (UTC)."
+  },
+  {
+   "id": "E-E8XWALK",
+   "what": "E8-X-WALK-PROBE: walk-count and directional invariants, the first run with the histogram bins, and the multi-orbit key decomposition",
+   "status": "reproduced",
+   "how": "python3 scripts/run_e8_walk_probe.py (359 s features, 109 s statistics, 2 cores)",
+   "script": [
+    {
+     "path": "scripts/run_e8_walk_probe.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_WALK_PROBE_2026_12_14.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_WALK_PROBE_2026_12_14.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_WALK_PROBE_FIRSTRUN_2026_12_14.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_GRAV_R2D_MULTIORBIT_REPS_2026_12_14.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC). The first run (with the histogram bins) is kept as PF_E8X_WALK_PROBE_FIRSTRUN."
   }
  ]
 }

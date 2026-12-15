@@ -103,7 +103,7 @@ def render(led, ev):
            '`re-derived` (argument worked through again), `re-run` (script executed), `statement-read`, `status-line-read`, `read` (source consulted), `reported` (taken from a summary).', '',
            '| Class | Rows |', '|---|---:|']
     out += [f"| {v} | {sum(r['cls'] == k for r in led['rows'])} |" for k, v in CLASSES.items()]
-    out += ['', '## Three pillars (E8-THESIS to E8-X-ORBIT-SIGNATURES)', '',
+    out += ['', '## Three pillars (E8-THESIS to E8-X-WALK-PROBE)', '',
             'The record is organised around three pillars. The pillars say what the E8 quasicrystal does differently from a hypercubic lattice; the Yang-Mills existence and mass-gap statement (GOAL) is open. The P0-P5 gate material is kept in Appendix A and B.', '']
     byid = {r['id']: r for r in led['rows']}
     for n, title, blurb, rs in PILLARS:

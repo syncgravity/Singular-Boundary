@@ -1,0 +1,14 @@
+features computed for 255 classes in 359 s
+W1 failures: 31 [[15.1554, 49, ['ch0', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7']], [29.758, 75, ['ch0', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7']], [39.6774, 58, ['ch0', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7']], [53.3856, 52, ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6']]]
+q4: base W 0.403 | NEW alone 0.989 | +WALK 0.963 (gain +0.561, p 0.002) | +DIR 0.978 (gain +0.575, p 0.002) | +FAIL 0.873 (gain +0.471, p 0.002) | +NEW 0.987 (gain +0.584, p 0.002) -> EXPLAINED; max resid 0.022
+q6: base W 0.609 | NEW alone 0.948 | +WALK 0.923 (gain +0.315, p 0.002) | +DIR 0.930 (gain +0.322, p 0.002) | +FAIL 0.882 (gain +0.273, p 0.002) | +NEW 0.931 (gain +0.323, p 0.002) -> EXPLAINED; max resid 0.089
+q8: base W 0.720 | NEW alone 0.870 | +WALK 0.836 (gain +0.116, p 0.002) | +DIR 0.846 (gain +0.126, p 0.002) | +FAIL 0.832 (gain +0.112, p 0.002) | +NEW 0.835 (gain +0.115, p 0.002) -> PARTIAL; max resid 0.353
+[no multi-orbit, n=253] q4: base 0.389; +NEW 0.987 (gain +0.598, p 0.002) -> EXPLAINED
+[no multi-orbit, n=253] q6: base 0.604; +NEW 0.932 (gain +0.328, p 0.002) -> EXPLAINED
+[no multi-orbit, n=253] q8: base 0.720; +NEW 0.838 (gain +0.119, p 0.002) -> PARTIAL
+17-subgroup pairs q4: base r=+0.66 sign 17/21 | +NEW r=+1.00 sign 21/21
+17-subgroup pairs q6: base r=+0.83 sign 17/21 | +NEW r=+0.98 sign 18/21
+17-subgroup pairs q8: base r=+0.89 sign 19/21 | +NEW r=+0.97 sign 21/21
+multi-orbit key [243.6421, 0.3579, 0.347524, 71] orbits seen 3 sizes [7200, 2400, 3600] sum 13200 of 13200 | q spread {'q4': '1.95e-02', 'q6': '5.00e-02', 'q8': '7.83e-02'} -> Q_DIFFERS_BETWEEN_ORBITS
+multi-orbit key [207.7536, 0.2464, 0.45898, 74] orbits seen 1 sizes [7200] sum 7200 of 7800 | q spread {'q4': '0.00e+00', 'q6': '0.00e+00', 'q8': '0.00e+00'} -> SINGLE_VALUED_q
+wrote /home/claude/singular-boundary/research/evidence/PF_E8X_WALK_PROBE_2026_12_14.json 463 s
