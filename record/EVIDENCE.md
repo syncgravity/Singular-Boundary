@@ -64,6 +64,8 @@ As of 2026-12-01.
 | [E-E8XGRAVR2D](#e-e8xgravr2d) | recorded | E8-X-GRAV-R2D: checkpointed boundary-to-interior hierarchy, 10 blocks to |x|^2 <= 250 (1,109,761 sites), exact D0 moments per class, within-degree and cross-degree tests |
 | [E-E8XGRAVR2E](#e-e8xgravr2e) | reproduced | E8-X-GRAV-R2E: exact tie test and isotonic diagnostic of q4, q6, q8 against |y|^2, Omega, degree and |x|^2 on the 257-class table of R2D |
 | [E-E8XNONCRYST](#e-e8xnoncryst) | reproduced | E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(sqrt5) |
+| [E-E8XNSCALE](#e-e8xnscale) | reproduced | E8-X-NSCALE-AUDIT: N(R), N/R^4, shell densities and dW / near / deep counts from the R2D tables |
+| [E-E8XINVARIANTS](#e-e8xinvariants) | reproduced | E8-X-INVARIANTS: orbit-invariant table (neighbour-degree, depth profile) and cross-validated explanatory tests on q4, q6, q8 |
 
 ### E-LP
 
@@ -666,6 +668,30 @@ E8-X-NONCRYST: exact traces of the 120 unit icosians acting on R^4 and R^8 in Q(
 - Script: [23_noncrystallographic.py](../research/verification/e8_exact/23_noncrystallographic.py)
 - Data or record: [PF_E8X_NONCRYST_2026_12_13.json](../research/evidence/PF_E8X_NONCRYST_2026_12_13.json)
 - Note: Run 13 Dec 2026 (UTC); log e8x_noncrystallographic.log in research/verification/e8_exact.
+
+### E-E8XNSCALE
+
+E8-X-NSCALE-AUDIT: N(R), N/R^4, shell densities and dW / near / deep counts from the R2D tables
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 scripts/audit_e8_n_scaling.py (under 1 s)
+- Script: [audit_e8_n_scaling.py](../scripts/audit_e8_n_scaling.py)
+- Data or record: [PF_E8X_NSCALE_AUDIT_2026_12_14.json](../research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json)
+- Data or record: [PF_E8X_NSCALE_AUDIT_2026_12_14.log](../research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.log)
+- Data or record: [PF_E8X_GRAV_R2D_STATE_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_STATE_2026_12_14.json)
+- Note: Run 15 Dec 2026 (UTC).
+
+### E-E8XINVARIANTS
+
+E8-X-INVARIANTS: orbit-invariant table (neighbour-degree, depth profile) and cross-validated explanatory tests on q4, q6, q8
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 scripts/run_e8_invariant_table.py --nperm 20000 (87 s features, 20 s statistics, 2 cores)
+- Script: [run_e8_invariant_table.py](../scripts/run_e8_invariant_table.py)
+- Data or record: [PF_E8X_INVARIANTS_2026_12_14.json](../research/evidence/PF_E8X_INVARIANTS_2026_12_14.json)
+- Data or record: [PF_E8X_INVARIANTS_2026_12_14.log](../research/evidence/PF_E8X_INVARIANTS_2026_12_14.log)
+- Data or record: [PF_E8X_GRAV_R2D_REPS_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_REPS_2026_12_14.json)
+- Note: Run 15 Dec 2026 (UTC). Needs the representatives file extracted from the local R2D block files.
 
 ## Run of every verifier on `main`, 29 November
 

@@ -9,7 +9,8 @@
    "E8-X-GRAV-R2B",
    "E8-X-GRAV-R2C",
    "E8-X-GRAV-R2D",
-   "E8-X-GRAV-R2E"
+   "E8-X-GRAV-R2E",
+   "E8-X-INVARIANTS"
   ]
  },
  {
@@ -51,7 +52,8 @@
    "SRC-YM",
    "E8-X-NONCRYST",
    "E8-X-SCALING-CRITERIA",
-   "E8-X-MTHEORY-LINK"
+   "E8-X-MTHEORY-LINK",
+   "E8-X-NSCALE-AUDIT"
   ]
  }
 ]

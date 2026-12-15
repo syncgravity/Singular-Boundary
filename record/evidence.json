@@ -1390,6 +1390,60 @@
     }
    ],
    "note": "Run 13 Dec 2026 (UTC); log e8x_noncrystallographic.log in research/verification/e8_exact."
+  },
+  {
+   "id": "E-E8XNSCALE",
+   "what": "E8-X-NSCALE-AUDIT: N(R), N/R^4, shell densities and dW / near / deep counts from the R2D tables",
+   "status": "reproduced",
+   "how": "python3 scripts/audit_e8_n_scaling.py (under 1 s)",
+   "script": [
+    {
+     "path": "scripts/audit_e8_n_scaling.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_GRAV_R2D_STATE_2026_12_14.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC)."
+  },
+  {
+   "id": "E-E8XINVARIANTS",
+   "what": "E8-X-INVARIANTS: orbit-invariant table (neighbour-degree, depth profile) and cross-validated explanatory tests on q4, q6, q8",
+   "status": "reproduced",
+   "how": "python3 scripts/run_e8_invariant_table.py --nperm 20000 (87 s features, 20 s statistics, 2 cores)",
+   "script": [
+    {
+     "path": "scripts/run_e8_invariant_table.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_INVARIANTS_2026_12_14.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_INVARIANTS_2026_12_14.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_GRAV_R2D_REPS_2026_12_14.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC). Needs the representatives file extracted from the local R2D block files."
   }
  ]
 }
