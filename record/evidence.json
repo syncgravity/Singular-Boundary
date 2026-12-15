@@ -1444,6 +1444,52 @@
     }
    ],
    "note": "Run 15 Dec 2026 (UTC). Needs the representatives file extracted from the local R2D block files."
+  },
+  {
+   "id": "E-E8XSYMMETRY",
+   "what": "E8-X-SYMMETRY: block-diagonal root-system symmetries, window action, reflection planes, affine reflections and inflation of the E8 model set",
+   "status": "reproduced",
+   "how": "python3 scripts/verify_e8_symmetry_actions.py (34 s)",
+   "script": [
+    {
+     "path": "scripts/verify_e8_symmetry_actions.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.log",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC)."
+  },
+  {
+   "id": "E-E8XTIEABL",
+   "what": "E8-X-TIE-ABLATION: within-tie-group ablation of the orbit invariants and origin sensitivity",
+   "status": "reproduced",
+   "how": "python3 scripts/run_e8_tie_ablation.py (598 s, 2 cores)",
+   "script": [
+    {
+     "path": "scripts/run_e8_tie_ablation.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.log",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC). Reads the E8-X-INVARIANTS table."
   }
  ]
 }

@@ -3506,6 +3506,83 @@
    ]
   },
   {
+   "id": "E8-X-SYMMETRY",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "E8-X-SYMMETRY: the exact block-diagonal symmetry group has 14,400 elements (60 reflections) and preserves W; reflections are exact only through the origin (bond-midplane images are sites for 13% or 43%); 2.0% of links cross the origin plane; inflation is a semigroup (15 Dec)",
+   "statement": "(Exact algebra on the 240 roots and 1200 window facets, checked numerically to 1e-9, plus counts on the complete 12,001-site patch; script scripts/verify_e8_symmetry_actions.py, whose docstring fixes tests S1-S6 before the first run; 34 s.) S1: the group Stab of pairs (A, B) in O(4) x O(4) with (A alpha_par, B alpha_perp) a root for every root has 14,400 elements: 7,200 with det A = det B = +1 and 7,200 with -1, -1 (it contains -1, so the effective order is 7,200); det A = det B for every element, including 60 reflections, so every reflection of parallel space is accompanied by one of perpendicular space. S2: B maps the facet set of W to itself for all 14,400 elements (W_INVARIANT), so every element maps the model set to itself; checked directly: the images of all 3,601 sites with |x|^2 <= 14.4 under 20 seeded elements are sites. S3: among -1, -x only, -y only, the swap (x, y) -> (y, x) and the two rescaled swaps with c^2 = 1.4472/0.5528, only -1 permutes the roots (240 of 240); -x only, -y only and the swap map none of the roots to roots, and the rescaled swaps 24 of 240. So there is no separate exact inversion of either factor and no exact exchange of the parallel and perpendicular spaces. S4: for one reflection (A, B) with normal n, the plane x.n = 0 maps the patch to itself exactly. Among the 3,601 sites, 375 lie on the plane; of 241,080 links counted from each site, 192,730 join sites on one side, 7,170 lie in the plane, 36,324 have one endpoint on the plane and 4,856 (2.0%) join sites strictly on opposite sides. The smallest positive |x.n| in this patch is 0.372 (no off-plane site within 0.1); this is not claimed for larger radii. The standard sufficient condition for lattice reflection positivity of a nearest-neighbour action (no link joins strictly opposite sides of the plane) is NOT_MET; that shows the standard argument does not apply here, not that reflection positivity fails for any particular action. S5: for a root r with r_par parallel to n, f(x, y) = (A x + r_par, B y + r_perp) is a lattice automorphism and a reflection of x in the plane x.n = |r_par|/2, but it maps only 42.7% of the sites (|r_par|^2 = 1.447) or 13.1% (|r_par|^2 = 0.553) to sites, against 100% for the plane through the origin: because W is bounded and not translation invariant, reflections are exact only through the origin. S6: Phi = diag(phi, -1/phi) (and diag(-phi, 1/phi), diag(1/phi, -phi)) maps the E8 lattice onto itself, diag(phi, +1/phi) does not; Phi maps 100% of the patch sites to sites and only 26.7% of sites have a site as Phi-preimage, so inflation maps the model set into itself, injectively and not onto: a semigroup, not an inverse symmetry. Consequence: the exact symmetries of the site set found here are the origin-fixing group Stab (with W_INVARIANT) and the inflation semigroup; there is no translation-covariant family of reflection planes and links cross the origin plane, which is why the textbook Euclidean-lattice reflection-positivity argument is not available on this patch. Whether reflection positivity can hold for some action on the model set is not decided here. Open: reflection-type structure for the window-adapted measure, and large-radius behaviour of the layer gap.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "scripts/verify_e8_symmetry_actions.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.log",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-X-WINDOW",
+    "E8-X-INFLATION",
+    "E8-X-GRAV-R2D"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Run 15 Dec 2026 (UTC). Reflection-plane counts use sites with |x|^2 <= 14.4 of the complete patch.",
+   "evidence": [
+    "E-E8XSYMMETRY"
+   ]
+  },
+  {
+   "id": "E8-X-TIE-ABLATION",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "E8-X-TIE-ABLATION: inside the 74 equal-|y|^2 groups the variation of q is carried jointly by neighbour-degree and boundary-depth profiles (cross-validated W 0.41, 0.58, 0.68; null p = 5e-4), not by any single feature, degree, Omega or |x|^2; 32-59% of it stays unexplained; the origin only distorts the model with gap and contact columns (15 Dec)",
+   "statement": "(255-class table of E8-X-INVARIANTS; script scripts/run_e8_tie_ablation.py, whose docstring fixes tests A-D and an amendment before the completed run; seed 20261216; 20000 permutations for A, 2000 within-group permutations for B.) 74 tie groups of equal |y|^2 hold 204 classes. A. Group-level: the spread of q inside a group against the range of each of 19 features, Bonferroni threshold 0.05/57: resolved only for q4 with the neighbour-degree mean (rho 0.42, p 2.5e-4), q6 with the neighbour-degree mean (0.38, p 7.0e-4), q8 with Omega (0.39, p 8.5e-4) and with the mean 60-nearest-facet depth offset (0.38, p 7.0e-4); no other feature resolves. No whole tie group shares Omega; 17 sub-groups of classes share both |y|^2 and Omega: all 17 differ in degree and none in |x|^2, and q differs inside them by 3.3% (q4), 5.9% (q6), 8.7% (q8) on average and up to 7.1%, 14%, 23%. B. Group-demeaned q regressed on group-demeaned features (ridge 1, leave-one-group-out), W = within-group variance explained: all 19 features W = 0.41, 0.58, 0.68 (q4, q6, q8; permutation null p = 5e-4, the floor of 2000 permutations). Dropping degree, Omega and |x|^2 leaves W at 0.42, 0.58, 0.68; dropping the neighbour-degree (NB1) block gives 0.26, 0.28, 0.31; dropping the distance-2 block (NB2) 0.22, 0.28, 0.34; dropping the depth profile 0.29, 0.44, 0.56. One block alone: NB1 0.15, 0.12, 0.18; NB2 0.14, 0.12, 0.04; depth 0.21, 0.10, 0.015; degree, Omega and |x|^2 0.06, 0.03, 0.075 (for q8 NB2 alone and the depth block alone, and for q6 the BASE block alone, are not informative at p < 0.01). Removing any single feature leaves W >= 0.25, 0.43, 0.50. So the information is spread jointly over the profiles with redundancy; no single feature, and no block, is the carrier. C. Origin class (a singleton |y|^2 = 0, outside A and B): out-of-fold R^2 of q4, q6, q8 for the model with the neighbour blocks changes from 0.956, 0.975, 0.976 to 0.941, 0.966, 0.970 when the origin is removed; for the model without Omega, |y|^2, |x|^2 from 0.957, 0.974, 0.973 to 0.950, 0.968, 0.969; for the model that adds the gap and contact columns from 0.570, 0.915, 0.958 to 0.938, 0.967, 0.972. The origin is therefore a leverage point only for the columns that are degenerate there. D. With the best-W set per ratio (chosen as a maximum over sets, so descriptive) the largest remaining within-group residual spreads are still 18%, 29%, 41% (q4, q6, q8). Conclusion: the equal-|y|^2 splits are tied to the local neighbourhood and boundary-distance profile as a whole; 59%, 42%, 32% of the within-group variance of q4, q6, q8 is unexplained by these features and no closed form is claimed. Open: other invariants (walk counts, angular distribution of neighbours, 3-hop profiles) and whether the 17 same-|y|^2, same-Omega degree splits can be traced to the facet that distinguishes them.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "scripts/run_e8_tie_ablation.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_INVARIANTS_2026_12_14.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-X-INVARIANTS",
+    "E8-X-GRAV-R2E"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Run 15 Dec 2026 (UTC); 598 s on 2 cores.",
+   "evidence": [
+    "E-E8XTIEABL"
+   ]
+  },
+  {
    "id": "E8-X-EXTRAMODES",
    "track": "e8-quasicrystal",
    "cls": "finite",

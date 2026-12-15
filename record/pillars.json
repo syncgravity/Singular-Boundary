@@ -10,7 +10,8 @@
    "E8-X-GRAV-R2C",
    "E8-X-GRAV-R2D",
    "E8-X-GRAV-R2E",
-   "E8-X-INVARIANTS"
+   "E8-X-INVARIANTS",
+   "E8-X-TIE-ABLATION"
   ]
  },
  {
@@ -24,7 +25,8 @@
    "E8-X-FIBINPUT",
    "E8-X-EXTRAMODES",
    "E8-X-SLICE",
-   "E8-X-Z5MATCH"
+   "E8-X-Z5MATCH",
+   "E8-X-SYMMETRY"
   ]
  },
  {

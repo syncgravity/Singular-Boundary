@@ -1,0 +1,13 @@
+S1 {'n_A_preserving_parallel_parts': 14400, 'stab_order': 14400, 'det_pairs': {'1,1': 7200, '-1,-1': 7200}, 'has_minus_one': True, 'effective_order': 7200, 'n_reflections': 60, 'det_A_equals_det_B_always': True}
+S2 {'n_elements': 14400, 'n_window_preserving': 14400, 'verdict': 'W_INVARIANT'}
+   layer 1: +120 sites  (20 s)
+   layer 2: +840 sites  (20 s)
+   layer 3: +1920 sites  (21 s)
+   layer 4: +5280 sites  (23 s)
+   layer 5: +3840 sites  (27 s)
+S2 patch 20 / 20 elements, sites 3601
+S3 {'-1': 240, '-x only': 0, '-y only': 0, 'swap': 0, 'rescaled swap (c y, x/c)': 24, 'rescaled swap (y/c, c x)': 24}
+S4 {'sites_on_plane': 375, 'link_classes': {'same_side': 192730, 'both_on_plane': 7170, 'one_on_plane': 36324, 'crossing': 4856}, 'crossing_fraction': 0.020142691222830595, 'off_plane_strip_counts': {'0.02': 0, '0.05': 0, '0.1': 0}, 'min_positive_abs_u': 0.3717480344601838, 'reflection_maps_patch_to_itself': True, 'standard_sufficient_condition': 'NOT_MET'}
+S5 [(1.4472135954999577, 0.4271), (0.5527864045000419, 0.1308), (0.5527864045000419, 0.1308), (1.4472135954999577, 0.4271)]
+S6 {'(phi, -1/phi)': {'maps_lattice_to_itself': True, 'fraction_site_image_is_site': 1.0, 'fraction_site_preimage_is_site': 0.26687031380172177}, '(phi, +1/phi)': {'maps_lattice_to_itself': False}, '(1/phi, -phi)': {'maps_lattice_to_itself': True, 'fraction_site_image_is_site': 0.26687031380172177, 'fraction_site_preimage_is_site': 1.0}, '(-phi, 1/phi)': {'maps_lattice_to_itself': True, 'fraction_site_image_is_site': 1.0, 'fraction_site_preimage_is_site': 0.26687031380172177}}
+wrote /home/claude/singular-boundary/research/evidence/PF_E8X_SYMMETRY_2026_12_15.json 34 s

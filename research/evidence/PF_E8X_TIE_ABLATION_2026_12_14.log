@@ -1,0 +1,15 @@
+rows 255 tie groups 74 rows in groups 204
+A q4: groups identical(deg,Omega) 0, identical Omega 0; mean spread identical-Omega None; rest 0.057; top |rho|: [('nb1_mean', 0.42, '2.5e-04', np.True_), ('nb1_min', 0.37, '1.0e-03', np.False_), ('nb2_count', 0.34, '3.2e-03', np.False_), ('nb2_mean', 0.33, '2.9e-03', np.False_), ('nb1_std', 0.32, '4.6e-03', np.False_)]
+A q6: groups identical(deg,Omega) 0, identical Omega 0; mean spread identical-Omega None; rest 0.101; top |rho|: [('nb1_mean', 0.38, '7.0e-04', np.True_), ('omega', 0.35, '2.6e-03', np.False_), ('med', 0.34, '3.4e-03', np.False_), ('nb1_min', 0.33, '3.5e-03', np.False_), ('p60', 0.33, '5.1e-03', np.False_)]
+A q8: groups identical(deg,Omega) 0, identical Omega 0; mean spread identical-Omega None; rest 0.143; top |rho|: [('omega', 0.39, '8.5e-04', np.True_), ('p60', 0.38, '7.0e-04', np.True_), ('med', 0.38, '1.3e-03', np.False_), ('gap2', 0.37, '1.6e-03', np.False_), ('p12', 0.36, '1.7e-03', np.False_)]
+A2 subgroups sharing |y|^2 and Omega: {'n_subgroups': 17, 'degrees_differ': 17, 'x2_differ': 0, 'q4': {'mean_spread': 0.032503401972854, 'median_spread': 0.028935012865687195, 'max_spread': 0.07136571372222714}, 'q6': {'mean_spread': 0.05904390398522845, 'median_spread': 0.06042947464774685, 'max_spread': 0.13974538160453367}, 'q8': {'mean_spread': 0.08684406496555053, 'median_spread': 0.07111233134892912, 'max_spread': 0.22918891775464867}}
+B q4: ALL W=0.408 p=0.0005 | ALL-BASE +0.424 ALL-NB1 +0.261 ALL-NB2 +0.222 ALL-DEPTH +0.290 only-BASE +0.061 only-NB1 +0.146 only-NB2 +0.142 only-DEPTH +0.209
+B q6: ALL W=0.580 p=0.0005 | ALL-BASE +0.584 ALL-NB1 +0.277 ALL-NB2 +0.277 ALL-DEPTH +0.444 only-BASE +0.030 only-NB1 +0.123 only-NB2 +0.119 only-DEPTH +0.103
+B q8: ALL W=0.680 p=0.0005 | ALL-BASE +0.681 ALL-NB1 +0.311 ALL-NB2 +0.339 ALL-DEPTH +0.560 only-BASE +0.075 only-NB1 +0.179 only-NB2 +0.039 only-DEPTH +0.015
+C M5 {'q4': (0.956, 0.941), 'q6': (0.975, 0.966), 'q8': (0.976, 0.97)}
+C M6 {'q4': (0.57, 0.938), 'q6': (0.915, 0.967), 'q8': (0.958, 0.972)}
+C M7 {'q4': (0.957, 0.95), 'q6': (0.974, 0.968), 'q8': (0.973, 0.969)}
+D q4: best set ALL-nb1_fracdW W=0.430; worst resid spreads [0.181, 0.138, 0.128, 0.119, 0.092]
+D q6: best set ALL-gap2 W=0.591; worst resid spreads [0.29, 0.229, 0.197, 0.189, 0.178]
+D q8: best set ALL-nb2_std W=0.688; worst resid spreads [0.406, 0.372, 0.315, 0.296, 0.234]
+wrote /home/claude/singular-boundary/research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json 598 s
