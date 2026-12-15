@@ -3759,7 +3759,7 @@
    "track": "e8-quasicrystal",
    "cls": "finite",
    "title": "E8-X-GALOIS-WALK: with parallel and perpendicular link vectors the closed-4-walk sums are Galois conjugates a +/- b sqrt5 with rational a, b on all 255 classes; the window-overlap prediction of the pair term misses the patch average by 1.5% and 3.1%, so the pair-level bridge is not established (15 Dec)",
-   "statement": "(Operators P and G on the graph of E8-X-GRAV-R2D with the D0 gamma matrices and link blocks 0.5 i (v.Gamma), v = un-normalised parallel link vector alpha_par for P and perpendicular alpha_perp for G; script scripts/run_e8_galois_walk.py, whose docstring pre-registers gates A1, A2, B1 and the bridge verdict before the first run; 22 s, 2 cores.) Verified (A1): the closed-walk formula m4^X = (1/4) sum over all closed 4-walks of (v1.v2)(v3.v4) - (v1.v3)(v2.v4) + (v1.v4)(v2.v3) equals the sparse-matrix value to 3.8e-14 on 255 classes. Verified (A2, label GALOIS_CONJUGATE_SUMS): m4^P = a + b sqrt5 and m4^G = a - b sqrt5 with a, b rational, denominators in {1, 2, 5, 10}, on all 255 classes; b sqrt5 / a ranges over 0.181-0.410 (mean 0.268); this follows from the Galois-conjugate inner products and is a consistency check, not an independent result. Numerical, finding (B1, label DISAGREES, tolerance 1.0% fixed in advance): the window prediction <d> = sum_alpha (1 - f_alpha), <d^2> = <d> + sum over ordered pairs (1 - f_alpha - f_beta + Q), f = 1 - v1/V, gives 57.616 and 3464.4; the class-table average over 1,100,161 sites is 58.497 and 3574.9 (relative differences 1.5% and 3.1%). Bridge verdict NOT_ESTABLISHED. Diagnostic (not a gate, run after the verdict): uniform Monte Carlo in W (60,247 points) gives <d> = 57.67 and <d^2> = 3472.6, within 0.2% of the window formula, so the window side holds and the gap lies in the weighting of the class-table patch, which is not uniform in y. Four-window overlaps that govern L4 itself are not computed.",
+   "statement": "(Operators P and G on the graph of E8-X-GRAV-R2D with the D0 gamma matrices and link blocks 0.5 i (v.Gamma), v = un-normalised parallel link vector alpha_par for P and perpendicular alpha_perp for G; script scripts/run_e8_galois_walk.py, whose docstring pre-registers gates A1, A2, B1 and the bridge verdict before the first run; 22 s, 2 cores.) Verified (A1): the closed-walk formula m4^X = (1/4) sum over all closed 4-walks of (v1.v2)(v3.v4) - (v1.v3)(v2.v4) + (v1.v4)(v2.v3) equals the sparse-matrix value to 3.8e-14 on 255 classes. Verified (A2, label GALOIS_CONJUGATE_SUMS): m4^P = a + b sqrt5 and m4^G = a - b sqrt5 with a, b rational, denominators in {1, 2, 5, 10}, on all 255 classes; b sqrt5 / a ranges over 0.181-0.410 (mean 0.268); this follows from the Galois-conjugate inner products and is a consistency check, not an independent result. Numerical, finding (B1, label DISAGREES, tolerance 1.0% fixed in advance): the window prediction <d> = sum_alpha (1 - f_alpha), <d^2> = <d> + sum over ordered pairs (1 - f_alpha - f_beta + Q), f = 1 - v1/V, gives 57.616 and 3464.4; the class-table average over 1,100,161 sites is 58.497 and 3574.9 (relative differences 1.5% and 3.1%). Bridge verdict NOT_ESTABLISHED. Diagnostic (not a gate, run after the verdict): uniform Monte Carlo in W (60,247 points) gives <d> = 57.67 and <d^2> = 3472.6, within 0.2% of the window formula, so the window side holds and the gap lies in the weighting of the class-table patch, which is not uniform in y. Scope: this row tests the pair term (degree and degree squared) as a proxy and does not test the Clifford 4-cycle term L4; the four-window object that governs L4 is tested in E8-X-L4-WINDOW.",
    "check": "re-run",
    "sources": [
     {
@@ -3795,6 +3795,49 @@
    "note": "Run 15 Dec 2026 (UTC).",
    "evidence": [
     "E-E8XGALOISWALK"
+   ]
+  },
+  {
+   "id": "E8-X-L4-WINDOW",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "E8-X-L4-WINDOW: the closed-4-walk sum of the m4 identity is an exact sum of indicators of four-window intersections (1.26 million root 4-tuples, 1e-14 on 255 classes); its uniform-window mean sits 3.7% below the class-table patch mean, and Galois-partner tuple classes do not have equal overlap (20 of 138) (15 Dec)",
+   "statement": "(Same model set, window and neighbour rule as E8-X-GRAV-R2D; script scripts/run_e8_l4_window.py, whose docstring pre-registers gates L1-L3 and the verdict before the first run; 1,081 s, 1 core. An implementation setting, the chunk size, was changed after a first attempt was stopped for memory; no gate changed.) Verified (L1): m4^X(y) = sum over the 1,260,720 sum-zero root 4-tuples T of w_X(T) 1[y in W n (W - s1) n (W - s2) n (W - s3)], with s1 = a1, s2 = a1 + a2, s3 = -a4 in perpendicular space and w the Clifford weight (1/4)[(v1.v2)(v3.v4) - (v1.v3)(v2.v4) + (v1.v4)(v2.v3)]; at the 255 class representatives it reproduces the stored m4 to 1.1e-15 (D0, unit parallel link vectors), 3.6e-14 (parallel vectors) and 3.8e-14 (perpendicular vectors). This is the exact window-side form of the closed 4-cycle term of E8-X-SPINOR-WALK; the tuples use the distinct two-step shifts s2 listed in the output file. Numerical (L2, label DISAGREES, tolerance 1.0% fixed in advance): over a uniform sample of W (16,000 points, seed 20261215) <m4^D0>_W = 3474.1 with Monte Carlo standard error 0.23%; the site-weighted class-table mean is 3608.1 (3.7%). The same sample gives <d> = 57.58 and <d^2> = 3462.5 against 58.50 and 3574.9 in the patch (3.2% in <d^2>): the m4 difference follows the degree-squared difference, consistent with the E8-X-GALOIS-WALK diagnostic that the class-table patch is not uniform in y. Numerical (L3, label NOT_HELD, tolerance 4 binomial standard errors fixed in advance): the 276 classes of ordered tuples by parallel and perpendicular Gram matrices contain 138 Galois-partner pairs of equal size (parallel Gram of one = perpendicular Gram of the other); only 20 pairs have equal four-window overlap fractions, and many pairs have overlap 0 against 0.03-0.19, as expected when the window is fixed in perpendicular space while the conjugation exchanges the two spaces. Descriptive (L4): uniform-window means of m4 are 3474.1 (D0), 5004.8 (parallel vectors), 4572.3 (unit perpendicular vectors) and 2871.6 (perpendicular vectors). Verdict NOT_ESTABLISHED (L1 PASS, L2 DISAGREES, L3 NOT_HELD). Not tested: a mechanism for the patch weighting, and q6 or q8.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "scripts/run_e8_l4_window.py",
+     "ref": "record/e8x-spinor-walk-window-analog@f15e17210645492c0658b4fe6c2c6fe59d5bed7e"
+    },
+    {
+     "path": "research/evidence/PF_E8X_L4_WINDOW_2026_12_15.json",
+     "ref": "record/e8x-spinor-walk-window-analog@f15e17210645492c0658b4fe6c2c6fe59d5bed7e"
+    },
+    {
+     "path": "research/evidence/PF_E8X_L4_WINDOW_2026_12_15.log",
+     "ref": "record/e8x-spinor-walk-window-analog@f15e17210645492c0658b4fe6c2c6fe59d5bed7e"
+    }
+   ],
+   "depends_on": [
+    "E8-X-SPINOR-WALK",
+    "E8-X-GALOIS-WALK",
+    "E8-X-WINDOW-OVERLAP"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_L4_WINDOW_2026_12_15.json",
+     "ref": "record/e8x-spinor-walk-window-analog@f15e17210645492c0658b4fe6c2c6fe59d5bed7e"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC).",
+   "evidence": [
+    "E-E8XL4WINDOW"
    ]
   },
   {

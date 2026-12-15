@@ -1613,6 +1613,29 @@
     }
    ],
    "note": "Run 15 Dec 2026 (UTC)."
+  },
+  {
+   "id": "E-E8XL4WINDOW",
+   "what": "E8-X-L4-WINDOW: four-window tuple sum of the exact m4 identity, uniform-window mean and Galois pairing of tuple classes",
+   "status": "reproduced",
+   "how": "python3 scripts/run_e8_l4_window.py (1,081 s, 1 core)",
+   "script": [
+    {
+     "path": "scripts/run_e8_l4_window.py",
+     "ref": "record/e8x-spinor-walk-window-analog@f15e17210645492c0658b4fe6c2c6fe59d5bed7e"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_L4_WINDOW_2026_12_15.json",
+     "ref": "record/e8x-spinor-walk-window-analog@f15e17210645492c0658b4fe6c2c6fe59d5bed7e"
+    },
+    {
+     "path": "research/evidence/PF_E8X_L4_WINDOW_2026_12_15.log",
+     "ref": "record/e8x-spinor-walk-window-analog@f15e17210645492c0658b4fe6c2c6fe59d5bed7e"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC)."
   }
  ]
 }

@@ -1,0 +1,6 @@
+sum-zero root 4-tuples: 1260720 2 s
+L1 PASS {'Pn': 1.1195281056310984e-15, 'P': 3.6007904540035894e-14, 'G': 3.79355205674169e-14} 10 s
+uniform-W evaluated 1079 s
+L2 {'m4_W': 3474.0599384157404, 'm4_patch': 3608.119386203936, 'rel': 0.03715493680746468, 'mc_se_rel': 0.0022621516417305363, 'label': 'DISAGREES', 'd_W': 57.5781875, 'd_patch': 58.496783652574486, 'd2_W': 3462.4568125, 'd2_patch': 3574.9131990681362}
+L3 {'n_classes': 276, 'n_self_partner': 0, 'n_pairs': 138, 'n_match': 20, 'label': 'NOT_HELD'}
+verdict NOT_ESTABLISHED (L1=PASS, L2=DISAGREES, L3=NOT_HELD)
