@@ -88,6 +88,17 @@
       "GALOIS_CONJUGATE_SUMS",
       "NOT_ESTABLISHED"
      ]
+    },
+    {
+     "text": "The closed 4-cycle sum in the exact m4 identity is a sum of indicators of four-window intersections over 1,260,720 root 4-tuples, exact to 1e-14 on 255 classes.",
+     "row": "E8-X-L4-WINDOW",
+     "file": "research/evidence/PF_E8X_L4_WINDOW_2026_12_15.json",
+     "expr": "[d['n_tuples'], d['L1'], d['L1_max_rel']['P'] < 1e-12]",
+     "expect": [
+      1260720,
+      "PASS",
+      true
+     ]
     }
    ],
    "not_determined": "No gauge action is constructed in the record. The local structure an action would sum over depends on the position in the window beyond |y|^2; it is statistically predicted by multi-hop connectivity and link directions, but no closed form or exact identity is found.",

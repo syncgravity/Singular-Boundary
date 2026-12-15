@@ -12188,7 +12188,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 23
+      "arc": 24
     },
     {
       "id": "E8-P1",
@@ -12222,7 +12222,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 24
+      "arc": 25
     },
     {
       "id": "E8-P2",
@@ -12256,7 +12256,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 25
+      "arc": 26
     },
     {
       "id": "E8-P3",
@@ -12290,7 +12290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 26
+      "arc": 27
     },
     {
       "id": "E8-P4",
@@ -12324,7 +12324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 27
+      "arc": 28
     },
     {
       "id": "E8-P5-QUENCH",
@@ -12358,7 +12358,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 28
+      "arc": 29
     },
     {
       "id": "E8-P5-S1",
@@ -12392,7 +12392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 29
+      "arc": 30
     },
     {
       "id": "E8-P5-S2",
@@ -12426,7 +12426,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 30
+      "arc": 31
     },
     {
       "id": "E8-RG-M2",
@@ -12460,7 +12460,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 31
+      "arc": 32
     },
     {
       "id": "E8-DW-LADDER",
@@ -12494,7 +12494,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 35
+      "arc": 36
     },
     {
       "id": "E8-THESIS",
@@ -12528,7 +12528,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 22
+      "arc": 23
     },
     {
       "id": "Z8-PRODUCT",
@@ -12593,7 +12593,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 37
+      "arc": 38
     },
     {
       "id": "Z8-WILSON",
@@ -13290,7 +13290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 40
+      "arc": 41
     },
     {
       "id": "E8-X-SCALING-CRITERIA",
@@ -13324,7 +13324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 41
+      "arc": 42
     },
     {
       "id": "E8-X-GRAV-R2D",
@@ -13392,7 +13392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 42
+      "arc": 43
     },
     {
       "id": "SRC-YM",
@@ -13426,7 +13426,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 39
+      "arc": 40
     },
     {
       "id": "E8-X-GRAV-R2E",
@@ -13494,7 +13494,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 43
+      "arc": 44
     },
     {
       "id": "E8-X-INVARIANTS",
@@ -13767,6 +13767,40 @@
       "route": null,
       "pillar": "1",
       "arc": 12
+    },
+    {
+      "id": "E8-X-L4-WINDOW",
+      "title": "E8-X-L4-WINDOW: the closed 4-cycle sum is an exact sum of indicators of four-window intersections; Galois-partner tuple classes do not have equal overlap",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "The m4 identity becomes m4(y) = sum over 1,260,720 root 4-tuples of a Clifford weight times the indicator that y lies in four translated windows (exact to 1e-14). The uniform-window mean is 3.7% below the class-table patch mean, following the degree-squared difference, and only 20 of 138 Galois-partner tuple classes have equal overlap: the fixed window breaks the exchange of the two spaces.",
+      "detail": "The m4 identity becomes m4(y) = sum over 1,260,720 root 4-tuples of a Clifford weight times the indicator that y lies in four translated windows (exact to 1e-14). The uniform-window mean is 3.7% below the class-table patch mean, following the degree-squared difference, and only 20 of 138 Galois-partner tuple classes have equal overlap: the fixed window breaks the exchange of the two spaces.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-2"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "2",
+      "arc": 22
     }
   ],
   "edges": [
@@ -19492,6 +19526,34 @@
     {
       "from_id": "E8-X-GALOIS-WALK",
       "to_id": "PILLAR-1",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-L4-WINDOW",
+      "to_id": "E8-X-SPINOR-WALK",
+      "label": "gives window form of cycle term of",
+      "kind": "gives-window-form-of-cycle-term-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-L4-WINDOW",
+      "to_id": "E8-X-GALOIS-WALK",
+      "label": "replaces pair proxy of",
+      "kind": "replaces-pair-proxy-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-L4-WINDOW",
+      "to_id": "E8-X-WINDOW-OVERLAP",
+      "label": "extends to four windows",
+      "kind": "extends-to-four-windows",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-L4-WINDOW",
+      "to_id": "PILLAR-2",
       "label": "member of",
       "kind": "member-of",
       "status": "tracked"

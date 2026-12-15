@@ -17,6 +17,7 @@ Each question is stated as a requirement, followed by what the record verifies (
 - One class key (|x|^2 = 243.64, degree 71) is three G-orbits of sizes 7,200, 2,400, 3,600 whose q4 differs by 1.9%. ([E8-X-WALK-PROBE](LEDGER.md#e8-x-walk-probe), `research/evidence/PF_E8X_WALK_PROBE_2026_12_14.json`)
 - The fourth moment of the spinor walk operator D0 is an exact identity in the degrees and the Clifford-weighted closed 4-cycle sum L4, to 1e-14 on 255 classes. ([E8-X-SPINOR-WALK](LEDGER.md#e8-x-spinor-walk), `research/evidence/PF_E8X_SPINOR_WALK_2026_12_15.json`)
 - With parallel and perpendicular link vectors the closed-4-walk sums are Galois conjugates a + b sqrt5 and a - b sqrt5 with rational a, b on all 255 classes. ([E8-X-GALOIS-WALK](LEDGER.md#e8-x-galois-walk), `research/evidence/PF_E8X_GALOIS_WALK_2026_12_15.json`)
+- The closed 4-cycle sum in the exact m4 identity is a sum of indicators of four-window intersections over 1,260,720 root 4-tuples, exact to 1e-14 on 255 classes. ([E8-X-L4-WINDOW](LEDGER.md#e8-x-l4-window), `research/evidence/PF_E8X_L4_WINDOW_2026_12_15.json`)
 
 **Not determined.** No gauge action is constructed in the record. The local structure an action would sum over depends on the position in the window beyond |y|^2; it is statistically predicted by multi-hop connectivity and link directions, but no closed form or exact identity is found.
 
