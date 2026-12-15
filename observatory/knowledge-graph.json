@@ -12188,7 +12188,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 20
+      "arc": 23
     },
     {
       "id": "E8-P1",
@@ -12222,7 +12222,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 21
+      "arc": 24
     },
     {
       "id": "E8-P2",
@@ -12256,7 +12256,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 22
+      "arc": 25
     },
     {
       "id": "E8-P3",
@@ -12290,7 +12290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 23
+      "arc": 26
     },
     {
       "id": "E8-P4",
@@ -12324,7 +12324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 24
+      "arc": 27
     },
     {
       "id": "E8-P5-QUENCH",
@@ -12358,7 +12358,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 25
+      "arc": 28
     },
     {
       "id": "E8-P5-S1",
@@ -12392,7 +12392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 26
+      "arc": 29
     },
     {
       "id": "E8-P5-S2",
@@ -12426,7 +12426,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 27
+      "arc": 30
     },
     {
       "id": "E8-RG-M2",
@@ -12460,7 +12460,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 28
+      "arc": 31
     },
     {
       "id": "E8-DW-LADDER",
@@ -12494,7 +12494,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 32
+      "arc": 35
     },
     {
       "id": "E8-THESIS",
@@ -12528,7 +12528,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 19
+      "arc": 22
     },
     {
       "id": "Z8-PRODUCT",
@@ -12593,7 +12593,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 34
+      "arc": 37
     },
     {
       "id": "Z8-WILSON",
@@ -12813,7 +12813,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 11
+      "arc": 13
     },
     {
       "id": "E8-X-ZEROMODES",
@@ -12847,7 +12847,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 13
+      "arc": 15
     },
     {
       "id": "E8-X-WINDOW",
@@ -12881,7 +12881,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 12
+      "arc": 14
     },
     {
       "id": "E8-X-FIBINPUT",
@@ -12915,7 +12915,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 14
+      "arc": 16
     },
     {
       "id": "E8-X-SLICE",
@@ -12949,7 +12949,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 16
+      "arc": 18
     },
     {
       "id": "E8-X-EXTRAMODES",
@@ -12983,7 +12983,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 15
+      "arc": 17
     },
     {
       "id": "E8-X-Z5MATCH",
@@ -13017,7 +13017,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 17
+      "arc": 19
     },
     {
       "id": "E8-X-GRAV",
@@ -13290,7 +13290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 37
+      "arc": 40
     },
     {
       "id": "E8-X-SCALING-CRITERIA",
@@ -13324,7 +13324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 38
+      "arc": 41
     },
     {
       "id": "E8-X-GRAV-R2D",
@@ -13392,7 +13392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 39
+      "arc": 42
     },
     {
       "id": "SRC-YM",
@@ -13426,7 +13426,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 36
+      "arc": 39
     },
     {
       "id": "E8-X-GRAV-R2E",
@@ -13494,7 +13494,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 40
+      "arc": 43
     },
     {
       "id": "E8-X-INVARIANTS",
@@ -13562,7 +13562,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 18
+      "arc": 20
     },
     {
       "id": "E8-X-TIE-ABLATION",
@@ -13665,6 +13665,108 @@
       "route": null,
       "pillar": "1",
       "arc": 10
+    },
+    {
+      "id": "E8-X-SPINOR-WALK",
+      "title": "E8-X-SPINOR-WALK: the fourth moment of the spinor walk operator is an exact identity in the closed 4-cycle sum",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "m4 = (1/4)[d^2 + sum(d_a - 1) + L4], with L4 the Clifford-weighted sum over oriented 4-cycles of (u1.u2)(u3.u4) - (u1.u3)(u2.u4) + (u1.u4)(u2.u3); exact to 1e-14 on 255 classes. Inside equal-|y|^2 groups L carries the whole variance of q4. q6 and q8 stay statistical fits (0.960, 0.884).",
+      "detail": "m4 = (1/4)[d^2 + sum(d_a - 1) + L4], with L4 the Clifford-weighted sum over oriented 4-cycles of (u1.u2)(u3.u4) - (u1.u3)(u2.u4) + (u1.u4)(u2.u3); exact to 1e-14 on 255 classes. Inside equal-|y|^2 groups L carries the whole variance of q4. q6 and q8 stay statistical fits (0.960, 0.884).",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-1"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "1",
+      "arc": 11
+    },
+    {
+      "id": "E8-X-WINDOW-OVERLAP",
+      "title": "E8-X-WINDOW-OVERLAP: exact overlap volumes of the E8 window with its translates; no Galois-partner relation among 25 pair classes",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Overlap fractions are 0.1109 and 0.3692 for the two root types; the Z5 decagon gives pair overlaps in ratio exactly 3 and does not reproduce cos 36 deg under the unit-shift reading. Pair relations between Galois-partner classes are not held.",
+      "detail": "Overlap fractions are 0.1109 and 0.3692 for the two root types; the Z5 decagon gives pair overlaps in ratio exactly 3 and does not reproduce cos 36 deg under the unit-shift reading. Pair relations between Galois-partner classes are not held.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-2"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "2",
+      "arc": 21
+    },
+    {
+      "id": "E8-X-GALOIS-WALK",
+      "title": "E8-X-GALOIS-WALK: parallel and perpendicular walk sums are Galois conjugates; the window prediction of the pair term is 1.5% and 3.1% off the patch",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "m4 for parallel and perpendicular link vectors equals a + b sqrt5 and a - b sqrt5 with rational a, b on 255 classes. The window overlap formula for the mean degree and its square agrees with uniform sampling of W but not with the class-table patch average; bridge not established.",
+      "detail": "m4 for parallel and perpendicular link vectors equals a + b sqrt5 and a - b sqrt5 with rational a, b on 255 classes. The window overlap formula for the mean degree and its square agrees with uniform sampling of W but not with the class-table patch average; bridge not established.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-1"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "1",
+      "arc": 12
     }
   ],
   "edges": [
@@ -19326,6 +19428,69 @@
     },
     {
       "from_id": "E8-X-WALK-PROBE",
+      "to_id": "PILLAR-1",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SPINOR-WALK",
+      "to_id": "E8-X-WALK-PROBE",
+      "label": "closes gap left by",
+      "kind": "closes-gap-left-by",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SPINOR-WALK",
+      "to_id": "E8-X-GRAV-R2D",
+      "label": "gives exact moment of",
+      "kind": "gives-exact-moment-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GALOIS-WALK",
+      "to_id": "E8-X-SPINOR-WALK",
+      "label": "conjugates walk weights of",
+      "kind": "conjugates-walk-weights-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GALOIS-WALK",
+      "to_id": "E8-X-WINDOW-OVERLAP",
+      "label": "tests pair term from",
+      "kind": "tests-pair-term-from",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-WINDOW-OVERLAP",
+      "to_id": "E8-X-WINDOW",
+      "label": "computes overlaps of",
+      "kind": "computes-overlaps-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-WINDOW-OVERLAP",
+      "to_id": "E8-X-SLICE",
+      "label": "calibrates on",
+      "kind": "calibrates-on",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SPINOR-WALK",
+      "to_id": "PILLAR-1",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-WINDOW-OVERLAP",
+      "to_id": "PILLAR-2",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-GALOIS-WALK",
       "to_id": "PILLAR-1",
       "label": "member of",
       "kind": "member-of",

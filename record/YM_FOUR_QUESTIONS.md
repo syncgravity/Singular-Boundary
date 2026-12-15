@@ -15,6 +15,8 @@ Each question is stated as a requirement, followed by what the record verifies (
 - Exact orbit and stabilizer signatures (stabilizer order, facet-depth spectrum, active-facet geometry) add at most 0.04 to that within-group variance explained when taken together. ([E8-X-ORBIT-SIGNATURES](LEDGER.md#e8-x-orbit-signatures), `research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.json`)
 - Multi-hop walk counts and directional invariants raise the within-group variance of q4 explained to W = 0.99 (q6 0.93, q8 0.83), a cross-validated statistical fit. ([E8-X-WALK-PROBE](LEDGER.md#e8-x-walk-probe), `research/evidence/PF_E8X_WALK_PROBE_2026_12_14.json`)
 - One class key (|x|^2 = 243.64, degree 71) is three G-orbits of sizes 7,200, 2,400, 3,600 whose q4 differs by 1.9%. ([E8-X-WALK-PROBE](LEDGER.md#e8-x-walk-probe), `research/evidence/PF_E8X_WALK_PROBE_2026_12_14.json`)
+- The fourth moment of the spinor walk operator D0 is an exact identity in the degrees and the Clifford-weighted closed 4-cycle sum L4, to 1e-14 on 255 classes. ([E8-X-SPINOR-WALK](LEDGER.md#e8-x-spinor-walk), `research/evidence/PF_E8X_SPINOR_WALK_2026_12_15.json`)
+- With parallel and perpendicular link vectors the closed-4-walk sums are Galois conjugates a + b sqrt5 and a - b sqrt5 with rational a, b on all 255 classes. ([E8-X-GALOIS-WALK](LEDGER.md#e8-x-galois-walk), `research/evidence/PF_E8X_GALOIS_WALK_2026_12_15.json`)
 
 **Not determined.** No gauge action is constructed in the record. The local structure an action would sum over depends on the position in the window beyond |y|^2; it is statistically predicted by multi-hop connectivity and link directions, but no closed form or exact identity is found.
 
