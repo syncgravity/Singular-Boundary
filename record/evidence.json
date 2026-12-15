@@ -1544,6 +1544,75 @@
     }
    ],
    "note": "Run 15 Dec 2026 (UTC). The first run (with the histogram bins) is kept as PF_E8X_WALK_PROBE_FIRSTRUN."
+  },
+  {
+   "id": "E-E8XSPINORWALK",
+   "what": "E8-X-SPINOR-WALK: exact fourth-moment identity of the spinor walk operator and its statistical complement for q6, q8",
+   "status": "reproduced",
+   "how": "python3 scripts/run_e8_spinor_walk_probe.py (114 s, 2 cores)",
+   "script": [
+    {
+     "path": "scripts/run_e8_spinor_walk_probe.py",
+     "ref": "record/e8x-spinor-walk-window-analog@6dfab8bc53abf876b593c502c3a17141f507b918"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_SPINOR_WALK_2026_12_15.json",
+     "ref": "record/e8x-spinor-walk-window-analog@6dfab8bc53abf876b593c502c3a17141f507b918"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPINOR_WALK_2026_12_15.log",
+     "ref": "record/e8x-spinor-walk-window-analog@6dfab8bc53abf876b593c502c3a17141f507b918"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC)."
+  },
+  {
+   "id": "E-E8XWINDOWOVERLAP",
+   "what": "E8-X-WINDOW-OVERLAP: overlap volumes of the E8 window with its translates and the Z5 slice calibration",
+   "status": "reproduced",
+   "how": "python3 scripts/run_e8_window_overlap.py (12 s)",
+   "script": [
+    {
+     "path": "scripts/run_e8_window_overlap.py",
+     "ref": "record/e8x-spinor-walk-window-analog@6dfab8bc53abf876b593c502c3a17141f507b918"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_WINDOW_OVERLAP_2026_12_15.json",
+     "ref": "record/e8x-spinor-walk-window-analog@6dfab8bc53abf876b593c502c3a17141f507b918"
+    },
+    {
+     "path": "research/evidence/PF_E8X_WINDOW_OVERLAP_2026_12_15.log",
+     "ref": "record/e8x-spinor-walk-window-analog@6dfab8bc53abf876b593c502c3a17141f507b918"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC)."
+  },
+  {
+   "id": "E-E8XGALOISWALK",
+   "what": "E8-X-GALOIS-WALK: Galois-conjugate walk operators and the window-to-pair-term bridge",
+   "status": "reproduced",
+   "how": "python3 scripts/run_e8_galois_walk.py (22 s, 2 cores)",
+   "script": [
+    {
+     "path": "scripts/run_e8_galois_walk.py",
+     "ref": "record/e8x-spinor-walk-window-analog@6dfab8bc53abf876b593c502c3a17141f507b918"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_GALOIS_WALK_2026_12_15.json",
+     "ref": "record/e8x-spinor-walk-window-analog@6dfab8bc53abf876b593c502c3a17141f507b918"
+    },
+    {
+     "path": "research/evidence/PF_E8X_GALOIS_WALK_2026_12_15.log",
+     "ref": "record/e8x-spinor-walk-window-analog@6dfab8bc53abf876b593c502c3a17141f507b918"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC)."
   }
  ]
 }

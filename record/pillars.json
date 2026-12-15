@@ -13,7 +13,9 @@
    "E8-X-INVARIANTS",
    "E8-X-TIE-ABLATION",
    "E8-X-ORBIT-SIGNATURES",
-   "E8-X-WALK-PROBE"
+   "E8-X-WALK-PROBE",
+   "E8-X-SPINOR-WALK",
+   "E8-X-GALOIS-WALK"
   ]
  },
  {
@@ -28,7 +30,8 @@
    "E8-X-EXTRAMODES",
    "E8-X-SLICE",
    "E8-X-Z5MATCH",
-   "E8-X-SYMMETRY"
+   "E8-X-SYMMETRY",
+   "E8-X-WINDOW-OVERLAP"
   ]
  },
  {

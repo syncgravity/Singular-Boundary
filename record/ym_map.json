@@ -67,6 +67,27 @@
       3600,
       7200
      ]
+    },
+    {
+     "text": "The fourth moment of the spinor walk operator D0 is an exact identity in the degrees and the Clifford-weighted closed 4-cycle sum L4, to 1e-14 on 255 classes.",
+     "row": "E8-X-SPINOR-WALK",
+     "file": "research/evidence/PF_E8X_SPINOR_WALK_2026_12_15.json",
+     "expr": "[d['S1_label'], d['E1_max_rel_err_m4'] < 1e-12]",
+     "expect": [
+      "EXACT_IDENTITY",
+      true
+     ]
+    },
+    {
+     "text": "With parallel and perpendicular link vectors the closed-4-walk sums are Galois conjugates a + b sqrt5 and a - b sqrt5 with rational a, b on all 255 classes.",
+     "row": "E8-X-GALOIS-WALK",
+     "file": "research/evidence/PF_E8X_GALOIS_WALK_2026_12_15.json",
+     "expr": "[d['A1'], d['A2'], d['bridge_verdict']]",
+     "expect": [
+      "PASS",
+      "GALOIS_CONJUGATE_SUMS",
+      "NOT_ESTABLISHED"
+     ]
     }
    ],
    "not_determined": "No gauge action is constructed in the record. The local structure an action would sum over depends on the position in the window beyond |y|^2; it is statistically predicted by multi-hop connectivity and link directions, but no closed form or exact identity is found.",

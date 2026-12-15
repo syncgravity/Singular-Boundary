@@ -70,6 +70,9 @@ As of 2026-12-01.
 | [E-E8XTIEABL](#e-e8xtieabl) | reproduced | E8-X-TIE-ABLATION: within-tie-group ablation of the orbit invariants and origin sensitivity |
 | [E-E8XORBSIG](#e-e8xorbsig) | reproduced | E8-X-ORBIT-SIGNATURES: stabilizer orders, facet-depth spectrum and active-facet signatures of y and their power on the equal-|y|^2 residual |
 | [E-E8XWALK](#e-e8xwalk) | reproduced | E8-X-WALK-PROBE: walk-count and directional invariants, the first run with the histogram bins, and the multi-orbit key decomposition |
+| [E-E8XSPINORWALK](#e-e8xspinorwalk) | reproduced | E8-X-SPINOR-WALK: exact fourth-moment identity of the spinor walk operator and its statistical complement for q6, q8 |
+| [E-E8XWINDOWOVERLAP](#e-e8xwindowoverlap) | reproduced | E8-X-WINDOW-OVERLAP: overlap volumes of the E8 window with its translates and the Z5 slice calibration |
+| [E-E8XGALOISWALK](#e-e8xgaloiswalk) | reproduced | E8-X-GALOIS-WALK: Galois-conjugate walk operators and the window-to-pair-term bridge |
 
 ### E-LP
 
@@ -742,6 +745,39 @@ E8-X-WALK-PROBE: walk-count and directional invariants, the first run with the h
 - Data or record: [PF_E8X_WALK_PROBE_FIRSTRUN_2026_12_14.json](../research/evidence/PF_E8X_WALK_PROBE_FIRSTRUN_2026_12_14.json)
 - Data or record: [PF_E8X_GRAV_R2D_MULTIORBIT_REPS_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_MULTIORBIT_REPS_2026_12_14.json)
 - Note: Run 15 Dec 2026 (UTC). The first run (with the histogram bins) is kept as PF_E8X_WALK_PROBE_FIRSTRUN.
+
+### E-E8XSPINORWALK
+
+E8-X-SPINOR-WALK: exact fourth-moment identity of the spinor walk operator and its statistical complement for q6, q8
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 scripts/run_e8_spinor_walk_probe.py (114 s, 2 cores)
+- Script: [run_e8_spinor_walk_probe.py](https://github.com/syncgravity/Singular-Boundary/blob/6dfab8bc53abf876b593c502c3a17141f507b918/scripts/run_e8_spinor_walk_probe.py) (branch `record/e8x-spinor-walk-window-analog` @ `6dfab8bc`)
+- Data or record: [PF_E8X_SPINOR_WALK_2026_12_15.json](https://github.com/syncgravity/Singular-Boundary/blob/6dfab8bc53abf876b593c502c3a17141f507b918/research/evidence/PF_E8X_SPINOR_WALK_2026_12_15.json) (branch `record/e8x-spinor-walk-window-analog` @ `6dfab8bc`)
+- Data or record: [PF_E8X_SPINOR_WALK_2026_12_15.log](https://github.com/syncgravity/Singular-Boundary/blob/6dfab8bc53abf876b593c502c3a17141f507b918/research/evidence/PF_E8X_SPINOR_WALK_2026_12_15.log) (branch `record/e8x-spinor-walk-window-analog` @ `6dfab8bc`)
+- Note: Run 15 Dec 2026 (UTC).
+
+### E-E8XWINDOWOVERLAP
+
+E8-X-WINDOW-OVERLAP: overlap volumes of the E8 window with its translates and the Z5 slice calibration
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 scripts/run_e8_window_overlap.py (12 s)
+- Script: [run_e8_window_overlap.py](https://github.com/syncgravity/Singular-Boundary/blob/6dfab8bc53abf876b593c502c3a17141f507b918/scripts/run_e8_window_overlap.py) (branch `record/e8x-spinor-walk-window-analog` @ `6dfab8bc`)
+- Data or record: [PF_E8X_WINDOW_OVERLAP_2026_12_15.json](https://github.com/syncgravity/Singular-Boundary/blob/6dfab8bc53abf876b593c502c3a17141f507b918/research/evidence/PF_E8X_WINDOW_OVERLAP_2026_12_15.json) (branch `record/e8x-spinor-walk-window-analog` @ `6dfab8bc`)
+- Data or record: [PF_E8X_WINDOW_OVERLAP_2026_12_15.log](https://github.com/syncgravity/Singular-Boundary/blob/6dfab8bc53abf876b593c502c3a17141f507b918/research/evidence/PF_E8X_WINDOW_OVERLAP_2026_12_15.log) (branch `record/e8x-spinor-walk-window-analog` @ `6dfab8bc`)
+- Note: Run 15 Dec 2026 (UTC).
+
+### E-E8XGALOISWALK
+
+E8-X-GALOIS-WALK: Galois-conjugate walk operators and the window-to-pair-term bridge
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 scripts/run_e8_galois_walk.py (22 s, 2 cores)
+- Script: [run_e8_galois_walk.py](https://github.com/syncgravity/Singular-Boundary/blob/6dfab8bc53abf876b593c502c3a17141f507b918/scripts/run_e8_galois_walk.py) (branch `record/e8x-spinor-walk-window-analog` @ `6dfab8bc`)
+- Data or record: [PF_E8X_GALOIS_WALK_2026_12_15.json](https://github.com/syncgravity/Singular-Boundary/blob/6dfab8bc53abf876b593c502c3a17141f507b918/research/evidence/PF_E8X_GALOIS_WALK_2026_12_15.json) (branch `record/e8x-spinor-walk-window-analog` @ `6dfab8bc`)
+- Data or record: [PF_E8X_GALOIS_WALK_2026_12_15.log](https://github.com/syncgravity/Singular-Boundary/blob/6dfab8bc53abf876b593c502c3a17141f507b918/research/evidence/PF_E8X_GALOIS_WALK_2026_12_15.log) (branch `record/e8x-spinor-walk-window-analog` @ `6dfab8bc`)
+- Note: Run 15 Dec 2026 (UTC).
 
 ## Run of every verifier on `main`, 29 November
 
