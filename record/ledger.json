@@ -1,6 +1,6 @@
 {
  "schema": "sb-ledger-v1",
- "as_of": "2026-12-14",
+ "as_of": "2026-12-15",
  "base_commit": "39c878501e8c389e65b37ce1deec98a96bb0ac9c",
  "rows": [
   {
@@ -3428,6 +3428,81 @@
    "note": "Written by Claude, no human review. Run here on 14 Dec 2026 on the class table the author produced locally (classes.jsonl, 257 rows); 6 s. The tests and verdict rule were written into the script docstring before the first run; the T1b supplement was added afterwards as a dated amendment and does not change the verdict.",
    "evidence": [
     "E-E8XGRAVR2E"
+   ]
+  },
+  {
+   "id": "E8-X-NSCALE-AUDIT",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "E8-X-NSCALE-AUDIT: N(R) and N/R^4 audited exactly over 10 blocks to |x|^2 <= 250: N/R^4 = 19.20 to 17.76 with 6 of 10 shell densities more than 5% from the median; the dW count is lumpy (2400 sites up to R = 11.2, then 16800 to 48000); neither 1/R nor 1/R^2 corrections fit within 1.5% (15 Dec)",
+   "statement": "(Exact bookkeeping on the class table of E8-X-GRAV-R2D; script scripts/audit_e8_n_scaling.py, whose docstring fixes the definitions before the first run; nothing re-enumerated.) N(R) is the sum of the class site counts with |x|^2 <= R^2. Gate: the class total equals the block total, 1,109,761, and N(5.09) = 12,001: both hold. Block table (R, N, N/R^4, shell increment, shell density dN/(R_k^4 - R_(k-1)^4), sites on dW = Omega 0, near-boundary 0 < Omega <= 0.1, deep): R 5.00: 12,001, 19.20, 12,001, 19.2, 2,400, 3,240, 6,361; R 7.07: 46,201, 18.48, 34,200, 18.2, 2,400, 14,280, 29,521; R 8.66: 99,481, 17.69, 53,280, 17.1, 2,400, 37,320, 59,761; R 10.00: 184,321, 18.43, 84,840, 19.4, 2,400, 70,320, 111,601; R 11.18: 272,761, 17.46, 88,440, 15.7, 2,400, 88,560, 181,801; R 12.25: 404,881, 18.00, 132,120, 19.2, 16,800, 124,800, 263,281; R 13.23: 548,641, 17.92, 143,760, 17.7, 24,000, 188,400, 336,241; R 14.14: 718,681, 17.97, 170,040, 18.1, 31,200, 245,280, 442,201; R 15.00: 884,761, 17.48, 166,080, 15.6, 31,200, 274,080, 579,481; R 15.81: 1,109,761, 17.76, 225,000, 19.0, 48,000, 340,560, 721,201. Findings: (i) N/R^4 is not monotone and the shell densities swing between 15.6 and 19.4 with 6 of 10 blocks more than 5% from the median (18.2); (ii) the dW count does not grow smoothly: it is 2,400 for every bound up to R = 11.18 and then jumps to 16,800, 24,000, 31,200 (twice) and 48,000, because each boundary class is a large orbit; the dW fraction falls from 20% to 4.3%; (iii) the near-boundary fraction stays between 27% and 38%; (iv) diagnostic least-squares fits of N/R^4 on 1/R and on 1/R and 1/R^2 over the ten bounds give constants 17.0 and 17.7 with maximum relative residuals 2.9% and 2.6%, so a smooth boundary correction does not describe the data within the 1.5% used by the R2D stability rule; the last four bounds are not stable at 1.5%. So the fluctuation is a property of the finite orbit structure of this enumeration, not a smooth approach to a limit, and the constant is not determined by this data. Exhaustiveness beyond |x| = 5.09 is not independently proved.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "scripts/audit_e8_n_scaling.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.log",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC). Input files are the R2D state table and class table. Bears on E8-X-SCALING-CRITERIA: the data give no scaling constant.",
+   "depends_on": [
+    "E8-X-GRAV-R2D"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "evidence": [
+    "E-E8XNSCALE"
+   ]
+  },
+  {
+   "id": "E8-X-INVARIANTS",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "E8-X-INVARIANTS: neighbour-degree and boundary-depth profiles absorb the within-degree Omega trend of q4, q6, q8, but |y|^2 and |x|^2 alone already did most of it; the profiles explain 41-63% of the variance inside the 74 equal-|y|^2 groups, leaving up to 19% (q4), 30% (q6), 41% (q8) residual spread in single groups (15 Dec)",
+   "statement": "(Class table of E8-X-GRAV-R2D with orbit invariants computed on stored representative sites; script scripts/run_e8_invariant_table.py, whose docstring fixes features, models, labels and thresholds before the first run; 20000 permutations, seed 20261212; 10-fold cross-validation grouped by equal |y|^2, seed 20261215.) Features per class: degree; Omega; |y|^2; |x|^2; NB1 = mean, std, min, max of the degrees of the neighbours, fraction of neighbours on dW, mean neighbour Omega; NB2 = the same over the distinct sites at graph distance exactly 2 (467 to 840 sites); DEPTH = gap to the second facet depth, number of facets at the minimum depth, and mean-minus-minimum depth of the 12 and 60 nearest facets and of the median facet. The raw coordinates of y are not orbit invariants, so full y enters through |y|^2 and the depth profile only. Orbit-invariance gate G1 (two representatives agree to 1e-9; NB2 checked on 31 classes): all 255 non-split classes pass; the one split key is excluded. gap2 is undefined for the origin class and was set to 0 (dated amendment in the script). A. Reproduction on the 255-class table: pooled within-degree rho of q with Omega is -0.41, -0.69, -0.75 (33 families, 224 classes, p = 5.0e-5), matching R2D within 0.05. Out-of-fold R^2 of q4, q6, q8: degree only 0.873, 0.907, 0.893; plus Omega 0.914, 0.943, 0.924; plus |y|^2 0.916, 0.956, 0.944; degree plus NB1 0.944, 0.970, 0.963; degree plus NB1, NB2 and depth offsets (no Omega, |y|^2, |x|^2) 0.957, 0.974, 0.973. B. Absorption: the within-degree correlation of the out-of-fold residual with Omega is -0.007, +0.032, +0.025 (p 0.94, 0.74, 0.79) for that last model: label EXPLAINED for all three ratios. The baseline using degree, |y|^2 and |x|^2 without any profile already leaves only +0.20 (p 0.03), +0.09, +0.04 for q4, q6, q8, so the new profiles are not needed to remove the Omega trend for q6 and q8; this agrees with the R2D partial correlation (about 0.05 after controlling |y|^2, |x|^2) and shows that the Omega trend is not an independent carrier. C. R2E ties (74 groups of equal |y|^2): the within-group variance of q explained out of fold by the full model is 0.41, 0.57, 0.63 for q4, q6, q8; labels NOT_EXPLAINED (q4) and PARTIAL (q6, q8) under the pre-registered rule (>= 0.9 and residual spread < 1%). The median within-group spread of q falls from 5.3% to 3.7% (q4), 9.1% to 6.3% (q6), 11.9% to 9.1% (q8); the largest remaining single-group residual spreads are 19%, 30%, 41%, and in some groups the residual spread exceeds the raw spread, so the fit also adds error. The origin class is a leverage point: the full model's overall out-of-fold R^2 for q4 drops to 0.57 while the model without the gap and contact columns gives 0.957. D. No two classes share a rounded feature vector (255 distinct vectors), which is expected for continuous features and does not show that the features are sufficient. Consequence: neighbour-degree and boundary-depth profiles carry most of the variation of q and remove the Omega trend, but do not reproduce q within the tie groups; the remaining variance is unexplained and no closed form is found. All statements are statistical fits on 255 classes. Open: other invariants (walk counts, angular distribution of the neighbours, higher hops), and whether exact moments follow from the local graph by an identity.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "scripts/run_e8_invariant_table.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_INVARIANTS_2026_12_14.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_INVARIANTS_2026_12_14.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_GRAV_R2D_REPS_2026_12_14.json",
+     "ref": "main"
+    }
+   ],
+   "note": "Run 15 Dec 2026 (UTC). Features cache PF_E8X_INVARIANTS_FEATURES_2026_12_14.json (87 s on 2 cores); statistics about 20 s. Representatives come from the author's local R2D run.",
+   "depends_on": [
+    "E8-X-GRAV-R2D",
+    "E8-X-GRAV-R2E"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "evidence": [
+    "E-E8XINVARIANTS"
    ]
   },
   {

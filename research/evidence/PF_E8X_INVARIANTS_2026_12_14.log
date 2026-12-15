@@ -1,0 +1,28 @@
+features loaded from /home/claude/singular-boundary/research/evidence/PF_E8X_INVARIANTS_FEATURES_2026_12_14.json
+gap2 undefined -> 0 for [[0.0, 0.0, 1.0, 120]]
+G1/ split exclusions: 1 [([189.3621, 0.6379, 0.124612, 52], 'split key')]
+NB2 G1 checked on 31 classes
+analysis rows: 255
+
+OOF R^2 / within-tie variance explained
+model               q4               q6               q8
+M0      0.873/ -0.992   0.907/ -1.094   0.893/ -0.701
+M1      0.914/ -0.253   0.943/ -0.178   0.924/  0.050
+M2      0.916/ -0.035   0.956/  0.027   0.944/  0.122
+M3      0.915/ -0.112   0.956/  0.039   0.947/  0.086
+MB      0.915/ -0.035   0.956/  0.026   0.943/  0.122
+M8      0.944/  0.188   0.970/  0.323   0.963/  0.335
+M4      0.950/  0.153   0.970/  0.313   0.967/  0.376
+M5      0.956/  0.252   0.975/  0.420   0.976/  0.517
+M6      0.570/  0.411   0.915/  0.571   0.958/  0.631
+M7      0.957/  0.356   0.974/  0.509   0.973/  0.572
+
+A reproduction: {'q4': (-0.407, np.float64(4.999750012499375e-05), True), 'q6': (-0.685, np.float64(4.999750012499375e-05), True), 'q8': (-0.751, np.float64(4.999750012499375e-05), True)}
+B q4: resid-vs-Omega pooled rho  MB +0.202 (p 2.8e-02)  M8 +0.037  M7 -0.007 (p 9.4e-01)  -> EXPLAINED
+B q6: resid-vs-Omega pooled rho  MB +0.086 (p 3.5e-01)  M8 +0.123  M7 +0.032 (p 7.4e-01)  -> EXPLAINED
+B q8: resid-vs-Omega pooled rho  MB +0.038 (p 6.8e-01)  M8 +0.138  M7 +0.025 (p 7.9e-01)  -> EXPLAINED
+C q4: tie groups 74  M6 within-tie variance explained 0.411  median spread raw 0.0533 -> resid 0.0365  max resid 0.1899  -> NOT_EXPLAINED
+C q6: tie groups 74  M6 within-tie variance explained 0.571  median spread raw 0.0909 -> resid 0.0625  max resid 0.3001  -> PARTIAL
+C q8: tie groups 74  M6 within-tie variance explained 0.631  median spread raw 0.1192 -> resid 0.0909  max resid 0.4089  -> PARTIAL
+D distinct feature vectors 255 of 255 ; collisions with different q: 0
+wrote /home/claude/singular-boundary/research/evidence/PF_E8X_INVARIANTS_2026_12_14.json
