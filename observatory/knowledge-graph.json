@@ -12188,7 +12188,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 19
+      "arc": 20
     },
     {
       "id": "E8-P1",
@@ -12222,7 +12222,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 20
+      "arc": 21
     },
     {
       "id": "E8-P2",
@@ -12256,7 +12256,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 21
+      "arc": 22
     },
     {
       "id": "E8-P3",
@@ -12290,7 +12290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 22
+      "arc": 23
     },
     {
       "id": "E8-P4",
@@ -12324,7 +12324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 23
+      "arc": 24
     },
     {
       "id": "E8-P5-QUENCH",
@@ -12358,7 +12358,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 24
+      "arc": 25
     },
     {
       "id": "E8-P5-S1",
@@ -12392,7 +12392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 25
+      "arc": 26
     },
     {
       "id": "E8-P5-S2",
@@ -12426,7 +12426,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 26
+      "arc": 27
     },
     {
       "id": "E8-RG-M2",
@@ -12460,7 +12460,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 27
+      "arc": 28
     },
     {
       "id": "E8-DW-LADDER",
@@ -12494,7 +12494,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 31
+      "arc": 32
     },
     {
       "id": "E8-THESIS",
@@ -12528,7 +12528,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 18
+      "arc": 19
     },
     {
       "id": "Z8-PRODUCT",
@@ -12593,7 +12593,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 33
+      "arc": 34
     },
     {
       "id": "Z8-WILSON",
@@ -12813,7 +12813,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 10
+      "arc": 11
     },
     {
       "id": "E8-X-ZEROMODES",
@@ -12847,7 +12847,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 12
+      "arc": 13
     },
     {
       "id": "E8-X-WINDOW",
@@ -12881,7 +12881,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 11
+      "arc": 12
     },
     {
       "id": "E8-X-FIBINPUT",
@@ -12915,7 +12915,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 13
+      "arc": 14
     },
     {
       "id": "E8-X-SLICE",
@@ -12949,7 +12949,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 15
+      "arc": 16
     },
     {
       "id": "E8-X-EXTRAMODES",
@@ -12983,7 +12983,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 14
+      "arc": 15
     },
     {
       "id": "E8-X-Z5MATCH",
@@ -13017,7 +13017,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 16
+      "arc": 17
     },
     {
       "id": "E8-X-GRAV",
@@ -13290,7 +13290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 36
+      "arc": 37
     },
     {
       "id": "E8-X-SCALING-CRITERIA",
@@ -13324,7 +13324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 37
+      "arc": 38
     },
     {
       "id": "E8-X-GRAV-R2D",
@@ -13392,7 +13392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 38
+      "arc": 39
     },
     {
       "id": "SRC-YM",
@@ -13426,7 +13426,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 35
+      "arc": 36
     },
     {
       "id": "E8-X-GRAV-R2E",
@@ -13494,7 +13494,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 39
+      "arc": 40
     },
     {
       "id": "E8-X-INVARIANTS",
@@ -13562,7 +13562,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 17
+      "arc": 18
     },
     {
       "id": "E8-X-TIE-ABLATION",
@@ -13631,6 +13631,40 @@
       "route": null,
       "pillar": "1",
       "arc": 9
+    },
+    {
+      "id": "E8-X-WALK-PROBE",
+      "title": "E8-X-WALK-PROBE: multi-hop walk counts and directional invariants predict the equal-|y|^2 splits of q (W 0.99, 0.93, 0.83); one class key holds three orbits with different q",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Closed-walk counts, sphere sizes and the angular arrangement of links and failing roots raise the cross-validated within-group variance of q4, q6, q8 explained from 0.40, 0.61, 0.72 to 0.99, 0.93, 0.83; a statistical fit, not a closed form. The class key at |x|^2 = 243.64 is three G-orbits with q differing by up to 7.8%, which the earlier two-representative check did not separate.",
+      "detail": "Closed-walk counts, sphere sizes and the angular arrangement of links and failing roots raise the cross-validated within-group variance of q4, q6, q8 explained from 0.40, 0.61, 0.72 to 0.99, 0.93, 0.83; a statistical fit, not a closed form. The class key at |x|^2 = 243.64 is three G-orbits with q differing by up to 7.8%, which the earlier two-representative check did not separate.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-1"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "1",
+      "arc": 10
     }
   ],
   "edges": [
@@ -19271,6 +19305,27 @@
     },
     {
       "from_id": "E8-X-ORBIT-SIGNATURES",
+      "to_id": "PILLAR-1",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-WALK-PROBE",
+      "to_id": "E8-X-ORBIT-SIGNATURES",
+      "label": "tests remaining variance of",
+      "kind": "tests-remaining-variance-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-WALK-PROBE",
+      "to_id": "E8-X-GRAV-R2D",
+      "label": "finds multi orbit key in",
+      "kind": "finds-multi-orbit-key-in",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-WALK-PROBE",
       "to_id": "PILLAR-1",
       "label": "member of",
       "kind": "member-of",

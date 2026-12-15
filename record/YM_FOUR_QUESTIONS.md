@@ -13,8 +13,10 @@ Each question is stated as a requirement, followed by what the record verifies (
 - The moment ratios q4, q6, q8 are not functions of |y|^2 alone: 74 groups of classes with equal |y|^2 all differ. ([E8-X-GRAV-R2E](LEDGER.md#e8-x-grav-r2e), `research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json`)
 - Neighbour-degree and boundary-depth profiles explain the within-group variance of q4 only to W = 0.41 (cross-validated). ([E8-X-TIE-ABLATION](LEDGER.md#e8-x-tie-ablation), `research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json`)
 - Exact orbit and stabilizer signatures (stabilizer order, facet-depth spectrum, active-facet geometry) add at most 0.04 to that within-group variance explained when taken together. ([E8-X-ORBIT-SIGNATURES](LEDGER.md#e8-x-orbit-signatures), `research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.json`)
+- Multi-hop walk counts and directional invariants raise the within-group variance of q4 explained to W = 0.99 (q6 0.93, q8 0.83), a cross-validated statistical fit. ([E8-X-WALK-PROBE](LEDGER.md#e8-x-walk-probe), `research/evidence/PF_E8X_WALK_PROBE_2026_12_14.json`)
+- One class key (|x|^2 = 243.64, degree 71) is three G-orbits of sizes 7,200, 2,400, 3,600 whose q4 differs by 1.9%. ([E8-X-WALK-PROBE](LEDGER.md#e8-x-walk-probe), `research/evidence/PF_E8X_WALK_PROBE_2026_12_14.json`)
 
-**Not determined.** No gauge action is constructed in the record. The local structure that an action would sum over is known to depend on the position in the window beyond |y|^2, and no closed form for it is found.
+**Not determined.** No gauge action is constructed in the record. The local structure an action would sum over depends on the position in the window beyond |y|^2; it is statistically predicted by multi-hop connectivity and link directions, but no closed form or exact identity is found.
 
 **What a determination needs.** A definition of the action on the link set with its local weights, together with the local statistics it depends on.
 

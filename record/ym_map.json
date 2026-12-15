@@ -3,53 +3,226 @@
  "title": "Four Yang-Mills questions and where the E8 record stands on each",
  "intro": "Each question is stated as a requirement, followed by what the record verifies (with the ledger row and the evidence file that carries each number), what it does not determine, and what a determination would need. Every number below is checked against its evidence file by record/tools/build_ym_map.py --check. The questions are named Q1-Q4 and are separate from the three pillars of the Record Atlas.",
  "questions": [
-  {"id": "Q1", "title": "A gauge action on an inhomogeneous point set",
+  {
+   "id": "Q1",
+   "title": "A gauge action on an inhomogeneous point set",
    "requirement": "A lattice gauge action defined on the E8 model-set site and link set, whose local structure is controlled well enough to state what is being summed over.",
    "verified": [
-    {"text": "The enumerated patch is complete to |x| = 5.09 with 12,001 sites.", "row": "E8-X-WINDOW", "file": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json", "expr": "d['gate_E1']['N_R509']", "expect": 12001},
-    {"text": "The local environment is not uniform: the site degree ranges from 40 to 120 over the 255 analysed classes.", "row": "E8-X-GRAV-R2D", "file": "research/evidence/PF_E8X_INVARIANTS_2026_12_14.json", "expr": "[min(r['degree'] for r in d['table']), max(r['degree'] for r in d['table'])]", "expect": [40, 120]},
-    {"text": "The moment ratios q4, q6, q8 are not functions of |y|^2 alone: 74 groups of classes with equal |y|^2 all differ.", "row": "E8-X-GRAV-R2E", "file": "research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json", "expr": "d['n_tie_groups']", "expect": 74},
-    {"text": "Neighbour-degree and boundary-depth profiles explain the within-group variance of q4 only to W = 0.41 (cross-validated).", "row": "E8-X-TIE-ABLATION", "file": "research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json", "expr": "round(d['B']['q4']['ALL']['W'], 2)", "expect": 0.41},
-    {"text": "Exact orbit and stabilizer signatures (stabilizer order, facet-depth spectrum, active-facet geometry) add at most 0.04 to that within-group variance explained when taken together.", "row": "E8-X-ORBIT-SIGNATURES", "file": "research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.json", "expr": "round(max(d['tests'][q]['blocks']['ORB']['gain'] for q in ('q4','q6','q8')), 3)", "expect": 0.04}
+    {
+     "text": "The enumerated patch is complete to |x| = 5.09 with 12,001 sites.",
+     "row": "E8-X-WINDOW",
+     "file": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json",
+     "expr": "d['gate_E1']['N_R509']",
+     "expect": 12001
+    },
+    {
+     "text": "The local environment is not uniform: the site degree ranges from 40 to 120 over the 255 analysed classes.",
+     "row": "E8-X-GRAV-R2D",
+     "file": "research/evidence/PF_E8X_INVARIANTS_2026_12_14.json",
+     "expr": "[min(r['degree'] for r in d['table']), max(r['degree'] for r in d['table'])]",
+     "expect": [
+      40,
+      120
+     ]
+    },
+    {
+     "text": "The moment ratios q4, q6, q8 are not functions of |y|^2 alone: 74 groups of classes with equal |y|^2 all differ.",
+     "row": "E8-X-GRAV-R2E",
+     "file": "research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json",
+     "expr": "d['n_tie_groups']",
+     "expect": 74
+    },
+    {
+     "text": "Neighbour-degree and boundary-depth profiles explain the within-group variance of q4 only to W = 0.41 (cross-validated).",
+     "row": "E8-X-TIE-ABLATION",
+     "file": "research/evidence/PF_E8X_TIE_ABLATION_2026_12_14.json",
+     "expr": "round(d['B']['q4']['ALL']['W'], 2)",
+     "expect": 0.41
+    },
+    {
+     "text": "Exact orbit and stabilizer signatures (stabilizer order, facet-depth spectrum, active-facet geometry) add at most 0.04 to that within-group variance explained when taken together.",
+     "row": "E8-X-ORBIT-SIGNATURES",
+     "file": "research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.json",
+     "expr": "round(max(d['tests'][q]['blocks']['ORB']['gain'] for q in ('q4','q6','q8')), 3)",
+     "expect": 0.04
+    },
+    {
+     "text": "Multi-hop walk counts and directional invariants raise the within-group variance of q4 explained to W = 0.99 (q6 0.93, q8 0.83), a cross-validated statistical fit.",
+     "row": "E8-X-WALK-PROBE",
+     "file": "research/evidence/PF_E8X_WALK_PROBE_2026_12_14.json",
+     "expr": "[round(d['tests'][q]['blocks']['NEW']['W'], 2) for q in ('q4','q6','q8')]",
+     "expect": [
+      0.99,
+      0.93,
+      0.83
+     ]
+    },
+    {
+     "text": "One class key (|x|^2 = 243.64, degree 71) is three G-orbits of sizes 7,200, 2,400, 3,600 whose q4 differs by 1.9%.",
+     "row": "E8-X-WALK-PROBE",
+     "file": "research/evidence/PF_E8X_WALK_PROBE_2026_12_14.json",
+     "expr": "[sorted(m['orbit_sizes']) for m in d['multi_orbit_keys'] if m['key'][0] == 243.6421][0]",
+     "expect": [
+      2400,
+      3600,
+      7200
+     ]
+    }
    ],
-   "not_determined": "No gauge action is constructed in the record. The local structure that an action would sum over is known to depend on the position in the window beyond |y|^2, and no closed form for it is found.",
+   "not_determined": "No gauge action is constructed in the record. The local structure an action would sum over depends on the position in the window beyond |y|^2; it is statistically predicted by multi-hop connectivity and link directions, but no closed form or exact identity is found.",
    "needs": "A definition of the action on the link set with its local weights, together with the local statistics it depends on.",
-   "status": "open"},
-  {"id": "Q2", "title": "A defined scaling or continuum limit",
+   "status": "open"
+  },
+  {
+   "id": "Q2",
+   "title": "A defined scaling or continuum limit",
    "requirement": "A statement of what limit is taken, with the count and local statistics converging or provably failing to.",
    "verified": [
-    {"text": "N/R^4 over ten blocks to R = 15.81 runs from 17.46 to 19.20 and is not monotone.", "row": "E8-X-NSCALE-AUDIT", "file": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json", "expr": "[round(min(b['N_over_R4'] for b in d['blocks']), 2), round(max(b['N_over_R4'] for b in d['blocks']), 2)]", "expect": [17.46, 19.2]},
-    {"text": "The last four block values are not stable within 1.5%.", "row": "E8-X-NSCALE-AUDIT", "file": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json", "expr": "d['last4_stable_1p5pct']", "expect": false},
-    {"text": "The boundary count is lumpy: it is 2,400 sites up to R = 11.18 and 48,000 at R = 15.81.", "row": "E8-X-NSCALE-AUDIT", "file": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json", "expr": "[d['blocks'][4]['N_dW'], d['blocks'][-1]['N_dW']]", "expect": [2400, 48000]},
-    {"text": "Inflation diag(phi, -1/phi) maps the model set into itself but only 26.7% of sites have a site preimage.", "row": "E8-X-SYMMETRY", "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json", "expr": "round(d['S6']['variants']['(phi, -1/phi)']['fraction_site_preimage_is_site'], 3)", "expect": 0.267},
-    {"text": "No finite-patch search for an R^4 continuum limit is run; the program is re-centred on exact cut-and-project properties.", "row": "E8-THESIS", "file": null, "expr": null, "expect": null}
+    {
+     "text": "N/R^4 over ten blocks to R = 15.81 runs from 17.46 to 19.20 and is not monotone.",
+     "row": "E8-X-NSCALE-AUDIT",
+     "file": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json",
+     "expr": "[round(min(b['N_over_R4'] for b in d['blocks']), 2), round(max(b['N_over_R4'] for b in d['blocks']), 2)]",
+     "expect": [
+      17.46,
+      19.2
+     ]
+    },
+    {
+     "text": "The last four block values are not stable within 1.5%.",
+     "row": "E8-X-NSCALE-AUDIT",
+     "file": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json",
+     "expr": "d['last4_stable_1p5pct']",
+     "expect": false
+    },
+    {
+     "text": "The boundary count is lumpy: it is 2,400 sites up to R = 11.18 and 48,000 at R = 15.81.",
+     "row": "E8-X-NSCALE-AUDIT",
+     "file": "research/evidence/PF_E8X_NSCALE_AUDIT_2026_12_14.json",
+     "expr": "[d['blocks'][4]['N_dW'], d['blocks'][-1]['N_dW']]",
+     "expect": [
+      2400,
+      48000
+     ]
+    },
+    {
+     "text": "Inflation diag(phi, -1/phi) maps the model set into itself but only 26.7% of sites have a site preimage.",
+     "row": "E8-X-SYMMETRY",
+     "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json",
+     "expr": "round(d['S6']['variants']['(phi, -1/phi)']['fraction_site_preimage_is_site'], 3)",
+     "expect": 0.267
+    },
+    {
+     "text": "No finite-patch search for an R^4 continuum limit is run; the program is re-centred on exact cut-and-project properties.",
+     "row": "E8-THESIS",
+     "file": null,
+     "expr": null,
+     "expect": null
+    }
    ],
    "not_determined": "Whether any scaling limit exists. The data cover R <= 15.81 and give no constant; exhaustiveness beyond |x| = 5.09 is not independently proved. Neither convergence nor failure is shown.",
    "needs": "The criteria proposed in E8-X-SCALING-CRITERIA applied to a defined sequence, and an independent completeness check.",
-   "status": "open"},
-  {"id": "Q3", "title": "Reflection positivity",
+   "status": "open"
+  },
+  {
+   "id": "Q3",
+   "title": "Reflection positivity",
    "requirement": "A reflection symmetry of the site set and action, and a positivity argument across the reflection plane.",
    "verified": [
-    {"text": "The block-diagonal symmetry group of the root system has 14,400 elements.", "row": "E8-X-SYMMETRY", "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json", "expr": "d['S1']['stab_order']", "expect": 14400},
-    {"text": "It contains 60 reflections, and det A = det B for every element.", "row": "E8-X-SYMMETRY", "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json", "expr": "[d['S1']['n_reflections'], d['S1']['det_A_equals_det_B_always']]", "expect": [60, true]},
-    {"text": "The window is invariant under all of them.", "row": "E8-X-SYMMETRY", "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json", "expr": "d['S2']['verdict']", "expect": "W_INVARIANT"},
-    {"text": "The swap of parallel and perpendicular space maps no root to a root.", "row": "E8-X-SYMMETRY", "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json", "expr": "d['S3']['swap']['roots_mapped_to_roots']", "expect": 0},
-    {"text": "A bond-midplane reflection maps 42.7% (or 13.1%) of sites to sites, against all sites for the plane through the origin.", "row": "E8-X-SYMMETRY", "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json", "expr": "sorted(set(round(s['fraction_image_is_site'], 3) for s in d['S5']['results']))", "expect": [0.131, 0.427]},
-    {"text": "On the origin plane 4,856 of 241,080 counted links (2.0%) join sites strictly on opposite sides, so the standard no-crossing condition is not met.", "row": "E8-X-SYMMETRY", "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json", "expr": "[d['S4']['link_classes']['crossing'], d['S4']['links_total_counted_from_each_site'], d['S4']['standard_sufficient_condition']]", "expect": [4856, 241080, "NOT_MET"]}
+    {
+     "text": "The block-diagonal symmetry group of the root system has 14,400 elements.",
+     "row": "E8-X-SYMMETRY",
+     "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json",
+     "expr": "d['S1']['stab_order']",
+     "expect": 14400
+    },
+    {
+     "text": "It contains 60 reflections, and det A = det B for every element.",
+     "row": "E8-X-SYMMETRY",
+     "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json",
+     "expr": "[d['S1']['n_reflections'], d['S1']['det_A_equals_det_B_always']]",
+     "expect": [
+      60,
+      true
+     ]
+    },
+    {
+     "text": "The window is invariant under all of them.",
+     "row": "E8-X-SYMMETRY",
+     "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json",
+     "expr": "d['S2']['verdict']",
+     "expect": "W_INVARIANT"
+    },
+    {
+     "text": "The swap of parallel and perpendicular space maps no root to a root.",
+     "row": "E8-X-SYMMETRY",
+     "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json",
+     "expr": "d['S3']['swap']['roots_mapped_to_roots']",
+     "expect": 0
+    },
+    {
+     "text": "A bond-midplane reflection maps 42.7% (or 13.1%) of sites to sites, against all sites for the plane through the origin.",
+     "row": "E8-X-SYMMETRY",
+     "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json",
+     "expr": "sorted(set(round(s['fraction_image_is_site'], 3) for s in d['S5']['results']))",
+     "expect": [
+      0.131,
+      0.427
+     ]
+    },
+    {
+     "text": "On the origin plane 4,856 of 241,080 counted links (2.0%) join sites strictly on opposite sides, so the standard no-crossing condition is not met.",
+     "row": "E8-X-SYMMETRY",
+     "file": "research/evidence/PF_E8X_SYMMETRY_2026_12_15.json",
+     "expr": "[d['S4']['link_classes']['crossing'], d['S4']['links_total_counted_from_each_site'], d['S4']['standard_sufficient_condition']]",
+     "expect": [
+      4856,
+      241080,
+      "NOT_MET"
+     ]
+    }
    ],
    "not_determined": "Whether reflection positivity holds for some action on the model set. Only the textbook argument for translation-covariant lattices with no crossing links is shown to be unavailable.",
    "needs": "A reflection-positivity argument adapted to a window-restricted site set, or a no-go for a defined class of actions.",
-   "status": "open"},
-  {"id": "Q4", "title": "A mass gap",
+   "status": "open"
+  },
+  {
+   "id": "Q4",
+   "title": "A mass gap",
    "requirement": "A gauge-invariant Hamiltonian or transfer operator on a defined state space, with a spectral gap statement.",
    "verified": [
-    {"text": "The zero-field Dirac operator D0 on the patch has an equivariant-index lower bound dim ker >= 4, observed dim ker = 4 for R = 1.236 to 5.09.", "row": "E8-X-ZEROMODES", "file": null, "expr": null, "expect": null},
-    {"text": "The two root classes are the two G-orbits, so Fibonacci class weights keep D0 equivariant and keep the index-protected zero modes.", "row": "E8-X-FIBINPUT", "file": null, "expr": null, "expect": null},
-    {"text": "Extra zero-mode multiplets (28 = 4 + 24) occur only at weight ratio phi^2 exactly and only at R = 3.236.", "row": "E8-X-EXTRAMODES", "file": null, "expr": null, "expect": null},
-    {"text": "The E8 slice set is a proper subset of the product-window set (45.6% of the window volume); E8 and product graphs differ in degree, triangles and zero modes.", "row": "E8-X-SLICE", "file": null, "expr": null, "expect": null}
+    {
+     "text": "The zero-field Dirac operator D0 on the patch has an equivariant-index lower bound dim ker >= 4, observed dim ker = 4 for R = 1.236 to 5.09.",
+     "row": "E8-X-ZEROMODES",
+     "file": null,
+     "expr": null,
+     "expect": null
+    },
+    {
+     "text": "The two root classes are the two G-orbits, so Fibonacci class weights keep D0 equivariant and keep the index-protected zero modes.",
+     "row": "E8-X-FIBINPUT",
+     "file": null,
+     "expr": null,
+     "expect": null
+    },
+    {
+     "text": "Extra zero-mode multiplets (28 = 4 + 24) occur only at weight ratio phi^2 exactly and only at R = 3.236.",
+     "row": "E8-X-EXTRAMODES",
+     "file": null,
+     "expr": null,
+     "expect": null
+    },
+    {
+     "text": "The E8 slice set is a proper subset of the product-window set (45.6% of the window volume); E8 and product graphs differ in degree, triangles and zero modes.",
+     "row": "E8-X-SLICE",
+     "file": null,
+     "expr": null,
+     "expect": null
+    }
    ],
    "not_determined": "These are statements about a fermionic operator on finite patches. None is a spectral gap of a gauge-theory Hamiltonian, and no such operator is defined in the record. The external committee statement (SRC-YM, source-asserted, unverified) leaves confinement and the mass gap open.",
    "needs": "A gauge-invariant operator on a defined state space and a gap statement for it.",
-   "status": "open"}
+   "status": "open"
+  }
  ]
 }

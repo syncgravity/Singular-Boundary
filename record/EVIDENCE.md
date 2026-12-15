@@ -69,6 +69,7 @@ As of 2026-12-01.
 | [E-E8XSYMMETRY](#e-e8xsymmetry) | reproduced | E8-X-SYMMETRY: block-diagonal root-system symmetries, window action, reflection planes, affine reflections and inflation of the E8 model set |
 | [E-E8XTIEABL](#e-e8xtieabl) | reproduced | E8-X-TIE-ABLATION: within-tie-group ablation of the orbit invariants and origin sensitivity |
 | [E-E8XORBSIG](#e-e8xorbsig) | reproduced | E8-X-ORBIT-SIGNATURES: stabilizer orders, facet-depth spectrum and active-facet signatures of y and their power on the equal-|y|^2 residual |
+| [E-E8XWALK](#e-e8xwalk) | reproduced | E8-X-WALK-PROBE: walk-count and directional invariants, the first run with the histogram bins, and the multi-orbit key decomposition |
 
 ### E-LP
 
@@ -728,6 +729,19 @@ E8-X-ORBIT-SIGNATURES: stabilizer orders, facet-depth spectrum and active-facet 
 - Data or record: [PF_E8X_ORBIT_SIGNATURES_2026_12_14.json](../research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.json)
 - Data or record: [PF_E8X_ORBIT_SIGNATURES_2026_12_14.log](../research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.log)
 - Note: Run 15 Dec 2026 (UTC).
+
+### E-E8XWALK
+
+E8-X-WALK-PROBE: walk-count and directional invariants, the first run with the histogram bins, and the multi-orbit key decomposition
+
+- Status: `reproduced`
+- How to re-run or obtain: python3 scripts/run_e8_walk_probe.py (359 s features, 109 s statistics, 2 cores)
+- Script: [run_e8_walk_probe.py](../scripts/run_e8_walk_probe.py)
+- Data or record: [PF_E8X_WALK_PROBE_2026_12_14.json](../research/evidence/PF_E8X_WALK_PROBE_2026_12_14.json)
+- Data or record: [PF_E8X_WALK_PROBE_2026_12_14.log](../research/evidence/PF_E8X_WALK_PROBE_2026_12_14.log)
+- Data or record: [PF_E8X_WALK_PROBE_FIRSTRUN_2026_12_14.json](../research/evidence/PF_E8X_WALK_PROBE_FIRSTRUN_2026_12_14.json)
+- Data or record: [PF_E8X_GRAV_R2D_MULTIORBIT_REPS_2026_12_14.json](../research/evidence/PF_E8X_GRAV_R2D_MULTIORBIT_REPS_2026_12_14.json)
+- Note: Run 15 Dec 2026 (UTC). The first run (with the histogram bins) is kept as PF_E8X_WALK_PROBE_FIRSTRUN.
 
 ## Run of every verifier on `main`, 29 November
 
