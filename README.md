@@ -23,6 +23,7 @@ External claims about Yang-Mills existence are kept apart as labelled sources (f
 | The three pillars, arc and open items | [observatory/dissertation-map.html](observatory/dissertation-map.html) |
 | Where things stand and what to do next | [record/STATE.md](record/STATE.md) |
 | What is claimed, exactly, and from which file | [record/LEDGER.md](record/LEDGER.md) |
+| Four Yang–Mills questions mapped to verified rows | [record/YM_FOUR_QUESTIONS.md](record/YM_FOUR_QUESTIONS.md) |
 | Where a number came from and how to re-run it | [record/EVIDENCE.md](record/EVIDENCE.md) |
 | Work that is not on `main`; pull requests | [record/BRANCHES.md](record/BRANCHES.md) |
 | Decisions, corrections, dead ends | [record/HISTORY.md](record/HISTORY.md) |

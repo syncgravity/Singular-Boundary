@@ -3583,6 +3583,47 @@
    ]
   },
   {
+   "id": "E8-X-ORBIT-SIGNATURES",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "E8-X-ORBIT-SIGNATURES: exact stabilizer orders, facet-depth spectra and active-facet geometry add at most 0.04 to the within-group variance of q4, q6, q8 explained (NO_GAIN by the fixed rule); 253 of 255 class keys are single G-orbits, 2 are not (15 Dec)",
+   "statement": "(Exact G-invariants of the perpendicular position y computed on stored representative sites of the 255-class table of E8-X-INVARIANTS, using the 14,400-element group of E8-X-SYMMETRY; script scripts/run_e8_orbit_signatures.py, whose docstring fixes the features, the null and the labels before the first run; 500 permutations, seed 20261217; 36 s.) Orbit structure: for each class the stabilizer order g_y of y and g_site of the site were counted exactly; they are equal in all 255 classes (g_site = 14400 for the origin, 120 for 15 classes, 24, 20, 12, 10, 6, 4, 2 for others, and 1 for 7 classes). The orbit count n_sites x g_site / 14400 is exactly 1 for 253 class keys and non-integer for two (1.083 at |x|^2 = 207.75, |y|^2 = 0.2464, degree 74; 1.833 at |x|^2 = 243.64, |y|^2 = 0.3579, degree 71): those two keys contain sites from more than one G-orbit with different stabilizers, so their representative signatures describe one orbit only (gate O1 fails for them and they are listed in the evidence file); the invariance gate O2 (two representatives agree) passes for every class that has two. Features: STAB (log2 g_y, log2 g_site); SPEC (offset moments and quantiles of the 1200 sorted facet depths); ACT (numbers of facets within 0.05, 0.10, 0.20 of the nearest facet, and the inner-product statistics and rank of the active unit normals at 0.10). Test: added to the 19 features of E8-X-TIE-ABLATION in the same leave-one-group-out within-group regression over the 74 equal-|y|^2 groups. W for q4, q6, q8: 0.408, 0.580, 0.680 without and 0.403, 0.609, 0.720 with all of ORB (gains -0.006, +0.029, +0.040; permutation p of the gain 0.068, 0.006, 0.002); STAB alone changes W by -0.009, -0.003, -0.004 and SPEC by -0.040, -0.017, +0.003 (none significant); ACT alone gives +0.045, +0.040, +0.022 (p 0.004, 0.004, 0.002); the signatures alone give W = 0.11, -0.03, -0.13. Label by the fixed rule (EXPLAINED iff W >= 0.9 with p < 0.01; PARTIAL iff gain >= 0.10 with p < 0.01): NO_GAIN for all three ratios. The largest remaining within-group residual spreads are 20%, 36%, 48%, so 60%, 39%, 28% of the within-group variance stays unexplained and the residual spread is not reduced. The 17 sub-groups sharing |y|^2 and Omega are distinct G-orbits by every exact invariant tried: the active-facet counts differ in all 17, the depth spectra in 15, the stabilizer orders in 13. So the exact orbit data separate the pairs, but a linear within-group fit on them does not predict q: a distinction between orbits is shown, an explanation of q is not. No closed form is claimed.",
+   "check": "re-run",
+   "sources": [
+    {
+     "path": "scripts/run_e8_orbit_signatures.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_ORBIT_SIGNATURES_2026_12_14.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_GRAV_R2D_REPS_2026_12_14.json",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-X-SYMMETRY",
+    "E8-X-TIE-ABLATION",
+    "E8-X-INVARIANTS"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P0",
+    "P1",
+    "PF-G"
+   ],
+   "note": "Run 15 Dec 2026 (UTC). Reads the E8-X-INVARIANTS table and the representatives file.",
+   "evidence": [
+    "E-E8XORBSIG"
+   ]
+  },
+  {
    "id": "E8-X-EXTRAMODES",
    "track": "e8-quasicrystal",
    "cls": "finite",
