@@ -100,20 +100,53 @@ Orbit-size spectrum (with stabilizer orders `|stab| = 14,400 / |O|`):
 P3' at origin: full-sum count = orbit-sum count = **160,440** (tuples T
 with 0 ∈ W_T). Exact match.
 
-### Phase 2 — Window-overlap signature grouping (specified only after Phase 1 passes)
+### Phase 2 — Window-overlap signatures and the orbit-sum identity (pre-registered 2026-12-16, Phase 1 having passed)
 
-Phase 2 groups orbits by their **window-overlap signature** across the
-255 classes: an orbit `O` has signature
-`σ(O) = (A_c(O))_{c=1}^{255}` where `A_c(O)` is the window-intersection
-volume (or lattice-point count in `c`) of the 4-tuple `t_O`. Orbits
-with the same signature contribute identically to `m_4^X` per class and
-can be collapsed.
+Phase 2 computes, for each of the 276 orbit representatives `t_O` and
+each of the 255 class representatives `y_c`, the integer
+`n(O, c) = #{T ∈ O : y_c ∈ W_T}` (the number of tuples in orbit `O` for
+which the class rep `y_c` falls in the 4-window intersection `W_T`).
 
-**First measurable:** `n_signatures ≤ n_orbits`. The reduction factor
-tells us how close the structure is to a compact algebraic form.
+**The orbit-sum identity (exact, G-invariant):**
 
-Gates and procedures will be pre-registered in a Phase 2 doc **before**
-Phase 2 runs, with the Phase 1 outputs as input.
+`m_4^X(y_c) = Σ_O w_X(t_O) · n(O, c)`
+
+`m_4^X(y_c)` is the stored class-rep value in
+`research/evidence/PF_E8X_INVARIANTS_2026_12_14.json` (per-class `m4`
+with weight `X = D_0` for unit parallel link vectors; `P` and `G`
+variants are in L4-WINDOW's `L4_means`).
+
+Computation of `n(O, c)`: for each orbit rep `t_O` compute
+`(s_1, s_2, s_3)_perp`; for each class c enumerate the orbit of `y_c`
+under 2I × 2I in perpendicular space; count sites that satisfy
+`y + s_i ∈ W` for `i = 1, 2, 3` (and `y ∈ W` by construction, since the
+sites are in the model set); multiply by `|stab(y_c)| / |stab(t_O)|` to
+convert class-site counts to orbit-member counts.
+
+**Gates (pre-registered):**
+
+- **Q1 (shape and non-negativity).** The signature matrix is a (276, 255)
+  integer matrix. All entries ≥ 0; all ≤ |O_max| = 14,400. **HALT on fail.**
+- **Q2 (m_4 identity, D_0).** Σ_O w_{D_0}(t_O) · n(O, c) = stored m_4(c)
+  on all 255 classes to within relative error 1e-10. **HALT on fail.**
+- **Q3 (signature collapse).** Group orbits by identical signature vectors.
+  Report `n_signatures ≤ 276`. Report the collapse ratio
+  `276 / n_signatures`.
+- **Q4 (rank over Q).** Compute rank of the `n_signatures × 255` signature
+  matrix over `Q`. Report rank; implications for minimal-basis dimension.
+
+**Classification (pre-registered):**
+
+- `SIGNATURE_COMPACT` — `n_signatures ≤ 20` AND rank ≤ 10 → compact
+  algebraic basis; promote to Phase 3 (closed-form test).
+- `SIGNATURE_MODERATE` — `20 < n_signatures ≤ 50` → small algebraic basis;
+  Phase 3 may yield a partial closed form.
+- `SIGNATURE_LARGE` — `n_signatures > 50` → no compact algebraic basis;
+  close Phase 2 with the bound as the result.
+- `HALT_Q*` — any gate fails → methodology stop.
+
+**Expected compute:** ~2 h on 3 cores (276 orbit reps × ~25 s per orbit;
+each orbit requires per-site in-W_T testing on the ~1.1M-site patch).
 
 ### Phase 3 — Closed-form test (specified only after Phase 2 passes)
 

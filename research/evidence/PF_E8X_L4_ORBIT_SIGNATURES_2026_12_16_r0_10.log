@@ -1,0 +1,20 @@
+========================================================================
+E8-X-L4-WINDOW Phase 2: orbit signatures and m_4 identity
+========================================================================
+
+[1/4] loading inputs ...
+  orbit range: [0, 10) (10 orbits)
+
+[2/4] building patch (1.1M sites) ...
+
+[3/4] computing signature matrix ...
+  signature shape: (10, 255)
+  min, max entries: 0, 400
+  Q1 (shape, non-neg): PASS
+
+[4/4] Q3 collapse: 4 distinct signatures (orbits/signatures = 2.5)
+  Q4 rank over R (via numpy): 3
+
+(Q2 skipped on partial orbit range; run on full 276 orbits for Q2.)
+
+STATUS: SIGNATURE_COMPACT
