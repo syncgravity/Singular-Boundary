@@ -1,0 +1,130 @@
+# Track 1: Lorentzian lift of 2I × 2I via the J-operator Wick rotation — pre-registered program (2026-12-16)
+
+**Build order** (from user directive, 2026-12-16): Track 3 → Track 2 → **Track 1**. Track 3 (E8-X-L4-ORBIT-SIGNATURES Phase 2) closed on 2026-12-16 as `SIGNATURE_LARGE`; Track 2 (Connes spectral triple + gauge sector on D_0) closed with `SIGNATURE_BRIDGE_CLOSED` at `κ(ω_c) ↔ Σ_O w(t_O)|O|sig[O,c]` via Loewner + Track 3 Phase 2 signatures. Track 1 begins here.
+
+## Strict scope and non-goals
+
+Track 1 investigates the Lorentzian structure that emerges when the Euclidean 2I × 2I symmetry of the E8 → H_4 ⊕ H_4' cut-and-project model set is subjected to the J-operator Wick rotation (per Paper 3 of the dissertation, `Sharpe_Paper3_J_Operator_Hidden_Domain.pdf`). It is **exploratory within strict scope guards** — no spacetime claim, no continuum, no Yang-Mills consequence.
+
+**NON-GOALS (not claimed at any phase):**
+
+- **No continuum spacetime claim.** The 2I × 2I model set is discrete; any Lorentzian structure recovered is a discrete algebraic structure, not a classical (3+1)D spacetime.
+- **No proof of the "Im z₂ = ict" constitutive hypothesis.** The user's memory records this as an open hypothesis from Paper 3 that must not be assumed or fixed; Track 1 may provide structural evidence consistent with it but does not prove it.
+- **No Yang-Mills existence claim** (Q1 of `YM_FOUR_QUESTIONS_AUDIT_2026_12_15.md` remains `open`).
+- **No mass-gap claim** (Q4 remains `open`).
+- **No OS / reflection positivity claim** (Q3 remains `open`).
+- **No scaling-limit claim** (Q2 remains `open`; E8-X-NONCRYST already rules out the hypercubic R⁴ limit).
+- **No literal Penrose conformal infinity 𝒥 claim.** The user's directive separates the three moves (Penrose 𝒥 on ∂W as symbolic only, reflective gravity as symmetry/projection coupling, interior stress-energy as dynamical hypothesis). Track 1 stays symbolic on 𝒥.
+
+A positive Track 1 outcome at best **structurally characterizes which discrete Lorentzian subgroup lives inside 2I × 2I under the Paper 3 J-operator**, and reports its relation to the window, the 60 H_4 reflections, and the Track 2/3 constructions. That is the full deliverable; nothing beyond.
+
+## Primitives this will build on
+
+- **2I × 2I group action** — the 14,400 (A, B) block-diagonal pairs from `scripts/verify_e8_symmetry_actions.py:find_stab()`, already used in Track 2 Phase 2 to build the 1.1M-site patch and in Track 3 Phase 2 Phase 1 to enumerate the 276 G-orbits of the 1.26M tuples.
+- **E8 root system and model-set window** — R8 coordinates in `scripts/e8_r2d_inputs.json`, and the window inequalities (NW, bW).
+- **Paper 3 J-operator** — the precise definition of J as a map on perpendicular space must be read from `Sharpe_Paper3_J_Operator_Hidden_Domain.pdf`. Phase 1's first step is to extract J's explicit form and pin it to a concrete numerical object before any enumeration.
+- **60 H_4 reflections** — the user's memory records "60 H_4 reflections, det A = det B always" as part of the 2I × 2I structure. These must be enumerated explicitly as a prerequisite for the Wick-rotation classification. Expected source: the 120 roots of H_4 (60 ±pairs), each defining a mirror plane.
+
+## Phase 1 — Enumeration of the 60 H_4 reflections + J-operator classification (pre-registered 2026-12-16)
+
+### Objects
+
+- **R⁴_perp** — the perpendicular 4-space of the E8 → H_4 ⊕ H_4' cut-and-project. The window W lives here.
+- **120 H_4 roots {α_i}** — generators of the H_4 Coxeter reflection group. Equivalent to the 120 unit vectors of the icosian root system, or the 120 non-zero vectors of 2I ⊂ R⁴ (binary icosahedral).
+- **60 reflection mirror planes** — one per ±pair of roots. Reflection `r_α(v) = v − 2(v · α)/|α|² · α`.
+- **J-operator** — read from Paper 3: a map `J: R⁴_perp → R⁴_perp` (or a complexification `J: R⁴_perp → C⁴`) representing the Wick rotation `v → iv` on a specific subspace, or a more subtle operator of mixed signature. **Phase 1 Step 0 extracts J's explicit definition from Paper 3 before running any enumeration.**
+
+### Phase 1 Step 0 — J-operator extraction (pre-registered)
+
+Before enumerating anything, Phase 1 reads `Sharpe_Paper3_J_Operator_Hidden_Domain.pdf` and the related `Sharpe_Paper4_Conformal_Boundary_CC.pdf` (which uses Paper 3's J) to extract:
+
+1. The exact algebraic definition of J on R⁴_perp (matrix form, canonical basis specified).
+2. J's eigenvalues and eigenspaces.
+3. Whether J acts on 1D, 2D, or 4D of R⁴_perp (partial vs full Wick rotation).
+4. The identification of the "temporal" direction `Im z₂ = ict` from Paper 3.
+
+If J cannot be unambiguously extracted from Paper 3, Phase 1 **HALTS** with a plain report that the operator's definition must be clarified before Track 1 proceeds. This is a strict gate against proceeding with an underdetermined construction.
+
+### Phase 1 Step 1 — H_4 reflection enumeration
+
+Build the 60 mirror planes of H_4 explicitly on R⁴_perp:
+
+1. Load the 120 H_4 roots from the perpendicular projections of the 240 E8 roots (`R8[:, 4:]`, de-duplicated by sign).
+2. For each ±pair, construct the reflection matrix `R_α = I − 2 · α αᵀ / (α · α)` (a 4×4 orthogonal matrix of det = −1).
+3. Verify that the 60 reflections generate a group of size 14,400 = |H_4|.
+
+### Phase 1 Step 2 — J-classification of the 60 reflections
+
+For each of the 60 reflections R_α and the J operator from Step 0:
+
+Compute the **commutator** `[R_α, J]` and **anti-commutator** `{R_α, J}` as 4×4 matrices. Classify each reflection into one of three categories:
+
+- **Anchor** — `[R_α, J] = 0`. The reflection commutes with J; it survives Wick rotation unchanged. Expected: reflections in subspaces invariant under J (the "spatial" subspaces).
+- **Pair** — `R_α · J = J · R_α'` for some other R_α' in the 60. The Wick rotation maps one reflection to another; the pair forms a Lorentzian "mixing" structure.
+- **Complex** — `R_α · J` is not of the form `J · R_β` for any R_β in the 60. The reflection acquires a complex / non-real character under J; it does not survive as a real Lorentzian symmetry.
+
+### Phase 1 gates (fixed before first run)
+
+- **L1A (J definition).** J extracted unambiguously from Paper 3, explicit matrix form stored. **HALT if ambiguous.**
+- **L1B (reflection enumeration).** 60 distinct ±pairs of unit-norm H_4 roots enumerated from `R8[:, 4:]`; the 60 reflection matrices verified to generate a group of order 14,400 (check: 14,400 distinct matrices by product closure, via a Cayley table or multi-step product enumeration up to a word-length bound). **HALT on count mismatch.**
+- **L1C (J-classification partition).** Every reflection classified into exactly one of {Anchor, Pair, Complex}. Partition counts reported as `(n_anchor, n_pair, n_complex)` with `n_anchor + n_pair + n_complex = 60`. **HALT on partial classification.**
+- **L1D (Lorentzian subgroup lower bound).** The subgroup generated by {Anchor reflections ∪ Pair-closed reflections} is identified; its order and (if possible) its isomorphism type reported. **Report-only** (Phase 2 refines this).
+
+### Phase 1 classification (pre-registered)
+
+- `J_CLASSIFIED` — L1A, L1B, L1C all PASS; the 60 reflections partitioned into (Anchor, Pair, Complex) categories with explicit counts.
+- `HALT_L1A` — J definition from Paper 3 ambiguous; Track 1 stops pending clarification.
+- `HALT_L1B` / `HALT_L1C` — strict gate failure.
+
+### Expected compute (Phase 1)
+
+< 10 seconds on R⁴ dense 4×4 matrix arithmetic. The costly step is reading the PDFs for J's definition.
+
+## Phase 2 — Emergent Lorentz subgroup (outlined; gates added after Phase 1 passes)
+
+Phase 2 identifies the subgroup `G_Lorentz ⊂ 2I × 2I` that remains real/unitary under the J-operator Wick rotation. Expected candidates (not yet gated):
+
+- `SO(3,1)` or `SO(1,3)` — the Minkowski Lorentz group, dimension 6.
+- `SU(1,1) × SU(1,1)` — a quaternionic Lorentzian analog, present in several double-covers of SO(2,2) and SO(3,1).
+- `SO(2,2)` — the "ultrahyperbolic" Lorentz group (signature 2+2).
+- A **discrete finite subgroup** of one of the above — the natural expectation, since 2I × 2I is finite.
+
+Phase 2 gates will specify which reflection combinations form the Lorentz group generators, count the resulting group's order, and compare to the candidates above.
+
+## Phase 3 — Window transformation under Wick rotation (outlined)
+
+The window W ⊂ R⁴_perp (the 720-vertex / 1200-facet Voronoi cell of H_4) transforms under J. Phase 3 computes:
+
+- `W_J` = the image of W under J (a region in C⁴, or in R⁴ if J is a real transformation).
+- The real section of W_J: the locus where coordinates remain real post-J.
+- The intersection `W ∩ W_J` and the symmetric difference `W △ W_J`.
+- Whether the real section has a boundary structure consistent with the Penrose-𝒥 symbolic framing (i.e., a null-cone-like boundary).
+
+Report-only on the 𝒥 connection; no claim of literal Penrose infinity.
+
+## Phase 4 — Integration with Tracks 2 and 3 (outlined)
+
+Phase 4 asks whether the Lorentz subgroup G_Lorentz identified in Phase 2 acts consistently on:
+
+- `D_0` (the zero-field spinor-walk Dirac of Track 2) — does Lorentz covariance hold at the discrete level?
+- The Track 3 signature matrix — do the 276 G-orbits refine under G_Lorentz into Lorentz irreps?
+- The κ(ω_c) coefficients from Track 2 Phase 4 — are these Lorentz-invariant?
+
+This is the integration phase that closes the non-Euclidean investigation program.
+
+## Verifier integration
+
+Each phase's PASS commits add rows to `record/LEDGER.md` under the `E8-X-LORENTZ-*` symbol:
+
+- `E8-X-LORENTZ-J-CLASSIFY` — the 60 H_4 reflections partitioned under J.
+- `E8-X-LORENTZ-SUBGROUP` — the emergent Lorentz subgroup identified.
+- `E8-X-LORENTZ-WINDOW` — window transformation characterized.
+- `E8-X-LORENTZ-INTEGRATION` — consistency with Tracks 2 and 3.
+
+No row is added to `YM_FOUR_QUESTIONS_AUDIT` by Track 1.
+
+## Overall Track 1 compute outlook
+
+Phases 1-2 are low-compute (4×4 and group arithmetic, seconds). Phase 3 involves 4D geometry (Voronoi-like computations, minutes). Phase 4 is the integration check — likely cheap given Tracks 2/3 evidence is already stored.
+
+**Dependencies on Paper 3 / Paper 4:** Phase 1 Step 0 reads the dissertation PDFs to extract J. The HALT_L1A gate ensures we do not proceed with a guessed J.
