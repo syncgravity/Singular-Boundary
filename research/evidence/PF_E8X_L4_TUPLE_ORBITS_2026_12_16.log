@@ -1,0 +1,28 @@
+========================================================================
+E8-X-L4-WINDOW Phase 1: 2I x 2I orbit structure on 1.26M tuples
+========================================================================
+R8: shape (240, 8)
+
+[1/4] enumerate sum-zero 4-tuples ...
+  found 1260720 tuples  (expected 1,260,720)
+
+[2/4] build 14,400-element permutation table ...
+  perms shape: (14400, 240)
+
+[3/4] orbit-stabilizer enumeration ...
+  n_orbits: 276, sum sizes: 1260720  (22s)
+  P1 (partition sums to 1,260,720): PASS
+  P2 (|O| * |stab| = 14400):         PASS
+  orbit-size histogram:
+    size   120:   18 orbits  (   2160 tuples)
+    size  1440:   84 orbits  ( 120960 tuples)
+    size  2400:   24 orbits  (  57600 tuples)
+    size  3600:   12 orbits  (  43200 tuples)
+    size  7200:  132 orbits  ( 950400 tuples)
+    size 14400:    6 orbits  (  86400 tuples)
+
+[4/4] P3' (amended) at y = 0 (G-fixed) ...
+  P3' (orbit-sum at origin = full-sum): PASS
+
+STATUS: ORBIT_STRUCTURE_RESOLVED
+TOTAL WALLTIME: 31s
