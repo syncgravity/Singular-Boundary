@@ -308,10 +308,31 @@ Payload and applied-gates verdict JSON:
 **bounded, not falsified**: the R = 2.0 Stage 1 bound of 0.6–1.4% stands,
 and one R = φ² data point under the same methodology is now on record as
 REPORT_ONLY. No existing bound is loosened; no new bound is established;
-Q1–Q4 of `YM_FOUR_QUESTIONS.md` unchanged. A defensible follow-up would
-need its own pre-registration (eps re-tuning at R = φ², patch-measured
-`r_null`, independent per-regime seeds) — not an extension of this
-probe's gates.
+Q1–Q4 of `YM_FOUR_QUESTIONS.md` unchanged.
+
+**Amendment A1 (analytic eps rescale, 04b, 2026-12-16).** HMC step size
+rescaled by `(241/961)^(1/4) = 0.70766`. 1/3 regimes gate-grade
+(k0.5_m256.0 at acc = 0.60). The one gate-grade result on the intensive
+C1/C0 surface: `r = 0.096 ± 0.159`, **2.76σ below** the static-window
+±30% band — suggestive (not strong) that back-reaction decays faster
+than 1/R with R. Pre-rescale A0 hint of "possibly growing Move C" did
+not survive the cleaner sampling.
+
+**Amendment A2 (targeted empirical pilot tune, 04c, 2026-12-16).** Both
+targeted regimes (k5.0_m256.0 and k0.5_m64.0) TUNE_FAILED after 4 pilot
+iterations. Acc plateaued at 0.22-0.48 (k=5) and 0.12-0.48 (k=0.5,
+m=64) with non-monotone behavior: in several iterations acc *fell* when
+eps was reduced, inconsistent with smooth log-concave HMC. These two
+targets are HMC-hard at R=φ² under Stage 1's fixed L=10 leapfrog. A
+methodology redesign (different L, NUTS, per-regime preconditioner)
+would be needed — outside the current pre-registration chain.
+
+**R-scaling probe chain closed.** 04 → 04b/A1 → 04c/A2 all point to the
+same reading: Move C remains **bounded, not falsified**, with one clean
+R = φ² data point suggesting back-reaction bounds tighter than 1/R. The
+pattern is consistent with "small, bounded back-reaction, not runaway or
+dominant." See `research/evidence/PF_E8X_P5_RSCALING_PROBE_VERDICT.md`
+for the full chain narrative.
 
 ## Recommended standing in the record
 

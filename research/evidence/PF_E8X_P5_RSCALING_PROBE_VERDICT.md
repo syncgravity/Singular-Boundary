@@ -129,27 +129,48 @@ than 1/R at R = φ².
 no Yang-Mills claim, no continuum claim, no mass gap, no OS positivity,
 no change to Q1-Q4. Still a bounded scope probe.
 
-## Options after A1
+## Amendment A2 run (2026-12-16): targeted empirical pilot tune — both regimes TUNE_FAILED
 
-The pre-registered decision tree case B invites a targeted option 3
-(per-regime empirical pilot tune) on the two failing regimes, under a
-new `04c_` amendment with its own pre-reg. Two reads:
+Script: `research/verification/p5_dynamical_phason/04c_r_scaling_probe_targeted_tune.py`.
+Payloads: [`PF_E8X_P5_RSCALING_PROBE_phi2_A2.json`](PF_E8X_P5_RSCALING_PROBE_phi2_A2.json),
+[`PF_E8X_P5_RSCALING_PROBE_phi2_A2_pilot.json`](PF_E8X_P5_RSCALING_PROBE_phi2_A2_pilot.json),
+[`PF_E8X_P5_RSCALING_PROBE_VERDICT_phi2_A2.json`](PF_E8X_P5_RSCALING_PROBE_VERDICT_phi2_A2.json).
 
-1. **Close here.** The gate-grade regime gave a defensible data point
-   (intensive C1/C0 POSITIVE_CANDIDATE below band, i.e. tighter bound
-   than static-window). The two failing regimes stay REPORT_ONLY and
-   are consistent with the gate-grade regime's pattern (C1/C0 below
-   band in primary extensive too), so there is not much new information
-   a targeted pilot would unlock relative to the compute cost.
-2. **Targeted option 3 on k=5 and (k=0.5, m=64) only.** ~20-30 min per
-   regime after a short 5-10 min pilot tune. Would either confirm the
-   below-band C1/C0 pattern on all three regimes (strengthening the
-   bound) or reveal a regime-dependent split. The gate-grade regime's
-   r=0.096 is only 2.76σ below the band — confirmation at a second
-   gate-grade regime would move "suggestive" to "consistent across two
-   independent regimes", a real bound improvement.
+**Pilot trajectories (50 trajectories per probe, max 4 probes per regime):**
 
-The author decides.
+k5.0_m256.0:
+
+| iter | eps | acc |
+|---:|---:|---:|
+| 0 (A1) | 0.001648 | 0.157 |
+| 1 | 0.000808 | 0.360 |
+| 2 | 0.000560 | 0.220 |
+| 3 | 0.000303 | 0.320 |
+| 4 | 0.000198 | 0.340 |
+
+k0.5_m64.0:
+
+| iter | eps | acc |
+|---:|---:|---:|
+| 0 (A1) | 0.002494 | 0.367 |
+| 1 | 0.001871 | 0.120 |
+| 2 | 0.000749 | 0.420 |
+| 3 | 0.000560 | 0.480 |
+| 4 | 0.000448 | 0.480 |
+
+**Both regimes TUNE_FAILED** — acc plateaus at 0.22–0.48 and 0.12–0.48 across the 4 pilot probes. Shrinking eps further does not reliably raise acc, and in several iterations (k=0.5 m=64 iter 1 and iter 2; k=5 iter 2) acc *falls* when eps is reduced. That is not standard HMC behaviour: for a smooth log-concave target, acc is monotone increasing as eps → 0. The plateau at a well-sub-gate acc, combined with the non-monotone trajectory, means these two targets are **HMC-hard at R=φ² under Stage 1's fixed L=10 leapfrog**. The analytic rescale (A1) didn't help; the empirical pilot (A2) can't find an in-band eps either. A methodology redesign (different L, a NUTS sampler, a target-adapted preconditioner) would be needed — that is outside the current pre-registration chain.
+
+**Decision tree outcome: case F.** 0/2 targeted regimes gate-grade → the A1 state stands. Overall probe closes with A1 as the final gate-grade attempt.
+
+## Final state of the R-scaling scope probe
+
+- **Chain:** 04 (REPORT_ONLY, 0/3 gate-grade) → 04b / A1 (REPORT_ONLY, 1/3 gate-grade; k0.5_m256.0 clean) → 04c / A2 (both targeted regimes TUNE_FAILED; A1 stands).
+- **Overall probe verdict:** `REPORT_ONLY`. One gate-grade data point at R=φ² (k0.5_m256.0 via A1). Two regimes unresolved under current methodology.
+- **What the one gate-grade data point shows** (intensive C1/C0 at c=1.0, k0.5_m256.0): `r = A(φ²) / A(2.0) = 0.096 ± 0.159`, 2.76σ **below** the static-window 1/R band. Suggestive — not strong — that back-reaction decays with R faster than the static-window null predicts.
+- **Move C status:** **bounded, not falsified**. Stage 1's R=2.0 bound (0.6–1.4%) stands. The R=φ² data point is on the "less back-reaction than static-window" side on the intensive C1/C0 surface, with the two other regimes HMC-hard under the current sampler setup.
+- **Non-goals preserved throughout:** no Yang-Mills claim, no continuum claim, no mass gap, no OS positivity, no change to Q1-Q4. GOAL remains open in the Clay sense.
+
+**What a defensible further pass would need** (not proposed here, listed for the record): a methodology redesign (different HMC inner steps L, NUTS sampler, per-regime target-adapted preconditioner) with its own pre-registration. Not a continuation of the current amendment chain, which is now closed.
 
 ## What a defensible follow-up would need
 
