@@ -1,0 +1,88 @@
+{
+ "schema": "E8-X-LORENTZ/phase4/1",
+ "status": "INTEGRATION_COMPLETE",
+ "L4A": {
+  "n_lifts_per_g": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "total_lifts": 8,
+  "pass_L4A": true
+ },
+ "L4B": {
+  "results": [
+   {
+    "perm_complete": true,
+    "site_permutation_only_diff": 0.0
+   },
+   {
+    "perm_complete": true,
+    "site_permutation_only_diff": 0.0
+   },
+   {
+    "perm_complete": true,
+    "site_permutation_only_diff": 0.0
+   },
+   {
+    "perm_complete": true,
+    "site_permutation_only_diff": 0.0
+   },
+   {
+    "perm_complete": true,
+    "site_permutation_only_diff": 0.0
+   },
+   {
+    "perm_complete": true,
+    "site_permutation_only_diff": 0.0
+   },
+   {
+    "perm_complete": true,
+    "site_permutation_only_diff": 0.0
+   },
+   {
+    "perm_complete": true,
+    "site_permutation_only_diff": 0.0
+   }
+  ],
+  "edge_preservation": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "pass_L4B": true
+ },
+ "L4C": {
+  "classes_in_r2": [
+   0,
+   1,
+   2
+  ],
+  "class_change_counts": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "pass_L4C": true
+ },
+ "L4D": {
+  "n_G_orbits": 276,
+  "note": "G_Lorentz acts within each G-orbit; no refinement"
+ },
+ "seconds": 8.08
+}
