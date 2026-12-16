@@ -132,46 +132,150 @@ itself. Specifically:
 Q1-Q4 of [YM_FOUR_QUESTIONS.md](YM_FOUR_QUESTIONS.md) remain open as
 stated. This document does not change their status.
 
-## Distinguishing observables for a next pass
+## Distinguishing observables — candidate tests, not committed work
 
-The user's sharp question — *what observable would distinguish
-"interior/perpendicular stress-energy" from a pure static projection
-window-boundary effect?* — admits concrete partial answers given the
-record.
+*What observable would distinguish "interior / perpendicular stress-energy"
+from a pure static projection window-boundary effect?* The question admits
+concrete partial answers from the record and three candidate sharper tests
+below. **Each test is a specification, not committed work.** The record
+has shown a specific failure mode (E8-X-GRAV: window depth, degree and
+orbit shell are collinear, so any depth effect is confounded with degree)
+and the p5 campaign has already exercised much of this machinery; any new
+test here must respect those controls.
 
-### Already answered partially (by p5):
+### Already answered partially (by p5)
 
-- A quenched phason ensemble *is* the static window-boundary scenario
+- A quenched phason ensemble *is* the static-window-boundary scenario
   (only the geometric selection of which `Z^n` points fall inside the
   tiling window varies). It gave spectral shifts **< 0.4%**.
 - A linear-response measurement with the pre-registered `N_act` rule
-  captures first-order back-reaction. It gave **0.6 – 1.4%**.
-- The *difference* between these two numbers, if it is real and not a
+  captured first-order back-reaction. It gave **0.6 – 1.4%**.
+- The *difference* between these two numbers, if real and not a
   methodological artifact (~0.2 – 1.0%), is the back-reaction amplitude
   above the static-window floor at R = 2.0.
 
-### Would further discriminate:
+### Scope guards that apply to every T-test below (mandatory)
 
-- **(T1) R-scaling test.** If a back-reaction amplitude at R = 2.0 is
-  ~1%, run the same probe at R = φ², φ³. A stress-energy source should
-  scale predictably with `N` (or with `R^k` for some `k` set by the
-  dimension of the hypothesized interior field). A static window effect
-  should scale with boundary-fraction ∝ 1/R. The two scalings separate
-  at larger R.
-- **(T2) Collective-mode test.** p5 Stage 1 found "no collective
-  boundary response." A back-reacting gravitating sector should exhibit
-  **coordinated** flips (a correlation length greater than one tile
-  spacing); a static window effect should not. The correlation length
-  of phason flips under linear response is the distinguisher.
-- **(T3) Localized source.** Place a localized perturbation in
-  observable space (a point defect or a weighted link on a single site)
-  and measure the perpendicular-space response at increasing distance.
-  A stress-energy source should give a decaying correlated response with
-  a characteristic length; a static window effect should give only a
-  local change at sites whose `y` sits near ∂W.
+Any T-test in this family, pre-registered or run, must carry these
+guards in its docstring **before** the first run:
 
-None of T1-T3 is in the current record; each is a specific extension of
-the p5 methodology.
+1. **No continuum or Yang-Mills claim.** The test reads on
+   "interior back-reaction vs static window geometry" only. It does
+   **not** address Q1-Q4 of [YM_FOUR_QUESTIONS.md](YM_FOUR_QUESTIONS.md);
+   those stay `open` regardless of the outcome. In particular, no
+   positive result is a claim of R^4 Yang-Mills existence, a continuum
+   limit, reflection positivity, or a mass gap.
+2. **Degree- and static-window-matched baseline.** Every observable
+   reported is the raw value **and** the shift against (a) a
+   degree-matched null (sites with the same vertex-degree spectrum,
+   different `y`), and (b) the quenched-phason / static-window baseline
+   of E8-P5-QUENCH. Raw uncalibrated shifts do not count: E8-X-GRAV
+   showed that `Ω` and degree are collinear on this patch, so any depth
+   signal is ambiguous without a degree-matched comparator.
+3. **Finite-patch scope.** Domain is a finite open E8 patch; no
+   thermodynamic-limit claim is made. The patch radius and site count
+   are stated with the result.
+4. **Pre-registration.** The observable, the baseline, the sensitivity
+   threshold and the stop rule are written into the script docstring
+   before the first run, in the style of rg_inflation_m2 and p5. Changes
+   after the first run are recorded as amendments; gates that a change
+   would move are re-run.
+
+### T1 — R-scaling of the back-reaction amplitude
+
+- **Observable.** The back-reaction amplitude `A(R)` from the p5
+  linear-response protocol repeated at R ∈ {2.0, φ², φ³} with the
+  same `N_act` rule and the same observable normalisation.
+- **Static-window baseline.** `A_quench(R)` from E8-P5-QUENCH style
+  at the same radii.
+- **Degree control.** Reported with the degree distribution at each R;
+  the "excess back-reaction" `ΔA(R) = A(R) − A_quench(R)` is reported
+  net of the degree shift between the quenched and linear-response
+  samples.
+- **Discrimination.** Static boundary effects scale with boundary
+  fraction `∝ 1/R`. A stress-energy source should scale with `R^k`
+  for some `k` set by the dimension of the hypothesised interior field.
+  The two scalings separate at larger R.
+- **Falsification gate.** If `ΔA(R) / A_quench(R)` stays within ±50%
+  of a 1/R law across the three radii, record as "consistent with
+  static-window effect, no evidence of stress-energy scaling."
+  If it tracks a distinctly different power with the three-point fit
+  ruling out 1/R at a stated confidence, record as "positive-signal
+  candidate" and queue the next R for confirmation.
+- **Known hazard.** φ³ is where E8-X-EXTRAMODES found the tuned
+  28-mode crossing; the test must note the extra modes explicitly
+  and not conflate them with back-reaction.
+
+### T2 — Correlation length of phason flips under linear response
+
+- **Observable.** Two-point correlation `C(r)` of phason flips in the
+  linear-response sample, where `r` is the parallel-space distance
+  between flip sites.
+- **Static-window baseline.** `C_quench(r)` from the quenched
+  phason ensemble.
+- **Degree control.** Both correlations computed separately by
+  vertex-degree class (3, 4, 5) and site-weighted to match the shared
+  degree distribution before comparison.
+- **Discrimination.** p5 Stage 1 found "no collective boundary
+  response," interpreted here as `C(1)/C(0) < 1/e` (the implicit
+  threshold already used in E8-P5-QUENCH). A back-reacting gravitating
+  sector should exhibit a correlation length `ℓ_c > 1` tile spacing.
+- **Falsification gate.** If `C(r) / C_quench(r)` stays within ±20%
+  for `r ≤ 3` tile spacings, record as "no collective back-reaction."
+  If it rises above threshold at `r ≤ 3`, record as "positive-signal
+  candidate" and queue a larger-R repeat for confirmation.
+- **Known hazard.** p5 Stage 2's smooth-weighted HMC stopped at
+  validation (E8-P5-S2); any annealed extension must specify a
+  computational scope that fits the compute budget.
+
+### T3 — Localized observable-space source, perpendicular response
+
+- **Observable.** The perpendicular-space response at site `y` to a
+  localized observable-space perturbation (a point defect or a weighted
+  link at a single site), as a function of parallel distance between
+  perturbation and response site. Reports `R(d)` for `d ∈ {1, …, d_max}`
+  tile spacings.
+- **Static-window baseline.** The same measurement with no perturbation
+  (gives the static noise floor).
+- **Degree control.** Response measured separately by the vertex-degree
+  class of the responding site and the perturbed site; a ratio to the
+  degree-weighted null is reported.
+- **Discrimination.** A stress-energy source should give a decaying
+  correlated response with a characteristic length. A static window
+  effect should give only a local change at sites whose `y` sits near
+  ∂W; no `d`-dependence beyond the first tile.
+- **Falsification gate.** If `R(d) − R_null(d) < 2σ_null` for all
+  `d ≥ 2`, record as "no propagating response." If a decay with
+  characteristic length `ℓ_R ≥ 2` tile spacings is resolved at stated
+  confidence, record as "positive-signal candidate."
+- **Known hazard.** Localised perturbations can break the `2I × 2I`
+  equivariance (E8-X-ZEROMODES); the test must either preserve the
+  equivariance explicitly or quantify the equivariance-breaking
+  contribution separately.
+
+### Recommended standing: not a work queue
+
+T1, T2, T3 are **candidate specifications only**. Running all three
+blindly would not sharpen the question beyond what one well-chosen test
+would achieve. Two roads:
+
+- **Road A — Close as framing.** Merge this doc as a boundary marker:
+  the thesis commits to reading (1) at the model-set level, the p5
+  campaign gives the current bound on interior stress-energy, and T1-T3
+  are *available* specifications for any future sharpening. No new
+  compute, no new scripts. The record is cleaner for a reader; the
+  dissertation can cite a bounded and separated state.
+
+- **Road B — Pick one and specify in script.** Write a pre-registered
+  script for one test (candidate first: a small-N
+  annealed-vs-quenched back-reaction run that extends p5 with a
+  scope that fits the compute budget), with the four scope guards
+  above, and either (i) stop at the specification as a pre-registered
+  gate for later, or (ii) run it after local review of the compute
+  requirements.
+
+The author decides between A and B; this doc does not pre-empt that
+choice.
 
 ## Recommended standing in the record
 
@@ -185,16 +289,20 @@ the p5 methodology.
   level**, as recorded in E8-X-SYMMETRY, E8-X-NONCRYST, E8-X-GRAV-R2E.
   Not a classical metric effect (refuted under A).
 - Interior stress-energy (Move C): **bounded, not falsified**. The p5
-  rows record the current quantitative constraint. Further tests
-  T1-T3 would discriminate within the bound.
+  rows record the current quantitative constraint. T1-T3 are candidate
+  specifications for a future sharper test, not committed work; each
+  must carry the four scope guards above.
 - Q1-Q4 Yang-Mills gap: **unchanged by any of A, B, C alone**.
 
 ## What this document does not do
 
 - Does not change the status of GOAL, Q1-Q4, or any ledger row.
 - Does not run numerics; `--check` passes unchanged.
-- Does not commit to T1, T2, or T3 as next work; names them so the
-  distinguishing-test question has a concrete shape.
+- Does not commit to T1, T2, or T3 as next work; names them as
+  candidate specifications, each with mandatory scope guards and
+  degree-matched baselines.
+- Does not decide between Road A (close as framing) and Road B (pick
+  one and pre-register); that is the author's call.
 - Does not resolve whether a derived continuum exists; that is the
   question of
   [CONTINUUM_AND_GAP_FROM_NONCONTINUUM](CONTINUUM_AND_GAP_FROM_NONCONTINUUM_2026_12_16.md).
