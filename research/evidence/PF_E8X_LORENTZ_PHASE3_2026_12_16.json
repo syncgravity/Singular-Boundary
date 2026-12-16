@@ -1,0 +1,25 @@
+{
+ "schema": "E8-X-LORENTZ/phase3/1",
+ "status": "WINDOW_J_CHARACTERIZED",
+ "L3A": {
+  "max_violation": 6.094074843643327e-07,
+  "halfspace_perm_check": true,
+  "pass_L3A": true
+ },
+ "L3B": {
+  "slice_vertex_count": 16,
+  "J_preserves_slice": true,
+  "J_cycle_sizes": {
+   "4": 4
+  },
+  "pass_L3B": true
+ },
+ "L3C": {
+  "J_pair_plane_vertex_counts": {
+   "16": 30
+  },
+  "all_same": true,
+  "note": "report-only"
+ },
+ "seconds": 1.45
+}

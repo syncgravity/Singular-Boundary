@@ -106,16 +106,46 @@ Rationale: The operational Lorentzian structure for an observer coupled to the C
 
 The full H_4 group (14,400 elements) was enumerated at word depth 3 in Phase 1. Phase 2 iterates over these 14,400 elements and applies two filters (block-diagonal check + J-commutation check). < 10 seconds.
 
-## Phase 3 — Window transformation under Wick rotation (outlined)
+## Phase 3 — Window transformation under Wick rotation (pre-registered 2026-12-16, Phase 2 having passed)
 
-The window W ⊂ R⁴_perp (the 720-vertex / 1200-facet Voronoi cell of H_4) transforms under J. Phase 3 computes:
+Given Phase 2's `G_Lorentz = ℤ₄ × ℤ₂` preserves Cz₂ and commutes with J, Phase 3 characterizes the window `W` under these operations.
 
-- `W_J` = the image of W under J (a region in C⁴, or in R⁴ if J is a real transformation).
-- The real section of W_J: the locus where coordinates remain real post-J.
-- The intersection `W ∩ W_J` and the symmetric difference `W △ W_J`.
-- Whether the real section has a boundary structure consistent with the Penrose-𝒥 symbolic framing (i.e., a null-cone-like boundary).
+### Gates (fixed before Phase 3 runs)
 
-Report-only on the 𝒥 connection; no claim of literal Penrose infinity.
+- **L3A (G_Lorentz invariance of W).** Two equivalent tests:
+  - **L3A (algebraic)**: Verify `g` maps the set of the 1200 halfspace normals to itself (i.e., permutes the W-defining inequalities). Strict: PASS if `g · {n_i} = {n_j}` as a set, for all `g ∈ G_Lorentz`.
+  - **L3A' (vertex)**: Numerically verify `g · v ∈ W` for every vertex (720 vertices). PASS if `max_violation < 1e-6` (scipy's HalfspaceIntersection vertex solve has ~1e-7 floating-point noise, so the 1e-9 initially pre-registered was unrealistic).
+  Expected to pass since G_Lorentz ⊂ H_4 and W is H_4-invariant by construction.
+  **HALT only if the algebraic permutation test fails** — the vertex test is a numerical sanity check.
+
+**AMENDMENT 2026-12-16 (before Phase 3 results recorded):** L3A tolerance was initially 1e-9; the vertex test shows ~6e-7 numerical noise from scipy's HalfspaceIntersection (acceptable at the 1e-6 threshold). The halfspace permutation test is the correct algebraic criterion. Same discipline as prior amendments.
+
+- **L3B (J acting on Cz₂ slice of W).** Compute `W ∩ Cz₂` = the 2D section of W by the (u, v) plane, as a convex region in R². Apply J restricted to Cz₂ (which is the 90° rotation `R(π/2)` on (u, v)). Verify `J · (W ∩ Cz₂) = W ∩ Cz₂` by checking that each vertex `v` of the 2D slice maps to a vertex of the same slice. Report the slice vertex count and J-cycle structure. **HALT on vertex-count mismatch after J-action.**
+
+- **L3C (30 J-pair planes vs ∂W).** For each of the 30 J-pair 2-planes `P_i = span(α_i, J·α_i)`, compute `W ∩ P_i` as a 2D convex region, and the boundary `∂(W ∩ P_i)` as a polygon. Report:
+  - The vertex count of each 2D slice (expected: polygon with some reflection symmetry).
+  - Whether J acting within P_i preserves `W ∩ P_i`.
+  - The common structure across the 30 planes (single H_4-orbit by L2D, so expected identical up to H_4 action).
+  - **Report-only**; no 𝒥 claim is made beyond structural observation.
+
+### Classification (pre-registered)
+
+- `WINDOW_J_CHARACTERIZED` — L3A and L3B pass; L3C reports the structural data cleanly.
+- `HALT_L3A` / `HALT_L3B` — strict gate failure; Lorentzian lift does not preserve the window as expected, which would require re-examining Phase 1-2 interpretations.
+
+### Expected compute
+
+The window has 720 vertices and 1200 facets (stored in `scripts/e8_r2d_inputs.json` as the `eq` matrix of 1200 half-space inequalities). Phase 3 applies G_Lorentz, J, and the 30 plane projections, each a few-thousand-operation task. Total runtime < 10 s.
+
+## Phase 4 — Integration with Tracks 2 and 3 (outlined; gates added after Phase 3 passes)
+
+Phase 4 asks whether G_Lorentz = ℤ₄ × ℤ₂ from Phase 2 acts consistently on:
+
+- `D_0` (the zero-field spinor-walk Dirac of Track 2) — does G_Lorentz covariance hold at the discrete level?
+- The Track 3 Phase 2 signature matrix (276 orbits, 104 signatures) — do the orbits refine under G_Lorentz into Lorentz irreps?
+- The κ(ω_c) coefficients from Track 2 Phase 4 — are these G_Lorentz-invariant?
+
+This is the integration phase that closes the non-Euclidean investigation program.
 
 ## Phase 4 — Integration with Tracks 2 and 3 (outlined)
 
