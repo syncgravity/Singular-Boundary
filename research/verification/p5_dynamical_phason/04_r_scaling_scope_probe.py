@@ -98,9 +98,19 @@ def _load_p5():
     return p5
 
 def _load_stage1():
-    sp = importlib.util.spec_from_file_location("s1", "%s/02_backreaction_linear_response.py" % HERE)
-    s1 = importlib.util.module_from_spec(sp)
-    sp.loader.exec_module(s1)
+    """Load Stage 1 with sys.argv clamped: Stage 1's module body does
+    PROD=int(sys.argv[1]) at import time, which would crash when our
+    argv holds '--probe'. We clear argv just for the import and restore
+    after. Stage 1 also loads p5_design.npz from cwd at module load, so
+    this MUST be called from a cwd that holds the R-appropriate design."""
+    saved_argv = sys.argv
+    sys.argv = ["s1"]
+    try:
+        sp = importlib.util.spec_from_file_location("s1", "%s/02_backreaction_linear_response.py" % HERE)
+        s1 = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(s1)
+    finally:
+        sys.argv = saved_argv
     return s1
 
 def _r_from_env():
@@ -112,24 +122,39 @@ def _r_from_env():
     raise SystemExit("P5_R_PROBE must be 'phi2' or '2.0' (got %r)" % tag)
 
 def regenerate_design(R_new):
-    """G0: regenerate p5_design.npz at R=R_new. HALTS on D1 disagreement."""
+    """G0: regenerate p5_design.npz at R=R_new. HALTS on D1 disagreement.
+    p5.design() returns None and writes p5_design.npz + p5_design.json;
+    we read the JSON for the D1/D2 payload rather than relying on a return value."""
     p5 = _load_p5()
     p5.R = float(R_new)
-    design = p5.design()  # writes p5_design.npz in cwd; returns D1 dict
-    D1 = design.get("D1", design) if isinstance(design, dict) else {}
+    p5.design()  # writes p5_design.npz and p5_design.json in cwd
+    if not os.path.exists("p5_design.json"):
+        raise SystemExit("G0 FAIL: p5_design.json was not written at R=%.6f." % R_new)
+    with open("p5_design.json") as f:
+        meta = json.load(f)
+    D1 = meta.get("D1", {}); D2 = meta.get("D2", {})
     disagree = int(D1.get("disagree", -1))
     n_exact = int(D1.get("N_patch_exact", -1))
     n_proxy = int(D1.get("N_patch_proxy", -1))
-    print("G0 design at R=%.6f: N_exact=%d N_proxy=%d disagree=%d" % (R_new, n_exact, n_proxy, disagree))
-    if disagree != 0 or n_exact != n_proxy:
+    grad_err = float(D2.get("rel_err", float("inf")))
+    print("G0 at R=%.6f: N_exact=%d N_proxy=%d disagree=%d grad_rel_err=%.2e" % (R_new, n_exact, n_proxy, disagree, grad_err))
+    if disagree != 0 or n_exact != n_proxy or n_exact <= 0:
         raise SystemExit("G0 FAIL (design regeneration): disagree=%d N_exact=%d N_proxy=%d -- HALT." % (disagree, n_exact, n_proxy))
-    return dict(R=float(R_new), N=n_exact, disagree=disagree)
+    if grad_err > 1e-4:
+        raise SystemExit("G0 FAIL (gradient finite-difference): rel_err=%.2e exceeds 1e-4 -- HALT." % grad_err)
+    print("G0 PASS at R=%.6f (N=%d, grad_rel_err=%.2e)." % (R_new, n_exact, grad_err))
+    return dict(R=float(R_new), N=n_exact, disagree=disagree, grad_rel_err=grad_err)
 
 def run_probe_at_R(R_new, PROD, SKIP):
-    """Runs Stage 1 sampler at R_new; writes per-regime records. Uses stored Stage 1 ensemble file for the ev[g,eps] lookup; the design file must be the one just regenerated for R_new."""
-    p5 = _load_p5(); p5.R = float(R_new)
-    s1 = _load_stage1(); s1.p5 = p5; s1.R = float(R_new)
-    s1.PROD = PROD; s1.SKIP = SKIP
+    """Runs Stage 1 sampler at R_new; writes per-regime records. Uses stored Stage 1 ensemble file for the ev[g,eps] lookup; p5_design.npz in cwd is loaded at Stage 1 module load.
+
+    Stage 1 captures R into its own module global at import ('R = p5.R', default 2.0) and uses it in a lambda 'inR'; Python resolves 'R' at call time against the module namespace, so overriding s1.R after import is sufficient for sample() to see R_new. s1.p5.R is also updated for symmetry; design-file contents (C, U, H) are R-independent, so the Stage 1 patch is defined entirely by the inR cutoff at sample time."""
+    s1 = _load_stage1()
+    s1.R = float(R_new)
+    s1.p5.R = float(R_new)
+    s1.PROD = PROD
+    s1.SKIP = SKIP
+    p5 = s1.p5  # one p5 instance, Stage 1's
     out = {}; rng = np.random.default_rng(0)
     regimes = ((0.5, 256.0), (5.0, 256.0), (0.5, 64.0))
     for i, (kap, m2) in enumerate(regimes):
