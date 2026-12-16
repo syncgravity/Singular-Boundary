@@ -112,18 +112,28 @@ def _r_from_env():
     raise SystemExit("P5_R_PROBE must be 'phi2' or '2.0' (got %r)" % tag)
 
 def regenerate_design(R_new):
-    """G0: regenerate p5_design.npz at R=R_new. HALTS on D1 disagreement."""
+    """G0: regenerate p5_design.npz at R=R_new. HALTS on D1 disagreement.
+    p5.design() returns None and writes p5_design.npz + p5_design.json;
+    we read the JSON for the D1/D2 payload rather than relying on a return value."""
     p5 = _load_p5()
     p5.R = float(R_new)
-    design = p5.design()  # writes p5_design.npz in cwd; returns D1 dict
-    D1 = design.get("D1", design) if isinstance(design, dict) else {}
+    p5.design()  # writes p5_design.npz and p5_design.json in cwd
+    if not os.path.exists("p5_design.json"):
+        raise SystemExit("G0 FAIL: p5_design.json was not written at R=%.6f." % R_new)
+    with open("p5_design.json") as f:
+        meta = json.load(f)
+    D1 = meta.get("D1", {}); D2 = meta.get("D2", {})
     disagree = int(D1.get("disagree", -1))
     n_exact = int(D1.get("N_patch_exact", -1))
     n_proxy = int(D1.get("N_patch_proxy", -1))
-    print("G0 design at R=%.6f: N_exact=%d N_proxy=%d disagree=%d" % (R_new, n_exact, n_proxy, disagree))
-    if disagree != 0 or n_exact != n_proxy:
+    grad_err = float(D2.get("rel_err", float("inf")))
+    print("G0 at R=%.6f: N_exact=%d N_proxy=%d disagree=%d grad_rel_err=%.2e" % (R_new, n_exact, n_proxy, disagree, grad_err))
+    if disagree != 0 or n_exact != n_proxy or n_exact <= 0:
         raise SystemExit("G0 FAIL (design regeneration): disagree=%d N_exact=%d N_proxy=%d -- HALT." % (disagree, n_exact, n_proxy))
-    return dict(R=float(R_new), N=n_exact, disagree=disagree)
+    if grad_err > 1e-4:
+        raise SystemExit("G0 FAIL (gradient finite-difference): rel_err=%.2e exceeds 1e-4 -- HALT." % grad_err)
+    print("G0 PASS at R=%.6f (N=%d, grad_rel_err=%.2e)." % (R_new, n_exact, grad_err))
+    return dict(R=float(R_new), N=n_exact, disagree=disagree, grad_rel_err=grad_err)
 
 def run_probe_at_R(R_new, PROD, SKIP):
     """Runs Stage 1 sampler at R_new; writes per-regime records. Uses stored Stage 1 ensemble file for the ev[g,eps] lookup; the design file must be the one just regenerated for R_new."""
