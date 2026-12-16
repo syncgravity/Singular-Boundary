@@ -98,9 +98,19 @@ def _load_p5():
     return p5
 
 def _load_stage1():
-    sp = importlib.util.spec_from_file_location("s1", "%s/02_backreaction_linear_response.py" % HERE)
-    s1 = importlib.util.module_from_spec(sp)
-    sp.loader.exec_module(s1)
+    """Load Stage 1 with sys.argv clamped: Stage 1's module body does
+    PROD=int(sys.argv[1]) at import time, which would crash when our
+    argv holds '--probe'. We clear argv just for the import and restore
+    after. Stage 1 also loads p5_design.npz from cwd at module load, so
+    this MUST be called from a cwd that holds the R-appropriate design."""
+    saved_argv = sys.argv
+    sys.argv = ["s1"]
+    try:
+        sp = importlib.util.spec_from_file_location("s1", "%s/02_backreaction_linear_response.py" % HERE)
+        s1 = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(s1)
+    finally:
+        sys.argv = saved_argv
     return s1
 
 def _r_from_env():
@@ -136,10 +146,15 @@ def regenerate_design(R_new):
     return dict(R=float(R_new), N=n_exact, disagree=disagree, grad_rel_err=grad_err)
 
 def run_probe_at_R(R_new, PROD, SKIP):
-    """Runs Stage 1 sampler at R_new; writes per-regime records. Uses stored Stage 1 ensemble file for the ev[g,eps] lookup; the design file must be the one just regenerated for R_new."""
-    p5 = _load_p5(); p5.R = float(R_new)
-    s1 = _load_stage1(); s1.p5 = p5; s1.R = float(R_new)
-    s1.PROD = PROD; s1.SKIP = SKIP
+    """Runs Stage 1 sampler at R_new; writes per-regime records. Uses stored Stage 1 ensemble file for the ev[g,eps] lookup; p5_design.npz in cwd is loaded at Stage 1 module load.
+
+    Stage 1 captures R into its own module global at import ('R = p5.R', default 2.0) and uses it in a lambda 'inR'; Python resolves 'R' at call time against the module namespace, so overriding s1.R after import is sufficient for sample() to see R_new. s1.p5.R is also updated for symmetry; design-file contents (C, U, H) are R-independent, so the Stage 1 patch is defined entirely by the inR cutoff at sample time."""
+    s1 = _load_stage1()
+    s1.R = float(R_new)
+    s1.p5.R = float(R_new)
+    s1.PROD = PROD
+    s1.SKIP = SKIP
+    p5 = s1.p5  # one p5 instance, Stage 1's
     out = {}; rng = np.random.default_rng(0)
     regimes = ((0.5, 256.0), (5.0, 256.0), (0.5, 64.0))
     for i, (kap, m2) in enumerate(regimes):
