@@ -1,0 +1,82 @@
+{
+ "schema": "E8-X-SPECTRAL-TRIPLE/phase2/1",
+ "status": "OMEGA1_ENUMERATED",
+ "patch": {
+  "R_cut": 2.0,
+  "N_sites": 241,
+  "n_edges": 4320,
+  "dim": 964
+ },
+ "g_omega1": {
+  "upper_bound": 8640,
+  "pass_g": true,
+  "note": "structural"
+ },
+ "g_omega2": {
+  "rank_M": 240,
+  "N_sub": 241,
+  "nullity": 1,
+  "hermiticity_err": 0.0,
+  "eigvals_top10": [
+   242.27329111561124,
+   100.0798724079691,
+   100.07987240796906,
+   100.07987240796905,
+   100.07987240796905,
+   100.079872407969,
+   100.07987240796899,
+   100.07987240796899,
+   100.07987240796898,
+   100.07987240796894
+  ],
+  "eigvals_bot10": [
+   32.28110369079783,
+   32.28110369079781,
+   32.2811036907978,
+   32.2811036907978,
+   32.28110369079776,
+   17.507410422778307,
+   17.50741042277828,
+   17.50741042277817,
+   17.507410422778083,
+   -9.947598300641403e-14
+  ],
+  "pass_g": true
+ },
+ "g_omega3": {
+  "max_err_HS_norm_vs_deg": 1.4210854715202004e-14,
+  "pass_g": true
+ },
+ "g_omega4": {
+  "n_classes_in_R2": 3,
+  "rank_class_Gram": 2,
+  "note": "report-only"
+ },
+ "g_omega5": {
+  "coverage": [
+   {
+    "class_idx": 0,
+    "n_sites_in_R2": 1,
+    "n_sites_full": 1,
+    "degree": 120,
+    "HS_norm_sq": 240.0
+   },
+   {
+    "class_idx": 1,
+    "n_sites_in_R2": 120,
+    "n_sites_full": 120,
+    "degree": 58,
+    "HS_norm_sq": 3360.0
+   },
+   {
+    "class_idx": 2,
+    "n_sites_in_R2": 120,
+    "n_sites_full": 120,
+    "degree": 88,
+    "HS_norm_sq": 3120.0
+   }
+  ],
+  "note": "report-only"
+ },
+ "seconds": 5.21
+}

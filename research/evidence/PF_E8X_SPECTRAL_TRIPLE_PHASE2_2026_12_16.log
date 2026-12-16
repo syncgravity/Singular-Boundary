@@ -1,0 +1,40 @@
+========================================================================
+E8-X-SPECTRAL-TRIPLE Phase 2: Omega^1_{D_0} enumeration on R<=2
+========================================================================
+
+[1/5] loading R<=2 sub-patch, building D_0 ...
+  N = 241, edges = 4320, 4N = 964
+
+[2/5] G_Omega1 (dim Omega^1 upper bound)
+  Upper bound: dim_C Omega^1_{D_0} <= 2 * n_edges = 8640
+  G_Omega1:  PASS  (structural)
+
+[3/5] G_Omega2 + G_Omega3: site-generator Gram matrix M_{y y'} = Tr(T_y^dag T_y')
+  Building 241 sparse site-generator matrices T_y ...
+  Built 241 site generators.
+  Computing 241 x 241 Gram matrix M ...
+  Gram M built in 3.3s.
+
+  G_Omega3: Tr(T_y^dag T_y) = 2 * deg(y)?  (amended; factor 2 from bipartite structure)
+    max |diag_M - 2*deg|: 1.421085e-14
+    G_Omega3: PASS
+
+  G_Omega2: rank and spectrum of M
+    |M - M^dag|_max: 0.000e+00  (should be 0)
+    rank(M) = 240  (over 241 sites; nullity = 1)
+    eigvals: max = 2.422733e+02, min = -9.947598e-14
+    top 5 eigvals: [242.27329111561124, 100.0798724079691, 100.07987240796906, 100.07987240796905, 100.07987240796905]
+    G_Omega2: PASS
+
+[4/5] G_Omega4 + G_Omega5: class-generator module and coverage
+  Sites assigned to a class: 241 / 241  (unmatched: 0, ambiguous-degree: 0)
+  Distinct classes present in R<=2: 3  (of 255 total INVARIANTS classes)
+  Building class generators and computing class Gram G ...
+  Class Gram G shape: (3, 3),  rank_C(G) = 2
+    top 5 eigvals of G: [6367.191380674, 352.80861932599976, 3.999763694964669e-14]
+  Class coverage (first 10):
+    c=  0 deg=120 n_R2=  1 n_full=    1 ||T_c||_HS^2=2.400e+02
+    c=  1 deg= 58 n_R2=120 n_full=  120 ||T_c||_HS^2=3.360e+03
+    c=  2 deg= 88 n_R2=120 n_full=  120 ||T_c||_HS^2=3.120e+03
+
+[5/5] STATUS: OMEGA1_ENUMERATED
