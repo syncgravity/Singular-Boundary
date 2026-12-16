@@ -80,16 +80,31 @@ Compute the **commutator** `[R_α, J]` and **anti-commutator** `{R_α, J}` as 4�
 
 < 10 seconds on R⁴ dense 4×4 matrix arithmetic. The costly step is reading the PDFs for J's definition.
 
-## Phase 2 — Emergent Lorentz subgroup (outlined; gates added after Phase 1 passes)
+## Phase 2 — Discrete Lorentzian structure via Cz₂-stabilizer and J-centralizer (pre-registered 2026-12-16, Phase 1 having passed as J_CLASSIFIED)
 
-Phase 2 identifies the subgroup `G_Lorentz ⊂ 2I × 2I` that remains real/unitary under the J-operator Wick rotation. Expected candidates (not yet gated):
+### Re-scoping based on Phase 1
 
-- `SO(3,1)` or `SO(1,3)` — the Minkowski Lorentz group, dimension 6.
-- `SU(1,1) × SU(1,1)` — a quaternionic Lorentzian analog, present in several double-covers of SO(2,2) and SO(3,1).
-- `SO(2,2)` — the "ultrahyperbolic" Lorentz group (signature 2+2).
-- A **discrete finite subgroup** of one of the above — the natural expectation, since 2I × 2I is finite.
+Phase 1 found all 60 H_4 reflections to be J-Paired (none Anchor, none Complex), so the Paper 3 J-operator is in the normalizer of H_4 in O(4), and no reduction to a smaller group emerges from the Pair/Complex partition. **Phase 2 pivots to the correct identification of the operational discrete Lorentzian structure**: it is not a proper subgroup identified by "which reflections survive J", but rather the **intersection of the (u, v)-plane stabilizer with the J-centralizer** within H_4.
 
-Phase 2 gates will specify which reflection combinations form the Lorentz group generators, count the resulting group's order, and compare to the candidates above.
+Rationale: The operational Lorentzian structure for an observer coupled to the Cz₂ = (u, v) plane (where `v = ict` lives in Paper 3's identification) consists of H_4 elements that (i) preserve the Cz₂ plane as a plane (so the observer stays within their algebraic environment), AND (ii) commute with J (so the Wick rotation is a symmetry of the observer's dynamics).
+
+### Gates (fixed before Phase 2 runs)
+
+- **L2A (Cz₂-stabilizer).** Enumerate the subgroup `G_Cz2 ⊂ H_4` of elements `g` such that `g · (u-axis) ⊂ span(u, v)` AND `g · (v-axis) ⊂ span(u, v)` (equivalently, `g` has block-diagonal form `diag(A_{xy}, B_{uv})` in the (x, y, u, v) basis). Report `|G_Cz2|` and its structure (as a known finite group). **HALT on empty stabilizer.**
+- **L2B (J-centralizer).** Enumerate the subgroup `Z_H4(J) = {g ∈ H_4 : g·J = J·g}` of H_4 elements commuting with J. Report `|Z_H4(J)|` and structure. **HALT on empty centralizer.**
+- **L2C (discrete Lorentzian group).** Compute `G_Lorentz = G_Cz2 ∩ Z_H4(J)`. Report `|G_Lorentz|` and structure. Interpret: these are the H_4 elements an observer in Cz₂ sees as Wick-rotation-covariant symmetries. **HALT on empty intersection.**
+- **L2D (30 J-pair 2-planes).** Enumerate the 30 2-planes `P_i = span(α_i, J·α_i)` from the Phase 1 pair orbits. Report H_4's action on these 30 planes: are the 30 planes a single H_4-orbit, or do they split into multiple orbits? **Report-only.**
+- **L2E (relation to Track 3 signatures, report-only).** Does G_Lorentz act on the Track 3 Phase 1 orbit structure? Specifically, if G_Lorentz is a subgroup of 2I × 2I via the parallel-side action, does it refine the 276-orbit decomposition? **Report-only.**
+
+### Classification (pre-registered)
+
+- `LORENTZ_STRUCTURE_IDENTIFIED` — L2A, L2B, L2C all pass; `G_Lorentz` characterized with explicit order and (if possible) isomorphism type.
+- `LORENTZ_STRUCTURE_TRIVIAL` — L2C yields only the identity {e}; the operational Lorentzian group is trivial.
+- `HALT_L2A/L2B/L2C` — strict gate failure (empty stabilizer / centralizer / intersection).
+
+### Expected compute
+
+The full H_4 group (14,400 elements) was enumerated at word depth 3 in Phase 1. Phase 2 iterates over these 14,400 elements and applies two filters (block-diagonal check + J-commutation check). < 10 seconds.
 
 ## Phase 3 — Window transformation under Wick rotation (outlined)
 

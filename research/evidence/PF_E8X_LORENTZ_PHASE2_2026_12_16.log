@@ -1,0 +1,30 @@
+========================================================================
+E8-X-LORENTZ Phase 2: Cz_2 stabilizer + J-centralizer -> G_Lorentz
+========================================================================
+
+[1/5] rebuilding the 60 H_4 reflections and the full 14,400-element group ...
+  |H_4| = 14400  (expected 14,400)
+
+[2/5] L2A: Cz_2-stabilizer (elements preserving span(e_u, e_v))
+  |Cz_2 stabilizer| (block-diagonal elements): 32
+  Distinct Cz_1 blocks A: 8
+  Distinct Cz_2 blocks B: 8
+  Stabilizer order factors: 32 = 8 * 8 ? (no (constrained product))
+
+[3/5] L2B: J-centralizer (elements commuting with J)
+  |J-centralizer| in H_4: 240
+
+[4/5] L2C: G_Lorentz = Cz_2 stabilizer intersect J-centralizer
+  |G_Lorentz|: 8
+  G_Lorentz elements with det(A)=det(B)=+1 (pure rotations): 8
+  Distinct Cz_1 angles (theta_xy): 4  -> [np.float64(0.0), np.float64(90.0), np.float64(180.0), np.float64(270.0)] deg
+  Distinct Cz_2 angles (theta_uv): 4  -> [np.float64(0.0), np.float64(90.0), np.float64(180.0), np.float64(270.0)] deg
+  Angle pair multiset (first 20): [((np.float64(0.0), np.float64(0.0)), 1), ((np.float64(0.0), np.float64(3.1416)), 1), ((np.float64(3.1416), np.float64(0.0)), 1), ((np.float64(1.5708), np.float64(1.5708)), 1), ((np.float64(1.5708), np.float64(4.7124)), 1), ((np.float64(4.7124), np.float64(1.5708)), 1), ((np.float64(3.1416), np.float64(3.1416)), 1), ((np.float64(4.7124), np.float64(4.7124)), 1)]
+
+[5/5] L2D: 30 J-pair 2-planes and H_4 orbit structure
+  30 J-pair 2-planes enumerated: 30
+  Orbit of plane 0 under H_4: 450 distinct planes
+  Overlap with 30 J-pair planes: 30 / 30
+  30 J-pair planes under H_4 split into 1 orbit(s) with sizes: {0: 30}
+
+STATUS: LORENTZ_STRUCTURE_IDENTIFIED
