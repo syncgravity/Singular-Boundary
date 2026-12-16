@@ -115,13 +115,42 @@ Phase 2 builds the module `Ω¹_{D_0} = { Σ_i a_i [D_0, b_i] : a_i, b_i ∈ A }
 
 Phase 2 bridges to Phase 4 via: each class-indicator `χ_c` induces an element `[D_0, χ_c]` of `Ω¹`, and the 255 such elements span a sub-module whose Gram matrix connects to the Track 3 signature structure.
 
-## Phase 3 — Spectral action `Tr f(D_0/Λ)` (pre-reg to follow, after Phase 2)
+## Phase 3 — Spectral action `Tr f(D_0/Λ)` and gauge perturbation (pre-registered 2026-12-16, Phase 2 having passed)
 
-**Outlined here.** Computes the spectral action for several cutoff functions f and several cutoff scales Λ using the already-validated KPM machinery (`16_r2_heat_kernel.py`). The Λ → ∞ limit is not available (no continuum), so what is studied is the **Λ-dependence** itself: which powers of Λ dominate, what the coefficients are, and how they depend on the patch geometry.
+### Scope and rationale
 
-Expected deliverables:
-- `Tr e^{-tD_0²}(y)` as a function of t and y, already available; re-interpreted as a spectral-action quantity.
-- The gauge-perturbation structure: for a test one-form `ω ∈ Ω¹_{D_0}` from Phase 2, compute `Tr f(D_w²/Λ²) − Tr f(D_0²/Λ²)` where `D_w = D_0 + ω`.
+Phase 3 computes the unperturbed baseline `Tr f(D_0/Λ)` AND the gauge-perturbed difference `ΔS(ω) = Tr f(D_ω/Λ) − Tr f(D_0/Λ)` for a small, structured set of Hermitian test one-forms `ω ∈ Ω¹_{D_0}`. The perturbed computation is needed because Track 2's Phase 4 payoff is to match the 95-dim Track 3 signature basis onto spectral-action expansion coefficients, which requires ω-dependence to exist in the first place.
+
+`D_ω = D_0 + ω` with `ω = iα·T_y` (Hermitian since `T_y` is anti-Hermitian: `T_y† = -T_y`, so `(iT_y)† = iT_y`). This stays Hermitian and sparse under KPM.
+
+### Three gates (fixed before Phase 3 runs)
+
+- **P3A (R ≤ 2 exact vs KPM calibration).** On R ≤ 2 (964-dim), compute both exact eigenvalues of `D_0` and `D_ω` via dense `eigh`, and KPM trace moments. Verify:
+  (a) KPM trace error against exact: `|Tr_KPM f(D_0/Λ) − Tr_exact f(D_0/Λ)| / Tr_exact < 2e-2` for `f ∈ {e^{-x²}, e^{-x}, (1 + x²)^{-1}}` at `Λ ∈ {1, 3, 10}`. With `NM = 250` Chebyshev and `nb = 128` Rademacher probes, stochastic KPM has intrinsic noise ~1/√(nb·NM) ≈ 0.2%; the 2% threshold is ~10× this noise floor.
+  (b) Gauge-null-direction check: `ΔS(ω_sum) = 0` to machine precision, where `ω_sum = i Σ_y T_y = i [D_0, 1] = 0` as an operator identity. Confirms the Phase 2 null direction manifests correctly in the action.
+  **HALT on fail.**
+
+**AMENDMENT 2026-12-16 (before Phase 3 results recorded):** P3A(a) threshold was initially pre-registered as 1e-10, which is unrealistic for stochastic KPM (irreducible noise scales as `1/√(nb·NM)` ~ 0.2% at the quoted parameters). Corrected to 2% and `nb` increased from 32 to 128 before results claimed; same discipline as the Phase 2 G_Ω3 factor-of-2 amendment.
+- **P3B (R ≤ 2 perturbed sweep).** For each class-generator `ω_c = i T_c` (c ∈ {0, 1, 2} on R ≤ 2) and a single-site generator `ω_y = i T_{y_0}` at the origin (y_0 = 0), measure `ΔS(ε·ω) = S(D_0 + ε·ω) − S(D_0)` for `ε ∈ {0.001, 0.003, 0.01, 0.03, 0.1}`. Fit the quadratic coefficient `κ(ω)` from `ΔS(ε·ω) ≈ κ(ω)·ε²` (expect linear term to vanish for a †-self-adjoint ω by cyclicity of the trace). Verify:
+  (c) Quadratic structure: for each ω, `|ΔS(ε) − κ·ε²| / |κ·ε²| < 1e-6` across the ε sweep (goodness of the quadratic fit).
+  (d) Gram-matrix consistency: `κ(ω_c) / κ(ω_c') ≈ G_{cc} / G_{c'c'}` where `G` is the Phase 2 class-Gram matrix with eigenvalues (6367.19, 352.81, 0). Report ratios; HALT only if the class-null direction `(1,1,1)` yields `κ ≠ 0`.
+  **HALT on (c) or on (d)'s HALT clause.**
+- **P3C (R ≤ 5.09 KPM production, report-only).** On the 48,004-dim sparse R≤5.09 patch, compute `Tr e^{-t D_0²}` via KPM at `t ∈ {0.05, 0.1, 0.25, 1.0}` (matching the existing K1 evidence in `16_r2_heat_kernel.py`). Compare to K1's stored values (which were validated against dense on R≤2 to mean rel err < 1%). Compute `ΔS(ω_c)` for the first 10 INVARIANTS classes present on R≤5.09 as input for the Phase 4 bridge. **Report-only** (no HALT; the K1 validation already stands).
+
+### Phase 3 classification (pre-registered)
+
+- `GAUGE_ACTION_QUADRATIC` — P3A and P3B pass; gauge-perturbation structure of the spectral action matches the Phase 2 Gram metric quantitatively.
+- `HALT_P3A` / `HALT_P3B` — strict gate failure; methodology stop.
+
+### Expected compute
+
+- Stage 3A (R ≤ 2 exact + KPM): < 30s on dense 964-dim.
+- Stage 3B (R ≤ 2 perturbed sweep): ~2 min (4 one-forms × 5 ε × exact eigh on 964-dim, with reuse where possible).
+- Stage 3C (R ≤ 5.09 KPM): ~1-2 min (reuse `16_r2_heat_kernel.py` scheme).
+
+### Phase 4 (deferred)
+
+The signature-to-spectral-action bridge — matching the Track 3 Phase 2 signature matrix (104 signatures, rank 95) against the Phase 3 class-generator coefficients `κ(ω_c)` — is Phase 4, registered after Phase 3 passes.
 
 ## Phase 4 — Signature-to-spectral-action bridge (pre-reg to follow, after Phase 3)
 
