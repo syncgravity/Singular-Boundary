@@ -1,0 +1,31 @@
+========================================================================
+E8-X-SPECTRAL-TRIPLE Phase 3C: R<=5.09 kappa production for Phase 4
+========================================================================
+
+[init] n_classes = 5
+
+[1/5] loading R<=5.09 patch, building D_0 ...
+  N = 12001, edges = 314640, dim = 48004, nnz = 10068480
+
+[2/5] estimating spectral bound for KPM scaling ...
+  ||D_0||_op ~ 11.3256;  KPM scale = 11.8919;  (eigsh in 4.6s)
+
+[3/5] building shared Rademacher probes (64 probes, NM=250) ...
+
+[4/5] P3C(a): Tr f(D_0 / Lambda) on R<=5.09 via KPM (correlated probes)
+  Tr f(D_0 / Lambda=3.0) = 2.863240e+04  (KPM in 158.0s)
+  ||[D_0, 1]||_1 = 0.000e+00  (expect 0)
+
+[5/5] P3C(c): per-class kappa for first 5 classes present on R<=5.09
+  Sites assigned: 12001 / 12001  (unmatched: 0)
+  Distinct classes present on R<=5.09: 14 (of 255 total)
+  Classes to run kappa for: [0, 1, 2, 3, 4]
+  c=  0  deg=120  n_sites(R5)=    1/full=    1  kappa=-2.8044e+00  rel_dev(eps)=0.000e+00
+  c=  1  deg= 58  n_sites(R5)=  120/full=  120  kappa=-7.4634e+01  rel_dev(eps)=0.000e+00
+  c=  2  deg= 88  n_sites(R5)=  120/full=  120  kappa=-1.8270e+02  rel_dev(eps)=0.000e+00
+  c=  3  deg= 51  n_sites(R5)=  720/full=  720  kappa=-5.4899e+02  rel_dev(eps)=0.000e+00
+  c=  4  deg= 68  n_sites(R5)=  600/full=  600  kappa=-5.8664e+02  rel_dev(eps)=0.000e+00
+
+  kappa sweep done in 491.1s
+
+STATUS: PHASE3C_COMPLETE
