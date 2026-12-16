@@ -1,0 +1,33 @@
+========================================================================
+E8-X-LORENTZ Phase 3: window transformation under J and G_Lorentz
+========================================================================
+
+[1/5] loading window W (eq = 1200 half-space inequalities on R^4) ...
+  W defined by 1200 half-space inequalities: n_i . v + b_i <= 0
+
+[2/5] rebuilding the 60 H_4 reflections + G_Lorentz + 30 J-pair planes ...
+  H_4 built: 14400 elements
+  G_Lorentz: 8 elements
+
+[3/5] computing window vertices from the 1200 half-space inequalities ...
+  window vertices: 720  (summary says 720 for H_4 Voronoi cell)
+
+[4/5] L3A: G_Lorentz invariance of W (every g in G_Lorentz maps W -> W)
+  Max vertex-violation across 8 G_Lorentz elements: 6.094e-07
+  L3A' (halfspace permutation check, algebraic): PASS
+  L3A: PASS (algebraic criterion; vertex noise 6.09e-07)
+
+[5/5] L3B: J acting on W intersect Cz_2 (the (u, v) slice)
+  2D slice: 1192 non-trivial half-planes (from 1200 4D)
+  W intersect Cz_2: 16 vertices
+  J-image vertex set = original?  True
+  J-map on 2D vertices: 16 / 16 vertices mapped to another slice vertex
+  J-cycle structure of 2D vertices: {4: 4}
+  L3B: PASS
+
+[L3C] 30 J-pair planes slice of W (report-only)
+  30 J-pair orbits enumerated
+  J-pair plane W-slice vertex counts: {16: 30}
+  All 30 planes have the same vertex count? True
+
+STATUS: WINDOW_J_CHARACTERIZED
