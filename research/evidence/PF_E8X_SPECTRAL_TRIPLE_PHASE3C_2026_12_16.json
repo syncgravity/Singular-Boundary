@@ -1,0 +1,87 @@
+{
+ "schema": "E8-X-SPECTRAL-TRIPLE/phase3c/1",
+ "status": "PHASE3C_COMPLETE",
+ "patch": {
+  "R_cut": 5.09,
+  "N": 12001,
+  "n_edges": 314640,
+  "dim": 48004,
+  "nnz": 10068480
+ },
+ "kpm": {
+  "NM": 250,
+  "nb": 64,
+  "scale": 11.89186867721379,
+  "Em": 11.325589216394086,
+  "Lambda": 3.0,
+  "cutoff": "gauss"
+ },
+ "tr_f_D0": 28632.40181375866,
+ "p3c_b": {
+  "omega_sum_1norm": 0.0,
+  "pass_b": true
+ },
+ "p3c_c": {
+  "classes_run": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "kappas": {
+   "0": {
+    "kappa_at_eps": [
+     -2.804371833917685
+    ],
+    "kappa_best": -2.804371833917685,
+    "rel_dev": 0.0,
+    "n_sites": 1,
+    "full_n_sites": 1,
+    "degree": 120
+   },
+   "1": {
+    "kappa_at_eps": [
+     -74.63408528565196
+    ],
+    "kappa_best": -74.63408528565196,
+    "rel_dev": 0.0,
+    "n_sites": 120,
+    "full_n_sites": 120,
+    "degree": 58
+   },
+   "2": {
+    "kappa_at_eps": [
+     -182.69884556502802
+    ],
+    "kappa_best": -182.69884556502802,
+    "rel_dev": 0.0,
+    "n_sites": 120,
+    "full_n_sites": 120,
+    "degree": 88
+   },
+   "3": {
+    "kappa_at_eps": [
+     -548.9902266708668
+    ],
+    "kappa_best": -548.9902266708668,
+    "rel_dev": 0.0,
+    "n_sites": 720,
+    "full_n_sites": 720,
+    "degree": 51
+   },
+   "4": {
+    "kappa_at_eps": [
+     -586.6389395305305
+    ],
+    "kappa_best": -586.6389395305305,
+    "rel_dev": 0.0,
+    "n_sites": 600,
+    "full_n_sites": 600,
+    "degree": 68
+   }
+  },
+  "all_quadratic": true
+ },
+ "seconds": 656.22
+}
