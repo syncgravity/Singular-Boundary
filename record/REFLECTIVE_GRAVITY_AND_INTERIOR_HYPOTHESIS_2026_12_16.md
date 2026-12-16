@@ -277,6 +277,42 @@ would achieve. Two roads:
 The author decides between A and B; this doc does not pre-empt that
 choice.
 
+### Road B executed — scope-probe verdict (2026-12-16)
+
+Road B was taken at R ∈ {2.0, φ²} via
+[`research/verification/p5_dynamical_phason/04_r_scaling_scope_probe.py`](../research/verification/p5_dynamical_phason/04_r_scaling_scope_probe.py).
+
+**Overall verdict: `REPORT_ONLY`** (G6 stop rule triggered). Full
+narrative and per-cell tables:
+[`research/evidence/PF_E8X_P5_RSCALING_PROBE_VERDICT.md`](../research/evidence/PF_E8X_P5_RSCALING_PROBE_VERDICT.md).
+Payload and applied-gates verdict JSON:
+[`research/evidence/PF_E8X_P5_RSCALING_PROBE_phi2.json`](../research/evidence/PF_E8X_P5_RSCALING_PROBE_phi2.json),
+[`research/evidence/PF_E8X_P5_RSCALING_PROBE_VERDICT_phi2.json`](../research/evidence/PF_E8X_P5_RSCALING_PROBE_VERDICT_phi2.json).
+
+- G0 PASSED at R = φ² (`N_patch_exact = N_patch_proxy = 961`,
+  `disagree = 0`, `grad_rel_err = 6.7 × 10⁻⁷`).
+- G6 STOP: **0 of 3 regimes gate-grade** at R = φ² (HMC acc = 0.493,
+  0.077, 0.233 — eps inherited from R = 2.0 is too large for the larger
+  phase space). By pre-registered rule the probe is REPORT_ONLY and no
+  gate-grade verdict is emitted.
+- Taking numbers at face value anyway, on the intensive functional
+  (T/N_act, the right surface per Stage 1's amendment): 1 of 9 cells is
+  POSITIVE_CANDIDATE and is carried by the k = 5 regime whose acc = 0.077
+  is the worst; 3 of 9 are STATIC_CONSISTENT; 5 of 9 are INCONCLUSIVE
+  with error bars often larger than the signal. No pattern consistent
+  with positive back-reaction survives the gate failure.
+- Primary-extensive N_act is uniformly above band; per Stage 1's own
+  amendment this is volume bookkeeping, not dynamics.
+
+**Consequence for this doc.** Move C (interior stress-energy) remains
+**bounded, not falsified**: the R = 2.0 Stage 1 bound of 0.6–1.4% stands,
+and one R = φ² data point under the same methodology is now on record as
+REPORT_ONLY. No existing bound is loosened; no new bound is established;
+Q1–Q4 of `YM_FOUR_QUESTIONS.md` unchanged. A defensible follow-up would
+need its own pre-registration (eps re-tuning at R = φ², patch-measured
+`r_null`, independent per-regime seeds) — not an extension of this
+probe's gates.
+
 ## Recommended standing in the record
 
 - The 𝒥 analogy on ∂W: **settled** as symbolic (one defining property
