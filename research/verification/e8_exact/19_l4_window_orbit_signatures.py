@@ -64,28 +64,36 @@ def load_phase1_orbits():
     return reps, np.array(sizes, dtype=np.int32), np.array(stabs, dtype=np.int32)
 
 def build_patch_sites(R8):
-    """Build the 1,100,161-site patch from scripts/run_e8_boundary_hierarchy_r2d.py's logic.
-    For each class, enumerates sites by applying the 14,400-element group to the class rep in perpendicular space (modulo stabilizer).  Returns list of (y_perp, class_index) tuples."""
-    # Load class reps (positions as full 8-vectors; perp is [:, 4:])
-    reps = json.load(open(os.path.join(EV, "PF_E8X_GRAV_R2D_REPS_2026_12_14.json")))["classes"]
-    # Build 14,400 (A, B) matrices via E8-X-SYMMETRY
+    """Build the ~1.1M-site patch.  AMENDED 2026-12-16 after first full run:
+    (1) Align by INVARIANTS table order (255 rows), looked up in GRAV_R2D_REPS by the
+        (x2, y2, omega, degree) key — not by positional index; GRAV_R2D_REPS has 256 entries.
+    (2) For each INVARIANTS class, enumerate sites by applying G to EVERY rep in that class's
+        reps list (not just reps[0]), then dedup across the union.  Some classes are unions of
+        multiple G-orbits (n_sites with factor 11 or 13, which don't divide |G|=14,400) and
+        require both reps to cover all sub-orbits (c=193: 13 sub-orbits, c=245: 11 sub-orbits).
+    Returns (Y, C) with class index referring to INVARIANTS table position 0..254."""
+    reps_file = json.load(open(os.path.join(EV, "PF_E8X_GRAV_R2D_REPS_2026_12_14.json")))["classes"]
+    reps_by_key = {tuple(c["key"]): c for c in reps_file}
+    table = json.load(open(os.path.join(EV, "PF_E8X_INVARIANTS_2026_12_14.json")))["table"]
+
     sp = importlib.util.spec_from_file_location("sym", os.path.join(SCRIPTS, "verify_e8_symmetry_actions.py"))
     sym = importlib.util.module_from_spec(sp); sp.loader.exec_module(sym)
     RA, RP = R8[:, :4], R8[:, 4:]
     _, AB = sym.find_stab(RA, RP)
-    B_mats = np.array([B for (_, B) in AB])  # (14400, 4, 4)
-    # For each class, generate sites by applying all B to y_c_perp and dedup
+    B_mats = np.array([B for (_, B) in AB])
+
     all_sites = []; all_classes = []
-    for ci, c in enumerate(reps):
-        if ci >= 255: break  # some class list files have 256 entries
-        y0 = np.array(c["reps"][0][4:])  # perp part of first rep
-        imgs = (B_mats @ y0)  # (14400, 4)
-        # Dedup by integer-rounded key
-        keys = tuple(map(tuple, np.round(imgs * 1e6).astype(np.int64)))
+    for ci, row in enumerate(table):  # INVARIANTS positional indexing (0..254)
+        key = (row["x2"], row["y2"], row["omega"], row["degree"])
+        rep_group = reps_by_key[key]
         seen = {}
-        for k, img in zip(keys, imgs):
-            if k not in seen:
-                seen[k] = img
+        for rep in rep_group["reps"]:
+            y0 = np.array(rep[4:])
+            imgs = (B_mats @ y0)
+            keys = tuple(map(tuple, np.round(imgs * 1e6).astype(np.int64)))
+            for k, img in zip(keys, imgs):
+                if k not in seen:
+                    seen[k] = img
         for img in seen.values():
             all_sites.append(img)
             all_classes.append(ci)
