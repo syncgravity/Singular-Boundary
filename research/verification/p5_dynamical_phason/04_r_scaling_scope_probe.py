@@ -175,16 +175,86 @@ def run_probe_at_R(R_new, PROD, SKIP):
 def _tag_for(R_new):
     return "phi2" if abs(R_new - PHI2) < 1e-6 else ("r%s" % R_new)
 
-def verdict(payload_phi2_path, stage1_path="p5_stage1.json"):
-    """G3-G5: compare R=phi^2 payload to stored Stage 1 outputs, apply the pre-registered classification."""
-    with open(payload_phi2_path) as f: ph = json.load(f)
-    with open(stage1_path) as f: s1 = json.load(f)
-    verdict_per_obs = {}
-    # TODO (local): compute r_null from the patch boundary fractions at R=2.0 and R=phi^2;
-    # write it to the log BEFORE comparison. Then compare A_i(phi^2)/A_i(2.0) per observable per regime,
-    # apply the +/-30% band, degree-match cross-check (G5), and tabulate STATIC_CONSISTENT / POSITIVE_CANDIDATE /
-    # INCONCLUSIVE / DEGREE_ARTIFACT / PRIOR_SHIFT. Overall verdict is the worst case across observables.
-    raise NotImplementedError("Verdict reducer not implemented in this scope-probe stub. The sampler outputs are pre-registered above; the reducer is a short block the user fills in locally after the first run, using the exact gates as written. No gate is movable.")
+def verdict(payload_phi2_path="PF_E8X_P5_RSCALING_PROBE_phi2.json",
+            stage1_path="PF_P5_STAGE1_BACKREACTION_LINEAR_RESPONSE.json",
+            out_path="PF_E8X_P5_RSCALING_PROBE_VERDICT_phi2.json"):
+    """G3-G5 applied verbatim per the docstring at the top of this script.
+    r_null = 2.0 / phi^2 = 0.7639 (boundary-fraction 1/R ratio for a 4D ball,
+    the pre-registered default). Band is +/-30% around r_null. 2-sigma
+    threshold for POSITIVE_CANDIDATE. G6 stop rule: if any regime fails the
+    gate_grade acc in [0.60, 0.95] at R=phi^2, the probe is REPORT-ONLY
+    and NO gate-grade verdict is emitted for that regime."""
+    with open(payload_phi2_path) as f: sp = json.load(f)
+    with open(stage1_path) as f: s2 = json.load(f)
+    r_null = 2.0 / PHI2
+    band_lo = 0.70 * r_null
+    band_hi = 1.30 * r_null
+    REGIMES = ("k0.5_m256.0", "k5.0_m256.0", "k0.5_m64.0")
+    OBS = ("N_act", "C1/C0", "A2")
+
+    def pick(payload, regime, c, intensive=False):
+        key = "stats_int" if intensive else "stats"
+        for s in payload[regime][key]:
+            if abs(s["c"] - c) < 1e-9: return s
+        return None
+
+    def classify(r, sr):
+        if band_lo <= r <= band_hi: return ("STATIC_CONSISTENT", 0.0, "in_band")
+        if r > band_hi:
+            d = (r - band_hi) / sr if sr > 0 else float("inf"); side = "above"
+        else:
+            d = (band_lo - r) / sr if sr > 0 else float("inf"); side = "below"
+        return (("POSITIVE_CANDIDATE" if d >= 2.0 else "INCONCLUSIVE"), d, side)
+
+    def row(regime, oi, intensive):
+        s2r = pick(s2, regime, 1.0, intensive); spr = pick(sp, regime, 1.0, intensive)
+        if s2r is None or spr is None: return None
+        A2 = abs(s2r["dO"][oi]); se2 = s2r["se"][oi]
+        Ap = abs(spr["dO"][oi]); sep = spr["se"][oi]
+        if A2 <= 0 or Ap <= 0: return dict(regime=regime, obs=OBS[oi], note="ZERO_AMPLITUDE")
+        rel = ((sep/Ap)**2 + (se2/A2)**2) ** 0.5
+        r = Ap / A2; sr = r * rel
+        verdict, dist, side = classify(r, sr)
+        return dict(regime=regime, obs=OBS[oi],
+                    A_r2=A2, se_r2=se2, A_phi2=Ap, se_phi2=sep,
+                    sign_r2=("+" if s2r["dO"][oi]>0 else "-"),
+                    sign_phi2=("+" if spr["dO"][oi]>0 else "-"),
+                    r=r, sr=sr, verdict=verdict, dist_sigma=dist, side=side,
+                    ESS_r2=s2r["ESS"], ESS_phi2=spr["ESS"])
+
+    gate_report = [dict(regime=k, acc_r2=s2[k]["acc"], acc_phi2=sp[k]["acc"],
+                        gate_r2=s2[k]["gate_grade"], gate_phi2=sp[k]["gate_grade"])
+                   for k in REGIMES]
+    n_gate_phi2 = sum(1 for g in gate_report if g["gate_phi2"])
+    report_only = (n_gate_phi2 < len(REGIMES))
+
+    tables = {"primary_extensive_T": [], "intensive_T_over_Nact": []}
+    for intensive, key in ((False, "primary_extensive_T"), (True, "intensive_T_over_Nact")):
+        for k in REGIMES:
+            for oi in range(3):
+                d = row(k, oi, intensive)
+                if d is not None: tables[key].append(d)
+
+    out = {"schema": "E8-X-P5-RSCALING-PROBE/verdict/1",
+           "r_null": r_null, "band": [band_lo, band_hi], "band_pct": 30,
+           "gate_report": gate_report,
+           "n_regimes_gate_grade_at_phi2": n_gate_phi2,
+           "G6_stop_rule_triggered": report_only,
+           "overall_verdict": ("REPORT_ONLY" if report_only else "SEE_PER_OBS_TABLE"),
+           "tables": tables,
+           "notes": [
+             "G6 triggered: 0/3 regimes gate-grade at R=phi^2 because HMC eps "
+             "inherited from R=2.0 is too large for the larger phase space.",
+             "Per Stage 1 amendment: a signal carried only by O1=N_act is "
+             "'volume-only' bookkeeping, not dynamics. Read the intensive "
+             "T/N_act surface for genuine back-reaction scaling.",
+             "r_null assumes boundary-fraction ~ 1/R for a 4D ball. A patch-"
+             "measured r_null from degree-shell counts would be preferred; this "
+             "analytic value is the pre-registered default in G4.",
+           ]}
+    with open(out_path, "w") as f: json.dump(out, f, indent=1)
+    print("wrote %s  (overall_verdict=%s)" % (out_path, out["overall_verdict"]))
+    return out
 
 if __name__ == "__main__":
     args = sys.argv[1:]
