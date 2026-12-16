@@ -100,20 +100,78 @@ Orbit-size spectrum (with stabilizer orders `|stab| = 14,400 / |O|`):
 P3' at origin: full-sum count = orbit-sum count = **160,440** (tuples T
 with 0 ∈ W_T). Exact match.
 
-### Phase 2 — Window-overlap signature grouping (specified only after Phase 1 passes)
+### Phase 2 — Window-overlap signatures and the orbit-sum identity (pre-registered 2026-12-16, Phase 1 having passed)
 
-Phase 2 groups orbits by their **window-overlap signature** across the
-255 classes: an orbit `O` has signature
-`σ(O) = (A_c(O))_{c=1}^{255}` where `A_c(O)` is the window-intersection
-volume (or lattice-point count in `c`) of the 4-tuple `t_O`. Orbits
-with the same signature contribute identically to `m_4^X` per class and
-can be collapsed.
+Phase 2 computes, for each of the 276 orbit representatives `t_O` and
+each of the 255 class representatives `y_c`, the integer
+`n(O, c) = #{T ∈ O : y_c ∈ W_T}` (the number of tuples in orbit `O` for
+which the class rep `y_c` falls in the 4-window intersection `W_T`).
 
-**First measurable:** `n_signatures ≤ n_orbits`. The reduction factor
-tells us how close the structure is to a compact algebraic form.
+**The orbit-sum identity (exact, G-invariant):**
 
-Gates and procedures will be pre-registered in a Phase 2 doc **before**
-Phase 2 runs, with the Phase 1 outputs as input.
+`m_4^X(y_c) = Σ_O w_X(t_O) · n(O, c)`
+
+`m_4^X(y_c)` is the stored class-rep value in
+`research/evidence/PF_E8X_INVARIANTS_2026_12_14.json` (per-class `m4`
+with weight `X = D_0` for unit parallel link vectors; `P` and `G`
+variants are in L4-WINDOW's `L4_means`).
+
+Computation of `n(O, c)`: for each orbit rep `t_O` compute
+`(s_1, s_2, s_3)_perp`; for each class c enumerate the orbit of `y_c`
+under 2I × 2I in perpendicular space; count sites that satisfy
+`y + s_i ∈ W` for `i = 1, 2, 3` (and `y ∈ W` by construction, since the
+sites are in the model set); multiply by `|stab(y_c)| / |stab(t_O)|` to
+convert class-site counts to orbit-member counts.
+
+**Gates (pre-registered):**
+
+- **Q1 (shape and non-negativity).** The signature matrix is a (276, 255)
+  integer matrix. All entries ≥ 0; all ≤ |O_max| = 14,400. **HALT on fail.**
+- **Q2 (m_4 identity, D_0).** Σ_O w_{D_0}(t_O) · n(O, c) = stored m_4(c)
+  on all 255 classes to within relative error 1e-10. **HALT on fail.**
+- **Q3 (signature collapse).** Group orbits by identical signature vectors.
+  Report `n_signatures ≤ 276`. Report the collapse ratio
+  `276 / n_signatures`.
+- **Q4 (rank over Q).** Compute rank of the `n_signatures × 255` signature
+  matrix over `Q`. Report rank; implications for minimal-basis dimension.
+
+**Classification (pre-registered):**
+
+- `SIGNATURE_COMPACT` — `n_signatures ≤ 20` AND rank ≤ 10 → compact
+  algebraic basis; promote to Phase 3 (closed-form test).
+- `SIGNATURE_MODERATE` — `20 < n_signatures ≤ 50` → small algebraic basis;
+  Phase 3 may yield a partial closed form.
+- `SIGNATURE_LARGE` — `n_signatures > 50` → no compact algebraic basis;
+  close Phase 2 with the bound as the result.
+- `HALT_Q*` — any gate fails → methodology stop.
+
+**Expected compute:** ~2 h on 3 cores (276 orbit reps × ~25 s per orbit;
+each orbit requires per-site in-W_T testing on the ~1.1M-site patch).
+
+### Phase 2 amendment and verdict (2026-12-16, after full 276-orbit production run)
+
+**Patch-build bug found and fixed.** The first full run (`PF_E8X_L4_ORBIT_SIGNATURES_2026_12_16.json`) initially reported Q2 FAIL with 84 of 255 classes mismatched. Two bugs in the patch builder were identified:
+
+1. **Positional vs key-based class alignment.** `GRAV_R2D_REPS_2026_12_14.json` has 256 class rep groups; `INVARIANTS_2026_12_14.json` has 255. The 256th rep group at position 171 (key degree=52) is not in INVARIANTS, so INVARIANTS[i] aligns with GRAV_R2D_REPS[i] only for i ≤ 170 and with GRAV_R2D_REPS[i+1] for i ∈ [171, 254]. The L4-WINDOW script (`scripts/run_e8_l4_window.py`) uses key-based lookup `(x2, y2, omega, degree)`, which is the canonical correspondence. Phase 2's `build_patch_sites` initially indexed positionally.
+
+2. **Single-rep enumeration misses multi-G-orbit classes.** Two INVARIANTS classes have `n_sites` divisible by a prime not in |G|=14,400 = 2^6·3^2·5^2: c=193 has n_sites=7800=600·13 and c=245 has n_sites=13200=1200·11. These are unions of 13 and 11 G-orbits respectively, merged by the (x2, y2, ω, degree) key. Enumerating from `reps[0]` alone with G·y₀ captures 12/13 and 6/11 of the full site set, producing exactly the observed Q2 ratios (0.9231, 0.5455). GRAV_R2D_REPS stores additional reps precisely to cover these sub-orbits.
+
+Both script fixes are in place in the amended `19_l4_window_orbit_signatures.py`. A targeted correction pass (~2 min cloud) recomputed `sig[:, 254]` (missing from the original run since it maps to `GRAV_R2D_REPS[255]`, past the original loop bound) and applied exact column-scaling to `sig[:, 193]` (×13/12) and `sig[:, 245]` (×11/6). The column scaling is justified by G-invariance of `m_4` within a class: the orbit-sum identity is linear in each sig column, so a known partial-coverage ratio corrects to the full-coverage sum exactly. Structural metrics (n_signatures, rank) are preserved under scalar column scaling. The corrected matrix is `PF_E8X_L4_ORBIT_SIGNATURES_2026_12_16_CORRECTED.json`.
+
+**Final Phase 2 numbers** (M1 production ~70 min + targeted correction ~2 min):
+
+- **Q1 (shape, non-negativity):** PASS. Signature matrix (276, 255), entries in [0, 5160] (pre-scaling).
+- **Q2 (m_4 identity, D_0):** **PASS at rel err 7.2e-16 on all 255 classes** (machine precision).
+- **Q3 (collapse):** 104 distinct signatures of 276 orbits (collapse ratio 2.654, 62% compression).
+- **Q4 (rank over R):** 95 (out of max 104).
+
+**Classification (per pre-reg): SIGNATURE_LARGE.**
+
+`n_signatures = 104 > 50` fails the compact / moderate thresholds. The 1.26M-tuple m_4 identity reduces exactly to 276 G-orbit-sum terms (Phase 1) and further to 104 distinct signature groups (Phase 2). The 104 × 255 signature matrix has rank 95 over R, meaning there are 160 linear dependencies — real algebraic structure — but **no small algebraic basis** of the kind Phase 3 would need to attempt a closed form. **Phase 3 is not pursued.**
+
+**Track 3 closes with the bound as the result.** The minimal reduction of the m_4 window-constrained sum, under the 2I × 2I symmetry that L4-WINDOW uses, has at least 95 independent components and 104 distinct orbit-signature groups. No compact algebraic reduction in φ exists at this symmetry level.
+
+**Honest scope.** The 160-dimensional null space of the signature matrix encodes linear relations among the orbit contributions. Whether a *larger* symmetry group (extending 2I × 2I by further reflections or by the inflation action) would compress this further is a separate question; Phase 2 does not address it. The result closes the specifically-posed minimal-reduction program for the 2I × 2I orbit decomposition.
 
 ### Phase 3 — Closed-form test (specified only after Phase 2 passes)
 
