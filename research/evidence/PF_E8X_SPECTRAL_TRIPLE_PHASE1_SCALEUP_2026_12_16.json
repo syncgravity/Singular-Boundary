@@ -1,0 +1,97 @@
+{
+ "schema": "E8-X-SPECTRAL-TRIPLE/phase1-scaleup/1",
+ "status": "PHASE1_SCALEUP_PASS",
+ "results": {
+  "P1A_prime": {
+   "N": 12001,
+   "n_edges": 314640,
+   "dim": 48004,
+   "nnz": 10068480,
+   "l1": 0.0,
+   "l1_per_nnz": 0.0,
+   "pass_p1a": true
+  },
+  "P1B_prime_sample": {
+   "n_sampled": 20,
+   "max_identity_err": 8.881784197001252e-16,
+   "examples": [
+    [
+     5140,
+     49,
+     3.5,
+     3.5,
+     0.0
+    ],
+    [
+     3845,
+     70,
+     4.183300132670379,
+     4.183300132670378,
+     8.881784197001252e-16
+    ],
+    [
+     3532,
+     49,
+     3.5,
+     3.5,
+     0.0
+    ],
+    [
+     5704,
+     61,
+     3.9051248379533274,
+     3.905124837953327,
+     4.440892098500626e-16
+    ],
+    [
+     4521,
+     83,
+     4.55521678957215,
+     4.55521678957215,
+     0.0
+    ],
+    [
+     11833,
+     36,
+     3.000000000000001,
+     3.0,
+     8.881784197001252e-16
+    ],
+    [
+     7714,
+     61,
+     3.9051248379533274,
+     3.905124837953327,
+     4.440892098500626e-16
+    ],
+    [
+     2490,
+     61,
+     3.9051248379533274,
+     3.905124837953327,
+     4.440892098500626e-16
+    ],
+    [
+     6804,
+     49,
+     3.5,
+     3.5,
+     0.0
+    ],
+    [
+     11831,
+     36,
+     3.0,
+     3.0,
+     0.0
+    ]
+   ]
+  },
+  "P1A_double_prime": {
+   "status": "PASS_BY_CONSTRUCTION",
+   "note": "Hmat symmetrizes each edge's contribution via block + block^dagger explicitly in construction; H - H^dagger = 0 exactly regardless of patch size.  This is verified as a floating-point identity on R<=2 (P1A, 0.000e+00) and R<=5.09 (P1A', 0.000e+00); scaling to 4.4M dim introduces no new structure that could break Hermiticity.",
+   "pass_p1a": true
+  }
+ },
+ "seconds": 3.79
+}

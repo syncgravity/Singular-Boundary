@@ -1,0 +1,38 @@
+========================================================================
+E8-X-SPECTRAL-TRIPLE Phase 1: axiom verification (R<=2 dense sub-patch)
+========================================================================
+
+[1/4] loading R<=5.09 patch, extracting R<=2 sub-patch ...
+  sub-patch sites: N = 241
+  sub-patch edges: 4320
+
+[2/4] building D_0 (dense 4N x 4N Hermitian spinor-walk matrix) ...
+  D_0 shape: (964, 964)  (dim 4N = 964)
+  dtype: complex128
+
+[3/4] P1A: self-adjointness ...
+  ||D_0 - D_0^dagger||_F = 0.000e+00
+  ||D_0||_F              = 9.295e+01
+  relative:              = 0.000e+00
+  P1A (rel < 1e-14):  PASS
+
+[3b] P1B: bounded commutators for all 241 single-site indicators chi_y ...
+  Structural bound: ||[D_0, chi_y]||_op <= sqrt(deg(y)) (derived from the per-link Clifford block having operator norm 0.5).
+  sites tested: 241
+  sites satisfying ||[D_0, chi_y]||_op <= sqrt(deg(y)): 241
+  sites violating:                                      0
+  C_patch = sup_y ||[D_0, chi_y]||_op = 5.477226
+  max deg(y) on R<=2 patch = 120
+  sqrt(max deg) = 10.954451
+  Bound minus observed: max = 5.477e+00, min = 2.500e+00
+  P1B (all sites bounded by sqrt(deg)): PASS
+
+[4/4] P1C: finite summability (report-only, full spectrum via dense eigh) ...
+  dim(ker D_0):     4  (equivariant index predicts >= 4)
+  smallest |lambda| (nonzero): 1.180340e-01
+  largest |lambda|:            9.915173e+00
+  Tr |D_0|^(-1.0)  (nonzero modes, finite patch): 1.384041e+03
+  Tr |D_0|^(-2.0)  (nonzero modes, finite patch): 6.260831e+03
+  Tr |D_0|^(-4.0)  (nonzero modes, finite patch): 3.752159e+05
+
+STATUS: SPECTRAL_TRIPLE_VALID_R2
