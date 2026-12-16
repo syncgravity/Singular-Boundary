@@ -76,6 +76,33 @@ Only run if R ≤ 5.09 passes.
 
 **Expected compute (Phase 1).** R ≤ 2 patch: dense 964 × 964 operations, < 10 s. R ≤ 5.09: sparse 48,004 × 48,004 operations, < 2 min. Full patch: sparse 4.4M × 4.4M operations, < 20 min (self-adjointness check; spectrum not computed).
 
+### Phase 1 result on R ≤ 2 (2026-12-16, 2.2s cloud run)
+
+Status: **`SPECTRAL_TRIPLE_VALID_R2`**. All pre-registered gates pass.
+Evidence: [`research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE1_2026_12_16.json`](../research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE1_2026_12_16.json).
+
+- **P1A (self-adjointness):** `||D_0 − D_0†||_F / ||D_0||_F = 0.000e+00`. The Dirac operator is Hermitian at exact float precision — a consequence of the Hmat construction's symmetrization (edges contribute block + block†).
+- **P1B (bounded commutators):** All 241 sites satisfy `||[D_0, χ_y]||_op ≤ √(deg(y))` with `C_patch = sup_y ||[D_0, χ_y]||_op = √30 ≈ 5.477`.
+- **P1B BONUS (exact Clifford-block identity):** Numerically verified at all 241 sites to 8.9e-16:
+
+  `||[D_0, χ_y]||_op = (1/2) √(deg(y))`
+
+  This equality — not just an inequality — follows from the Clifford block structure `D[y, z] = 0.5i (n_{yz} · Γ)` of operator norm 0.5 and the orthogonality relation `Σ_z (n·Γ)(n·Γ)† = deg(y) · I_4` summed over incident edges. Degree histogram on R ≤ 2: 120 sites of deg=25, 120 sites of deg=46, 1 site (origin) of deg=120.
+- **P1C (finite summability, report-only):** `dim ker D_0 = 4` on R≤2 (matches equivariant-index prediction ≥ 4 from E8-X-SPINOR-WALK). Smallest nonzero `|λ| = 0.118`, largest `|λ| = 9.915`. `Tr |D_0|^{-s}` on the nonzero spectrum: 1.38e3 (s=1), 6.26e3 (s=2), 3.75e5 (s=4) — all finite as expected on a finite patch.
+
+### Phase 1 implication for Phase 2
+
+The exact identity `||[D_0, χ_y]||_op = (1/2) √(deg(y))` says the single-site indicators `{χ_y}` generate one-forms of calibrated operator norm — this calibration is exactly what the Connes spectral-action Λ-expansion uses to define a metric on the state space (the Connes distance formula). On the R ≤ 2 patch:
+
+- The Connes distance between two states (pure sites) y, z is `d_C(y, z) = sup{|φ_y(a) − φ_z(a)| : a ∈ A, ||[D_0, a]||_op ≤ 1}`, where `φ_y` is evaluation at y.
+- The √(deg)/2 identity fixes the geometric scale of this distance in terms of the degree distribution of the patch.
+
+Phase 2 will exploit this calibration to enumerate `Ω¹_{D_0}` with explicit norms.
+
+### Phase 1 scale-up status (pre-registered, not yet run)
+
+Still to run: `P1A'` (R ≤ 5.09, N = 12,001 sparse) and `P1A''` (full 1.1M-site patch). Both check self-adjointness only; `Hmat` builds D_0 via explicit `block + block†` symmetrization so P1A is expected to pass identically on larger patches. P1B, P1C are costly to repeat at scale and can be done report-only.
+
 ## Phase 2 — Enumeration of Ω¹_{D_0} and 2I × 2I covariance (pre-reg to follow)
 
 **Outlined here; gates will be registered as an amendment to this doc after Phase 1 passes.**
