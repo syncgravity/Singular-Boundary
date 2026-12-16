@@ -1,0 +1,101 @@
+{
+ "schema": "E8-X-LORENTZ/phase2/1",
+ "status": "LORENTZ_STRUCTURE_IDENTIFIED",
+ "L2A": {
+  "cz2_stabilizer_order": 32,
+  "n_distinct_A_blocks": 8,
+  "n_distinct_B_blocks": 8,
+  "pass_L2A": true
+ },
+ "L2B": {
+  "J_centralizer_order": 240,
+  "pass_L2B": true
+ },
+ "L2C": {
+  "G_Lorentz_order": 8,
+  "n_distinct_xy_angles": 4,
+  "n_distinct_uv_angles": 4,
+  "xy_angles_deg": [
+   0.0,
+   90.0,
+   180.0,
+   270.0
+  ],
+  "uv_angles_deg": [
+   0.0,
+   90.0,
+   180.0,
+   270.0
+  ],
+  "n_rotation_pairs": 8,
+  "angle_multiset_top": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   [
+    [
+     0.0,
+     3.1416
+    ],
+    1
+   ],
+   [
+    [
+     3.1416,
+     0.0
+    ],
+    1
+   ],
+   [
+    [
+     1.5708,
+     1.5708
+    ],
+    1
+   ],
+   [
+    [
+     1.5708,
+     4.7124
+    ],
+    1
+   ],
+   [
+    [
+     4.7124,
+     1.5708
+    ],
+    1
+   ],
+   [
+    [
+     3.1416,
+     3.1416
+    ],
+    1
+   ],
+   [
+    [
+     4.7124,
+     4.7124
+    ],
+    1
+   ]
+  ],
+  "pass_L2C": true
+ },
+ "L2D": {
+  "n_J_pair_planes": 30,
+  "H_4_orbit_count": 1,
+  "H_4_orbit_sizes": {
+   "0": 30
+  },
+  "orbit_of_plane_0_size": 450,
+  "note": "report-only"
+ },
+ "seconds": 1.84
+}
