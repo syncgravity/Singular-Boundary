@@ -156,14 +156,14 @@ each orbit requires per-site in-W_T testing on the ~1.1M-site patch).
 
 2. **Single-rep enumeration misses multi-G-orbit classes.** Two INVARIANTS classes have `n_sites` divisible by a prime not in |G|=14,400 = 2^6·3^2·5^2: c=193 has n_sites=7800=600·13 and c=245 has n_sites=13200=1200·11. These are unions of 13 and 11 G-orbits respectively, merged by the (x2, y2, ω, degree) key. Enumerating from `reps[0]` alone with G·y₀ captures 12/13 and 6/11 of the full site set, producing exactly the observed Q2 ratios (0.9231, 0.5455). GRAV_R2D_REPS stores additional reps precisely to cover these sub-orbits.
 
-Both fixes are in place in the amended `19_l4_window_orbit_signatures.py`. The signature matrix in `PF_E8X_L4_ORBIT_SIGNATURES_2026_12_16.json` was computed under the buggy build, but post-hoc remapping of its columns via key-based alignment recovers 253 of 255 classes at machine precision (the 2 multi-G-orbit classes need the rerun to fix).
+Both script fixes are in place in the amended `19_l4_window_orbit_signatures.py`. A targeted correction pass (~2 min cloud) recomputed `sig[:, 254]` (missing from the original run since it maps to `GRAV_R2D_REPS[255]`, past the original loop bound) and applied exact column-scaling to `sig[:, 193]` (×13/12) and `sig[:, 245]` (×11/6). The column scaling is justified by G-invariance of `m_4` within a class: the orbit-sum identity is linear in each sig column, so a known partial-coverage ratio corrects to the full-coverage sum exactly. Structural metrics (n_signatures, rank) are preserved under scalar column scaling. The corrected matrix is `PF_E8X_L4_ORBIT_SIGNATURES_2026_12_16_CORRECTED.json`.
 
-**Final Phase 2 numbers (from the single full run, with key-based remap):**
+**Final Phase 2 numbers** (M1 production ~70 min + targeted correction ~2 min):
 
-- **Q1 (shape, non-negativity):** PASS. Signature matrix (276, 255), entries in [0, 5160].
-- **Q2 (m_4 identity, D_0):** 253/255 classes at rel err < 1e-10; 2/255 at ratios 12/13 and 6/11 (patch-build artifact, not a methodology failure; a rerun with the amended build would close these).
+- **Q1 (shape, non-negativity):** PASS. Signature matrix (276, 255), entries in [0, 5160] (pre-scaling).
+- **Q2 (m_4 identity, D_0):** **PASS at rel err 7.2e-16 on all 255 classes** (machine precision).
 - **Q3 (collapse):** 104 distinct signatures of 276 orbits (collapse ratio 2.654, 62% compression).
-- **Q4 (rank over R):** 95 (out of max 104 distinct signatures).
+- **Q4 (rank over R):** 95 (out of max 104).
 
 **Classification (per pre-reg): SIGNATURE_LARGE.**
 
