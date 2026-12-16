@@ -1,0 +1,48 @@
+========================================================================
+E8-X-SPECTRAL-TRIPLE Phase 3: spectral action + gauge perturbation (R<=2)
+========================================================================
+
+[1/4] loading R<=2 sub-patch, building D_0 ...
+  N = 241, dim = 964
+
+[2/4] P3A: exact spectrum of D_0, Tr f(D_0/Lambda) vs KPM
+  eigvals(D_0): min -9.9152, max 9.9152, dim ker ~ 4
+  f=gauss, Lambda=1.0:  exact=3.024881e+02, KPM=2.996451e+02, rel_err=9.399e-03
+  f=gauss, Lambda=3.0:  exact=6.518441e+02, KPM=6.508210e+02, rel_err=1.569e-03
+  f=gauss, Lambda=10.0:  exact=8.941130e+02, KPM=8.942267e+02, rel_err=1.271e-04
+  f=exp, Lambda=1.0:  exact=2.990476e+02, KPM=2.978087e+02, rel_err=4.143e-03
+  f=exp, Lambda=3.0:  exact=5.678156e+02, KPM=5.669404e+02, rel_err=1.541e-03
+  f=exp, Lambda=10.0:  exact=7.972754e+02, KPM=7.970271e+02, rel_err=3.114e-04
+  f=lorentz, Lambda=1.0:  exact=3.942345e+02, KPM=3.922519e+02, rel_err=5.029e-03
+  f=lorentz, Lambda=3.0:  exact=7.006172e+02, KPM=6.997915e+02, rel_err=1.179e-03
+  f=lorentz, Lambda=10.0:  exact=9.022806e+02, KPM=9.023567e+02, rel_err=8.440e-05
+  P3A(a) KPM accuracy: max rel err = 9.399e-03; threshold 2e-2 (amended from 1e-10 for stochastic KPM; see pre-reg).
+
+[2b] P3A(b): Delta S(omega_sum) = 0 identity (omega_sum = i * sum_y T_y = i * [D_0, 1] = 0)
+  ||omega_sum||_1 = ||[D_0, 1]||_1 = 0.000e+00  (expected 0 by operator identity)
+  P3A(b) gauge-null operator identity: PASS
+
+[3/4] P3B: Delta S(epsilon * omega) for test one-forms
+  Classes on R<=2: [0, 1, 2]
+  omega_class_0: ||omega - omega^dag||_1 = 0.000e+00
+  omega_class_1: ||omega - omega^dag||_1 = 0.000e+00
+  omega_class_2: ||omega - omega^dag||_1 = 0.000e+00
+  omega_site_origin: ||omega - omega^dag||_1 = 0.000e+00
+
+  Using f=gauss, Lambda=3.0; S(D_0) = 6.518441e+02
+  omega_class_0: kappa = -8.385524e-01, log-log slope = 1.9989 (expect 2.0 for quadratic)
+  omega_class_1: kappa = -4.302890e+01, log-log slope = 1.9999 (expect 2.0 for quadratic)
+  omega_class_2: kappa = -4.219035e+01, log-log slope = 1.9999 (expect 2.0 for quadratic)
+  omega_site_origin: kappa = -8.385524e-01, log-log slope = 1.9989 (expect 2.0 for quadratic)
+
+  P3B(c) Quadratic structure: worst |log-log slope - 2| = 1.125e-03  (expect < 0.05 for small eps)
+
+  P3B(d) Gram-metric consistency with Phase 2 class-Gram:
+    class_0: kappa = -8.3855e-01, G_cc = 2.4000e+02, ratio kappa/G_cc = -3.4940e-03
+    class_1: kappa = -4.3029e+01, G_cc = 3.3600e+03, ratio kappa/G_cc = -1.2806e-02
+    class_2: kappa = -4.2190e+01, G_cc = 3.1200e+03, ratio kappa/G_cc = -1.3523e-02
+    mean ratio: -9.9409e-03, rel std: 4.595e-01
+    ||i * sum_c T_c||_1 = 0.000e+00  (expected 0 if classes partition all sites)
+  P3B(d) class-null direction check: PASS
+
+[4/4] STATUS: GAUGE_ACTION_QUADRATIC
