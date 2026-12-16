@@ -71,6 +71,86 @@ R = φ² data point that is REPORT_ONLY because the sampler step size was
 not re-tuned. The methodological stop is clean: no existing bound is
 loosened, no new bound is established, no Yang–Mills claim is made.
 
+## Amendment A1 run (2026-12-16): analytic eps rescale by 0.70766
+
+Script: `research/verification/p5_dynamical_phason/04b_r_scaling_probe_eps_rescaled.py`.
+Payload: [`PF_E8X_P5_RSCALING_PROBE_phi2_A1.json`](PF_E8X_P5_RSCALING_PROBE_phi2_A1.json).
+Verdict JSON: [`PF_E8X_P5_RSCALING_PROBE_VERDICT_phi2_A1.json`](PF_E8X_P5_RSCALING_PROBE_VERDICT_phi2_A1.json).
+
+**Gate status under A1:**
+
+| regime | acc_R=2.0 | acc_R=φ² (A0) | acc_R=φ² (A1) | A1 gate |
+|---|---:|---:|---:|:---:|
+| k0.5_m256.0 | 0.820 | 0.493 | **0.600** | **PASS** |
+| k5.0_m256.0 | 0.701 | 0.077 | 0.157 | fail |
+| k0.5_m64.0  | 0.460 | 0.233 | 0.367 | fail |
+
+**1 of 3 regimes gate-grade at R = φ² under A1** — the pre-registered
+decision tree case B. Overall probe verdict remains `REPORT_ONLY` by G6
+(any regime fail → REPORT_ONLY), but the one clean regime now gives a
+defensible per-cell verdict.
+
+**Gate-grade regime (k0.5_m256.0) — intensive surface (T/N_act) at c=1.0:**
+
+| obs | r | σ_r | verdict (dist, side) |
+|---|---:|---:|---|
+| N_act | 28.50 | 17.42 | INCONCLUSIVE (1.58σ above) |
+| C1/C0 | **0.096** | 0.159 | **POSITIVE_CANDIDATE (2.76σ _below_ band)** |
+| A2    | 12.91 | 74.69 | INCONCLUSIVE (0.16σ above) |
+
+**Direction reversal from the A0 reading.** Pre-rescale (A0) had a
+single INCONCLUSIVE-above hint on the intensive surface that could be
+read as "possibly growing Move C". After eps rescale with the one regime
+that now clears the gate, the only POSITIVE_CANDIDATE in intensive is
+**below** the band — i.e. the back-reaction in C1/C0 at R = φ² is
+_smaller_ than the static-window 1/R prediction, not larger.
+That would be consistent with "Move C decays faster than 1/R with R"
+rather than "Move C grows with R". Caveats: it's a single regime, a
+single observable, on a ratio with small denominators at both R, and
+the signal is right at the 2σ threshold — not a strong rejection of
+static-window.
+
+**Primary-extensive table** (volume-bookkeeping caveat applies to
+N_act): both C1/C0 at k0.5_m256.0 (POSITIVE_CANDIDATE 2.67σ _below_
+band) and C1/C0 at k5.0_m256.0 (POSITIVE_CANDIDATE 5.75σ _below_ band)
+point the same direction. k5.0_m256.0 is REPORT_ONLY (gate failure) so
+only the k0.5_m256.0 row carries weight, but the pattern — C1/C0
+_shrinking_ faster than 1/R — is consistent across the two regimes.
+
+**Reading, honest.** The A1 run does **not** support the "growing
+Move C" hint from A0. If anything, the one gate-grade data point is a
+tighter upper bound on Move C than Stage 1 alone gave: on the intensive
+C1/C0 surface the R-scaling of back-reaction is smaller than the
+static-window null allows. Move C remains bounded, now with a
+suggestive (but not strong) directional hint that it bounds tighter
+than 1/R at R = φ².
+
+**What A1 does NOT establish** (same non-goals as A0):
+no Yang-Mills claim, no continuum claim, no mass gap, no OS positivity,
+no change to Q1-Q4. Still a bounded scope probe.
+
+## Options after A1
+
+The pre-registered decision tree case B invites a targeted option 3
+(per-regime empirical pilot tune) on the two failing regimes, under a
+new `04c_` amendment with its own pre-reg. Two reads:
+
+1. **Close here.** The gate-grade regime gave a defensible data point
+   (intensive C1/C0 POSITIVE_CANDIDATE below band, i.e. tighter bound
+   than static-window). The two failing regimes stay REPORT_ONLY and
+   are consistent with the gate-grade regime's pattern (C1/C0 below
+   band in primary extensive too), so there is not much new information
+   a targeted pilot would unlock relative to the compute cost.
+2. **Targeted option 3 on k=5 and (k=0.5, m=64) only.** ~20-30 min per
+   regime after a short 5-10 min pilot tune. Would either confirm the
+   below-band C1/C0 pattern on all three regimes (strengthening the
+   bound) or reveal a regime-dependent split. The gate-grade regime's
+   r=0.096 is only 2.76σ below the band — confirmation at a second
+   gate-grade regime would move "suggestive" to "consistent across two
+   independent regimes", a real bound improvement.
+
+The author decides.
+
 ## What a defensible follow-up would need
 
 An independent pre-registration (a separate doc, not this probe's gates)
