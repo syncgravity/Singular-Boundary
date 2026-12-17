@@ -1,0 +1,58 @@
+========================================================================
+E8-X-LORENTZ Phase 4: integration of G_Lorentz with Tracks 2 and 3
+========================================================================
+
+[1/5] rebuilding G_Lorentz (Z_4 x Z_2) from Phase 2 ...
+  G_Lorentz: 8 elements (Z_4 x Z_2)
+
+[2/5] L4A: G_Lorentz lift into 2I x 2I (Elser-Sloane)
+  2I x 2I elements from find_stab: 14400
+  g[0] (det=1.0): n_lifts = 1
+  g[1] (det=1.0): n_lifts = 1
+  g[2] (det=1.0): n_lifts = 1
+  g[3] (det=1.0): n_lifts = 1
+  g[4] (det=1.0): n_lifts = 1
+  g[5] (det=1.0): n_lifts = 1
+  g[6] (det=1.0): n_lifts = 1
+  g[7] (det=1.0): n_lifts = 1
+  L4A: PASS (all G_Lorentz elements lift: True)
+
+[3/5] L4B: D_0 covariance under G_Lorentz lifts on R<=2 patch
+  R<=2 patch: N = 241, dim = 964
+  g[0]: site-permutation diff ||H - H_perm||_inf = 0.000e+00
+  g[1]: site-permutation diff ||H - H_perm||_inf = 0.000e+00
+  g[2]: site-permutation diff ||H - H_perm||_inf = 0.000e+00
+  g[3]: site-permutation diff ||H - H_perm||_inf = 0.000e+00
+  g[4]: site-permutation diff ||H - H_perm||_inf = 0.000e+00
+  g[5]: site-permutation diff ||H - H_perm||_inf = 0.000e+00
+  g[6]: site-permutation diff ||H - H_perm||_inf = 0.000e+00
+  g[7]: site-permutation diff ||H - H_perm||_inf = 0.000e+00
+  g[0]: edge set preserved under permutation: True
+  g[1]: edge set preserved under permutation: True
+  g[2]: edge set preserved under permutation: True
+  g[3]: edge set preserved under permutation: True
+  g[4]: edge set preserved under permutation: True
+  g[5]: edge set preserved under permutation: True
+  g[6]: edge set preserved under permutation: True
+  g[7]: edge set preserved under permutation: True
+  L4B (edge-preserving site covariance): PASS
+
+[4/5] L4C: Class orbit on R<=2 classes under G_Lorentz lifts
+  R<=2 classes present: [0, 1, 2]
+  g[0]: 0 / 241 sites change class under lift
+  g[1]: 0 / 241 sites change class under lift
+  g[2]: 0 / 241 sites change class under lift
+  g[3]: 0 / 241 sites change class under lift
+  g[4]: 0 / 241 sites change class under lift
+  g[5]: 0 / 241 sites change class under lift
+  g[6]: 0 / 241 sites change class under lift
+  g[7]: 0 / 241 sites change class under lift
+  L4C (class membership preserved by all G_Lorentz lifts): PASS
+
+[5/5] L4D: G_Lorentz lift action on Track 3 276 G-orbits (report-only)
+  Track 3 G-orbits: 276
+  G_Lorentz ⊂ G (via L4A lifts): true by construction, so each G-orbit is G_Lorentz-invariant setwise.
+  G_Lorentz acts WITHIN each G-orbit; it does not refine the 104-signature decomposition.
+  Report-only observation: the 276 G-orbits are stable under G_Lorentz lifts.
+
+STATUS: INTEGRATION_COMPLETE
