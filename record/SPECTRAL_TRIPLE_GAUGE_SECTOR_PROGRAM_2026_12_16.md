@@ -173,6 +173,73 @@ Phase 3 computes the unperturbed baseline `Tr f(D_0/Λ)` AND the gauge-perturbed
 
 The signature-to-spectral-action bridge — matching the Track 3 Phase 2 signature matrix (104 signatures, rank 95) against the Phase 3 class-generator coefficients `κ(ω_c)` — is Phase 4, registered after Phase 3 passes.
 
+## Amendment Phase 3B′ — full κ matrix on gauge-nontrivial subspace via polarization (pre-registered 2026-12-17; result recorded same day)
+
+### Motivation
+
+Phase 3B measured only the **diagonal** `κ(ω_c)` for the three class generators on R ≤ 2. All three diagonals came back **negative** (`{−0.839, −43.03, −42.19}` for f = e^{−x²}, Λ = 3), driven by the concavity `f″(0) = −2` that fixes the leading-order Loewner coefficient `κ ≈ (f″(0)/Λ²) · ‖T_c‖²_HS = −2 deg(c)/Λ²`. This negativity is a **cutoff-convention artifact**, not a defect: the mass-gap-like observable is `m²(ω_c) := −κ(ω_c)`, which is positive for every positive, concave-at-origin cutoff.
+
+But the diagonal alone does not pin down the eigenvalues of `κ_R` on the gauge-nontrivial subspace `Ω¹_{D_0} / [D_0, 1]`. Off-diagonal couplings `κ(ω_c, ω_c′)` can shift the eigenvalues relative to the diagonals. Before committing Stage 2 (6- and 8-walk orbit-sum enumerations) compute to extend the Loewner closed-form κ_R to higher 1/Λ orders, we want the full 3×3 κ matrix at R ≤ 2 — cheap to produce from the existing Phase 3B infrastructure, and definitive for whether the lowest `m²` eigenvalue tracks the diagonal minimum or shifts.
+
+### Sign convention (locked here)
+
+**Mass-gap observable:** `m²(ω) := −κ(ω)` where `κ(ω)` is the Loewner-formula coefficient of `ε²` in `ΔS(εω) = Tr f((D_0 + εω)/Λ) − Tr f(D_0/Λ)`. For any smooth, positive, concave-at-origin cutoff f (e.g. e^{−x²}, (1+x²)^{−1}, sech²), `κ < 0` on nontrivial ω in the leading-order Loewner expansion, so `m² > 0`. Every downstream statement — orbit-sum identities, Stage 2 sig_6 / sig_8 contributions to higher moments `M_{a,b}`, `m²_min(R)` lower bound under M_1-inflation — carries this sign. **The raw Phase 3B JSON stores `κ` (negative); downstream quantities in Phase 4+ use `m² = −κ` (positive).**
+
+### Method (polarization)
+
+The quadratic form `κ(ω) = (d²/dε²)|_{ε=0} Tr f((D_0 + εω)/Λ)` has a symmetric bilinear form `κ(·, ·)` via `κ(ω) = κ(ω, ω)`. By polarization:
+
+`κ(ω_c + ω_c′) = κ(ω_c) + 2 κ(ω_c, ω_c′) + κ(ω_c′)`
+`κ(ω_c − ω_c′) = κ(ω_c) − 2 κ(ω_c, ω_c′) + κ(ω_c′)`
+
+so **`κ(ω_c, ω_c′) = [κ(ω_c + ω_c′) − κ(ω_c − ω_c′)] / 4`**. Measuring `κ(ω_c + ω_c′)` and `κ(ω_c − ω_c′)` at smallest `ε = 0.001` (where Phase 3B's `rel_dev_across_eps` was < 1e-2 on each diagonal) gives the off-diagonal entry to the same precision.
+
+### Gates (fixed before Phase 3B′ runs)
+
+- **P3B′(a) Hermiticity of mixed perturbations.** For each pair `(c, c′) ∈ {(0,1), (0,2), (1,2)}`, verify `‖ω_c ± ω_c′ − (ω_c ± ω_c′)†‖_1 / dim < 1e-12`. (Each ω_c is already Hermitian on R ≤ 2 per Phase 3B.) **HALT on fail.**
+- **P3B′(b) Quadratic consistency.** For each of the 6 mixed perturbations, verify the log-log slope of `log|ΔS| vs log|ε|` across `ε ∈ {0.001, 0.003, 0.01}` is in [1.95, 2.05]. **HALT on fail** (worst slope deviation > 0.05).
+- **P3B′(c) Polarization-identity check on known-zero direction.** `κ(ω_0 + ω_1 + ω_2) = 0` to machine precision (classes partition R ≤ 2, so `Σ_c T_c = 0` identically as operator). Verify at `ε = 0.001`: `|ΔS(ε · ω_sum_classes)| / S(D_0) < 1e-10`. **HALT on fail.**
+
+### Deliverables (always produced; outcome of P3B′ decides classification)
+
+- The full 3 × 3 symmetric matrix `K[i, j] = κ(ω_i, ω_j)`, with diagonals copied from PF_E8X_SPECTRAL_TRIPLE_PHASE3 and off-diagonals computed here.
+- Eigendecomposition `K = U diag(ν_1, ν_2, ν_3) Uᵀ` with `ν_1 ≤ ν_2 ≤ ν_3`.
+- `m²_min_diagonal := −max_c κ(ω_c) = 0.839` (origin, from Phase 3B).
+- `m²_min_matrix := −ν_3` (the most-positive κ eigenvalue becomes the smallest m² eigenvalue after sign flip; and the null direction `(1,1,1)` should give ν = 0).
+- `shift := m²_min_matrix − m²_min_diagonal`. Reports whether off-diagonals change the gap-like quantity relative to the diagonal picture.
+
+### Phase 3B′ classification (pre-registered)
+
+- `KAPPA_MATRIX_SIGN_DEFINITE` — all P3B′ gates pass, and the two non-null eigenvalues of K have the same sign (expected: both negative, giving two positive m² eigenvalues).
+- `KAPPA_MATRIX_INDEFINITE` — all P3B′ gates pass, but the two non-null eigenvalues of K have opposite signs. This would mean the quadratic form has one positive and one negative m² direction; the mass-gap statement would then be about the positive-m² subspace only, and the negative-m² direction would need separate interpretation (gauge mode? tachyonic instability under this cutoff?).
+- `HALT_P3B_PRIME_{a,b,c}` — strict gate failure.
+
+### Phase 3B′ result on R ≤ 2 (2026-12-17)
+
+**Status: `KAPPA_MATRIX_SIGN_DEFINITE`.** All three gates PASS to machine precision.
+
+Full κ matrix on class basis (R ≤ 2, f = e^{−x²}, Λ = 3):
+
+```
+K =  [ −0.8386    +0.8386    +0.0000   ]
+     [ +0.8386   −43.029    +42.190    ]
+     [ +0.0000   +42.190    −42.190    ]
+```
+
+Eigendecomposition: `ν₁ = −84.806`, `ν₂ = −1.2515`, `ν₃ = −6.6 × 10⁻⁶` (null, eigenvector = `(1,1,1)/√3` to machine precision).
+
+Converted to m² = −κ: positive-definite spectrum on the gauge-nontrivial 2-plane, with **`m²_min(R ≤ 2) = 1.2515`** on the origin-weighted eigenmode `v = [+0.816, −0.402, −0.414]`. This is a **+49 % shift up** from `m²_min_diagonal = 0.839`.
+
+Evidence: [`research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_PRIME_2026_12_17.{json,log,VERDICT.md}`](../research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_PRIME_2026_12_17.VERDICT.md).
+
+### Expected compute
+
+6 perturbations × 3 ε values × exact `eigvalsh` on 964-dim ≈ **1 minute on cloud**. Writes `PF_E8X_SPECTRAL_TRIPLE_PHASE3B_PRIME_<DATE>.{json,log}`.
+
+### Downstream consequence
+
+The `KAPPA_MATRIX_SIGN_DEFINITE` outcome means the mass-gap-like statement at R ≤ 2 is `m²_min(R ≤ 2) ≈ 1.25` on the 2-dim gauge-nontrivial subspace, not the 0.84 the diagonals alone would suggest. Stage 2's role is to extend the Loewner closed-form to higher 1/Λ orders and to the full 1.1M-site patch via sig_6, sig_8 moments. The present result does NOT establish a continuum mass gap — a continuum gap requires a lower bound uniform in R (or uniform under M_1-inflation) — but it does establish that the gap-like quantity is strictly positive at R ≤ 2 under the locked sign convention, with definite class-coupling structure.
+
 ## Phase 4 — Signature-to-spectral-action bridge (pre-reg to follow, after Phase 3)
 
 **The Track 2 payoff.** If Phases 1-3 succeed, Phase 4 asks: can the Track 3 Phase 2 signature structure (276 orbits → 104 signatures → 95-dim basis for the m_4 coupling) be IDENTIFIED with coefficients in the spectral-action expansion `Tr f(D_0/Λ)` for an explicit cutoff function f?

@@ -1,0 +1,62 @@
+========================================================================
+E8-X-SPECTRAL-TRIPLE Phase 3B': full 3x3 kappa matrix via polarization (R <= 2)
+========================================================================
+
+[1/6] loading R<=2 sub-patch, building D_0 (same construction as Phase 3) ...
+  N = 241, dim = 964, edges = 4320
+
+[2/6] building class projectors and class-generator one-forms ...
+  Classes on R<=2: [0, 1, 2]
+  class_0: 1 sites, ||omega||_HS^2 = 2.4000e+02
+  class_1: 120 sites, ||omega||_HS^2 = 3.3600e+03
+  class_2: 120 sites, ||omega||_HS^2 = 3.1200e+03
+
+[3/6] loading Phase 3B diagonals from evidence ...
+  kappa(omega_0) = -8.385524e-01
+  kappa(omega_1) = -4.302890e+01
+  kappa(omega_2) = -4.219035e+01
+
+[4/6] measuring kappa on 6 mixed perturbations (R <= 2, exact eigh, f=gauss, Lambda=3) ...
+  S(D_0) = 6.518441e+02  (from exact eigh at Lambda=3.0)
+  omega_0plus1: kappa = -4.219035e+01, log-log slope = 2.0000, herm = 0.00e+00
+  omega_0minus1: kappa = -4.554455e+01, log-log slope = 2.0000, herm = 0.00e+00
+  omega_0plus2: kappa = -4.302890e+01, log-log slope = 2.0000, herm = 0.00e+00
+  omega_0minus2: kappa = -4.302890e+01, log-log slope = 2.0000, herm = 0.00e+00
+  omega_1plus2: kappa = -8.385524e-01, log-log slope = 2.0000, herm = 0.00e+00
+  omega_1minus2: kappa = -1.695999e+02, log-log slope = 2.0000, herm = 0.00e+00
+
+[5/6] polarization -> off-diagonal entries of K ...
+  K[0, 1] = [kappa(+) - kappa(-)] / 4 = (-4.2190e+01 - -4.5545e+01) / 4 = +8.385506e-01
+  K[0, 2] = [kappa(+) - kappa(-)] / 4 = (-4.3029e+01 - -4.3029e+01) / 4 = +0.000000e+00
+  K[1, 2] = [kappa(+) - kappa(-)] / 4 = (-8.3855e-01 - -1.6960e+02) / 4 = +4.219034e+01
+
+  P3B'(b) Quadratic consistency: worst |log-log slope - 2| = 2.684e-05  (threshold 0.05)  PASS
+  P3B'(a) Hermiticity of mixed: worst ||om - h.c.||_1 / dim = 0.000e+00  (threshold 1e-12)  PASS
+  ||omega_0 + omega_1 + omega_2||_1 = 0.000e+00  (expected 0; classes partition R<=2)
+  P3B'(c) Polarization null: |DeltaS(eps*omega_sum)| / S(D_0) = 0.000e+00  (threshold 1e-10)  PASS
+
+[6/6] eigendecomposition of K = full 3x3 kappa matrix on class basis ...
+  K =
+    [-8.385524e-01, +8.385506e-01, +0.000000e+00]
+    [+8.385506e-01, -4.302890e+01, +4.219034e+01]
+    [+0.000000e+00, +4.219034e+01, -4.219035e+01]
+
+  eigenvalues (ascending): nu_1 = -8.480627e+01,  nu_2 = -1.251518e+00,  nu_3 = -6.612775e-06
+  eigenvectors (columns):
+    v_1 = [+0.0071, -0.7106, +0.7035]  for nu_1 = -8.4806e+01
+    v_2 = [+0.8165, -0.4021, -0.4144]  for nu_2 = -1.2515e+00
+    v_3 = [-0.5774, -0.5773, -0.5773]  for nu_3 = -6.6128e-06
+
+  null-direction eigenvector index: 2 (overlap with (1,1,1)/sqrt(3) = 1.000000)
+  null eigenvalue (should be ~0): nu_3 = -6.6128e-06
+
+  non-null kappa eigenvalues: [-84.80627103219625, -1.2515179113999104]
+  m^2 = -kappa eigenvalues on gauge-nontrivial subspace: [84.80627103219625, 1.2515179113999104]
+  m^2_min (lowest mass^2 on gauge-nontrivial subspace at R<=2) = +1.251518e+00
+
+  m^2_min_diagonal (from Phase 3B alone, pre-polarization) = +8.385524e-01
+  m^2_min_matrix   (from full K after polarization)        = +1.251518e+00
+  shift                                                   = +4.129655e-01  (+49.25 %)
+
+  Classification: KAPPA_MATRIX_SIGN_DEFINITE
+  Both non-null kappa eigenvalues same sign (negative); m^2 = -kappa positive-definite on gauge-nontrivial subspace.
