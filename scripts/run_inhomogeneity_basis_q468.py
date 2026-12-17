@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Inhomogeneity basis for q_4, q_6, q_8 on the infinite E8 model set.
 
-Pre-registration: `record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md`.
+Pre-registration: `record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md`
+(Amendment A1 2026-12-17 introduces --variant B1prime).
 Reads only frozen evidence files (SHA-256 recorded at run time); no re-enumeration.
 
 DOMAIN. Exact local moments m_2..m_8 of the zero-field spinor-walk Dirac operator D_0
@@ -28,6 +29,25 @@ FEATURE SETS.
                            four summary projections: column L2 norm, number of nonzero
                            entries, max entry, and the Track-3 orbit-sum reconstruction
                            of m_4(y) (available as stored_m4[c] from the signatures file).
+  B_1' (--variant B1prime; Amendment A1, 2026-12-17): B_1 plus 17 additional columns:
+    - orbit-size-stratified signature sums (6):   S_s[c] = sum_{O: |O|=s} sig[O, c],
+                                                   s in {120, 1440, 2400, 3600, 7200, 14400}
+    - normalized per-orbit multiplicities (6):    N_s[c] = sum_{O: |O|=s} sig[O, c] / s
+    - orbit-weighted moment PROXIES (3):          M2_sig[c] = sum_O |O| * sig[O, c]^2,
+                                                   M3_sig[c] = sum_O |O| * sig[O, c]^3,
+                                                   log1p_M2[c] = log(1 + M2_sig[c] / n_sites(c))
+                                                   -- these are PROXIES for q_6, q_8;
+                                                   the closed-form Track-3 orbit-sum identity
+                                                   that was verified in Phase 2 covers m_4
+                                                   ONLY. 6-tuple / 8-tuple orbit enumerations
+                                                   are not in-repo. Labeling as proxies
+                                                   prevents overclaim.
+    - within-degree-family signature distinctiveness (3):
+                           sig_sib_L2_min[c]  = min over siblings c' with deg(c')=deg(c)
+                                                 of ||sig[:, c] - sig[:, c']||_2
+                           sig_sib_L2_mean[c] = mean over siblings
+                           sig_cos_to_centroid[c] = cosine(sig[:, c], mean sig in degree family)
+                           -- 0 by convention for singleton-degree families.
 
 VERDICT LABELS (locked).
   BASIS_COMPLETE_CANDIDATE: B_1 RMS residual <= 1e-10 AND max|res| <= 1e-8 on every q_{2k}
@@ -43,6 +63,7 @@ VERDICT LABELS (locked).
 
 USAGE.
   python3 scripts/run_inhomogeneity_basis_q468.py [--seed 20261216] [--out research/evidence]
+                                                   [--variant B1|B1prime]
 """
 import argparse, hashlib, json, math, os, sys, time
 from pathlib import Path
@@ -58,6 +79,7 @@ INPUTS = dict(
     invariants="PF_E8X_INVARIANTS_2026_12_14.json",
     signatures="PF_E8X_L4_ORBIT_SIGNATURES_2026_12_16_CORRECTED.json",
     inflation="PF_E8X_INFLATION_EXACT_2026_12_11.json",
+    tuple_orbits="PF_E8X_L4_TUPLE_ORBITS_2026_12_16.json",   # 276 orbit sizes
 )
 
 
@@ -76,7 +98,8 @@ def load_frozen():
     inv = json.load(open(EV / INPUTS["invariants"]))
     sig = json.load(open(EV / INPUTS["signatures"]))
     infl = json.load(open(EV / INPUTS["inflation"]))
-    return hashes, classes, summary, inv, sig, infl
+    tuples = json.load(open(EV / INPUTS["tuple_orbits"]))
+    return hashes, classes, summary, inv, sig, infl, tuples
 
 
 def guard_gates(summary):
@@ -184,19 +207,117 @@ def build_features(cls_rows, inv_table, inv_idx, sig_matrix, stored_m4):
 
     targets = dict(q4=q4, q6=q6, q8=q8)
     meta = dict(d=d_arr, x2=x2, y2=y2, omega=om, m2=m2,
-                inv_pos=inv_pos.tolist(), sel=sel.tolist())
+                inv_pos=inv_pos.tolist(), sel=sel.tolist(),
+                col_vec_sig=col_vec)                              # kept for B_1' extension
     return (B0_cols, B0), (B1_cols, B1), targets, meta, dict(
         boundary_cols=BF_cols, inflation_cols=IF_cols, spectral_cols=SF_cols,
         pc_singular_values=S[:k].tolist(), sig_shape=list(sig.shape),
     )
 
 
-def ridge_fit(X, y, ridge=1e-10):
-    """Numerically stable OLS with a tiny ridge for conditioning."""
-    XtX = X.T @ X
-    n = XtX.shape[0]
-    XtX = XtX + ridge * np.eye(n) * (np.trace(XtX) / max(n, 1))
-    beta = np.linalg.solve(XtX, X.T @ y)
+def build_b1prime_extension(B1_cols, B1, meta, cls_rows, orbit_sizes):
+    """Append the 17 B_1' columns to B_1 in-place and return the extended matrix.
+    All inputs are frozen; no re-enumeration."""
+    col_vec = meta["col_vec_sig"]                 # 276 x N (orbits x classes)
+    d_arr = np.array(meta["d"], float)
+    sel = meta["sel"]
+    n_sites = np.array([cls_rows[s]["n_sites"] for s in sel], float)
+    orbit_sizes = np.asarray(orbit_sizes, float)  # length 276
+
+    # (1) orbit-size-stratified raw sums: S_s[c] = sum over O with |O|=s of sig[O,c]
+    size_strata = [120, 1440, 2400, 3600, 7200, 14400]
+    S_strata_cols, S_strata_names = [], []
+    for s in size_strata:
+        mask = (orbit_sizes == s)
+        S_strata_cols.append(col_vec[mask].sum(axis=0))
+        S_strata_names.append(f"S_size_{s}")
+    S_strata = np.column_stack(S_strata_cols)
+
+    # (2) normalized per-orbit multiplicity, stratified: N_s = (1/s) * sum sig[O,c]
+    N_strata_cols, N_strata_names = [], []
+    for s in size_strata:
+        mask = (orbit_sizes == s)
+        N_strata_cols.append(col_vec[mask].sum(axis=0) / float(s))
+        N_strata_names.append(f"N_size_{s}")
+    N_strata = np.column_stack(N_strata_cols)
+
+    # (3) orbit-weighted moment PROXIES for q_6, q_8 (statistical moments of the
+    #     4-walk signature distribution weighted by orbit size — NOT Track-3
+    #     identities for m_6, m_8).
+    M2_sig = (orbit_sizes[:, None] * col_vec**2).sum(axis=0)
+    M3_sig = (orbit_sizes[:, None] * col_vec**3).sum(axis=0)
+    log1p_M2 = np.log1p(M2_sig / np.maximum(n_sites, 1.0))
+    MP = np.column_stack([M2_sig, M3_sig, log1p_M2])
+    MP_names = ["orbit_moment_proxy_M2_sig",
+                "orbit_moment_proxy_M3_sig",
+                "orbit_moment_proxy_log1p_M2"]
+
+    # (4) within-degree-family signature distinctiveness
+    N = col_vec.shape[1]
+    sig_sib_L2_min = np.zeros(N, float)
+    sig_sib_L2_mean = np.zeros(N, float)
+    sig_cos_to_centroid = np.zeros(N, float)
+    for deg in np.unique(d_arr):
+        idx = np.where(d_arr == deg)[0]
+        if len(idx) < 2:
+            # singleton: 0 by convention
+            continue
+        vecs = col_vec[:, idx].T       # k x 276
+        centroid = vecs.mean(axis=0)
+        cen_norm = np.linalg.norm(centroid)
+        for a_pos, c_idx in enumerate(idx):
+            v = vecs[a_pos]
+            # L2 distance to siblings
+            others = np.delete(vecs, a_pos, axis=0)
+            d_l2 = np.linalg.norm(others - v, axis=1)
+            sig_sib_L2_min[c_idx] = float(d_l2.min())
+            sig_sib_L2_mean[c_idx] = float(d_l2.mean())
+            # cosine to the family centroid (includes self to avoid instability at k=2)
+            vn = np.linalg.norm(v)
+            if vn > 0 and cen_norm > 0:
+                sig_cos_to_centroid[c_idx] = float((v @ centroid) / (vn * cen_norm))
+    DI = np.column_stack([sig_sib_L2_min, sig_sib_L2_mean, sig_cos_to_centroid])
+    DI_names = ["sig_sib_L2_min", "sig_sib_L2_mean", "sig_cos_to_centroid"]
+
+    # Compose B_1'
+    EX_cols = S_strata_names + N_strata_names + MP_names + DI_names
+    EX = np.column_stack([S_strata, N_strata, MP, DI])
+    B1p_cols = B1_cols + EX_cols
+    B1p = np.column_stack([B1, EX])
+    info = dict(
+        orbit_strata_sizes=size_strata,
+        orbit_strata_raw_cols=S_strata_names,
+        orbit_strata_normalized_cols=N_strata_names,
+        moment_proxy_cols=MP_names,
+        distinctiveness_cols=DI_names,
+        n_B1prime_extra=len(EX_cols),
+        orbit_sizes_len=int(orbit_sizes.size),
+    )
+    return B1p_cols, B1p, info
+
+
+def ridge_fit(X, y, ridge=0.0):
+    """Scale-invariant least squares.
+
+    Standardizes columns to unit L2 before SVD-solve, then unstandardizes.
+    This keeps the solve numerically stable when B_1' mixes columns with
+    magnitudes spanning 10^0 to 10^13 (orbit-weighted moment proxies).
+    Pure OLS when ridge=0.
+    """
+    X = np.asarray(X, float)
+    y = np.asarray(y, float)
+    scales = np.linalg.norm(X, axis=0)
+    scales = np.where(scales > 0, scales, 1.0)
+    Xs = X / scales
+    if ridge > 0:
+        # Tikhonov regularization on the scaled matrix
+        n_rows, n_cols = Xs.shape
+        A = np.vstack([Xs, np.sqrt(ridge) * np.eye(n_cols)])
+        b = np.concatenate([y, np.zeros(n_cols)])
+        beta_s, *_ = np.linalg.lstsq(A, b, rcond=None)
+    else:
+        beta_s, *_ = np.linalg.lstsq(Xs, y, rcond=None)
+    beta = beta_s / scales
     yhat = X @ beta
     res = y - yhat
     return beta, yhat, res
@@ -332,15 +453,25 @@ def stratified_fit(d_arr, X, y, col_names, min_classes=3):
     return families
 
 
-def classify_verdict(b0_metrics, b1_metrics, b1_vif, b1_strata, b1_extra_cols):
-    """Apply the three pre-registered labels."""
+def classify_verdict(b0_metrics, b1_metrics, b1_vif, b1_strata, b1_extra_cols,
+                      q4_is_identity=False):
+    """Apply the three pre-registered labels.
+
+    q4_is_identity: if True, exclude q_4 from the basis-completeness check — the
+    Track-3 Phase-2 orbit-sum identity gives m_4 as a linear function of the
+    signature column, so q_4 = m_4 / m_2^2 is identically reproducible when
+    L4_q4_recon is a column of B_1. That is not a basis-completeness finding.
+    The classification then considers only q_6 and q_8.
+    """
+    q_scope = ("q6", "q8") if q4_is_identity else ("q4", "q6", "q8")
+
     # BASIS_COMPLETE_CANDIDATE
     all_tiny = all(b1_metrics[q]["RMS"] <= 1e-10 and b1_metrics[q]["max_abs_res"] <= 1e-8
-                   for q in ("q4", "q6", "q8"))
+                   for q in q_scope)
     # across every >=3-class family
     all_family_tiny = True
     bad_family = []
-    for q in ("q4", "q6", "q8"):
+    for q in q_scope:
         for deg, m in b1_strata[q].items():
             b1f = m.get("B1_fam", {})
             rms = b1f.get("RMS")
@@ -373,8 +504,8 @@ def classify_verdict(b0_metrics, b1_metrics, b1_vif, b1_strata, b1_extra_cols):
                                              deficit_frac=deficit_families / total_families)
 
     # PARTIAL_BASIS: B_1 strictly beats B_0 on each q, but residual RMS > 1e-6 on at least one
-    strict_gain = all(b1_metrics[q]["R2"] > b0_metrics[q]["R2"] for q in ("q4", "q6", "q8"))
-    residual_remains = any(b1_metrics[q]["RMS"] > 1e-6 for q in ("q4", "q6", "q8"))
+    strict_gain = all(b1_metrics[q]["R2"] > b0_metrics[q]["R2"] for q in q_scope)
+    residual_remains = any(b1_metrics[q]["RMS"] > 1e-6 for q in q_scope)
     if strict_gain and residual_remains:
         return "PARTIAL_BASIS", dict(strict_gain=strict_gain,
                                      residual_remains=residual_remains,
@@ -424,11 +555,16 @@ def main():
     ap.add_argument("--seed", type=int, default=20261216)
     ap.add_argument("--out", default="research/evidence")
     ap.add_argument("--pre-reg", default="record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md")
+    ap.add_argument("--variant", choices=["B1", "B1prime"], default="B1",
+                    help=("B1 reproduces the original run. B1prime adds Amendment A1 "
+                          "columns: orbit-size-stratified sums, normalized per-orbit "
+                          "multiplicities, orbit-weighted moment proxies for q_6/q_8, "
+                          "and within-degree-family signature distinctiveness."))
     args = ap.parse_args()
     np.random.seed(args.seed)
     t0 = time.time()
 
-    hashes, cls_rows, summary, inv, sig_j, infl = load_frozen()
+    hashes, cls_rows, summary, inv, sig_j, infl, tuples = load_frozen()
     gates = guard_gates(summary)
     inv_idx, split_mask = align_inv_to_classes(inv["table"], cls_rows)
     n_split = int(split_mask.sum())
@@ -437,6 +573,13 @@ def main():
     (B0_cols, B0), (B1_cols, B1), targets, meta, feat_info = build_features(
         cls_rows, inv["table"], inv_idx, sig_j["signature_matrix"], stored_m4
     )
+
+    # B_1' extension (Amendment A1) if requested
+    b1p_info = None
+    if args.variant == "B1prime":
+        B1_cols, B1, b1p_info = build_b1prime_extension(
+            B1_cols, B1, meta, cls_rows, tuples["orbit_sizes"]
+        )
 
     d_arr = np.array(meta["d"], float)
 
@@ -461,7 +604,22 @@ def main():
     b1_strata = {name: stratified_fit(d_arr, B1, y, B1_cols, min_classes=3)
                  for name, y in targets.items()}
 
-    verdict, verdict_reason = classify_verdict(b0_m, b1_m, b1_vif, b1_strata, extra_cols)
+    # q_4 identity flag: L4_q4_recon is an exact Track-3 reconstruction of q_4 (= q_4 up to
+    # Phase-2 identity error 7.2e-16 across all 255 classes). When it is a B_1 column the
+    # OLS fit for q_4 is trivially exact, so q_4 is excluded from the basis-completeness
+    # check and reported as TRACK3_IDENTITY instead.
+    q4_is_identity = ("L4_q4_recon" in B1_cols and
+                      b1_m["q4"]["RMS"] < 1e-10 and
+                      b1_m["q4"]["max_abs_res"] < 1e-8)
+    verdict, verdict_reason = classify_verdict(b0_m, b1_m, b1_vif, b1_strata, extra_cols,
+                                                 q4_is_identity=q4_is_identity)
+    if q4_is_identity:
+        verdict_reason = dict(verdict_reason or {},
+                               q4_status="TRACK3_IDENTITY",
+                               q4_note=("L4_q4_recon = m_4^Track3 / m_2^2 reproduces q_4 "
+                                        "exactly via the Track-3 Phase-2 orbit-sum identity "
+                                        "(verified 7.2e-16 on all 255 classes). q_4 excluded "
+                                        "from the basis-completeness check."))
 
     ws2 = workstream_2_inflation(summary)
 
@@ -482,14 +640,21 @@ def main():
 
     out = dict(
         schema="E8-X-INH-BASIS-Q468/1",
+        variant=args.variant,
         pre_reg=args.pre_reg,
+        amendment=("A1 (2026-12-17): orbit-size-stratified sums + normalized per-orbit "
+                   "multiplicities + q_6/q_8 orbit-weighted moment PROXIES "
+                   "(not Track-3 identities for m_6/m_8) + within-degree signature "
+                   "distinctiveness") if args.variant == "B1prime" else None,
         timestamp_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         seed=args.seed,
         scope=("pre-continuum; exact local moments of D_0 on the infinite E8 model set; "
                "finite class enumeration (R2D, |x|^2 <= 250); "
                "no continuum, OS, mass-gap or 'permanent/local' claim"),
         guardrails=["not 'permanent'", "inflation M_2 = M_1^2 not 'local'",
-                    "Track-3 spectral features not 'local'"],
+                    "Track-3 spectral features not 'local'",
+                    "q_6/q_8 orbit-weighted moment features are PROXIES, not Track-3 "
+                    "closed-form identities (which were verified for m_4 only)"],
         input_sha256=hashes,
         R2D_gates=gates,
         alignment=dict(n_classes_total=len(cls_rows), n_classes_non_split=len(sel),
@@ -503,6 +668,7 @@ def main():
             spectral_cols=feat_info["spectral_cols"],
             spectral_pc_singular_values=feat_info["pc_singular_values"],
             signature_matrix_shape=feat_info["sig_shape"],
+            B1prime_extension=b1p_info,
         ),
         pooled_metrics=dict(B0=b0_m, B1=b1_m),
         VIF_B1={k: v for k, v in b1_vif.items()},
@@ -517,8 +683,9 @@ def main():
     outdir = ROOT / args.out
     outdir.mkdir(parents=True, exist_ok=True)
     tag = time.strftime("%Y_%m_%d", time.gmtime())
-    outpath = outdir / f"PF_E8X_INHOMOGENEITY_BASIS_Q468_{tag}.json"
-    logpath = outdir / f"PF_E8X_INHOMOGENEITY_BASIS_Q468_{tag}.log"
+    suffix = "_V2" if args.variant == "B1prime" else ""
+    outpath = outdir / f"PF_E8X_INHOMOGENEITY_BASIS_Q468{suffix}_{tag}.json"
+    logpath = outdir / f"PF_E8X_INHOMOGENEITY_BASIS_Q468{suffix}_{tag}.log"
     with open(outpath, "w") as f:
         json.dump(out, f, indent=2, default=lambda o: float(o) if hasattr(o, "item") else repr(o))
 
@@ -556,7 +723,10 @@ def main():
                      f"{b0r2:>8.4f} {b1r2:>8.4f} {b1rms:>10.3e} {b1max:>10.3e}")
     lines.append("")
     lines.append(f"VERDICT: {verdict}")
-    lines.append(f"  reason: {json.dumps(verdict_reason, default=repr)[:400]}")
+    if q4_is_identity:
+        lines.append("  q_4: TRACK3_IDENTITY (L4_q4_recon = q_4 by Phase-2 identity; "
+                     "excluded from basis-completeness check)")
+    lines.append(f"  reason: {json.dumps(verdict_reason, default=repr)[:600]}")
     lines.append("")
     lines.append("Workstream 2 (inflation ladder, observational only):")
     for b in ws2["ladder"]:

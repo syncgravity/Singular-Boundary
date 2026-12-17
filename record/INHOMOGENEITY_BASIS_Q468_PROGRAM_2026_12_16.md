@@ -123,3 +123,61 @@ observational only; it does not change any prior verdict.
   the three negative/confounded/positive strata, and the explicit pre-continuum scope.
 - `build_record.py --check`, `verify_knowledge_graph.py`, `verify_local_links.py` all
   exit 0 before merge.
+
+---
+
+## Amendment A1 (2026-12-17): B_1′ extension — orbit-stratified, moment-proxy, and
+## within-family distinctiveness features
+
+**Motivation.** B_1 reaches PARTIAL_BASIS on the pooled fit but leaves RMS 4.7 × 10⁻²
+on q_6 and 2.0 × 10⁻¹ on q_8. The B_1 spectral block uses only the first five PCs of
+the signature matrix and three scalar summaries. The three groups below strictly
+extend B_1 with features drawn directly from the Track-3 orbit-size histogram and the
+within-degree neighborhood structure of the signature matrix, without any new
+enumeration.
+
+**B_1′ = B_1 ∪ {17 new columns}**, all deterministic functions of the frozen inputs:
+
+- **Orbit-size-stratified signature sums (6 columns).** The 276 orbits partition into
+  six size strata `s ∈ {120, 1440, 2400, 3600, 7200, 14400}` with counts
+  `{18, 84, 24, 12, 132, 6}`. For each stratum, `S_s[c] = Σ_{O : |O| = s} sig[O, c]`.
+  Small-orbit strata carry the sharpest symmetry weight per tuple; large-orbit strata
+  carry the diffuse contribution.
+- **Normalized per-orbit multiplicity, stratified (6 columns).** `N_s[c] = Σ_{O : |O| = s}
+  sig[O, c] / s`. The per-tuple expected overlap at each orbit size — invariant to
+  how many G-images one orbit casts.
+- **Orbit-weighted moment PROXIES for q_6, q_8 (3 columns).** We do NOT have a
+  closed-form Track-3 orbit-sum identity for m_6 or m_8 (those would require
+  enumerating sum-zero 6-tuples and 8-tuples of E₈ roots, ≫ 10⁸ tuples, not
+  in-repo). We therefore name the following as **proxies**, not identities:
+    - `M2_sig[c] := Σ_O |O| · sig[O, c]²`
+    - `M3_sig[c] := Σ_O |O| · sig[O, c]³`
+    - `log1p_M2[c] := log(1 + M2_sig[c] / n_sites(c))`
+  These are higher statistical moments of the 4-walk signature distribution weighted
+  by orbit size; any correlation with q_6, q_8 is an empirical observation about the
+  4-walk distribution, not a Track-3 identity statement about m_6, m_8.
+- **Within-degree-family signature distinctiveness (3 columns).** For each class `c`
+  with degree `d`, let `siblings(c) := {c′ : degree(c′) = d, c′ ≠ c}` on the enumerated
+  patch.
+    - `sig_sib_L2_min[c] := min_{c′} ‖sig[:, c] − sig[:, c′]‖_2`
+    - `sig_sib_L2_mean[c] := mean_{c′} ‖sig[:, c] − sig[:, c′]‖_2`
+    - `sig_cos_to_centroid[c] := cosine(sig[:, c], mean_{c′ ∈ siblings(c) ∪ {c}} sig[:, c′])`
+  These are 0 by convention for the 15 singleton-degree families (no siblings).
+
+**No change** to B_0, to verdict labels, or to the guardrails. The verdict rule is
+applied to B_1′ with the SAME thresholds. CONFOUNDED_NO_STRATA still fires on
+rank-deficit ≥ 50% of ≥3-class families; BASIS_COMPLETE_CANDIDATE still requires
+pooled RMS ≤ 1e-10 and max|res| ≤ 1e-8 on every q_{2k}. The amendment adds columns,
+not thresholds.
+
+**Honest scope reminder.** The q_6 / q_8 "moment proxies" are called that because
+the closed-form Track-3 identity we have is for m_4 only. Using them as regressors is
+legitimate statistical signal; calling the extension a "closed-form Track-3
+reconstruction for q_6 / q_8" would be an overclaim. The evidence file labels them
+`orbit_moment_proxy_*` to prevent drift in later sessions.
+
+**Expected addition to deliverables.**
+- Extended run of `run_inhomogeneity_basis_q468.py --variant B1prime`.
+- `research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17.{json,log,VERDICT.md}`.
+- In-place amendment to the existing ledger row `E8-INH-BASIS-Q468` (B_1′ result
+  appended under Amendment A1), not a new row.

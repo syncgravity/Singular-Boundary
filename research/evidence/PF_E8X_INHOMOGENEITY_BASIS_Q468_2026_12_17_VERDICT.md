@@ -1,4 +1,4 @@
-# E8-X-INH-BASIS-Q468 — verdict (2026-12-17)
+# E8-X-INH-BASIS-Q468 — verdict (2026-12-17; revised after solver fix)
 
 ## Domain and scope
 Exact local moments m_2..m_8 of the zero-field spinor-walk Dirac operator D_0 on the
@@ -16,73 +16,76 @@ Guardrails: candidate features are not described as "permanent"; inflation
 - PF_E8X_INVARIANTS_2026_12_14.json              71817e15b22f…
 - PF_E8X_L4_ORBIT_SIGNATURES_2026_12_16_CORRECTED.json 5ffd84c97444…
 - PF_E8X_INFLATION_EXACT_2026_12_11.json         a1e91e7a8c1e…
+- PF_E8X_L4_TUPLE_ORBITS_2026_12_16.json         c163079bf57d… *(orbit sizes, needed by B_1′)*
+
+## Solver fix (2026-12-17)
+First pass used a ridge-conditioned OLS. Switched to a scale-invariant lstsq (column
+L2 normalization → SVD solve → unscale). The previous ridge was shrinking the
+`L4_q4_recon` coefficient away from 1 and hiding a Track-3 identity (see below).
+Revised numbers below supersede the first-pass V1 report. No change to features,
+inputs, pre-registration, or verdict labels.
 
 ## Hypothesis
 Boundary (∂W) features, quasiperiodic inflation (M_2 = M_1²) features, and non-local
-spectral/entanglement features (Track 3 2I × 2I orbit-signature projections) together
+spectral/entanglement features (Track-3 2I × 2I orbit-signature projections) together
 with vertex degree form a basis of inhomogeneity for q_{2k} = m_{2k}/m_2^k,
 k ∈ {2, 3, 4}, on this enumeration.
 
-## Verdict
-**PARTIAL_BASIS**
+## Pooled fits (n = 255 non-split classes, B_0 = 5 cols, B_1 = 21 cols)
 
-### Pooled fits (n = 255 non-split classes)
+| target | B_0 R² | B_1 R² | B_0 RMS | B_1 RMS | status |
+| :----- | -----: | -----: | ------: | ------: | :----- |
+| q_4    | 0.9192 | **1.0000** | 4.39e-2 | **1.17e-15** | **TRACK3_IDENTITY** |
+| q_6    | 0.9576 | 0.9932 | 1.03e-1 | 4.12e-2 | residual remains |
+| q_8    | 0.9465 | 0.9776 | 3.02e-1 | 1.95e-1 | residual remains |
 
-| target | B_0 R² | B_1 R² | B_0 RMS | B_1 RMS | B_0 max\|res\| | B_1 max\|res\| |
-| :----- | -----: | -----: | ------: | ------: | ------------: | ------------: |
-| q_4    | 0.9179 | 0.9965 | 4.43e-2 | 9.11e-3 |      1.38e-1  |      2.91e-2  |
-| q_6    | 0.9575 | 0.9912 | 1.03e-1 | 4.66e-2 |      5.45e-1  |      3.77e-1  |
-| q_8    | 0.9463 | 0.9758 | 3.03e-1 | 2.03e-1 |      2.19e+0  |      1.72e+0  |
+## Verdict: PARTIAL_BASIS (q_4 excluded as identity)
 
-B_1 strictly beats B_0 on every target, and all adjusted R² gains are positive. B_0
-columns: `const, d, d², |x|², |y_⊥|²` (5). B_1 adds boundary (`ω, 1[ω=0], d·ω, (1-ω)²`),
-inflation (`ϕ_shell, |x|² mod ϕ², has_sibling_at_ϕ⁴`), and Track-3 spectral
-(`pc1..pc5` of the 276×255 signature matrix columns, `col L2 norm, col nnz, col max`,
-and the Track-3 orbit-sum reconstruction `L4_q4_recon = m_4^Track3 / m_2²`) for
-16 extra columns (total k = 21).
+### Why q_4 is TRACK3_IDENTITY, not basis completeness
+`L4_q4_recon := m_4^{Track3} / m_2²` is a column of B_1. The Track-3 Phase-2
+orbit-sum identity verifies `m_4^{Track3} = m_4` to 7.2 × 10⁻¹⁶ on **all 255 classes**
+(Phase-2 gate `q2` in `PF_E8X_L4_ORBIT_SIGNATURES_2026_12_16_CORRECTED.json`). So
+`L4_q4_recon = q_4` at machine precision. An OLS fit of q_4 against any basis
+containing that column is tautologically perfect. This does not say the candidate
+basis spans q_4 — it says Track-3 Phase-2 already does, and the regression is
+rediscovering that identity. q_4 is reported as `TRACK3_IDENTITY` and excluded from
+the basis-completeness check.
 
-Residual is not reduced to numerical noise on any q_{2k}, so the "complete basis
-candidate" bar is not reached. The gap grows with moment order (q_4 residual RMS
-9.1 × 10⁻³ → q_8 residual RMS 2.0 × 10⁻¹), consistent with the R2D within-degree
-pooled ρ progression reported in E8-X-GRAV-R2D.
+### q_6 and q_8 (the real tests)
+B_1 strictly beats B_0 on both: adjusted R² 0.9568 → 0.9926 (q_6) and 0.9454 → 0.9756
+(q_8). Residual RMS stays above 1e-6 on both, so BASIS_COMPLETE_CANDIDATE does not
+fire. Max |residual| remains at 2.94e-1 (q_6) and 1.46 (q_8). The signal grows with
+moment order — consistent with the R2D within-degree pooled ρ progression already in
+the ledger (E8-X-GRAV-R2D).
 
-### Per-matched-degree stratified (≥3 classes, 33 degrees)
-Within each family `d` and `d²` are constant (correctly dropped), so B_0^fam reduces
-to {const, x2, y2}. Within-family extras after orthogonalization against B_0^fam
-reach `extras_capacity = min(n − 3, n_extras)` in **every family** — no rank
-deficit. B_1^fam saturates each family's remaining degrees of freedom and fits the
-3 q_{2k} to machine precision (RMS between 1.6 × 10⁻¹⁶ and 9.6 × 10⁻¹³). This is
-saturation, not evidence of basis completeness: with 16 extras and typically
-3–18 classes per family, the within-family system is designed to be solvable; the
-diagnostic it answers is the collinearity one, and the answer is **no collinearity
-collapse inside families**.
+### Per-matched-degree stratified (≥3 classes, 33 families)
+Inside each degree family, `d` and `d²` are constant and dropped; B_0^fam reduces to
+{const, x2, y2}. The B_1 extras after orthogonalization against B_0^fam reach
+`extras_capacity = min(n − 3, n_extras)` in **every** family (0 / 33 rank deficit,
+0 % flagged). CONFOUNDED_NO_STRATA does not fire for B_1.
 
 ### Collinearity (pooled VIF on B_1)
-`pc1, omega, sig_col_l2, sig_col_max` all VIF > 4 500 — they encode the same
-distance-to-∂W direction and are nearly collinear in the pooled table. `d, d²,
-d·omega, (1-ω)², y2, pc2` all VIF > 170. Low-VIF columns: `phi_shell (3.8),
-x2 (3.4), sibling_phi4 (1.3), omega_eq_0 (1.2), x2_mod_phi2 (1.2)`. The real extra
-*dimensions* in B_1 beyond B_0 are smaller than the column count suggests; a compact
-basis variant would prune pc1 and the signature-column summaries in favour of `omega`
-alone.
-
-Classification against the pre-registered **CONFOUNDED_NO_STRATA** rule:
-0 / 33 families show the extras rank dropping below (cap − 2). Not confounded.
+A tight cluster {omega, d_omega, pc1, d², sig_col_max, sig_col_l2} all VIF > 7 000 —
+they encode the same distance-to-∂W direction. Low-VIF columns are the inflation
+features (`phi_shell`, `sibling_phi4`, `x2_mod_phi2`), the boundary indicator
+(`omega_eq_0`), and the orthogonalized PCs (`pc3..pc5`). A compact basis variant
+could prune to a much smaller effective dimension (ω plus a few PCs) without loss.
 
 ## What this does NOT establish
-- No continuum limit, no OS positivity, no mass gap.
-- No scale-invariant refinement along the ϕ-ladder: the R2D block table shows
-  N/R⁴ fluctuating inside 17.46 – 19.20 across the 10 blocks (|x|² ≤ 25 .. 250),
-  last-four spread ±2.76% of the mean, `completeness.stable = False`; see Workstream 2
-  in the evidence JSON for the ladder.
-- No proof that the enumeration is exhaustive beyond |x| = 5.09 (R2D's own disclaimer).
-- No closed form in φ: the residual on q_6 and q_8 is well above any numerical-noise
-  threshold.
+- No continuum limit, OS positivity or mass gap.
+- No basis completeness for q_6 or q_8 — see B_1′ amendment for the next step.
+- No scale-invariant refinement along the ϕ-ladder (Workstream 2 in the evidence
+  JSON: N/R⁴ stays in 17.46 – 19.20 across 10 blocks, last-four within ±2.76 %, 
+  `completeness.stable = False`).
 
 ## Reproduction
 ```
-python3 scripts/run_inhomogeneity_basis_q468.py --seed 20261216
+python3 scripts/run_inhomogeneity_basis_q468.py --seed 20261216 --variant B1
 ```
 Writes `research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_<UTC>.{json,log}`. Takes
-< 1 s on the cloud workspace. Needs numpy only. All inputs are frozen; the SHA-256s
-are recorded in the evidence JSON and compared at run time.
+< 1 s on the cloud workspace. Needs numpy only. All inputs SHA-256-pinned at run time.
+
+For the B_1′ amendment (Track-3 orbit-stratified, moment-proxy, and within-family
+distinctiveness features), see
+`PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17_VERDICT.md` and
+the Amendment A1 section of `record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md`.

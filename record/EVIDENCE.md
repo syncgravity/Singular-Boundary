@@ -74,7 +74,8 @@ As of 2026-12-17.
 | [E-E8XWINDOWOVERLAP](#e-e8xwindowoverlap) | reproduced | E8-X-WINDOW-OVERLAP: overlap volumes of the E8 window with its translates and the Z5 slice calibration |
 | [E-E8XGALOISWALK](#e-e8xgaloiswalk) | reproduced | E8-X-GALOIS-WALK: Galois-conjugate walk operators and the window-to-pair-term bridge |
 | [E-E8XL4WINDOW](#e-e8xl4window) | reproduced | E8-X-L4-WINDOW: four-window tuple sum of the exact m4 identity, uniform-window mean and Galois pairing of tuple classes |
-| [E-E8XINHBASISQ468](#e-e8xinhbasisq468) | recorded | E8-X-INH-BASIS-Q468: candidate inhomogeneity basis (boundary ∂W + quasiperiodic inflation M_2 = M_1^2 + Track-3 2I x 2I orbit-signature projections) for q_4, q_6, q_8 on the R2D class enumeration (|x|^2 ≤ 250, 255 non-split classes). Pooled OOF strictly beats the baseline (degree + |x|^2 + |y_⊥|^2) on every target but does not reduce residual to numerical noise on q_6 or q_8. VERDICT PARTIAL_BASIS. |
+| [E-E8XINHBASISQ468](#e-e8xinhbasisq468) | recorded | E8-X-INH-BASIS-Q468 (B_1): candidate inhomogeneity basis for q_4, q_6, q_8 on R2D. B_1 strictly beats B_0; q_4 fits exactly via the Track-3 Phase-2 identity (TRACK3_IDENTITY, excluded from completeness check); q_6 0.9576->0.9932, q_8 0.9465->0.9776; VERDICT PARTIAL_BASIS. |
+| [E-E8XINHBASISQ468-A1](#e-e8xinhbasisq468-a1) | recorded | E8-X-INH-BASIS-Q468 Amendment A1 (B_1'): B_1 extended with orbit-stratified sums, normalized per-orbit multiplicities, orbit-weighted moment PROXIES for q_6/q_8 (labelled proxies -- closed-form Track-3 identity is for m_4 only), and within-degree signature distinctiveness. Strictly beats B_1 pooled on q_6 (0.9932->0.9944) and q_8 (0.9776->0.9812); within each degree family all 17 new extras collapse to RANK 2 after (x^2, y^2) orthogonalization. VERDICT PARTIAL_BASIS (same pre-reg rule as B_1). |
 
 ### E-LP
 
@@ -794,7 +795,7 @@ E8-X-L4-WINDOW: four-window tuple sum of the exact m4 identity, uniform-window m
 
 ### E-E8XINHBASISQ468
 
-E8-X-INH-BASIS-Q468: candidate inhomogeneity basis (boundary ∂W + quasiperiodic inflation M_2 = M_1^2 + Track-3 2I x 2I orbit-signature projections) for q_4, q_6, q_8 on the R2D class enumeration (|x|^2 ≤ 250, 255 non-split classes). Pooled OOF strictly beats the baseline (degree + |x|^2 + |y_⊥|^2) on every target but does not reduce residual to numerical noise on q_6 or q_8. VERDICT PARTIAL_BASIS.
+E8-X-INH-BASIS-Q468 (B_1): candidate inhomogeneity basis for q_4, q_6, q_8 on R2D. B_1 strictly beats B_0; q_4 fits exactly via the Track-3 Phase-2 identity (TRACK3_IDENTITY, excluded from completeness check); q_6 0.9576->0.9932, q_8 0.9465->0.9776; VERDICT PARTIAL_BASIS.
 
 - Status: `recorded`
 - How to re-run or obtain: python3 scripts/run_inhomogeneity_basis_q468.py --seed 20261216; needs numpy only; reads frozen inputs by SHA-256 pinned at run time, no new enumeration; takes < 1 s on the cloud workspace (17 Dec 2026)
@@ -802,7 +803,19 @@ E8-X-INH-BASIS-Q468: candidate inhomogeneity basis (boundary ∂W + quasiperiodi
 - Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_2026_12_17.json](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_2026_12_17.json)
 - Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_2026_12_17.log](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_2026_12_17.log)
 - Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_2026_12_17_VERDICT.md](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_2026_12_17_VERDICT.md)
-- Note: Written by Claude; no human review. Pre-registered in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md. Inputs (R2D CLASSES jsonl, R2D SUMMARY, INVARIANTS, L4 orbit signatures CORRECTED, INFLATION EXACT) SHA-256s stored in the evidence JSON. Scope is pre-continuum: no Yang-Mills, continuum limit, OS positivity or mass-gap statement. The within-matched-degree perfect fits are saturation of a determined linear system, not evidence of basis completeness; the real diagnostic is pooled residual RMS, which stays 9.1e-3 / 4.7e-2 / 2.0e-1 on q_4 / q_6 / q_8.
+- Note: Written by Claude; no human review. Pre-registered in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md. Inputs SHA-256-pinned at run time (classes, summary, INVARIANTS, L4 signatures CORRECTED, INFLATION EXACT, L4 tuple orbits). Scope pre-continuum. Solver corrected from ridge-conditioned to scale-invariant lstsq on 2026-12-17; this revealed the Track-3 Phase-2 identity q_4 = L4_q4_recon.
+
+### E-E8XINHBASISQ468-A1
+
+E8-X-INH-BASIS-Q468 Amendment A1 (B_1'): B_1 extended with orbit-stratified sums, normalized per-orbit multiplicities, orbit-weighted moment PROXIES for q_6/q_8 (labelled proxies -- closed-form Track-3 identity is for m_4 only), and within-degree signature distinctiveness. Strictly beats B_1 pooled on q_6 (0.9932->0.9944) and q_8 (0.9776->0.9812); within each degree family all 17 new extras collapse to RANK 2 after (x^2, y^2) orthogonalization. VERDICT PARTIAL_BASIS (same pre-reg rule as B_1).
+
+- Status: `recorded`
+- How to re-run or obtain: python3 scripts/run_inhomogeneity_basis_q468.py --seed 20261216 --variant B1prime; needs numpy only; reads frozen inputs by SHA-256 pinned at run time (adds PF_E8X_L4_TUPLE_ORBITS_2026_12_16.json for orbit sizes); < 1 s on the cloud workspace (17 Dec 2026)
+- Script: [run_inhomogeneity_basis_q468.py](../scripts/run_inhomogeneity_basis_q468.py)
+- Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17.json](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17.json)
+- Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17.log](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17.log)
+- Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17_VERDICT.md](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17_VERDICT.md)
+- Note: Written by Claude; no human review. Pre-registered as Amendment A1 in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md (appended 2026-12-17). The 17 new columns are deterministic functions of the frozen Track-3 inputs. The 'orbit_moment_proxy_*' features are labelled proxies in the script, evidence JSON and ledger: the closed-form Track-3 orbit-sum identity verified in Phase 2 covers m_4 only. 6-tuple/8-tuple orbit enumerations are not in-repo. Within-family rank-2 ceiling: 11/33 >=3-class families trigger CONFOUNDED_NO_STRATA locally (cap >= 5 and rank = 2); 33% is below the pre-registered 50% threshold, so overall verdict stays PARTIAL_BASIS, but the rank-2 ceiling is itself a sharp algebraic finding worth recording.
 
 ## Run of every verifier on `main`, 29 November
 

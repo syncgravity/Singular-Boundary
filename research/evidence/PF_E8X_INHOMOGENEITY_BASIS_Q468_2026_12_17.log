@@ -1,37 +1,37 @@
 E8-X-INH-BASIS-Q468 pre-reg=record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md
-inputs: classes=ceb561712821, summary=40db11c627f5, invariants=71817e15b22f, signatures=5ffd84c97444, inflation=a1e91e7a8c1e
+inputs: classes=ceb561712821, summary=40db11c627f5, invariants=71817e15b22f, signatures=5ffd84c97444, inflation=a1e91e7a8c1e, tuple_orbits=c163079bf57d
 n_classes_non_split=255  n_split_subs=2
 R2D gates: D1 1.167e-15  D2 7.105e-15  N=1109761  max |x|^2=250.0
 
 Pooled metrics (B_0 vs B_1):
-  q4  B_0 R^2=0.917884 adj=0.916235 RMS=4.429e-02 max|res|=1.379e-01
-  q4  B_1 R^2=0.996526 adj=0.996213 RMS=9.111e-03 max|res|=2.915e-02
-  q6  B_0 R^2=0.957474 adj=0.956620 RMS=1.027e-01 max|res|=5.451e-01
-  q6  B_1 R^2=0.991230 adj=0.990439 RMS=4.662e-02 max|res|=3.769e-01
-  q8  B_0 R^2=0.946314 adj=0.945236 RMS=3.026e-01 max|res|=2.187e+00
-  q8  B_1 R^2=0.975846 adj=0.973670 RMS=2.030e-01 max|res|=1.715e+00
+  q4  B_0 R^2=0.919248 adj=0.917626 RMS=4.393e-02 max|res|=1.206e-01
+  q4  B_1 R^2=1.000000 adj=1.000000 RMS=1.166e-15 max|res|=2.887e-15
+  q6  B_0 R^2=0.957637 adj=0.956786 RMS=1.025e-01 max|res|=5.354e-01
+  q6  B_1 R^2=0.993166 adj=0.992550 RMS=4.115e-02 max|res|=2.944e-01
+  q8  B_0 R^2=0.946454 adj=0.945379 RMS=3.022e-01 max|res|=2.160e+00
+  q8  B_1 R^2=0.977619 adj=0.975601 RMS=1.954e-01 max|res|=1.463e+00
 
 VIF on B_1 (flag >= 10):
-  pc1: 5112.371 <-- high
-  omega: 4619.547 <-- high
-  sig_col_l2: 4538.482 <-- high
-  sig_col_max: 4475.452 <-- high
-  d2: 837.443 <-- high
-  d: 554.510 <-- high
-  d_omega: 411.391 <-- high
-  one_minus_omega_sq: 347.487 <-- high
-  y2: 336.717 <-- high
-  pc2: 174.547 <-- high
-  pc3: 40.969 <-- high
-  L4_q4_recon: 30.619 <-- high
-  pc5: 20.167 <-- high
-  sig_col_nnz: 17.656 <-- high
-  pc4: 6.190
-  phi_shell: 3.770
-  x2: 3.439
-  sibling_phi4: 1.311
-  omega_eq_0: 1.223
-  x2_mod_phi2: 1.169
+  omega: 26206.931 <-- high
+  d_omega: 18594.638 <-- high
+  pc1: 14378.834 <-- high
+  d2: 9001.705 <-- high
+  sig_col_max: 7804.193 <-- high
+  sig_col_l2: 6631.363 <-- high
+  one_minus_omega_sq: 5886.943 <-- high
+  d: 2778.066 <-- high
+  y2: 454.954 <-- high
+  pc2: 309.763 <-- high
+  pc3: 91.812 <-- high
+  L4_q4_recon: 37.943 <-- high
+  pc5: 29.020 <-- high
+  sig_col_nnz: 21.820 <-- high
+  pc4: 11.383 <-- high
+  phi_shell: 3.846
+  x2: 3.498
+  sibling_phi4: 1.325
+  omega_eq_0: 1.245
+  x2_mod_phi2: 1.178
 
 Per-degree stratified (>=3 classes) — B_1^fam rank after B_0^fam orthogonalization:
     d    n  cap  rank    B0_R2    B1_R2     B1_RMS    B1_maxR
@@ -70,7 +70,8 @@ Per-degree stratified (>=3 classes) — B_1^fam rank after B_0^fam orthogonaliza
   120    8    5     5   0.6393   1.0000  7.120e-16  1.221e-15
 
 VERDICT: PARTIAL_BASIS
-  reason: {"strict_gain": true, "residual_remains": true, "r2_b0": {"q4": 0.9178838990536365, "q6": 0.9574744121202717, "q8": 0.946314188738637}, "r2_b1": {"q4": 0.996525951074932, "q6": 0.9912297588823641, "q8": 0.975846445789422}}
+  q_4: TRACK3_IDENTITY (L4_q4_recon = q_4 by Phase-2 identity; excluded from basis-completeness check)
+  reason: {"strict_gain": true, "residual_remains": true, "r2_b0": {"q4": 0.9192477407038551, "q6": 0.9576366991650738, "q8": 0.9464541455964233}, "r2_b1": {"q4": 1.0, "q6": 0.9931663584409446, "q8": 0.9776186295662898}, "q4_status": "TRACK3_IDENTITY", "q4_note": "L4_q4_recon = m_4^Track3 / m_2^2 reproduces q_4 exactly via the Track-3 Phase-2 orbit-sum identity (verified 7.2e-16 on all 255 classes). q_4 excluded from the basis-completeness check."}
 
 Workstream 2 (inflation ladder, observational only):
   R^2<= 25.0  N=12001  N/R^4=19.2016  late=0
@@ -85,4 +86,4 @@ Workstream 2 (inflation ladder, observational only):
   R^2<= 250.0  N=1109761  N/R^4=17.7562  late=0
   last_four within +- 2.76% of mean; completeness.stable=False
 
-seconds: 0.048
+seconds: 0.052
