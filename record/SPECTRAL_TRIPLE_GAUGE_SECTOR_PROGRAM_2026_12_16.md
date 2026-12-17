@@ -240,6 +240,59 @@ Evidence: [`research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_PRIME_2026_12_17.{j
 
 The `KAPPA_MATRIX_SIGN_DEFINITE` outcome means the mass-gap-like statement at R ≤ 2 is `m²_min(R ≤ 2) ≈ 1.25` on the 2-dim gauge-nontrivial subspace, not the 0.84 the diagonals alone would suggest. Stage 2's role is to extend the Loewner closed-form to higher 1/Λ orders and to the full 1.1M-site patch via sig_6, sig_8 moments. The present result does NOT establish a continuum mass gap — a continuum gap requires a lower bound uniform in R (or uniform under M_1-inflation) — but it does establish that the gap-like quantity is strictly positive at R ≤ 2 under the locked sign convention, with definite class-coupling structure.
 
+## Amendment Phase 3B″ Stage 1 — scaling diagnostic via R ≤ 5.09 diagonals (pre-registered 2026-12-17; result recorded same day)
+
+### Motivation
+
+Phase 3B′ gave `m²_min(R ≤ 2) = 1.252` on the 3 × 3 κ matrix (the full-matrix lower bound on the gauge-nontrivial subspace). This is a single finite-patch value. The mass-gap question is whether `m²_min(R)` stays bounded below by a positive quantity as R grows. The natural next R on the Elser-Sloane φ-ladder would be R = 2φ ≈ 3.24 or R = 2φ² ≈ 5.24; the existing R ≤ 5.09 patch (14 INVARIANTS classes present, 12,001 sites, 48,004-dim D_0) is close enough to function as the second data point on the R ladder.
+
+### Sign convention (inherited)
+
+Same as Phase 3B′: `m²(ω) := −κ(ω)`. Raw κ stored (negative for a concave-at-origin cutoff); downstream reads m² = −κ.
+
+### Method
+
+Reuses Phase 3C's correlated-sampling KPM infrastructure (shared Rademacher probes V, seed 20261216, nb = 64, NM = 250, scale = 1.05 × ‖D_0‖_op, Λ = 3, f = e^{−x²}). For each class c present on R ≤ 5.09:
+
+```
+κ(ω_c) := (Tr f((D_0 + ε·ω_c)/Λ) − Tr f(D_0/Λ)) / ε²   at  ε = 0.01
+```
+
+Stage 1 computes all 14 diagonals. (Stage 2, pre-registered below, would add 91 off-diagonals via polarization — separate PR when committed.)
+
+### Gates (fixed before Stage 1 runs)
+
+- **P3B″(a) KPM calibration vs Phase 3C.** For the 5 classes Phase 3C already measured (c = 0–4), this script's κ must match Phase 3C's stored value within `|rel err| < 1e-2`. **HALT on fail.** (Reproducibility check: same seed, same nb, same NM, same Λ ⇒ same KPM moments ⇒ same κ to machine precision.)
+
+### Phase 3B″ Stage 1 result on R ≤ 5.09 (2026-12-17, 1211s cloud)
+
+**Status: `PHASE3BPP_STAGE1_ONLY`** — Gate (a) PASSES at machine precision (worst rel err 2.60e-08); all 14 diagonals measured.
+
+- All 14 κ(ω_c) strictly negative (sign structure preserved from R ≤ 2).
+- `m²_min_diagonal(R ≤ 5.09) = 2.804` on the origin (c = 0, deg 120, 1 site).
+- `m²_max_diagonal(R ≤ 5.09) = 2765.6` on c = 8 (deg 49, 2400 sites).
+- **Origin κ cross-R comparison:** κ(c = 0) grew from −0.839 (R ≤ 2) to −2.804 (R ≤ 5.09), a **3.34× increase in |κ|** for the same single-site class. The moment sums `M_{a,b}(c=0)` pick up new walks that were missing at R ≤ 2, driving the Loewner coefficient away from zero.
+- `m²_min_diagonal(R ≤ 2) = 0.839` vs `m²_min_diagonal(R ≤ 5.09) = 2.804` (ratio 3.34×). The diagonal lower bound on the gap-like quantity **grew** by a factor of 3.34 as R grew by 2.5×. This is the first direct evidence that `m²_min(R)` is not asymptoting to zero across this scale range.
+
+Evidence: [`research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_17.{json,log,VERDICT.md}`](../research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_17.VERDICT.md).
+
+### Stage 2 (pre-registered here; optional follow-up)
+
+Full 14 × 14 K matrix via polarization. Pre-reg gates:
+- **P3B″(b) Hermiticity** for all 91 `ω_c + ω_c′` pairs: `‖ω − ω†‖₁/dim < 1e-12`.
+- **P3B″(c) Polarization null:** `|κ(Σ_c ω_c)| / |Tr f(D_0/Λ)| < 1e-6` (looser than R ≤ 2's 1e-10 due to KPM noise).
+- **P3B″(d) Null direction:** eigenvalue of K closest to zero has eigenvector with overlap > 0.90 with (1,...,1)/√14, and `|null_eig| < 0.01 × |largest_eig|`.
+
+Classification if all gates pass: `KAPPA_MATRIX_SIGN_DEFINITE_R509` (all non-null m² > 0, expected), `KAPPA_MATRIX_INDEFINITE_R509`, or `KAPPA_MATRIX_SIGN_FLIPPED_R509`.
+
+Expected compute: ~2.2 hours on cloud. Run via `python3 22d_spectral_triple_phase3b_prime_prime.py` (without `--diagonals-only`).
+
+### Downstream
+
+- **Scaling trend is encouraging.** Across the two R values tested so far, `m²_min_diagonal` grew from 0.84 to 2.80 (3.34×). With Phase 3B′'s off-diagonal shift (+49 %), the matrix-level `m²_min(R ≤ 5.09)` is likely ≥ 4 if the off-diagonal structure is similar — provisional, pending Stage 2.
+- **Does NOT establish a continuum mass gap.** Two data points on a scaling diagnostic; the question is the limit as R → ∞. The surface-to-volume convergence rate for Loewner moments is O(1/R), so a convergent sequence would still take many R-values to pin down the limit.
+- **Natural analytic path forward.** The M_1 inflation map c → c' + factor permutes classes between the R and R·φ patches. Writing out this transformation explicitly for the moments `M_{a,b}(c)` and the induced κ_R → κ_{R·φ} map would give the uniform-in-R bound shape. This is the M_1 inflation-transfer analysis flagged as Track B in the parallel plan.
+
 ## Phase 4 — Signature-to-spectral-action bridge (pre-reg to follow, after Phase 3)
 
 **The Track 2 payoff.** If Phases 1-3 succeed, Phase 4 asks: can the Track 3 Phase 2 signature structure (276 orbits → 104 signatures → 95-dim basis for the m_4 coupling) be IDENTIFIED with coefficients in the spectral-action expansion `Tr f(D_0/Λ)` for an explicit cutoff function f?

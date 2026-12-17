@@ -1,0 +1,46 @@
+========================================================================
+E8-X-SPECTRAL-TRIPLE Phase 3B'': 14x14 kappa matrix via polarization (R<=5.09, KPM)
+========================================================================
+
+  diagonals_only = True, pairs = all
+
+[1/6] loading R<=5.09 patch, building D_0 ...
+  N = 12001, edges = 314640, dim = 48004, nnz = 10068480
+
+[2/6] spectral bound + shared Rademacher probes ...
+  ||D_0||_op ~ 11.3256;  KPM scale = 11.8919;  (eigsh in 4.8s)
+  Shared probes: nb = 64, NM = 250, seed = 20261216 (same as Phase 3C)
+  Baseline Tr f(D_0 / Lambda=3.0) = 2.863240e+04  (KPM in 142.0s)
+
+[3/6] identifying classes + building omega_c generators ...
+  Site assignment: 12001 / 12001 assigned (unmatched: 0)
+  Classes present on R<=5.09: 14 / 255 total; class ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  Built 14 omega_c sparse matrices in 0.9s
+
+[4/6] Stage 1: 14 diagonal kappa(omega_c) via correlated-sampling KPM ...
+  c=  0  deg=120  n_sites(R5)=    1  kappa=-2.8044e+00  (87.8s)
+  c=  1  deg= 58  n_sites(R5)=  120  kappa=-7.4634e+01  (89.5s)
+  c=  2  deg= 88  n_sites(R5)=  120  kappa=-1.8270e+02  (88.0s)
+  c=  3  deg= 51  n_sites(R5)=  720  kappa=-5.4899e+02  (83.4s)
+  c=  4  deg= 68  n_sites(R5)=  600  kappa=-5.8664e+02  (82.8s)
+  c=  5  deg=108  n_sites(R5)=  120  kappa=-1.9612e+02  (85.6s)
+  c=  6  deg= 61  n_sites(R5)= 1200  kappa=-1.3478e+03  (87.4s)
+  c=  7  deg= 83  n_sites(R5)=  720  kappa=-7.8054e+02  (85.7s)
+  c=  8  deg= 49  n_sites(R5)= 2400  kappa=-2.7656e+03  (87.5s)
+  c=  9  deg= 46  n_sites(R5)=  120  kappa=-2.4088e+02  (88.9s)
+  c= 10  deg= 67  n_sites(R5)= 1440  kappa=-1.4251e+03  (86.1s)
+  c= 11  deg= 90  n_sites(R5)=  600  kappa=-8.2786e+02  (85.7s)
+  c= 12  deg= 53  n_sites(R5)= 2400  kappa=-1.7835e+03  (85.7s)
+  c= 13  deg= 68  n_sites(R5)= 1440  kappa=-1.4106e+03  (85.9s)
+  Stage 1 sweep done in 1211.1s
+  calibration c=0: new=-2.8044e+00 vs Phase3C=-2.8044e+00 rel_err=2.595e-08
+  calibration c=1: new=-7.4634e+01 vs Phase3C=-7.4634e+01 rel_err=4.874e-10
+  calibration c=2: new=-1.8270e+02 vs Phase3C=-1.8270e+02 rel_err=0.000e+00
+  calibration c=3: new=-5.4899e+02 vs Phase3C=-5.4899e+02 rel_err=6.627e-11
+  calibration c=4: new=-5.8664e+02 vs Phase3C=-5.8664e+02 rel_err=0.000e+00
+  P3B''(a) KPM calibration: worst rel_err = 2.595e-08  (threshold 1e-2)  PASS
+
+  m^2 = -kappa on diagonals: min = +2.8044e+00, max = +2.7656e+03
+  m^2_min_diagonal(R<=5.09) = +2.8044e+00
+
+  --diagonals-only set: skipping Stage 2 (off-diagonals via polarization)
