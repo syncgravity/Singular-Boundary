@@ -76,6 +76,7 @@ As of 2026-12-17.
 | [E-E8XL4WINDOW](#e-e8xl4window) | reproduced | E8-X-L4-WINDOW: four-window tuple sum of the exact m4 identity, uniform-window mean and Galois pairing of tuple classes |
 | [E-E8XINHBASISQ468](#e-e8xinhbasisq468) | recorded | E8-X-INH-BASIS-Q468 (B_1): candidate inhomogeneity basis for q_4, q_6, q_8 on R2D. B_1 strictly beats B_0; q_4 fits exactly via the Track-3 Phase-2 identity (TRACK3_IDENTITY, excluded from completeness check); q_6 0.9576->0.9932, q_8 0.9465->0.9776; VERDICT PARTIAL_BASIS. |
 | [E-E8XINHBASISQ468-A1](#e-e8xinhbasisq468-a1) | recorded | E8-X-INH-BASIS-Q468 Amendment A1 (B_1'): B_1 extended with orbit-stratified sums, normalized per-orbit multiplicities, orbit-weighted moment PROXIES for q_6/q_8 (labelled proxies -- closed-form Track-3 identity is for m_4 only), and within-degree signature distinctiveness. Strictly beats B_1 pooled on q_6 (0.9932->0.9944) and q_8 (0.9776->0.9812); within each degree family all 17 new extras collapse to RANK 2 after (x^2, y^2) orthogonalization. VERDICT PARTIAL_BASIS (same pre-reg rule as B_1). |
+| [E-E8XINHBASISQ468-A2](#e-e8xinhbasisq468-a2) | recorded | E8-X-INH-BASIS-Q468 Amendment A2 (B_2): extra-matrix extension outside the 276-orbit signature matrix -- INVARIANTS neighborhood/curvature columns, phi-inflation image & lineage descriptors, degree-family centroids, and non-signature shell descriptors (33 new cols; 65 kept / 7 dropped after column-pivoted-QR de-collinearization). Substantial pooled improvement over B_1': q_6 RMS 3.74e-2 -> 1.67e-2 (55% cut), q_8 RMS 1.79e-1 -> 8.30e-2 (54% cut). VERDICT PARTIAL_BASIS (same pre-reg rule). Within-family rank-2 ceiling persists under B_2 extras as well. |
 
 ### E-LP
 
@@ -816,6 +817,18 @@ E8-X-INH-BASIS-Q468 Amendment A1 (B_1'): B_1 extended with orbit-stratified sums
 - Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17.log](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17.log)
 - Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17_VERDICT.md](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17_VERDICT.md)
 - Note: Written by Claude; no human review. Pre-registered as Amendment A1 in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md (appended 2026-12-17). The 17 new columns are deterministic functions of the frozen Track-3 inputs. The 'orbit_moment_proxy_*' features are labelled proxies in the script, evidence JSON and ledger: the closed-form Track-3 orbit-sum identity verified in Phase 2 covers m_4 only. 6-tuple/8-tuple orbit enumerations are not in-repo. Within-family rank-2 ceiling: 11/33 >=3-class families trigger CONFOUNDED_NO_STRATA locally (cap >= 5 and rank = 2); 33% is below the pre-registered 50% threshold, so overall verdict stays PARTIAL_BASIS, but the rank-2 ceiling is itself a sharp algebraic finding worth recording.
+
+### E-E8XINHBASISQ468-A2
+
+E8-X-INH-BASIS-Q468 Amendment A2 (B_2): extra-matrix extension outside the 276-orbit signature matrix -- INVARIANTS neighborhood/curvature columns, phi-inflation image & lineage descriptors, degree-family centroids, and non-signature shell descriptors (33 new cols; 65 kept / 7 dropped after column-pivoted-QR de-collinearization). Substantial pooled improvement over B_1': q_6 RMS 3.74e-2 -> 1.67e-2 (55% cut), q_8 RMS 1.79e-1 -> 8.30e-2 (54% cut). VERDICT PARTIAL_BASIS (same pre-reg rule). Within-family rank-2 ceiling persists under B_2 extras as well.
+
+- Status: `recorded`
+- How to re-run or obtain: python3 scripts/run_inhomogeneity_basis_q468.py --seed 20261216 --variant B2; needs numpy and scipy; reads frozen inputs by SHA-256 pinned at run time (uses INVARIANTS neighborhood/curvature columns already stored); < 1 s on the cloud workspace (17 Dec 2026)
+- Script: [run_inhomogeneity_basis_q468.py](../scripts/run_inhomogeneity_basis_q468.py)
+- Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_V3_2026_12_17.json](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V3_2026_12_17.json)
+- Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_V3_2026_12_17.log](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V3_2026_12_17.log)
+- Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_V3_2026_12_17_VERDICT.md](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V3_2026_12_17_VERDICT.md)
+- Note: Written by Claude; no human review. Pre-registered as Amendment A2 in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md (appended 2026-12-17). The 33 new columns are deterministic functions of the frozen INVARIANTS table and class list; no re-enumeration. Step 1 of a three-step follow-up sequence (Option 2 first -- extra-matrix features; then Option 1 -- 6/8-walk closed-form identities for m_6/m_8; then Option 3 -- algebraic proof of the within-family rank-2 ceiling). Terminology locked in A2: patch-level / frozen-enumeration invariance (not 'permanent'); inflation M_2 = M_1^2 is a GLOBAL scale-stepped map; Track-3 features are NON-LOCAL four-window intersection descriptors.
 
 ## Run of every verifier on `main`, 29 November
 

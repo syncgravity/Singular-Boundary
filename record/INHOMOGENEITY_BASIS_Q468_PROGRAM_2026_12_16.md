@@ -10,11 +10,18 @@ D1 spread ≤ 1.17e-15, D2 |m_2 − d| ≤ 7.1e-15). No patch truncation of the 
 **Pre-continuum.** Results are finite-patch algebraic identities about a finite class
 enumeration of the infinite model set. We do NOT claim Yang–Mills existence, a
 continuum limit, OS positivity, a mass gap, or asymptotic invariance. Terminology
-guardrails inherited from the user's 2026-12-16 directive:
+guardrails:
 
-- the candidate features are NOT described as "permanent" (no asymptotic/infinite lock-in is proved),
-- quasiperiodic inflation (M_2 = M_1²) is NOT described as "local" (inflation is global/scale-stepped),
-- spectral / window-overlap features (Track 3 signatures) are NOT described as "local" (they couple non-locally across shells and ∂W).
+- Any algebraic invariance reported here is **patch-level / frozen-enumeration
+  invariance**. We do not use "permanent" — that would suggest an asymptotic or
+  infinite-scale lock-in which the finite class enumeration cannot prove.
+- Quasiperiodic inflation (M_2 = M_1²) is described as a **global, scale-stepped
+  map** on the model set — not "local". It moves whole shells of the enumeration
+  in one step.
+- Track-3 window-overlap / entanglement features are described as **non-local,
+  four-window intersection descriptors** — they couple class content across shells
+  and ∂W via the simultaneous constraint W ∩ (W − s_1) ∩ (W − s_2) ∩ (W − s_3),
+  not a neighborhood of a single site.
 
 ## Hypothesis under test
 
@@ -181,3 +188,76 @@ reconstruction for q_6 / q_8" would be an overclaim. The evidence file labels th
 - `research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V2_2026_12_17.{json,log,VERDICT.md}`.
 - In-place amendment to the existing ledger row `E8-INH-BASIS-Q468` (B_1′ result
   appended under Amendment A1), not a new row.
+
+---
+
+## Amendment A2 (2026-12-17): B_2 extra-matrix extension — extra-matrix structural
+## descriptors beyond the 276-orbit signature matrix
+
+**Motivation.** B_1 and B_1′ both hit the pre-registered PARTIAL_BASIS verdict on
+q_6 and q_8, with B_1′ showing a within-family rank-2 ceiling in the Track-3
+signature projections. The ceiling says further orbit-weighted projections of the
+same 276 × 255 signature matrix cannot close the gap alone. Step 1 of the three-step
+follow-up plan is to extend with **extra-matrix** structural descriptors — features
+that come from the existing class and patch structure but **not** from projections
+of `sig[O, c]`.
+
+**B_2 = B_1′ ∪ {33 new columns}**, grouped as:
+
+- **(A) Neighborhood-degree summary statistics (11 columns)**, already stored in
+  `PF_E8X_INVARIANTS_2026_12_14.json` and never used in B_1 / B_1′:
+  `nb1_mean, nb1_std, nb1_min, nb1_max, nb1_fracdW, nb1_omega,
+   nb2_count, nb2_mean, nb2_std, nb2_fracdW, nb2_omega`.
+  These are summary statistics of the first- and second-neighbor degree and ω
+  distributions per class, computed from the model-set graph adjacency — a
+  genuine extra-matrix signal.
+
+- **(B) Local graph / Hessian curvature (5 columns)**, also from INVARIANTS:
+  `gap2, ncontact, p12, p60, med`. Local scalar-Laplacian spectral-gap and contact
+  features; structural neighborhood descriptors independent of the signature matrix.
+
+- **(C) ϕ-inflation image & lineage descriptors (6 columns)**, computed from the
+  frozen class table:
+    - `phi_fwd_image_exists[c]` = 1 if ∃ c′ with `|x²(c′) − ϕ²·x²(c)| < 1e-3` and
+      `|y²(c′) − ϕ⁻²·y²(c)| < 1e-3` (one forward inflation step);
+    - `phi_fwd_image_degree[c]`, `phi_fwd_image_omega[c]`: the image's degree / ω
+      (0 if no image);
+    - `phi_bwd_image_*` similarly for one backward step (|x²/ϕ²|, |y²·ϕ²|).
+  Inflation (M_2 = M_1²) acts as a **global, scale-stepped map** — these features
+  say which classes stand in the inflation lineage of each other on the enumerated
+  patch.
+
+- **(D) Degree-family centroid descriptors (6 columns)**, computed:
+    - `deg_family_x2_centroid[c]`, `deg_family_y2_centroid[c]`,
+      `deg_family_omega_centroid[c]` — centroid of (x², y², ω) across siblings
+      sharing `d`;
+    - `dist_x2_to_deg_centroid[c]`, `dist_y2_to_deg_centroid[c]`,
+      `dist_omega_to_deg_centroid[c]` — class displacement from its family's
+      centroid along each axis.
+
+- **(E) Non-signature shell descriptors (5 columns)**, computed from the class
+  table (NOT from `sig[O, c]`):
+    - `fractional_phi_shell[c] = log_ϕ(|x|) − ⌊log_ϕ(|x|)⌋` — the fractional
+      position within the current ϕ-shell;
+    - `shell_omega_min[c], shell_omega_max[c], shell_omega_spread[c]` — ω range of
+      other classes at the same integer ϕ-shell;
+    - `shell_degree_spread[c]` — degree range at the same ϕ-shell.
+
+**Numerical hygiene.**
+- Scale-invariant lstsq solve retained (same as the A1 revision).
+- **De-collinearization pass.** Before computing per-column VIF and per-family
+  rank, drop columns whose contribution to a column-pivoted QR of the standardized
+  B_2 matrix is below `tol = 1e-8 · R[0,0]`. The pivot-kept column list is logged
+  in the evidence file; dropped columns are reported with the pivot they collapsed
+  into. This keeps VIF and rank numbers honest without changing the fit.
+
+**Verdict labels unchanged.** Same thresholds; same pre-registered rules. The
+q_4 TRACK3_IDENTITY exclusion from A1 remains in force — the basis-completeness
+check scores q_6 and q_8 only.
+
+**Expected addition to deliverables.**
+- Extended run of `run_inhomogeneity_basis_q468.py --variant B2`.
+- `research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V3_2026_12_17.{json,log,VERDICT.md}`.
+- In-place amendment to the existing ledger row (B_2 result appended under
+  Amendment A2), not a new row.
+- New evidence item `E-E8XINHBASISQ468-A2`.

@@ -2,7 +2,8 @@
 """Inhomogeneity basis for q_4, q_6, q_8 on the infinite E8 model set.
 
 Pre-registration: `record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md`
-(Amendment A1 2026-12-17 introduces --variant B1prime).
+(Amendment A1 2026-12-17 introduces --variant B1prime;
+ Amendment A2 2026-12-17 introduces --variant B2).
 Reads only frozen evidence files (SHA-256 recorded at run time); no re-enumeration.
 
 DOMAIN. Exact local moments m_2..m_8 of the zero-field spinor-walk Dirac operator D_0
@@ -10,8 +11,13 @@ on the infinite E8 -> H_4 (+) H_4' model set, as enumerated by E8-X-GRAV-R2D to
 |x|^2 = 250 (257 class rows, 1,109,761 sites; D1 spread <= 1.17e-15; D2 |m_2 - d| <= 7.1e-15).
 
 SCOPE. Pre-continuum. No Yang-Mills existence, continuum limit, OS positivity or mass-gap
-statement. Terminology guardrails: candidate features are NOT "permanent";
-inflation (M_2 = M_1^2) and Track-3 signatures are NOT "local".
+statement. Terminology: any algebraic invariance reported here is PATCH-LEVEL /
+FROZEN-ENUMERATION invariance (not "permanent", which would suggest asymptotic lock-in
+the finite class enumeration cannot prove). Inflation (M_2 = M_1^2) is described as a
+GLOBAL, SCALE-STEPPED MAP on the model set. Track-3 window-overlap / entanglement
+features are NON-LOCAL FOUR-WINDOW INTERSECTION DESCRIPTORS -- they couple class
+content across shells and dW via the simultaneous W ∩ (W-s_1) ∩ (W-s_2) ∩ (W-s_3)
+constraint, not a neighborhood of a single site.
 
 HYPOTHESIS. Boundary features (dW), quasiperiodic inflation features (M_2 = M_1^2 orbit/shell
 scaling), and non-local spectral/entanglement features (Track 3 2I x 2I orbit-signature
@@ -48,6 +54,23 @@ FEATURE SETS.
                            sig_sib_L2_mean[c] = mean over siblings
                            sig_cos_to_centroid[c] = cosine(sig[:, c], mean sig in degree family)
                            -- 0 by convention for singleton-degree families.
+  B_2 (--variant B2; Amendment A2, 2026-12-17): B_1' plus 33 EXTRA-MATRIX columns --
+    structural descriptors outside the 276-orbit Track-3 signature matrix:
+    - (A) neighborhood-degree summary (11):  nb1_mean, nb1_std, nb1_min, nb1_max,
+                                              nb1_fracdW, nb1_omega, nb2_count, nb2_mean,
+                                              nb2_std, nb2_fracdW, nb2_omega
+                                              (all taken directly from INVARIANTS)
+    - (B) local graph/Hessian curvature (5): gap2, ncontact, p12, p60, med
+                                              (also from INVARIANTS)
+    - (C) phi-inflation image & lineage (6): phi_fwd_image_exists/degree/omega,
+                                              phi_bwd_image_exists/degree/omega
+                                              -- inflation acts as a GLOBAL, scale-stepped
+                                              map on the model set
+    - (D) degree-family centroid (6):        deg_family_{x2,y2,omega}_centroid and
+                                              dist_{x2,y2,omega}_to_deg_centroid
+    - (E) non-signature shell (5):           fractional_phi_shell, shell_omega_min,
+                                              shell_omega_max, shell_omega_spread,
+                                              shell_degree_spread
 
 VERDICT LABELS (locked).
   BASIS_COMPLETE_CANDIDATE: B_1 RMS residual <= 1e-10 AND max|res| <= 1e-8 on every q_{2k}
@@ -63,7 +86,7 @@ VERDICT LABELS (locked).
 
 USAGE.
   python3 scripts/run_inhomogeneity_basis_q468.py [--seed 20261216] [--out research/evidence]
-                                                   [--variant B1|B1prime]
+                                                   [--variant B1|B1prime|B2]
 """
 import argparse, hashlib, json, math, os, sys, time
 from pathlib import Path
@@ -294,6 +317,124 @@ def build_b1prime_extension(B1_cols, B1, meta, cls_rows, orbit_sizes):
         orbit_sizes_len=int(orbit_sizes.size),
     )
     return B1p_cols, B1p, info
+
+
+def build_b2_extension(B1p_cols, B1p, meta, cls_rows, inv_table):
+    """Append 33 extra-matrix columns to B_1' and return the extended matrix.
+    All features are deterministic functions of the frozen INVARIANTS table and
+    the class list. No signature-matrix projections are used here (that's the
+    "extra-matrix" discipline of Amendment A2)."""
+    sel = meta["sel"]
+    inv_pos = meta["inv_pos"]
+    d_arr = np.array(meta["d"], float)
+    x2 = np.array(meta["x2"], float)
+    y2 = np.array(meta["y2"], float)
+    om = np.array(meta["omega"], float)
+    N = len(sel)
+
+    # (A) + (B) INVARIANTS neighborhood-degree and curvature columns (16 total)
+    A_names = ["nb1_mean", "nb1_std", "nb1_min", "nb1_max", "nb1_fracdW", "nb1_omega",
+               "nb2_count", "nb2_mean", "nb2_std", "nb2_fracdW", "nb2_omega"]
+    B_names = ["gap2", "ncontact", "p12", "p60", "med"]
+    AB_arr = np.zeros((N, len(A_names) + len(B_names)), float)
+    all_names = A_names + B_names
+    for i, p in enumerate(inv_pos):
+        row = inv_table[p]
+        for j, name in enumerate(all_names):
+            v = row.get(name, 0.0)
+            # Guard against NaN (e.g. gap2 at the origin class)
+            AB_arr[i, j] = 0.0 if (v is None or (isinstance(v, float) and math.isnan(v))) else float(v)
+
+    # (C) phi-inflation image & lineage (6 cols)
+    phi2 = PHI**2
+    tol = 1e-3
+    fwd_exists = np.zeros(N); fwd_deg = np.zeros(N); fwd_om = np.zeros(N)
+    bwd_exists = np.zeros(N); bwd_deg = np.zeros(N); bwd_om = np.zeros(N)
+    for i in range(N):
+        tx = x2[i] * phi2;  ty = y2[i] / phi2
+        hits = np.where((np.abs(x2 - tx) < tol) & (np.abs(y2 - ty) < tol)
+                         & (np.arange(N) != i))[0]
+        if hits.size:
+            j = hits[0]
+            fwd_exists[i] = 1.0; fwd_deg[i] = d_arr[j]; fwd_om[i] = om[j]
+        tx = x2[i] / phi2;  ty = y2[i] * phi2
+        hits = np.where((np.abs(x2 - tx) < tol) & (np.abs(y2 - ty) < tol)
+                         & (np.arange(N) != i))[0]
+        if hits.size:
+            j = hits[0]
+            bwd_exists[i] = 1.0; bwd_deg[i] = d_arr[j]; bwd_om[i] = om[j]
+    C_names = ["phi_fwd_image_exists", "phi_fwd_image_degree", "phi_fwd_image_omega",
+               "phi_bwd_image_exists", "phi_bwd_image_degree", "phi_bwd_image_omega"]
+    C_arr = np.column_stack([fwd_exists, fwd_deg, fwd_om, bwd_exists, bwd_deg, bwd_om])
+
+    # (D) degree-family centroids & displacements (6 cols)
+    dfx = np.zeros(N); dfy = np.zeros(N); dfo = np.zeros(N)
+    dxc = np.zeros(N); dyc = np.zeros(N); doc_ = np.zeros(N)
+    for deg in np.unique(d_arr):
+        mask = (d_arr == deg)
+        mx = float(x2[mask].mean()); my = float(y2[mask].mean()); mo = float(om[mask].mean())
+        dfx[mask] = mx;  dfy[mask] = my;  dfo[mask] = mo
+        dxc[mask] = np.abs(x2[mask] - mx)
+        dyc[mask] = np.abs(y2[mask] - my)
+        doc_[mask] = np.abs(om[mask] - mo)
+    D_names = ["deg_family_x2_centroid", "deg_family_y2_centroid", "deg_family_omega_centroid",
+               "dist_x2_to_deg_centroid", "dist_y2_to_deg_centroid", "dist_omega_to_deg_centroid"]
+    D_arr = np.column_stack([dfx, dfy, dfo, dxc, dyc, doc_])
+
+    # (E) non-signature shell descriptors (5 cols)
+    # Shell index = floor(log_phi(|x|)) matching B_1's phi_shell
+    log_phi = math.log(PHI)
+    shell_idx = np.array([int(math.floor(math.log(max(math.sqrt(max(v, 0)), 1.0)) / log_phi))
+                          for v in x2], int)
+    frac_shell = np.array([(math.log(max(math.sqrt(max(v, 0)), 1.0)) / log_phi -
+                             math.floor(math.log(max(math.sqrt(max(v, 0)), 1.0)) / log_phi))
+                           for v in x2], float)
+    smin = np.zeros(N); smax = np.zeros(N); spread = np.zeros(N); dspread = np.zeros(N)
+    for s in np.unique(shell_idx):
+        mask = (shell_idx == s)
+        oms = om[mask]; degs = d_arr[mask]
+        if oms.size > 0:
+            smin[mask] = float(oms.min())
+            smax[mask] = float(oms.max())
+            spread[mask] = float(oms.max() - oms.min())
+        if degs.size > 0:
+            dspread[mask] = float(degs.max() - degs.min())
+    E_names = ["fractional_phi_shell", "shell_omega_min", "shell_omega_max",
+               "shell_omega_spread", "shell_degree_spread"]
+    E_arr = np.column_stack([frac_shell, smin, smax, spread, dspread])
+
+    EX2_names = A_names + B_names + C_names + D_names + E_names
+    EX2 = np.column_stack([AB_arr, C_arr, D_arr, E_arr])
+    B2_cols = B1p_cols + EX2_names
+    B2 = np.column_stack([B1p, EX2])
+    info = dict(
+        A_invariants_neighborhood_cols=A_names,
+        B_invariants_curvature_cols=B_names,
+        C_phi_inflation_cols=C_names,
+        D_degree_centroid_cols=D_names,
+        E_non_signature_shell_cols=E_names,
+        n_B2_extra=len(EX2_names),
+    )
+    return B2_cols, B2, info
+
+
+def decollinearize_qr(X, col_names, tol_factor=1e-8):
+    """Column-pivoted QR; drop columns whose pivot falls below tol."""
+    X = np.asarray(X, float)
+    scales = np.linalg.norm(X, axis=0)
+    scales = np.where(scales > 0, scales, 1.0)
+    Xs = X / scales
+    # scipy.linalg.qr with pivoting
+    from scipy.linalg import qr
+    Q, R, piv = qr(Xs, pivoting=True, mode="economic")
+    diag = np.abs(np.diag(R))
+    if diag.size == 0:
+        return list(range(len(col_names))), []
+    tol = tol_factor * diag[0]
+    keep_in_piv = diag > tol
+    keep_idx = sorted(int(piv[i]) for i in np.where(keep_in_piv)[0])
+    drop_idx = sorted(int(piv[i]) for i in np.where(~keep_in_piv)[0])
+    return keep_idx, drop_idx
 
 
 def ridge_fit(X, y, ridge=0.0):
@@ -555,11 +696,15 @@ def main():
     ap.add_argument("--seed", type=int, default=20261216)
     ap.add_argument("--out", default="research/evidence")
     ap.add_argument("--pre-reg", default="record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md")
-    ap.add_argument("--variant", choices=["B1", "B1prime"], default="B1",
+    ap.add_argument("--variant", choices=["B1", "B1prime", "B2"], default="B1",
                     help=("B1 reproduces the original run. B1prime adds Amendment A1 "
                           "columns: orbit-size-stratified sums, normalized per-orbit "
                           "multiplicities, orbit-weighted moment proxies for q_6/q_8, "
-                          "and within-degree-family signature distinctiveness."))
+                          "and within-degree-family signature distinctiveness. "
+                          "B2 (Amendment A2) further adds 33 extra-matrix columns: "
+                          "INVARIANTS neighborhood/curvature features, phi-inflation "
+                          "image & lineage descriptors, degree-family centroids, "
+                          "and non-signature shell descriptors."))
     args = ap.parse_args()
     np.random.seed(args.seed)
     t0 = time.time()
@@ -576,12 +721,25 @@ def main():
 
     # B_1' extension (Amendment A1) if requested
     b1p_info = None
-    if args.variant == "B1prime":
+    b2_info = None
+    if args.variant in ("B1prime", "B2"):
         B1_cols, B1, b1p_info = build_b1prime_extension(
             B1_cols, B1, meta, cls_rows, tuples["orbit_sizes"]
         )
+    if args.variant == "B2":
+        B1_cols, B1, b2_info = build_b2_extension(
+            B1_cols, B1, meta, cls_rows, inv["table"]
+        )
 
     d_arr = np.array(meta["d"], float)
+
+    # De-collinearization pass (for honest VIF and rank diagnostics).
+    # Fit always uses the full B_1 columns; the filtered subset is used only
+    # for VIF and per-family rank reporting.
+    kept_cols_idx, dropped_cols_idx = decollinearize_qr(B1, B1_cols)
+    kept_cols = [B1_cols[i] for i in kept_cols_idx]
+    dropped_cols = [B1_cols[i] for i in dropped_cols_idx]
+    B1_filtered = B1[:, kept_cols_idx]
 
     # Pooled fits
     b0_m = {}
@@ -594,14 +752,14 @@ def main():
         b1_m[name] = metrics(y, r1, k=B1.shape[1])
         b1_res_table[name] = r1.tolist()
 
-    # VIF on B_1
-    b1_vif = vif(B1, B1_cols)
+    # VIF on the de-collinearized B_1 (honest diagnostic)
+    b1_vif = vif(B1_filtered, kept_cols)
     extra_cols = [c for c in B1_cols if c not in B0_cols]
 
-    # Stratified per-degree family (>=3 classes)
+    # Stratified per-degree family (>=3 classes); the filtered matrix drives the rank check
     b0_strata = {name: stratified_fit(d_arr, B0, y, B0_cols, min_classes=3)
                  for name, y in targets.items()}
-    b1_strata = {name: stratified_fit(d_arr, B1, y, B1_cols, min_classes=3)
+    b1_strata = {name: stratified_fit(d_arr, B1_filtered, y, kept_cols, min_classes=3)
                  for name, y in targets.items()}
 
     # q_4 identity flag: L4_q4_recon is an exact Track-3 reconstruction of q_4 (= q_4 up to
@@ -638,21 +796,33 @@ def main():
             res_B1_q8=b1_res_table["q8"][i],
         ))
 
+    amendment_str = None
+    if args.variant == "B1prime":
+        amendment_str = ("A1 (2026-12-17): orbit-size-stratified sums + normalized "
+                         "per-orbit multiplicities + q_6/q_8 orbit-weighted moment "
+                         "PROXIES (not Track-3 identities for m_6/m_8) + "
+                         "within-degree signature distinctiveness")
+    elif args.variant == "B2":
+        amendment_str = ("A1 + A2 (2026-12-17): A1 as above; A2 adds 33 EXTRA-MATRIX "
+                         "columns outside the 276-orbit signature matrix -- INVARIANTS "
+                         "neighborhood/curvature columns, phi-inflation image & lineage "
+                         "descriptors, degree-family centroids, and non-signature "
+                         "shell descriptors. De-collinearization via column-pivoted QR "
+                         "applied before VIF and rank diagnostics.")
     out = dict(
         schema="E8-X-INH-BASIS-Q468/1",
         variant=args.variant,
         pre_reg=args.pre_reg,
-        amendment=("A1 (2026-12-17): orbit-size-stratified sums + normalized per-orbit "
-                   "multiplicities + q_6/q_8 orbit-weighted moment PROXIES "
-                   "(not Track-3 identities for m_6/m_8) + within-degree signature "
-                   "distinctiveness") if args.variant == "B1prime" else None,
+        amendment=amendment_str,
         timestamp_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         seed=args.seed,
         scope=("pre-continuum; exact local moments of D_0 on the infinite E8 model set; "
                "finite class enumeration (R2D, |x|^2 <= 250); "
                "no continuum, OS, mass-gap or 'permanent/local' claim"),
-        guardrails=["not 'permanent'", "inflation M_2 = M_1^2 not 'local'",
-                    "Track-3 spectral features not 'local'",
+        guardrails=["patch-level / frozen-enumeration invariance (not 'permanent')",
+                    "inflation M_2 = M_1^2 is a GLOBAL, SCALE-STEPPED MAP (not 'local')",
+                    "Track-3 spectral features are NON-LOCAL FOUR-WINDOW INTERSECTION "
+                    "DESCRIPTORS (not 'local')",
                     "q_6/q_8 orbit-weighted moment features are PROXIES, not Track-3 "
                     "closed-form identities (which were verified for m_4 only)"],
         input_sha256=hashes,
@@ -669,6 +839,13 @@ def main():
             spectral_pc_singular_values=feat_info["pc_singular_values"],
             signature_matrix_shape=feat_info["sig_shape"],
             B1prime_extension=b1p_info,
+            B2_extra_matrix_extension=b2_info,
+            decollinearization=dict(
+                kept_cols=kept_cols,
+                dropped_cols=dropped_cols,
+                n_kept=len(kept_cols),
+                n_dropped=len(dropped_cols),
+            ),
         ),
         pooled_metrics=dict(B0=b0_m, B1=b1_m),
         VIF_B1={k: v for k, v in b1_vif.items()},
@@ -683,7 +860,7 @@ def main():
     outdir = ROOT / args.out
     outdir.mkdir(parents=True, exist_ok=True)
     tag = time.strftime("%Y_%m_%d", time.gmtime())
-    suffix = "_V2" if args.variant == "B1prime" else ""
+    suffix = {"B1": "", "B1prime": "_V2", "B2": "_V3"}[args.variant]
     outpath = outdir / f"PF_E8X_INHOMOGENEITY_BASIS_Q468{suffix}_{tag}.json"
     logpath = outdir / f"PF_E8X_INHOMOGENEITY_BASIS_Q468{suffix}_{tag}.log"
     with open(outpath, "w") as f:
@@ -704,7 +881,13 @@ def main():
         lines.append(f"  {q}  B_1 R^2={b1['R2']:.6f} adj={b1['adj_R2']:.6f} "
                      f"RMS={b1['RMS']:.3e} max|res|={b1['max_abs_res']:.3e}")
     lines.append("")
-    lines.append("VIF on B_1 (flag >= 10):")
+    lines.append(f"De-collinearization (column-pivoted QR): kept {len(kept_cols)}, "
+                 f"dropped {len(dropped_cols)}")
+    if dropped_cols:
+        lines.append(f"  dropped: {', '.join(dropped_cols[:20])}"
+                     + (f" ... (+{len(dropped_cols)-20} more)" if len(dropped_cols) > 20 else ""))
+    lines.append("")
+    lines.append("VIF on de-collinearized B_1 (flag >= 10):")
     for n, v in sorted(b1_vif.items(), key=lambda kv: -kv[1]):
         flag = " <-- high" if v >= 10 else ""
         lines.append(f"  {n}: {v:.3f}{flag}")
