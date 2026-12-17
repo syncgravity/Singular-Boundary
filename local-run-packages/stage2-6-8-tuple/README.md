@@ -1,134 +1,165 @@
 # Stage 2 local-run package — 6-tuple and 8-tuple Track-3 orbit-sum identities
 
-## What this is
+## Status (2026-12-17 revision)
 
-Stage 2 of Amendment A3 (Step 2, Option 1) of the inhomogeneity-basis program.
-Pre-registered in `record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md`.
+Two fixes shipped from the initial version:
 
-The question: do closed-form Track-3 orbit-sum identities exist for `m_6` and `m_8`
-analogous to the Phase-2 identity for `m_4`, and if so, do they close the residual
-on `q_6` and `q_8` that B_3 could not reach?
+- **BFS site enumeration** is now implemented and verified in-cloud (184,321 sites
+  at |x|² ≤ 100 exactly matches the main repo's R2D count). No more empty-array
+  crash.
+- **Clifford 6-tensor weight** is now vectorized over inner (a_5, a_6) pair batches
+  via precomputed γ-matrix products.
 
-The ansatz:
+The scripts are correct math-wise. But there is an honest compute-envelope
+problem I need to flag before you run them.
 
-```
-m_{2k}(y_c) = (1 / n_sites(c)) · Σ_O  w_k(t_O) · |O| · sig_k[O, c]
-```
+## Compute envelope — the honest problem
 
-- `t_O` = orbit representative of sum-zero (2k)-tuples `(α_1, ..., α_{2k})`
-  with `Σ α_i = 0`, under 2I × 2I simultaneous action.
-- `w_k(t_O)` = Clifford (2k)-tensor weight, computed numerically as
-  `tr(γ·v_1 × γ·v_2 × … × γ·v_{2k}) / 4`.
-- `sig_k[O, c]` = count of class-c sites `y′` satisfying
-  `y′ + s_j ∈ W` for `j = 1, …, 2k−1`, where `s_j = (α_1 + … + α_j)_⊥`.
+The pre-registered Stage 2 ansatz enumerates **sum-zero 6-tuples** of E8 roots
+(estimated ~10¹⁰ before orbit reduction). The main repo's successful L4-window
+run (Track-3 Phase 2) enumerated 1.26 M sum-zero **4-tuples** in ~22 seconds and
+did per-class signature counts in ~70 minutes.
 
-## Pre-registered gates
+Extrapolating linearly:
 
-- **P1 (count match).** The orbit enumeration finds every sum-zero (2k)-tuple
-  exactly once (checksum against brute-force count on a sample).
-- **P2 (identity).** The orbit-sum reconstructs the stored `m_{2k}(y_c)` to
-  relative error ≤ 10⁻¹⁴ on all 255 classes (matching Phase-2 `m_4` precision).
-- **P3 (signature-collapse count).** Distinct-signature-row count reported,
-  analogous to the m_4 Phase-2 collapse to 104 signatures.
+- Sum-zero 6-tuple space is ~4,000 × larger than sum-zero 4-tuple space.
+- Per-tuple inner work (Clifford weight × per-class window check) is ~1.5 ×
+  larger (5-window intersection vs 3-window).
 
-## Verdict labels
+Honest estimate for Stage 2a on an M1 MacBook (8 cores, 8 GB RAM, Python +
+numpy):
 
-- **M6_IDENTITY_VERIFIED / M8_IDENTITY_VERIFIED** — all three gates pass at the
-  above thresholds.
-- **M6_IDENTITY_PARTIAL / M8_IDENTITY_PARTIAL** — P1 passes, P2 passes on
-  ≥ 90 % of classes but < 100 %. Report the failing classes.
-- **M6_IDENTITY_NULL / M8_IDENTITY_NULL** — P1 or P2 fails on > 10 % of classes.
+| scope | expected wall-clock | feasibility |
+| :-- | :-- | :-- |
+| Full sum-zero 6-tuple enumeration (a_1 ∈ [0, 240)) | **~100–300 hours** | multi-day workstation task |
+| `--prefix-a1-stop 30` sample (1/8 of outer loop) | ~12–40 hours | borderline overnight |
+| `--prefix-a1-stop 10` sample (4%) | ~4–12 hours | **overnight-reliable** |
+| `--prefix-a1-stop 2` sample (< 1%) | ~1–3 hours | quick sanity check |
 
-## Scripts
+Full enumeration is a workstation-days task, not a laptop-overnight task.
 
-- `scripts/stage2_sixtuple_enumerate.py` — 6-tuple enumeration, m_6 identity test.
-- `scripts/stage2_eighttuple_enumerate.py` — 8-tuple enumeration, m_8 identity test.
-- `scripts/stage2_verify_mk_identity.py` — standalone verifier (reads the
-  output JSONL and re-checks P2 on a given m_{2k} stored moment).
+## What a prefix-sample run actually tells you
 
-## Inputs
+With `--prefix-a1-stop N`, you enumerate ALL sum-zero 6-tuples whose first root
+`a_1 ∈ [0, N)`. Since the 240 E8 roots are equivalent under the 2I × 2I orbit
+action (one orbit of 240), this is a **statistically uniform prefix sample** of
+orbit coverage. You get a partial m_6 accumulator per class — not the full m_6.
 
-- `inputs/e8_r2d_inputs.json` — the 240 E8 roots, 1200 window facets, inradius,
-  gamma matrices. Copy of `scripts/e8_r2d_inputs.json` from the main repo.
-- `inputs/PF_E8X_GRAV_R2D_CLASSES_2026_12_14.jsonl` — 257 class rows with
-  moments. Needed to (a) know the class representatives and their m_6, m_8
-  targets, (b) compute sig_k[O, c] per class.
+The partial accumulator cannot pass the absolute gate P2 (which requires the
+full sum), but it **can** fail it (if any per-class partial-sum exceeds the
+stored m_6, the ansatz is wrong). So a prefix-sample run is a strong
+one-sided falsification test for the ansatz structure.
 
-Both are copies of frozen evidence. SHA-256 checked at run time.
+Verdict labels I'm reporting for sample runs:
 
-## Compute budget and plan
+- `PARTIAL_PREFIX_SAMPLE a1=[0,N) of 240 (absolute P2 not applicable)` — the
+  per-class sign and magnitude of the partial accumulator show how well the
+  ansatz is tracking.
+- `M6_IDENTITY_NULL` — only fires on a full run (a_1 ∈ [0, 240)) when
+  reconstruction fails > 10 % of classes at rel err > 1e-14.
+- `M6_IDENTITY_VERIFIED` / `PARTIAL` — only on full runs.
 
-### 6-tuple (stage 2a)
-- Sum-zero 6-tuple count estimate: `~10⁹` (brute force bound; actual may be
-  smaller once windowed to roots in the lattice-consistent subspace).
-- Enumeration strategy: nested 4-root loop (240⁴ ≈ 3.3 × 10⁹ outer iterations)
-  × hashed pair lookup for the remaining two roots. With the outer loop
-  parallelized across 8+ cores, estimate **2–6 hours**.
-- Orbit grouping: canonical form (sorted tuple under the 14,400-element
-  group action). Estimate **1–3 hours** for the 6-tuple set.
-- Identity verification against stored m_6: **~10 minutes** per class.
-- **Total estimate: 4–10 hours. Overnight-feasible on 8+ cores.**
+## What to actually run overnight
 
-### 8-tuple (stage 2b)
-- Sum-zero 8-tuple count: ~10¹¹ estimated. **Likely too large for overnight**
-  on a laptop. Script provided but defers to 2a's verdict first:
-  - If M6_IDENTITY_VERIFIED: run 2b.
-  - If M6_IDENTITY_NULL: stop; the orbit-sum ansatz itself does not close q_6
-    at the class level, and an 8-tuple run adds no information.
-- Suggested 2b strategy: shard the outer-6-root loop across machines or defer
-  to a workstation run.
-
-### Memory
-- Sum-zero 6-tuple list: ~10⁹ × 6 × 2 bytes = 12 GB. Checkpoint to disk every
-  10⁷ tuples.
-- Signature matrix at class level: 255 classes × ~10⁵ orbits × 8 bytes = ~200 MB.
-  Manageable.
-
-## How to run
+My recommendation:
 
 ```bash
-# One time: verify inputs' SHA-256
+# Overnight-reliable: bounded sample, |x|^2 <= 100 patch (72 classes)
+python3 scripts/stage2_sixtuple_enumerate.py \
+    --workers 8 \
+    --checkpoint-dir stage2_6tuple_run \
+    --max-x2 100 \
+    --prefix-a1-start 0 \
+    --prefix-a1-stop 10 \
+    --time-limit-sec 36000
+```
+
+Expected: ~4–12 h on 8 cores. Produces:
+- `state.json` with the PARTIAL_PREFIX_SAMPLE verdict, per-class partial sums,
+  and max/min rel err.
+- `per_class_m6.jsonl` with stored vs reconstructed m_6 per class.
+
+If the partial sums are all positive and growing proportionally with prefix
+coverage (10/240 ≈ 4 % of full) across the 72 classes, the ansatz is working
+and a workstation-scale full run is justified. If any class shows a wrong sign
+or wildly disproportionate magnitude, the ansatz is failing and we need to
+reconsider before investing in the full run.
+
+## Why we can't just speed this up in Python
+
+- `~10¹⁰` operations × `~50 μs` Python overhead = `~5 × 10⁵` seconds = ~140 h
+  single-core.
+- 8 cores: ~18 h. Marginal for overnight; no headroom for setup, I/O, or
+  checkpointing.
+- Vectorizing further within numpy caps out because the outer loop is driven
+  by hash lookup on dynamic pair sets — not a pure matrix op.
+
+To bring full enumeration into one-overnight range, I'd need a numba/Cython or
+C port of the inner loop. If after the prefix sample you want me to do that,
+reply and I'll put it together.
+
+## Alternatives I can build if the prefix-sample is informative
+
+If you want other paths, I can do any of:
+
+1. **Numba JIT port of the inner loop.** Likely 20–50 × faster than pure
+   Python. Would drop a full run to ~4–8 hours on an 8-core laptop. ~1 day of
+   work on my side to produce and test.
+2. **Stochastic orbit sampler.** Instead of enumerating all sum-zero 6-tuples,
+   sample k random orbits uniformly and extrapolate to m_6. Gives a confidence
+   interval, not an exact identity.
+3. **Change the gate structure.** Verify identity on the ORIGIN class alone
+   (where the walk count IS the m_6 value directly, no per-class counting).
+   Overnight-feasible with the current script.
+4. **Workstation-scale full run.** If you have access to a 32+ core machine
+   (128 GB RAM), the current script will complete there in ~5–10 h with 8-way
+   parallelism.
+
+## Files in this package
+
+- `scripts/stage2_sixtuple_enumerate.py` — the 6-tuple accumulator (fixed BFS,
+  vectorized Clifford weight). Accepts `--max-x2`, `--prefix-a1-start/stop`.
+- `scripts/stage2_eighttuple_enumerate.py` — 8-tuple shell. Per the compute
+  envelope above, this is NOT laptop-feasible even in sample mode; run only on
+  workstation hardware after 2a converges.
+- `scripts/stage2_verify_mk_identity.py` — standalone verifier. Reads orbit
+  output and re-checks P2.
+- `inputs/e8_r2d_inputs.json` — 240 E8 roots, 1200 window facets, γ-matrices.
+- `inputs/PF_E8X_GRAV_R2D_CLASSES_2026_12_14.jsonl` — 257 class rows with
+  moments; needed for alignment and the P2 target.
+- `docs/IMPLEMENTATION_NOTES.md` — the old implementation notes; superseded by
+  this README for the compute-envelope discussion.
+
+## Usage
+
+```bash
+# One-time: check inputs are frozen
 python3 scripts/stage2_verify_mk_identity.py --check-inputs-only
 
-# Stage 2a (6-tuple) — overnight
+# Overnight sample (recommended; see envelope table above)
 python3 scripts/stage2_sixtuple_enumerate.py \
     --workers 8 \
     --checkpoint-dir stage2_6tuple_run \
-    --time-limit-sec 36000 \
-    --target-class-indices all
-
-# (Resume after a pause/crash)
-python3 scripts/stage2_sixtuple_enumerate.py \
-    --workers 8 \
-    --checkpoint-dir stage2_6tuple_run \
-    --resume
-
-# Final verification + verdict (reads checkpointed output)
-python3 scripts/stage2_verify_mk_identity.py \
-    --checkpoint-dir stage2_6tuple_run \
-    --k 3 \
-    --emit-evidence research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_STAGE2_M6_<DATE>.json
-
-# Stage 2b (8-tuple) — only after 2a VERIFIED
-python3 scripts/stage2_eighttuple_enumerate.py \
-    --workers 16 \
-    --checkpoint-dir stage2_8tuple_run \
-    --time-limit-sec 86400
+    --max-x2 100 \
+    --prefix-a1-stop 10 \
+    --time-limit-sec 36000
 ```
+
+If the shell complains about running out of memory, drop `--max-x2` to 50 (12
+classes, much smaller site arrays).
 
 ## What to send back
 
-When 2a completes, send back:
-- `stage2_6tuple_run/state.json` (progress and gate values)
-- `stage2_6tuple_run/orbit_sums.jsonl` (per-orbit record: canonical form,
-  orbit size, Clifford weight, sig_6 per class)
-- `research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_STAGE2_M6_<DATE>.json`
+- `stage2_6tuple_run/state.json`
+- `stage2_6tuple_run/per_class_m6.jsonl`
 - Approximate wall-clock and machine specs
+- A note on whether the partial per-class sums look proportional to prefix
+  coverage (10/240 ≈ 4 %)
 
-I will pick up from there: add the ledger row, run the three verifiers, commit
-and PR comment, and set Stage 2b direction depending on the P2 result.
+I will pick up from there and decide between (1) numba port, (2) stochastic
+sampler, (3) origin-class-only verification, or (4) a workstation-scale run.
 
-## Scope / guardrails (carried forward from A1 / A2 / A3 / A4)
+## Scope / guardrails (carried forward)
 
 - Pre-continuum: no Yang-Mills existence, continuum limit, OS positivity, or
   mass-gap claim.
@@ -136,15 +167,13 @@ and PR comment, and set Stage 2b direction depending on the P2 result.
 - Inflation M_2 = M_1² is a global, scale-stepped map; not "local".
 - Track-3 features are non-local four-window intersection descriptors; not
   "local".
-- The m_6 / m_8 orbit-sum identities, if VERIFIED, remain exact algebraic
-  identities on the frozen E8-X-GRAV-R2D class enumeration — not statements
-  about any continuum limit.
+- Stage 2 outputs are exact algebraic identity tests on the frozen
+  E8-X-GRAV-R2D enumeration — not continuum statements.
 
-## Follow-up plan status at this hand-off
+## Follow-up plan status
 
 - ✅ Step 1 (Option 2) — extra-matrix features (A2)
 - ✅ Step 2 Stage 1 (Option 1) — walk-closure polynomial test (A3)
-- ✅ Step 3 (Option 3) — rank-2 ceiling verification: refuted on the patch;
-  the empirical ceiling was a feature-engineering artifact (A4)
-- ⏳ Step 2 Stage 2 (Option 1) — 6- and 8-tuple orbit-sum identity enumeration
-  (this package; local-run overnight)
+- ✅ Step 3 (Option 3) — rank-2 ceiling verification: refuted (A4)
+- ⏳ Step 2 Stage 2 (Option 1) — this package. Prefix sample overnight; full
+  run or alternative depending on partial results.
