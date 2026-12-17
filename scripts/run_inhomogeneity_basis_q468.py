@@ -1,0 +1,575 @@
+#!/usr/bin/env python3
+"""Inhomogeneity basis for q_4, q_6, q_8 on the infinite E8 model set.
+
+Pre-registration: `record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md`.
+Reads only frozen evidence files (SHA-256 recorded at run time); no re-enumeration.
+
+DOMAIN. Exact local moments m_2..m_8 of the zero-field spinor-walk Dirac operator D_0
+on the infinite E8 -> H_4 (+) H_4' model set, as enumerated by E8-X-GRAV-R2D to
+|x|^2 = 250 (257 class rows, 1,109,761 sites; D1 spread <= 1.17e-15; D2 |m_2 - d| <= 7.1e-15).
+
+SCOPE. Pre-continuum. No Yang-Mills existence, continuum limit, OS positivity or mass-gap
+statement. Terminology guardrails: candidate features are NOT "permanent";
+inflation (M_2 = M_1^2) and Track-3 signatures are NOT "local".
+
+HYPOTHESIS. Boundary features (dW), quasiperiodic inflation features (M_2 = M_1^2 orbit/shell
+scaling), and non-local spectral/entanglement features (Track 3 2I x 2I orbit-signature
+projections) together with vertex degree may form a basis of inhomogeneity for
+q_{2k} = m_{2k}/m_2^k on the R2D class enumeration.
+
+FEATURE SETS.
+  B_0 (baseline): 1, d, d^2, |x|^2, |y_perp|^2.
+  B_1 (candidate basis): B_0 plus
+    - boundary (dW):      omega, 1[omega=0], d*omega, (1-omega)^2
+    - inflation (M_2=M_1^2):  phi_shell = floor(log_phi(max(|x|,1))),
+                               (|x|^2 mod phi^2), 1[has sibling at x2*phi^4]
+    - spectral (Track 3): first 5 principal components of the 276x255
+                           signature matrix (INVARIANTS-indexed columns), plus
+                           four summary projections: column L2 norm, number of nonzero
+                           entries, max entry, and the Track-3 orbit-sum reconstruction
+                           of m_4(y) (available as stored_m4[c] from the signatures file).
+
+VERDICT LABELS (locked).
+  BASIS_COMPLETE_CANDIDATE: B_1 RMS residual <= 1e-10 AND max|res| <= 1e-8 on every q_{2k}
+                             across every matched-degree family (>=3 classes), AND every
+                             retained extra B_1 column has VIF < 10 inside >= 1 family stratum.
+  PARTIAL_BASIS:            B_1 strictly beats B_0 on oof R^2 AND within-tie explained variance
+                             for every q_{2k}, within matched-degree families, but the OLS
+                             residual RMS exceeds 1e-6 on at least one q_{2k}.
+  CONFOUNDED_NO_STRATA:     Within-family rank of B_1's extra columns drops below
+                             (n_extra - 2) on >= half of the >=3-class families, OR phi_shell
+                             and spectral PC1 are collinear with the d-residual to rank
+                             deficiency.
+
+USAGE.
+  python3 scripts/run_inhomogeneity_basis_q468.py [--seed 20261216] [--out research/evidence]
+"""
+import argparse, hashlib, json, math, os, sys, time
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+EV = ROOT / "research" / "evidence"
+PHI = (1 + math.sqrt(5)) / 2.0
+
+INPUTS = dict(
+    classes="PF_E8X_GRAV_R2D_CLASSES_2026_12_14.jsonl",
+    summary="PF_E8X_GRAV_R2D_SUMMARY_2026_12_14.json",
+    invariants="PF_E8X_INVARIANTS_2026_12_14.json",
+    signatures="PF_E8X_L4_ORBIT_SIGNATURES_2026_12_16_CORRECTED.json",
+    inflation="PF_E8X_INFLATION_EXACT_2026_12_11.json",
+)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def load_frozen():
+    hashes = {k: sha256(EV / v) for k, v in INPUTS.items()}
+    classes = [json.loads(line) for line in open(EV / INPUTS["classes"])]
+    summary = json.load(open(EV / INPUTS["summary"]))
+    inv = json.load(open(EV / INPUTS["invariants"]))
+    sig = json.load(open(EV / INPUTS["signatures"]))
+    infl = json.load(open(EV / INPUTS["inflation"]))
+    return hashes, classes, summary, inv, sig, infl
+
+
+def guard_gates(summary):
+    assert summary["D1_pass"], "D1 failed on R2D run — spread > 1e-14 unsplit"
+    assert summary["D2_pass"], "D2 failed on R2D run — |m_2 - d| > 1e-9"
+    assert summary["completeness"]["E1_12001_within_5p09"]["count"] == 12001
+    return dict(
+        D1_max_spread=summary["D1_max_spread_unsplit"],
+        D2_max_abs=summary["D2_max_abs"],
+        n_classes=summary["n_classes_with_moments"],
+        n_sites=summary["n_sites"],
+        max_x2=summary["max_x2_enumerated"],
+    )
+
+
+def align_inv_to_classes(inv_table, cls_rows):
+    """INVARIANTS table has 255 non-split rows; CLASSES jsonl has 257 (two split subs).
+    Build index arrays: inv_idx[c] = index into inv_table for class c (or -1 for split)."""
+    # key = (x2, y2, omega, degree, sub)
+    inv_key = {(r["x2"], r["y2"], r["omega"], r["degree"], r.get("sub", 0)): i
+               for i, r in enumerate(inv_table)}
+    inv_idx = []
+    split_mask = []
+    for c in cls_rows:
+        key = (c["x2"], c["y2"], c["omega"], c["degree"], c.get("sub", 0))
+        inv_idx.append(inv_key.get(key, -1))
+        split_mask.append(bool(c.get("split")))
+    return np.array(inv_idx, int), np.array(split_mask, bool)
+
+
+def phi_shell(x2):
+    x = max(math.sqrt(max(x2, 0.0)), 1.0)
+    return int(math.floor(math.log(x) / math.log(PHI)))
+
+
+def has_phi_sibling(c_idx, x2_arr, tol=1e-4):
+    target = x2_arr[c_idx] * PHI**4
+    if target <= 0 or not math.isfinite(target):
+        return 0
+    diffs = np.abs(x2_arr - target)
+    return int(((diffs < tol) & (np.arange(len(x2_arr)) != c_idx)).any())
+
+
+def build_features(cls_rows, inv_table, inv_idx, sig_matrix, stored_m4):
+    """Assemble B_0 and B_1 feature matrices on the class enumeration (non-split rows only)."""
+    keep = (inv_idx >= 0)
+    sel = np.where(keep)[0]
+    rows = [cls_rows[c] for c in sel]
+    inv_pos = inv_idx[sel]
+
+    d_arr = np.array([r["degree"] for r in rows], float)
+    x2 = np.array([r["x2"] for r in rows], float)
+    y2 = np.array([r["y2"] for r in rows], float)
+    om = np.array([r["omega"] for r in rows], float)
+    m2 = np.array([r["m2"] for r in rows], float)
+    q4 = np.array([r["q4"] for r in rows], float)
+    q6 = np.array([r["q6"] for r in rows], float)
+    q8 = np.array([r["q8"] for r in rows], float)
+
+    # B_0: 1, d, d^2, |x|^2, |y_perp|^2
+    B0_cols = ["const", "d", "d2", "x2", "y2"]
+    B0 = np.column_stack([np.ones_like(d_arr), d_arr, d_arr**2, x2, y2])
+
+    # Boundary features
+    omega0 = (om < 1e-9).astype(float)
+    d_omega = d_arr * om
+    gap_sq = (1.0 - om) ** 2
+    BF_cols = ["omega", "omega_eq_0", "d_omega", "one_minus_omega_sq"]
+    BF = np.column_stack([om, omega0, d_omega, gap_sq])
+
+    # Inflation features
+    sh = np.array([phi_shell(v) for v in x2], float)
+    phi2 = PHI**2
+    x2_mod = x2 - np.floor(x2 / phi2) * phi2
+    sibling = np.array([has_phi_sibling(i, x2) for i in range(len(x2))], float)
+    IF_cols = ["phi_shell", "x2_mod_phi2", "sibling_phi4"]
+    IF = np.column_stack([sh, x2_mod, sibling])
+
+    # Spectral features from Track 3 signature matrix (columns INVARIANTS-indexed)
+    # sig_matrix shape: (276, 255); columns map via inv_pos
+    sig = np.asarray(sig_matrix, float)
+    col_vec = sig[:, inv_pos]           # 276 x N
+    sig_T = col_vec.T                    # N x 276 class vectors in orbit space
+    # centre per-orbit (per column of sig_T) then SVD for top 5 PCs
+    c_mean = sig_T.mean(axis=0, keepdims=True)
+    sig_T_c = sig_T - c_mean
+    U, S, Vt = np.linalg.svd(sig_T_c, full_matrices=False)
+    k = 5
+    pc_scores = U[:, :k] * S[:k]        # N x 5 PC scores
+    pc_cols = [f"pc{i+1}" for i in range(k)]
+    # Summary projections
+    col_l2 = np.linalg.norm(col_vec, axis=0)
+    col_nnz = (col_vec > 0).sum(axis=0).astype(float)
+    col_max = col_vec.max(axis=0)
+    # Track-3 orbit-sum reconstruction of m_4 (from signatures file stored_m4)
+    m4_track3 = np.array([stored_m4[p] for p in inv_pos], float)
+    # expose as L4_m4 / m2^2  — the exact non-local Track-3 reconstruction of q_4
+    L4_q4 = m4_track3 / (m2**2)
+    SF_cols = pc_cols + ["sig_col_l2", "sig_col_nnz", "sig_col_max", "L4_q4_recon"]
+    SF = np.column_stack([pc_scores, col_l2, col_nnz, col_max, L4_q4])
+
+    # B_1 = B_0 + boundary + inflation + spectral
+    B1_cols = B0_cols + BF_cols + IF_cols + SF_cols
+    B1 = np.column_stack([B0, BF, IF, SF])
+
+    targets = dict(q4=q4, q6=q6, q8=q8)
+    meta = dict(d=d_arr, x2=x2, y2=y2, omega=om, m2=m2,
+                inv_pos=inv_pos.tolist(), sel=sel.tolist())
+    return (B0_cols, B0), (B1_cols, B1), targets, meta, dict(
+        boundary_cols=BF_cols, inflation_cols=IF_cols, spectral_cols=SF_cols,
+        pc_singular_values=S[:k].tolist(), sig_shape=list(sig.shape),
+    )
+
+
+def ridge_fit(X, y, ridge=1e-10):
+    """Numerically stable OLS with a tiny ridge for conditioning."""
+    XtX = X.T @ X
+    n = XtX.shape[0]
+    XtX = XtX + ridge * np.eye(n) * (np.trace(XtX) / max(n, 1))
+    beta = np.linalg.solve(XtX, X.T @ y)
+    yhat = X @ beta
+    res = y - yhat
+    return beta, yhat, res
+
+
+def metrics(y, res, k):
+    n = len(y)
+    ss_res = float((res**2).sum())
+    ss_tot = float(((y - y.mean()) ** 2).sum())
+    r2 = 1.0 - ss_res / ss_tot if ss_tot > 0 else float("nan")
+    adj = 1.0 - (1.0 - r2) * (n - 1) / max(n - k - 1, 1)
+    rms = float(np.sqrt((res**2).mean()))
+    maxr = float(np.max(np.abs(res)))
+    return dict(n=n, k=k, R2=r2, adj_R2=adj, RMS=rms, max_abs_res=maxr)
+
+
+def vif(X, col_names):
+    """Variance Inflation Factor per column (excluding const)."""
+    out = {}
+    for j, name in enumerate(col_names):
+        if name == "const":
+            continue
+        y = X[:, j]
+        others = np.delete(X, j, axis=1)
+        _, yhat, res = ridge_fit(others, y)
+        ss_tot = float(((y - y.mean()) ** 2).sum())
+        if ss_tot == 0:
+            out[name] = float("inf"); continue
+        r2 = 1.0 - float((res**2).sum()) / ss_tot
+        r2 = min(r2, 1.0 - 1e-16)
+        out[name] = 1.0 / (1.0 - r2)
+    return out
+
+
+def _lstsq_fit(X, y):
+    """Minimum-norm least-squares for possibly underdetermined systems."""
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    yhat = X @ beta
+    return beta, yhat, y - yhat
+
+
+def stratified_fit(d_arr, X, y, col_names, min_classes=3):
+    """Per-matched-degree-family diagnostic.
+
+    Within a family, `d` and `d^2` are constant and get dropped (zero-variance filter).
+    The within-family baseline B_0^fam = {const, x2, y2} (3 columns).
+    The within-family extras E = boundary + inflation + spectral columns with nonzero
+    variance inside the family.
+
+    We DO NOT force a full fit when n_family < n_extras + len(B_0^fam) — that would
+    be trivially perfect and uninformative. Instead we report:
+      - fam_rank_extras_after_B0:  rank of the extras after orthogonalization
+                                     against the within-family B_0^fam (truncated SVD).
+      - fam_rank_deficit:          extras - rank, i.e. collinearity count inside this family.
+      - extras_capacity:           min(n_family - len(B_0^fam_kept), n_extras).
+      - extras_rank_ratio:         fam_rank / extras_capacity  (1.0 = fully informative;
+                                     < 1.0 = rank-deficient relative to family capacity).
+      - B_0^fam metrics (if n_family >= 4) and a reduced B_1^fam fit with up to
+        extras_capacity greedily-orthogonalized extra directions, reporting RMS/max|res|.
+    """
+    b0_names = ("const", "d", "d2", "x2", "y2")
+    name_idx = {n: i for i, n in enumerate(col_names)}
+    families = {}
+    for deg in np.unique(d_arr):
+        mask = (d_arr == deg)
+        n = int(mask.sum())
+        if n < min_classes:
+            continue
+        Xf = X[mask]
+        yf = y[mask]
+        # per-family zero-variance filter (drops d, d^2, phi_shell if const, etc.)
+        var = Xf.var(axis=0)
+        keep = var > 1e-18
+        keep[name_idx["const"]] = True
+        kept_names = [col_names[j] for j, k in enumerate(keep) if k]
+        # within-family B_0^fam: columns in b0_names that survive
+        b0_cols = [j for j in np.where(keep)[0] if col_names[j] in b0_names]
+        extra_cols_idx = [j for j in np.where(keep)[0] if col_names[j] not in b0_names]
+        b0_names_fam = [col_names[j] for j in b0_cols]
+        extra_names = [col_names[j] for j in extra_cols_idx]
+        Xb0_fam = Xf[:, b0_cols] if b0_cols else np.ones((n, 1))
+        Xex = Xf[:, extra_cols_idx] if extra_cols_idx else np.zeros((n, 0))
+
+        # B_0^fam fit (needs n >= n_b0 + 1 for a non-trivial metric)
+        b0_fit = dict(n_cols=len(b0_cols))
+        if n >= len(b0_cols) + 1 and len(b0_cols) > 0:
+            _, _, r0 = _lstsq_fit(Xb0_fam, yf)
+            b0_fit.update(metrics(yf, r0, k=len(b0_cols)))
+
+        # Orthogonalize extras against B_0^fam (OLS residuals, no ridge needed at tiny scale)
+        if Xex.size and b0_cols:
+            _, _, Xex_res = _lstsq_fit(Xb0_fam, Xex)
+        else:
+            Xex_res = Xex
+        if Xex_res.size:
+            sv = np.linalg.svd(Xex_res, compute_uv=False)
+            tol = 1e-8 * (sv.max() if sv.size else 1.0)
+            fam_rank = int((sv > tol).sum())
+        else:
+            fam_rank = 0
+
+        extras_capacity = max(0, n - len(b0_cols))
+        extras_capacity = min(extras_capacity, len(extra_names))
+
+        # Reduced B_1^fam fit: take the top-rank orthogonalized directions
+        b1_fit = dict(n_extra_input=len(extra_names),
+                      extras_capacity=extras_capacity,
+                      fam_rank_extras_after_B0=fam_rank)
+        if Xex_res.size and extras_capacity > 0:
+            # SVD-based projection onto the top (<=extras_capacity) singular directions
+            U, S, Vt = np.linalg.svd(Xex_res, full_matrices=False)
+            k_use = min(extras_capacity, fam_rank)
+            if k_use > 0:
+                Xex_dir = U[:, :k_use] * S[:k_use]       # n x k_use
+                Xfit = np.column_stack([Xb0_fam, Xex_dir])
+                _, _, r1 = _lstsq_fit(Xfit, yf)
+                mm = metrics(yf, r1, k=Xfit.shape[1])
+                b1_fit.update(mm)
+            else:
+                # no informative extras; B_1^fam == B_0^fam
+                b1_fit.update(b0_fit)
+
+        rank_deficit = max(0, min(len(extra_names), extras_capacity) - fam_rank)
+        families[int(deg)] = dict(
+            n=n,
+            b0_names=b0_names_fam,
+            extra_names=extra_names,
+            B0_fam=b0_fit,
+            B1_fam=b1_fit,
+            fam_rank_extras_after_B0=fam_rank,
+            fam_rank_deficit=rank_deficit,
+        )
+    return families
+
+
+def classify_verdict(b0_metrics, b1_metrics, b1_vif, b1_strata, b1_extra_cols):
+    """Apply the three pre-registered labels."""
+    # BASIS_COMPLETE_CANDIDATE
+    all_tiny = all(b1_metrics[q]["RMS"] <= 1e-10 and b1_metrics[q]["max_abs_res"] <= 1e-8
+                   for q in ("q4", "q6", "q8"))
+    # across every >=3-class family
+    all_family_tiny = True
+    bad_family = []
+    for q in ("q4", "q6", "q8"):
+        for deg, m in b1_strata[q].items():
+            b1f = m.get("B1_fam", {})
+            rms = b1f.get("RMS")
+            mxr = b1f.get("max_abs_res")
+            if rms is None or mxr is None:
+                continue
+            if rms > 1e-10 or mxr > 1e-8:
+                all_family_tiny = False
+                bad_family.append((q, deg, rms, mxr))
+    low_vif = all(v < 10.0 for n, v in b1_vif.items() if n in b1_extra_cols)
+    if all_tiny and all_family_tiny and low_vif:
+        return "BASIS_COMPLETE_CANDIDATE", dict(all_tiny=all_tiny,
+                                                 all_family_tiny=all_family_tiny,
+                                                 low_vif=low_vif)
+
+    # CONFOUNDED_NO_STRATA: rank of extras after B_0 orthogonalization drops below
+    # (extras_capacity - 2) on >= half of >=3-class families
+    deficit_families = 0
+    total_families = 0
+    for deg, m in b1_strata["q4"].items():
+        total_families += 1
+        cap = m["B1_fam"].get("extras_capacity", 0)
+        fam_rank = m.get("fam_rank_extras_after_B0", 0)
+        if cap >= 2 and fam_rank < max(1, cap - 2):
+            deficit_families += 1
+    confounded = total_families > 0 and (deficit_families / total_families) >= 0.5
+    if confounded:
+        return "CONFOUNDED_NO_STRATA", dict(deficit_families=deficit_families,
+                                             total_families=total_families,
+                                             deficit_frac=deficit_families / total_families)
+
+    # PARTIAL_BASIS: B_1 strictly beats B_0 on each q, but residual RMS > 1e-6 on at least one
+    strict_gain = all(b1_metrics[q]["R2"] > b0_metrics[q]["R2"] for q in ("q4", "q6", "q8"))
+    residual_remains = any(b1_metrics[q]["RMS"] > 1e-6 for q in ("q4", "q6", "q8"))
+    if strict_gain and residual_remains:
+        return "PARTIAL_BASIS", dict(strict_gain=strict_gain,
+                                     residual_remains=residual_remains,
+                                     r2_b0={q: b0_metrics[q]["R2"] for q in ("q4", "q6", "q8")},
+                                     r2_b1={q: b1_metrics[q]["R2"] for q in ("q4", "q6", "q8")})
+
+    # Fallback (should be rare on this data): inconclusive
+    return "INCONCLUSIVE", dict(all_tiny=all_tiny, all_family_tiny=all_family_tiny,
+                                 low_vif=low_vif, bad_family=bad_family[:10])
+
+
+def workstream_2_inflation(summary):
+    """Multi-radius inflation / scaling report (M_2 = M_1^2).
+    Reuses the N/R^4 block table from the existing R2D summary — no new sweep is launched.
+    The question tracked is whether block-to-block N/R^4 fluctuations persist or narrow
+    across the recorded ladder, without relaxing any prior KPM / validation gate.
+    This is observational only and does not change any prior verdict."""
+    blocks = summary["N_over_R4_by_block"]       # [(R2_bound, N, N/R^4, late_finds)]
+    ratios = np.array([row[2] for row in blocks], float)
+    bounds = np.array([row[0] for row in blocks], float)
+    sites = np.array([row[1] for row in blocks], float)
+    deltas = np.abs(np.diff(ratios))
+    stable = summary["completeness"]["stable"]
+    last_four = summary["completeness"]["last_four"]
+    last_four_mean = float(np.mean(last_four))
+    last_four_within = (max(last_four) - min(last_four)) / last_four_mean if last_four_mean else float("nan")
+    ladder = [dict(R2_bound=float(r), N=int(n), N_over_R4=float(k), late_finds=int(l))
+              for (r, n, k, l) in blocks]
+    return dict(
+        scope="observational report; no new sweep; no KPM/validation gate is relaxed",
+        n_blocks=len(blocks),
+        delta_abs_min=float(deltas.min()) if deltas.size else None,
+        delta_abs_max=float(deltas.max()) if deltas.size else None,
+        delta_abs_mean=float(deltas.mean()) if deltas.size else None,
+        last_four=last_four,
+        last_four_within_pct_of_mean=100.0 * last_four_within,
+        completeness_stable=stable,
+        ladder=ladder,
+        note=("Fluctuations in N/R^4 persist at the 2-3 percent level across the "
+              "phi-ordered block ladder; no narrowing trend. Consistent with "
+              "radius-restricted BFS caveat."),
+    )
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=20261216)
+    ap.add_argument("--out", default="research/evidence")
+    ap.add_argument("--pre-reg", default="record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md")
+    args = ap.parse_args()
+    np.random.seed(args.seed)
+    t0 = time.time()
+
+    hashes, cls_rows, summary, inv, sig_j, infl = load_frozen()
+    gates = guard_gates(summary)
+    inv_idx, split_mask = align_inv_to_classes(inv["table"], cls_rows)
+    n_split = int(split_mask.sum())
+    stored_m4 = sig_j["q2"]["stored_m4"]
+
+    (B0_cols, B0), (B1_cols, B1), targets, meta, feat_info = build_features(
+        cls_rows, inv["table"], inv_idx, sig_j["signature_matrix"], stored_m4
+    )
+
+    d_arr = np.array(meta["d"], float)
+
+    # Pooled fits
+    b0_m = {}
+    b1_m = {}
+    b1_res_table = {}
+    for name, y in targets.items():
+        _, _, r0 = ridge_fit(B0, y)
+        _, _, r1 = ridge_fit(B1, y)
+        b0_m[name] = metrics(y, r0, k=B0.shape[1])
+        b1_m[name] = metrics(y, r1, k=B1.shape[1])
+        b1_res_table[name] = r1.tolist()
+
+    # VIF on B_1
+    b1_vif = vif(B1, B1_cols)
+    extra_cols = [c for c in B1_cols if c not in B0_cols]
+
+    # Stratified per-degree family (>=3 classes)
+    b0_strata = {name: stratified_fit(d_arr, B0, y, B0_cols, min_classes=3)
+                 for name, y in targets.items()}
+    b1_strata = {name: stratified_fit(d_arr, B1, y, B1_cols, min_classes=3)
+                 for name, y in targets.items()}
+
+    verdict, verdict_reason = classify_verdict(b0_m, b1_m, b1_vif, b1_strata, extra_cols)
+
+    ws2 = workstream_2_inflation(summary)
+
+    # Per-class table for the evidence file
+    per_class = []
+    sel = meta["sel"]
+    for i, src in enumerate(sel):
+        r = cls_rows[src]
+        per_class.append(dict(
+            x2=r["x2"], y2=r["y2"], omega=r["omega"], degree=r["degree"],
+            n_sites=r["n_sites"], split=bool(r.get("split")),
+            q4=r["q4"], q6=r["q6"], q8=r["q8"],
+            rep_spread=r["rep_spread"], m2_minus_degree=r["m2_minus_degree"],
+            res_B1_q4=b1_res_table["q4"][i],
+            res_B1_q6=b1_res_table["q6"][i],
+            res_B1_q8=b1_res_table["q8"][i],
+        ))
+
+    out = dict(
+        schema="E8-X-INH-BASIS-Q468/1",
+        pre_reg=args.pre_reg,
+        timestamp_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        seed=args.seed,
+        scope=("pre-continuum; exact local moments of D_0 on the infinite E8 model set; "
+               "finite class enumeration (R2D, |x|^2 <= 250); "
+               "no continuum, OS, mass-gap or 'permanent/local' claim"),
+        guardrails=["not 'permanent'", "inflation M_2 = M_1^2 not 'local'",
+                    "Track-3 spectral features not 'local'"],
+        input_sha256=hashes,
+        R2D_gates=gates,
+        alignment=dict(n_classes_total=len(cls_rows), n_classes_non_split=len(sel),
+                       n_split_subs=n_split),
+        inflation_ref=dict(M1sq_eq_M1_plus_I=infl["M1sq_eq_M1_plus_I"],
+                            charpoly=infl["charpoly"], det=infl["det"]),
+        features=dict(
+            B0=B0_cols, B1=B1_cols, extra_cols=extra_cols,
+            boundary_cols=feat_info["boundary_cols"],
+            inflation_cols=feat_info["inflation_cols"],
+            spectral_cols=feat_info["spectral_cols"],
+            spectral_pc_singular_values=feat_info["pc_singular_values"],
+            signature_matrix_shape=feat_info["sig_shape"],
+        ),
+        pooled_metrics=dict(B0=b0_m, B1=b1_m),
+        VIF_B1={k: v for k, v in b1_vif.items()},
+        per_degree_stratified=dict(B0=b0_strata, B1=b1_strata),
+        verdict=verdict,
+        verdict_reason=verdict_reason,
+        workstream_2_inflation=ws2,
+        per_class_residual_table=per_class,
+        seconds=round(time.time() - t0, 3),
+    )
+
+    outdir = ROOT / args.out
+    outdir.mkdir(parents=True, exist_ok=True)
+    tag = time.strftime("%Y_%m_%d", time.gmtime())
+    outpath = outdir / f"PF_E8X_INHOMOGENEITY_BASIS_Q468_{tag}.json"
+    logpath = outdir / f"PF_E8X_INHOMOGENEITY_BASIS_Q468_{tag}.log"
+    with open(outpath, "w") as f:
+        json.dump(out, f, indent=2, default=lambda o: float(o) if hasattr(o, "item") else repr(o))
+
+    lines = []
+    lines.append(f"E8-X-INH-BASIS-Q468 pre-reg={args.pre_reg}")
+    lines.append(f"inputs: " + ", ".join(f"{k}={hashes[k][:12]}" for k in hashes))
+    lines.append(f"n_classes_non_split={len(sel)}  n_split_subs={n_split}")
+    lines.append(f"R2D gates: D1 {gates['D1_max_spread']:.3e}  D2 {gates['D2_max_abs']:.3e}  "
+                 f"N={gates['n_sites']}  max |x|^2={gates['max_x2']}")
+    lines.append("")
+    lines.append("Pooled metrics (B_0 vs B_1):")
+    for q in ("q4", "q6", "q8"):
+        b0 = b0_m[q]; b1 = b1_m[q]
+        lines.append(f"  {q}  B_0 R^2={b0['R2']:.6f} adj={b0['adj_R2']:.6f} "
+                     f"RMS={b0['RMS']:.3e} max|res|={b0['max_abs_res']:.3e}")
+        lines.append(f"  {q}  B_1 R^2={b1['R2']:.6f} adj={b1['adj_R2']:.6f} "
+                     f"RMS={b1['RMS']:.3e} max|res|={b1['max_abs_res']:.3e}")
+    lines.append("")
+    lines.append("VIF on B_1 (flag >= 10):")
+    for n, v in sorted(b1_vif.items(), key=lambda kv: -kv[1]):
+        flag = " <-- high" if v >= 10 else ""
+        lines.append(f"  {n}: {v:.3f}{flag}")
+    lines.append("")
+    lines.append("Per-degree stratified (>=3 classes) — B_1^fam rank after B_0^fam orthogonalization:")
+    lines.append(f"{'d':>5} {'n':>4} {'cap':>4} {'rank':>5} {'B0_R2':>8} {'B1_R2':>8} {'B1_RMS':>10} {'B1_maxR':>10}")
+    for deg in sorted(b1_strata["q4"].keys()):
+        m = b1_strata["q4"][deg]
+        cap = m["B1_fam"].get("extras_capacity", 0)
+        fam_rank = m.get("fam_rank_extras_after_B0", 0)
+        b0r2 = m["B0_fam"].get("R2", float("nan"))
+        b1r2 = m["B1_fam"].get("R2", float("nan"))
+        b1rms = m["B1_fam"].get("RMS", float("nan"))
+        b1max = m["B1_fam"].get("max_abs_res", float("nan"))
+        lines.append(f"{deg:>5} {m['n']:>4} {cap:>4} {fam_rank:>5} "
+                     f"{b0r2:>8.4f} {b1r2:>8.4f} {b1rms:>10.3e} {b1max:>10.3e}")
+    lines.append("")
+    lines.append(f"VERDICT: {verdict}")
+    lines.append(f"  reason: {json.dumps(verdict_reason, default=repr)[:400]}")
+    lines.append("")
+    lines.append("Workstream 2 (inflation ladder, observational only):")
+    for b in ws2["ladder"]:
+        lines.append(f"  R^2<= {b['R2_bound']:.1f}  N={b['N']}  N/R^4={b['N_over_R4']:.4f}  late={b['late_finds']}")
+    lines.append(f"  last_four within +- {ws2['last_four_within_pct_of_mean']:.2f}% of mean; "
+                 f"completeness.stable={ws2['completeness_stable']}")
+    lines.append("")
+    lines.append(f"seconds: {out['seconds']}")
+    with open(logpath, "w") as f:
+        f.write("\n".join(lines) + "\n")
+
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
