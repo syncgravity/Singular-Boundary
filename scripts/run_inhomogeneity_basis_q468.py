@@ -3,7 +3,13 @@
 
 Pre-registration: `record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md`
 (Amendment A1 2026-12-17 introduces --variant B1prime;
- Amendment A2 2026-12-17 introduces --variant B2).
+ Amendment A2 2026-12-17 introduces --variant B2;
+ Amendment A3 2026-12-17 introduces --variant B3: Stage-1 walk-closure features
+ through the Track-3 Phase-2 m_4 identity -- tests whether q_6/q_8 are polynomials
+ in q_4 (WALK_CLOSURE_SUFFICIENT), strict improvement without closure
+ (WALK_CLOSURE_PARTIAL), or no closure signal (WALK_CLOSURE_NULL).
+ Stage-2 full 6/8-tuple orbit-sum identity enumeration pre-registered in A3 but
+ NOT run in-session.)
 Reads only frozen evidence files (SHA-256 recorded at run time); no re-enumeration.
 
 DOMAIN. Exact local moments m_2..m_8 of the zero-field spinor-walk Dirac operator D_0
@@ -71,6 +77,17 @@ FEATURE SETS.
     - (E) non-signature shell (5):           fractional_phi_shell, shell_omega_min,
                                               shell_omega_max, shell_omega_spread,
                                               shell_degree_spread
+  B_3 (--variant B3; Amendment A3, 2026-12-17): B_2 plus 12 walk-closure columns
+    testing whether q_6 and q_8 are polynomial functions of q_4 through the Track-3
+    Phase-2 identity:
+    - polynomial in q_4 (3):                  q4_recon, q4_recon_sq, q4_recon_cu
+    - q_4 cross with B_0 (5):                 q4_times_d, q4_times_d2, q4_times_x2,
+                                               q4_times_y2, q4_times_omega
+    - Wick-like m_2 products (2):             m2_times_q4, m2_times_q4_sq
+    Verdict labels (pre-registered):
+    WALK_CLOSURE_SUFFICIENT: B_3 pooled RMS <= 1e-6 on both q_6 and q_8.
+    WALK_CLOSURE_PARTIAL:    B_3 strictly beats B_2 on both q_6 and q_8; RMS stays > 1e-6.
+    WALK_CLOSURE_NULL:       B_3 does not beat B_2 on q_6 or q_8.
 
 VERDICT LABELS (locked).
   BASIS_COMPLETE_CANDIDATE: B_1 RMS residual <= 1e-10 AND max|res| <= 1e-8 on every q_{2k}
@@ -86,7 +103,7 @@ VERDICT LABELS (locked).
 
 USAGE.
   python3 scripts/run_inhomogeneity_basis_q468.py [--seed 20261216] [--out research/evidence]
-                                                   [--variant B1|B1prime|B2]
+                                                   [--variant B1|B1prime|B2|B3]
 """
 import argparse, hashlib, json, math, os, sys, time
 from pathlib import Path
@@ -418,6 +435,73 @@ def build_b2_extension(B1p_cols, B1p, meta, cls_rows, inv_table):
     return B2_cols, B2, info
 
 
+def build_b3_extension(B2_cols, B2, meta, cls_rows):
+    """Append 12 walk-closure columns to B_2.
+
+    The key input is q4 itself -- available as L4_q4_recon, which equals q4 at
+    Phase-2-identity precision (7.2e-16). So q4_recon stands for the Track-3
+    closed-form reconstruction, not a numerical copy of the target: the whole
+    point of Stage 1 is testing whether q6 and q8 are polynomial-in-q4 functions
+    through walk closure. Using L4_q4_recon keeps the closed-form provenance
+    visible.
+    """
+    sel = meta["sel"]
+    d_arr = np.array(meta["d"], float)
+    x2 = np.array(meta["x2"], float)
+    y2 = np.array(meta["y2"], float)
+    om = np.array(meta["omega"], float)
+    # Pull L4_q4_recon from B_2 by column name (it's in B_1)
+    i_q4 = B2_cols.index("L4_q4_recon")
+    q4_recon = B2[:, i_q4]
+
+    q4_sq = q4_recon ** 2
+    q4_cu = q4_recon ** 3
+    q4_d = q4_recon * d_arr
+    q4_d2 = q4_recon * (d_arr ** 2)
+    q4_x2 = q4_recon * x2
+    q4_y2 = q4_recon * y2
+    q4_om = q4_recon * om
+    m2_q4 = d_arr * q4_recon            # m_2 = degree exactly
+    m2_q4_sq = d_arr * q4_sq
+
+    EX3_names = ["q4_recon", "q4_recon_sq", "q4_recon_cu",
+                 "q4_times_d", "q4_times_d2", "q4_times_x2", "q4_times_y2",
+                 "q4_times_omega", "m2_times_q4", "m2_times_q4_sq"]
+    EX3 = np.column_stack([q4_recon, q4_sq, q4_cu,
+                            q4_d, q4_d2, q4_x2, q4_y2, q4_om,
+                            m2_q4, m2_q4_sq])
+    B3_cols = B2_cols + EX3_names
+    B3 = np.column_stack([B2, EX3])
+    info = dict(
+        walk_closure_cols=EX3_names,
+        n_B3_extra=len(EX3_names),
+        note=("q4_recon is L4_q4_recon = m_4^Track3 / m_2^2, equal to q_4 by the "
+              "Phase-2 identity at 7.2e-16. Using it keeps the closed-form provenance "
+              "visible. Pure walk-closure test for q_6 and q_8: do they polynomialize "
+              "in q_4 through the Phase-2 identity?"),
+    )
+    return B3_cols, B3, info
+
+
+def pure_q4_polynomial_fit(q4, targets, max_order=3):
+    """Direct polynomial-in-q_4 fit for q_6 and q_8, reported alongside B_3.
+    Diagnostic: how much of q_6 / q_8 is captured by polynomial-in-q_4 alone?"""
+    out = {}
+    for name, y in targets.items():
+        if name == "q4":
+            continue
+        per_order = {}
+        for order in range(1, max_order + 1):
+            X = np.column_stack([q4 ** k for k in range(order + 1)])
+            _, _, res = _lstsq_fit(X, y)
+            per_order[order] = metrics(y, res, k=order + 1)
+            # Keep the coefficients from a stable solve
+            beta, *_ = np.linalg.lstsq(X / np.linalg.norm(X, axis=0), y, rcond=None)
+            per_order[order]["normalized_beta"] = beta.tolist()
+        out[name] = per_order
+    return out
+
+
 def decollinearize_qr(X, col_names, tol_factor=1e-8):
     """Column-pivoted QR; drop columns whose pivot falls below tol."""
     X = np.asarray(X, float)
@@ -696,7 +780,7 @@ def main():
     ap.add_argument("--seed", type=int, default=20261216)
     ap.add_argument("--out", default="research/evidence")
     ap.add_argument("--pre-reg", default="record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md")
-    ap.add_argument("--variant", choices=["B1", "B1prime", "B2"], default="B1",
+    ap.add_argument("--variant", choices=["B1", "B1prime", "B2", "B3"], default="B1",
                     help=("B1 reproduces the original run. B1prime adds Amendment A1 "
                           "columns: orbit-size-stratified sums, normalized per-orbit "
                           "multiplicities, orbit-weighted moment proxies for q_6/q_8, "
@@ -704,7 +788,10 @@ def main():
                           "B2 (Amendment A2) further adds 33 extra-matrix columns: "
                           "INVARIANTS neighborhood/curvature features, phi-inflation "
                           "image & lineage descriptors, degree-family centroids, "
-                          "and non-signature shell descriptors."))
+                          "and non-signature shell descriptors. "
+                          "B3 (Amendment A3) further adds 10 walk-closure columns "
+                          "testing whether q_6 and q_8 are polynomial-in-q_4 functions "
+                          "through the Track-3 Phase-2 identity."))
     args = ap.parse_args()
     np.random.seed(args.seed)
     t0 = time.time()
@@ -726,9 +813,14 @@ def main():
         B1_cols, B1, b1p_info = build_b1prime_extension(
             B1_cols, B1, meta, cls_rows, tuples["orbit_sizes"]
         )
-    if args.variant == "B2":
+    if args.variant in ("B2", "B3"):
         B1_cols, B1, b2_info = build_b2_extension(
             B1_cols, B1, meta, cls_rows, inv["table"]
+        )
+    b3_info = None
+    if args.variant == "B3":
+        B1_cols, B1, b3_info = build_b3_extension(
+            B1_cols, B1, meta, cls_rows
         )
 
     d_arr = np.array(meta["d"], float)
@@ -771,6 +863,49 @@ def main():
                       b1_m["q4"]["max_abs_res"] < 1e-8)
     verdict, verdict_reason = classify_verdict(b0_m, b1_m, b1_vif, b1_strata, extra_cols,
                                                  q4_is_identity=q4_is_identity)
+
+    # Walk-closure verdict (B_3 only): compare to recorded B_2 metrics
+    walk_closure_verdict = None
+    walk_closure_reason = None
+    if args.variant == "B3":
+        # Compare against the best-recorded B_2 metrics reported in the A2 run:
+        # q_6 R^2 = 0.9989, RMS 1.67e-2; q_8 R^2 = 0.9960, RMS 8.30e-2.
+        b2_recorded = dict(q6=dict(R2=0.9989, RMS=1.67e-2),
+                            q8=dict(R2=0.9960, RMS=8.30e-2))
+        b3_sufficient = all(b1_m[q]["RMS"] <= 1e-6 for q in ("q6", "q8"))
+        b3_strict_gain = all(b1_m[q]["R2"] > b2_recorded[q]["R2"] for q in ("q6", "q8"))
+        if b3_sufficient:
+            walk_closure_verdict = "WALK_CLOSURE_SUFFICIENT"
+            walk_closure_reason = dict(
+                b3_q6=b1_m["q6"], b3_q8=b1_m["q8"],
+                note="B_3 pooled RMS <= 1e-6 on both q_6 and q_8 -- q_6/q_8 are "
+                     "polynomial-in-q_4 functions on this patch; no 6/8-tuple "
+                     "orbit-sum enumeration needed at the class-moment level.")
+        elif b3_strict_gain:
+            walk_closure_verdict = "WALK_CLOSURE_PARTIAL"
+            walk_closure_reason = dict(
+                b3_q6=b1_m["q6"], b3_q8=b1_m["q8"],
+                b2_recorded=b2_recorded,
+                note="B_3 strictly beats B_2 on q_6 and q_8 but residual stays "
+                     "above 1e-6. Walk closure through m_4 captures partial "
+                     "structure; a genuinely connected higher-walk content remains "
+                     "and a true Track-3 orbit-sum identity for m_6/m_8 would "
+                     "close the gap further.")
+        else:
+            walk_closure_verdict = "WALK_CLOSURE_NULL"
+            walk_closure_reason = dict(
+                b3_q6=b1_m["q6"], b3_q8=b1_m["q8"],
+                b2_recorded=b2_recorded,
+                note="B_3 does not beat B_2 on q_6 or q_8. Polynomial-in-q_4 "
+                     "closure does NOT account for the residual -- the remaining "
+                     "content is structurally outside anything B_2 + Phase-2 "
+                     "identity sees, pointing more strongly at the need for "
+                     "direct higher-walk enumeration.")
+
+    # Pure polynomial-in-q_4 diagnostic (reported alongside, --variant B3 only)
+    pure_q4_poly = None
+    if args.variant == "B3":
+        pure_q4_poly = pure_q4_polynomial_fit(targets["q4"], targets, max_order=3)
     if q4_is_identity:
         verdict_reason = dict(verdict_reason or {},
                                q4_status="TRACK3_IDENTITY",
@@ -809,6 +944,13 @@ def main():
                          "descriptors, degree-family centroids, and non-signature "
                          "shell descriptors. De-collinearization via column-pivoted QR "
                          "applied before VIF and rank diagnostics.")
+    elif args.variant == "B3":
+        amendment_str = ("A1 + A2 + A3 (2026-12-17): A1 and A2 as above; A3 adds 10 "
+                         "walk-closure columns (polynomial-in-q_4 via Track-3 Phase-2 "
+                         "identity, q_4 cross with B_0, Wick-like m_2 products) to test "
+                         "whether q_6 and q_8 are polynomial functions of q_4 through "
+                         "walk closure. Stage-1 in-session; Stage-2 (full 6/8-tuple "
+                         "orbit-sum identity enumeration) pre-registered but NOT run.")
     out = dict(
         schema="E8-X-INH-BASIS-Q468/1",
         variant=args.variant,
@@ -840,6 +982,7 @@ def main():
             signature_matrix_shape=feat_info["sig_shape"],
             B1prime_extension=b1p_info,
             B2_extra_matrix_extension=b2_info,
+            B3_walk_closure_extension=b3_info,
             decollinearization=dict(
                 kept_cols=kept_cols,
                 dropped_cols=dropped_cols,
@@ -847,6 +990,9 @@ def main():
                 n_dropped=len(dropped_cols),
             ),
         ),
+        walk_closure_verdict=walk_closure_verdict,
+        walk_closure_reason=walk_closure_reason,
+        pure_q4_polynomial_fit=pure_q4_poly,
         pooled_metrics=dict(B0=b0_m, B1=b1_m),
         VIF_B1={k: v for k, v in b1_vif.items()},
         per_degree_stratified=dict(B0=b0_strata, B1=b1_strata),
@@ -860,7 +1006,7 @@ def main():
     outdir = ROOT / args.out
     outdir.mkdir(parents=True, exist_ok=True)
     tag = time.strftime("%Y_%m_%d", time.gmtime())
-    suffix = {"B1": "", "B1prime": "_V2", "B2": "_V3"}[args.variant]
+    suffix = {"B1": "", "B1prime": "_V2", "B2": "_V3", "B3": "_V4"}[args.variant]
     outpath = outdir / f"PF_E8X_INHOMOGENEITY_BASIS_Q468{suffix}_{tag}.json"
     logpath = outdir / f"PF_E8X_INHOMOGENEITY_BASIS_Q468{suffix}_{tag}.log"
     with open(outpath, "w") as f:
@@ -910,6 +1056,17 @@ def main():
         lines.append("  q_4: TRACK3_IDENTITY (L4_q4_recon = q_4 by Phase-2 identity; "
                      "excluded from basis-completeness check)")
     lines.append(f"  reason: {json.dumps(verdict_reason, default=repr)[:600]}")
+    if walk_closure_verdict:
+        lines.append("")
+        lines.append(f"WALK-CLOSURE VERDICT (A3 Stage 1): {walk_closure_verdict}")
+        lines.append(f"  reason: {json.dumps(walk_closure_reason, default=repr)[:400]}")
+    if pure_q4_poly:
+        lines.append("")
+        lines.append("Pure polynomial-in-q_4 diagnostic (q_6 and q_8 vs orders 1-3):")
+        for q in ("q6", "q8"):
+            for ord_i, m in pure_q4_poly[q].items():
+                lines.append(f"  {q}  order {ord_i}: R^2 = {m['R2']:.6f} "
+                             f"RMS = {m['RMS']:.3e} max|res| = {m['max_abs_res']:.3e}")
     lines.append("")
     lines.append("Workstream 2 (inflation ladder, observational only):")
     for b in ws2["ladder"]:

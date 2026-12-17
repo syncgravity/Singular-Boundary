@@ -1717,6 +1717,33 @@
     }
    ],
    "note": "Written by Claude; no human review. Pre-registered as Amendment A2 in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md (appended 2026-12-17). The 33 new columns are deterministic functions of the frozen INVARIANTS table and class list; no re-enumeration. Step 1 of a three-step follow-up sequence (Option 2 first -- extra-matrix features; then Option 1 -- 6/8-walk closed-form identities for m_6/m_8; then Option 3 -- algebraic proof of the within-family rank-2 ceiling). Terminology locked in A2: patch-level / frozen-enumeration invariance (not 'permanent'); inflation M_2 = M_1^2 is a GLOBAL scale-stepped map; Track-3 features are NON-LOCAL four-window intersection descriptors."
+  },
+  {
+   "id": "E-E8XINHBASISQ468-A3",
+   "what": "E8-X-INH-BASIS-Q468 Amendment A3 (B_3, Step 2 Stage 1): walk-closure features through the Track-3 Phase-2 m_4 identity (polynomial in q_4, q_4 cross with B_0, Wick-like m_2 products -- 10 new columns on top of B_2). Strictly beats B_2 pooled: q_6 RMS 1.67e-2 -> 1.25e-2 (25% cut); q_8 8.30e-2 -> 6.06e-2 (27% cut). WALK_CLOSURE_PARTIAL -- strict gain, residual > 1e-6, pointing at genuinely connected 6/8-walk content and the Stage-2 orbit-sum identity enumeration (pre-registered in A3, not run in-session). Pure polynomial-in-q_4 saturates at order 2. Within-family rank-2 ceiling SHATTERS under B_3 cross-terms (F_sig x F_B0 products like q_4*x_2), sharpening the conjecture that F_sig + F_B0 modulo B_0^fam has dimension exactly 2 per family -- candidate for Step 3 (Option 3) proof.",
+   "status": "recorded",
+   "how": "python3 scripts/run_inhomogeneity_basis_q468.py --seed 20261216 --variant B3; needs numpy and scipy; reads frozen inputs by SHA-256 pinned at run time; < 1 s on the cloud workspace (17 Dec 2026)",
+   "script": [
+    {
+     "path": "scripts/run_inhomogeneity_basis_q468.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V4_2026_12_17.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V4_2026_12_17.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V4_2026_12_17_VERDICT.md",
+     "ref": "main"
+    }
+   ],
+   "note": "Written by Claude; no human review. Pre-registered as Amendment A3 in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md (appended 2026-12-17). Step 2 Stage 1 of the three-step follow-up sequence; Stage 2 (full 6/8-tuple orbit-sum identity enumeration with Phase-2-analog gates P1/P2/P3) pre-registered in A3 but NOT run -- the combinatorial scale (~10^7 6-tuples, ~10^9 8-tuples before orbit reduction) is a local-run / larger-compute task."
   }
  ]
 }

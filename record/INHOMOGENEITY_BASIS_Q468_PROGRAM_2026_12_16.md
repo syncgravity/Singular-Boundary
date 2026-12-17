@@ -261,3 +261,103 @@ check scores q_6 and q_8 only.
 - In-place amendment to the existing ledger row (B_2 result appended under
   Amendment A2), not a new row.
 - New evidence item `E-E8XINHBASISQ468-A2`.
+
+---
+
+## Amendment A3 (2026-12-17): Step 2 / Option 1 — walk-closure features through the
+## Track-3 Phase-2 identity (m_6 and m_8 orbit-sum identity ansatz; stage-1 in-session,
+## stage-2 local)
+
+**Motivation.** Steps 1 (Amendment A2) landed B_2 with q_6 RMS 1.67e-2 and q_8 RMS
+8.30e-2 — still PARTIAL_BASIS. The next question is whether the remaining residual
+on q_6 and q_8 comes from **walk-closure structure through m_4** — i.e. whether
+higher-moment ratios can be written as polynomials in q_4 (combined with B_0 features)
+through a Wick-like decomposition of closed higher walks into closed 4-walks — or
+whether the residual lives in a **genuinely connected** 6-walk / 8-walk content that
+only a true orbit-sum identity analogous to Track-3 Phase-2 for m_4 can capture.
+
+### Stage 1 (this session): walk-closure features, test the polynomialization hypothesis
+
+**B_3 = B_2 ∪ walk-closure columns** (strict additive; all deterministic functions of
+the frozen inputs plus the Phase-2-identified `L4_q4_recon = q_4`):
+
+- **Polynomial in q_4 (3 columns):** `q4_recon, q4_recon_sq, q4_recon_cu` — the direct
+  polynomial-closure test. Through the Phase-2 identity, these are exact closed-form
+  Track-3 functions (not proxies).
+- **q_4 interactions with B_0 (5 columns):** `q4_times_d, q4_times_d2, q4_times_x2,
+  q4_times_y2, q4_times_omega` — mixed q_4 × radial / degree / boundary cross-terms,
+  testing whether higher moments close through `q_4 · (radial scale)`.
+- **Wick-like m_2 products (2 columns):** `m2_times_q4 = d · q_4, m2_times_q4_sq =
+  d · q_4²` — the leading disconnected-walk terms in a Wick-cumulant expansion for
+  m_6 and m_8.
+
+12 new columns. Total k = B_2 (71) + 12 = 83 before de-collinearization.
+
+**Predicted behavior and pre-registered conclusion.**
+
+Three outcomes are pre-registered:
+
+- **WALK_CLOSURE_SUFFICIENT** — B_3 reduces q_6 and q_8 pooled residual RMS to below
+  10⁻⁶. Would say higher-moment ratios are polynomial functions of q_4 and B_0 on this
+  patch, i.e. the Track-3 Phase-2 m_4 identity already determines q_6 and q_8
+  through walk closure — and no 6-tuple / 8-tuple orbit enumeration would add new
+  information at the class-moment level.
+
+- **WALK_CLOSURE_PARTIAL** — B_3 strictly beats B_2 on both q_6 and q_8, residual
+  drops but stays above 10⁻⁶. Would say partial closure exists (polynomial-in-q_4
+  captures part of the higher-moment content) but **genuinely connected** 6-walk /
+  8-walk content remains. A true Track-3-style orbit-sum identity for m_6 and m_8
+  would be needed to close the gap further, with the Stage-2 enumeration producing
+  the identity coefficients.
+
+- **WALK_CLOSURE_NULL** — B_3 does not beat B_2 on q_6 or q_8 (the q_4 polynomial
+  terms carry no information beyond what B_2 already projects out). Would say the
+  residual is NOT captured by polynomial-in-q_4 closure — the remaining content is
+  structurally outside anything B_2 + Phase-2 identity sees, pointing more strongly
+  at the need for direct higher-walk enumeration.
+
+**q_4 is TRACK3_IDENTITY throughout — unchanged.** Basis-completeness check scores
+q_6 and q_8 only.
+
+### Stage 2 (pre-registered here, left to a local run): 6-tuple and 8-tuple orbit-sum
+### identities
+
+**Ansatz for m_{2k} (k = 3, 4):**
+```
+m_{2k}(y_c) = (1 / n_sites(c)) · Σ_O  w_k(t_O) · |O| · sig_k[O, c]
+```
+where `t_O` is a 2I × 2I orbit representative of **sum-zero (2k)-tuples**
+`(α_1, …, α_{2k})` with Σ α_i = 0, `w_k(t_O)` is the Clifford (2k)-tensor weight
+(the symmetric Clifford trace of the 2k edge-direction unit vectors), and
+`sig_k[O, c]` is the (2k)-window intersection count:
+```
+sig_k[O, c] = #{sites y' ∈ class c : y' + s_j ∈ W for j = 1, …, 2k-1}
+```
+with partial sums `s_j = (α_1 + … + α_j)_⊥`.
+
+**Combinatorial scale (planning numbers).**
+- Sum-zero 4-tuples: 1,260,720 → 276 orbits (Track-3 Phase 1 result; verified).
+- Sum-zero 6-tuples: ~240⁶ · p_6 ≈ 240⁶ · 5e-6 ≈ 7 × 10⁷ (rough estimate; p_6 TBD).
+  Orbit count under 2I × 2I likely in the 10⁴–10⁵ range.
+- Sum-zero 8-tuples: ~240⁸ · p_8 ≈ 240⁸ · 1e-8 ≈ 10⁹. Orbit count likely 10⁶–10⁷.
+
+**Pre-registered gates (stage-2, when the local run is launched).**
+- P1 (count): the orbit enumeration finds every sum-zero (2k)-tuple exactly once.
+- P2 (identity): the orbit-sum reconstructs stored m_{2k}(y_c) to relative error
+  ≤ 1 × 10⁻¹⁴ on all 255 classes (matching Phase-2 m_4 identity precision).
+- P3 (collapse): the distinct-signature-row count is reported, analogous to the
+  m_4 Phase-2 collapse to 104 signatures.
+
+**Stage-2 is NOT run in this session.** It is listed here so the ansatz, its scope and
+its gates are frozen before any local enumeration.
+
+### Deliverables (A3)
+
+- `--variant B3` extension to `run_inhomogeneity_basis_q468.py` (Stage 1).
+- Pooled polynomial-in-q_4 fit for q_6 and q_8 reported alongside the B_3 result:
+  coefficients `a_0 + a_1·q_4 + a_2·q_4² + a_3·q_4³` with residual metrics.
+- `research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V4_2026_12_17.{json,log,VERDICT.md}`.
+- In-place ledger amendment (A3 section on the existing row) and new evidence item
+  `E-E8XINHBASISQ468-A3`.
+- The `WALK_CLOSURE_*` verdict label is reported alongside the standard
+  `PARTIAL_BASIS / BASIS_COMPLETE_CANDIDATE / CONFOUNDED_NO_STRATA` label.
