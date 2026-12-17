@@ -1,0 +1,107 @@
+E8-X-INH-BASIS-Q468 pre-reg=record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md
+inputs: classes=ceb561712821, summary=40db11c627f5, invariants=71817e15b22f, signatures=5ffd84c97444, inflation=a1e91e7a8c1e, tuple_orbits=c163079bf57d
+n_classes_non_split=255  n_split_subs=2
+R2D gates: D1 1.167e-15  D2 7.105e-15  N=1109761  max |x|^2=250.0
+
+Pooled metrics (B_0 vs B_1):
+  q4  B_0 R^2=0.919248 adj=0.917626 RMS=4.393e-02 max|res|=1.206e-01
+  q4  B_1 R^2=1.000000 adj=1.000000 RMS=4.734e-15 max|res|=1.632e-14
+  q6  B_0 R^2=0.957637 adj=0.956786 RMS=1.025e-01 max|res|=5.354e-01
+  q6  B_1 R^2=0.994367 adj=0.993346 RMS=3.736e-02 max|res|=3.141e-01
+  q8  B_0 R^2=0.946454 adj=0.945379 RMS=3.022e-01 max|res|=2.160e+00
+  q8  B_1 R^2=0.981158 adj=0.977741 RMS=1.793e-01 max|res|=1.537e+00
+
+VIF on B_1 (flag >= 10):
+  S_size_120: 9007199254740992.000 <-- high
+  S_size_1440: 9007199254740992.000 <-- high
+  S_size_2400: 9007199254740992.000 <-- high
+  S_size_3600: 9007199254740992.000 <-- high
+  S_size_7200: 9007199254740992.000 <-- high
+  S_size_14400: 9007199254740992.000 <-- high
+  N_size_120: 9007199254740992.000 <-- high
+  N_size_1440: 9007199254740992.000 <-- high
+  N_size_2400: 9007199254740992.000 <-- high
+  N_size_3600: 9007199254740992.000 <-- high
+  N_size_7200: 9007199254740992.000 <-- high
+  N_size_14400: 9007199254740992.000 <-- high
+  pc1: 80774.299 <-- high
+  omega: 32267.786 <-- high
+  d_omega: 22312.132 <-- high
+  sig_col_l2: 18206.631 <-- high
+  sig_col_max: 15484.957 <-- high
+  d2: 10257.797 <-- high
+  one_minus_omega_sq: 7056.038 <-- high
+  pc2: 3695.909 <-- high
+  d: 3175.674 <-- high
+  y2: 666.926 <-- high
+  pc3: 340.729 <-- high
+  orbit_moment_proxy_M2_sig: 293.052 <-- high
+  pc5: 181.136 <-- high
+  pc4: 102.506 <-- high
+  orbit_moment_proxy_M3_sig: 85.583 <-- high
+  L4_q4_recon: 45.998 <-- high
+  sig_col_nnz: 24.415 <-- high
+  orbit_moment_proxy_log1p_M2: 16.619 <-- high
+  sig_sib_L2_mean: 4.759
+  phi_shell: 4.633
+  sig_sib_L2_min: 4.278
+  x2: 3.718
+  sig_cos_to_centroid: 1.940
+  x2_mod_phi2: 1.429
+  omega_eq_0: 1.397
+  sibling_phi4: 1.375
+
+Per-degree stratified (>=3 classes) — B_1^fam rank after B_0^fam orthogonalization:
+    d    n  cap  rank    B0_R2    B1_R2     B1_RMS    B1_maxR
+   42    4    1     1   0.8485   0.6883  2.827e-02  3.782e-02
+   43    3    0     2      nan      nan        nan        nan
+   44    3    0     1      nan      nan        nan        nan
+   45    3    0     2      nan      nan        nan        nan
+   46   10    7     2   0.6167   0.8306  3.022e-02  5.092e-02
+   47    6    3     2   0.0855   0.7810  1.460e-02  2.148e-02
+   48    6    3     2   0.9004   0.9903  3.373e-03  5.429e-03
+   49   10    7     2   0.9253   0.8880  1.285e-02  2.705e-02
+   50   11    8     2   0.7169 -114.3571  2.820e-01  7.479e-01
+   51    9    6     2   0.1831   0.2208  3.055e-02  5.046e-02
+   52   16   13     2   0.3857   0.4414  2.833e-02  6.820e-02
+   53    5    2     2   0.6621   0.9934  7.411e-04  1.119e-03
+   54   13   10     2   0.5230 -97.2448  3.690e-01  6.672e-01
+   55    7    4     2   0.7244   0.5725  3.055e-02  4.595e-02
+   56    6    3     2   0.7858   0.9664  5.224e-03  1.061e-02
+   57    8    5     2   0.4209   0.5470  4.481e-02  7.038e-02
+   58   15   12     2   0.1565 -2086.2344  4.861e-01  1.038e+00
+   59    5    2     2   0.5404   0.9154  1.255e-02  1.869e-02
+   61   10    7     2   0.7082   0.6406  2.673e-02  4.945e-02
+   63    5    2     2   0.4968   0.9063  9.935e-03  1.559e-02
+   64    4    1     1   0.9847   0.6328  1.275e-02  1.805e-02
+   65    5    2     2   0.7056   0.9998  5.387e-04  7.710e-04
+   67    7    4     2   0.9114   0.7259  2.191e-02  3.218e-02
+   68    7    4     2   0.4439   0.6731  1.624e-02  2.666e-02
+   71    6    3     2   0.8795 -84.8679  3.294e-01  5.408e-01
+   72    4    1     1   0.9606   0.9956  4.601e-03  7.338e-03
+   73    3    0     2      nan      nan        nan        nan
+   74    4    1     1   0.8635 -55.7181  2.669e-01  5.137e-01
+   78    3    0     2      nan      nan        nan        nan
+   79    5    2     2   0.9271   0.9967  2.989e-03  5.024e-03
+   83    3    0     2      nan      nan        nan        nan
+   88   10    7     2   0.6189   0.1504  7.595e-02  1.164e-01
+  120    8    5     2   0.6393   0.0898  3.718e-03  7.101e-03
+
+VERDICT: PARTIAL_BASIS
+  q_4: TRACK3_IDENTITY (L4_q4_recon = q_4 by Phase-2 identity; excluded from basis-completeness check)
+  reason: {"strict_gain": true, "residual_remains": true, "r2_b0": {"q4": 0.9192477407038551, "q6": 0.9576366991650738, "q8": 0.9464541455964233}, "r2_b1": {"q4": 1.0, "q6": 0.9943674569712481, "q8": 0.98115842290278}, "q4_status": "TRACK3_IDENTITY", "q4_note": "L4_q4_recon = m_4^Track3 / m_2^2 reproduces q_4 exactly via the Track-3 Phase-2 orbit-sum identity (verified 7.2e-16 on all 255 classes). q_4 excluded from the basis-completeness check."}
+
+Workstream 2 (inflation ladder, observational only):
+  R^2<= 25.0  N=12001  N/R^4=19.2016  late=0
+  R^2<= 50.0  N=46201  N/R^4=18.4804  late=0
+  R^2<= 75.0  N=99481  N/R^4=17.6855  late=0
+  R^2<= 100.0  N=184321  N/R^4=18.4321  late=0
+  R^2<= 125.0  N=272761  N/R^4=17.4567  late=0
+  R^2<= 150.0  N=404881  N/R^4=17.9947  late=0
+  R^2<= 175.0  N=548641  N/R^4=17.9148  late=0
+  R^2<= 200.0  N=718681  N/R^4=17.9670  late=0
+  R^2<= 225.0  N=884761  N/R^4=17.4768  late=0
+  R^2<= 250.0  N=1109761  N/R^4=17.7562  late=0
+  last_four within +- 2.76% of mean; completeness.stable=False
+
+seconds: 0.058
