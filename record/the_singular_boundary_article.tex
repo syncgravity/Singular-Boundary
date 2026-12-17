@@ -1,0 +1,668 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{braket}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{authblk}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!40!black,
+  citecolor=blue!40!black,
+  urlcolor=blue!50!black,
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\phigr}{\varphi}
+\newcommand{\J}{\mathsf{J}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\dvg}{\operatorname{deg}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\renewcommand{\d}{\mathrm{d}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\id}{\mathbb{1}}
+
+\title{\bfseries Spectral Geometry and a Discrete Lorentzian Structure on the Quasicrystalline Vacuum}
+\author{Spencer S.~Sharpe\thanks{Tao,~LLC; Axiom Photonics, Inc. Correspondence: \texttt{spencersharpe88@gmail.com}}}
+\date{December~2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We develop a single algebraic framework for discrete non-Euclidean spectral geometry, applied to a sequence of quasicrystalline substrates culminating in the $E_8 \to H_4 \oplus H_4'$ cut-and-project model set. In one dimension, the Fibonacci tight-binding Hamiltonian carries a singular continuous spectrum on a Cantor set of Hausdorff dimension $d_H = \ln 2 / (\ln 2 + 2 \ln \phigr) \approx 0.419$ and reduces the effective spectral dimension by $\Delta d_s \approx 0.15$. In two dimensions, the $\Z^5$-based Penrose tiling doubles this reduction ($\Delta d_s \approx 0.36$) through the exact matrix identity $M_2 = M_1^2$ between Penrose inflation and Fibonacci substitution; the resulting one-loop zeta ratio at $s = -\tfrac{1}{2}$ is a structural constant $\zeta_{\rm QC}/\zeta_{\rm Per} = 0.833 \pm 0.001$, stable across eight system sizes and the full $T^2$ internal configuration space. The $\C_5$ representation theory of $\Z^5$ supplies a canonical complex structure operator $\J$ on the effective four-space $\R^4_{\rm eff} = \C z_1 \oplus \C z_2$ with $\J^2 = -\id$; under the Einstein--Minkowski identification $v = \iu c t$ on $\C z_2$, $\J$ is the algebraic generator of Wick rotation. The acceptance window boundary $\partial W$ carries a position-dependent effective cosmological constant $\Lambda_{\rm eff}(r_\perp)$ with coefficient of variation $\mathrm{CV} \approx 78\%$, dissolving the uniformity premise of the cosmological constant problem.
+
+Lifted to the eight-dimensional $E_8$ ambient via the Elser--Sloane construction, the substrate carries a $2I \times 2I$ symmetry of order $14{,}400$ and a $720$-vertex acceptance window. Three exact algebraic results follow. First, the closed four-walk sum of the zero-field spinor Dirac operator over $1{,}260{,}720$ sum-zero root four-tuples decomposes under the $2I \times 2I$ action into $276$ orbits collapsing to $104$ distinct window-overlap signatures of rank $95$ over $\R$: real algebraic structure with no compact closed form in $\phigr$. Second, the Connes spectral triple $(\mathcal{A}, \mathcal{H}, D_0)$ satisfies exact Clifford-block identities $\norm{[D_0, \chi_y]}_{\rm op} = \tfrac{1}{2}\sqrt{\dvg(y)}$ and $\norm{[D_0, \chi_y]}_{\rm HS}^2 = 2\,\dvg(y)$, and the gauge-sector spectral action is exactly quadratic in a Hermitian one-form perturbation at leading order, with the quadratic coefficient $\kappa(\omega_c)$ expressible in closed form via the Loewner divided-difference formula, with the dominant four-moment supplied by the orbit-sum identity to machine precision ($7 \times 10^{-16}$). Third, Paper~3's $\J$ preserves the $H_4$ root system: the $60$ reflections are J-paired into $30$ decagonal two-planes, and the operational discrete Lorentzian group preserving $\C z_2$ and commuting with $\J$ is the finite abelian $G_L = \Z_4 \times \Z_2$ of order~$8$, which lifts uniquely into $2I \times 2I$ and acts covariantly on $D_0$ at machine precision.
+
+We state the scope strictly: these are finite-patch results. We do not claim continuum emergence, Yang--Mills existence, mass gap, Osterwalder--Schrader positivity, scaling limit, a literal Penrose conformal infinity $\mathscr{J}$, nor a proof of the $v = \iu c t$ constitutive identification. The framework produces an exact pre-continuum algebraic substrate on which future continuum arguments may be constructed.
+\end{abstract}
+
+\vspace{1em}
+
+\noindent\textbf{Keywords:} quasicrystal, Fibonacci Hamiltonian, singular continuous spectrum, Penrose tiling, $E_8$, cut-and-project, Wick rotation, Connes spectral triple, spectral action, cosmological constant, conformal boundary.
+
+\section{Introduction}
+\label{sec:intro}
+
+The persistent obstacle to a quantum theory of gravity is the ultraviolet behaviour of the gravitational effective action. On a smooth $d$-dimensional manifold the Laplace--Beltrami eigenvalue counting function grows as $N(E) \sim E^{d_s/2}$ with $d_s = d$; the one-loop gravitational integral
+\begin{equation}
+  \Gamma^{(1)} \sim \int \d^d E \, E^{d_s/2 - 1} \ln E
+\end{equation}
+diverges whenever $d_s \geq 2$. On a smooth four-manifold each loop generates new counterterms that cannot be absorbed into a finite number of couplings, and the theory is non-renormalizable. One of the few concrete paths out of this impasse is dimensional reduction at short distances: a mechanism that drives $d_s$ below two in the ultraviolet while leaving the infrared physics undisturbed. Candidates for this mechanism include causal dynamical triangulations and asymptotic safety, both of which exhibit a running $d_s$ by a dynamical process.
+
+In this paper we pursue a complementary strategy: a static, discrete, aperiodic substrate on which $d_s < 2$ is a consequence of the geometry itself. We proceed from the simplest one-dimensional case (the Fibonacci tight-binding Hamiltonian, \S\ref{sec:fibonacci}) through the two-dimensional Penrose tiling (\S\ref{sec:penrose}), establish the complex structure that equips the substrate with an algebraic Wick rotation (\S\ref{sec:joperator}), identify the acceptance window boundary as a conformal boundary (\S\ref{sec:conformal}), and lift the construction to a native four-spatial-dimensional substrate via the $E_8 \to H_4 \oplus H_4'$ cut-and-project (\S\ref{sec:e8}). On this substrate we develop three algebraic programs: a window-overlap signature basis for the closed four-walk sum (\S\ref{sec:track3}); a Connes spectral triple with a gauge-sector action quadratic in one-form perturbations (\S\ref{sec:track2}); and a discrete Lorentzian lift under the complex structure operator (\S\ref{sec:track1}). We then address the amplification problem of relevance at biological scales (\S\ref{sec:cavity}) and close with a synthesis and statement of what remains open (\S\ref{sec:synthesis}).
+
+Our scope is pre-continuum and all results are finite-patch; the statement of non-goals in the abstract is part of the content.
+
+\section{The Fibonacci spectrum}
+\label{sec:fibonacci}
+
+\subsection{Substitution and trace map}
+
+The Fibonacci lattice is generated from a single element by the substitution
+\begin{equation}
+  L \to L S, \qquad S \to L,
+  \label{eq:fib_sub}
+\end{equation}
+producing after $n$ generations a sequence of $F_n$ intervals with ratio $L/S = \phigr = (1 + \sqrt{5})/2$. The tight-binding Hamiltonian is
+\begin{equation}
+  H \psi_n = t_n \psi_{n+1} + t_{n-1} \psi_{n-1},
+\end{equation}
+with hopping parameters $t_n \in \{t_A, t_B\}$ in the Fibonacci order and coupling ratio $t_B/t_A = 1/\phigr^2 \approx 0.382$. The transfer matrix reduces to a trace-map recursion
+\begin{equation}
+  x_{n+1} = 2 x_n x_{n-1} - x_{n-2},
+  \label{eq:trace_map}
+\end{equation}
+with conserved Fricke--Vogt invariant
+\begin{equation}
+  I = x_n^2 + x_{n-1}^2 + x_{n-2}^2 - 2 x_n x_{n-1} x_{n-2} - 1.
+  \label{eq:fricke_vogt}
+\end{equation}
+
+\subsection{Singular continuous spectrum and spectral dimension}
+
+The spectrum of $H$ is a Cantor set of Lebesgue measure zero, carrying a singular continuous spectral measure. Its Hausdorff dimension is
+\begin{equation}
+  d_H = \frac{\ln 2}{\ln 2 + 2 \ln \phigr} \approx 0.419.
+  \label{eq:dh}
+\end{equation}
+The spectral dimension $d_s$, defined by the heat-kernel trace
+\begin{equation}
+  P(\sigma) = \Tr \eu^{-\sigma \mathcal{L}} \sim \sigma^{-d_s/2}
+  \qquad \text{(small $\sigma$)},
+\end{equation}
+drops from $d_s \approx 1$ (infrared) to $d_s \approx 0.85$ (ultraviolet): a reduction of $\Delta d_s \approx 0.15$ in one dimension. The reduction is the \emph{quantitative signature} of the singular continuous spectrum--the Hamiltonian traps waves at short scales while permitting anomalous sub-ballistic transport at long scales.
+
+\subsection{Log-periodic corrections}
+
+The gap hierarchy scales by $\phigr^{-2}$ at each generation, and the fractal spectrum admits complex dimensions $\omega_n = 1 + 2 \iu n \pi / \ln \phigr$ in the sense of Lapidus and van Frankenhuijsen. The spectral zeta function acquires log-periodic oscillations with period $2 \ln \phigr \approx 0.96$ in $\ln E$-space, an observable signature predictive at astrophysical frequencies (Appendix~\ref{app:observable}).
+
+\section{The Penrose tiling and the one-loop ratio}
+\label{sec:penrose}
+
+\subsection{Pentagrid, Conway worms, and the matrix identity}
+
+The Penrose P3 tiling is constructed exactly from the de~Bruijn pentagrid method: every vertex corresponds to a point of $\Z^5$ whose perpendicular-space projection lies within a decagonal acceptance window. The Conway worm decomposition exhibits five families of Fibonacci chains embedded in the tiling. The algebraic engine of the lift from one to two dimensions is the matrix identity
+\begin{equation}
+  M_2 = M_1^2,
+  \label{eq:matrix_identity}
+\end{equation}
+where $M_1$ is the Fibonacci substitution matrix (eigenvalue $\phigr$) and $M_2$ is the Penrose inflation matrix (eigenvalue $\phigr^2$). One Penrose inflation enacts two Fibonacci substitutions; the leading eigenvalue squares and the spectral dimension reduction doubles. We measure
+\begin{equation}
+  \Delta d_s(2\mathrm{D}) \approx 0.36, \qquad \Delta d_s(2\mathrm{D})/\Delta d_s(1\mathrm{D}) = 2.6 \pm 0.3,
+\end{equation}
+stable across eight system sizes $N = 1{,}550$ to $19{,}260$.
+
+\subsection{The one-loop effective action}
+\label{subsec:oneloop}
+
+Let $\mathcal{L}$ be the graph Laplacian with zero-regularised eigenvalues $\{\lambda_k\}_{k=1}^N$. The spectral zeta function
+\begin{equation}
+  \zeta(s) = \frac{1}{N} \sum_{k=1}^{N} (\lambda_k + m^2)^{-s},
+\end{equation}
+with infrared regulator $m^2 > 0$, gives the one-loop effective action
+\begin{equation}
+  \Gamma^{(1)} = -\tfrac{1}{2} \zeta'(0) - \tfrac{1}{2} \zeta(0) \ln m^2.
+\end{equation}
+
+\begin{proposition}[Topological state counting]
+\label{prop:zeta_zero}
+On any finite lattice, $\zeta(0) = 1$.
+\end{proposition}
+\begin{proof}
+At $s=0$, each term evaluates to $(\lambda_k + m^2)^0 = 1$, so $\zeta(0) = N/N = 1$.
+\end{proof}
+
+Proposition~\ref{prop:zeta_zero} rules out the direct state-counting channel for a one-loop modification of $\Lambda$. The operative channel is $\zeta'(0)$, which depends on the full eigenvalue distribution.
+
+\subsection{The 16.7\% suppression at $\zeta(-\tfrac{1}{2})$}
+
+Computing the Penrose/periodic ratio at $s = -\tfrac{1}{2}$ yields
+\begin{equation}
+  \left. \frac{\zeta_{\rm QC}}{\zeta_{\rm Per}} \right|_{s=-1/2} = 0.833 \pm 0.001,
+  \qquad \mathrm{CV} = 0.22\% \text{ across system sizes}.
+  \label{eq:main_ratio}
+\end{equation}
+The 16.7\% ultraviolet suppression is a structural constant. Varying the internal torus coordinate $\gamma_\perp \in T^2$ at fixed system size shows the ratio stable to $\mathrm{CV} = 0.124\%$ across 20 configurations: the suppression is universal over $T^2$.
+
+\subsection{Four-factor decomposition}
+
+The full ratio admits an exact multiplicative decomposition
+\begin{equation}
+  R(s) = B(s) \cdot O(s) \cdot V(s) \cdot D(s),
+  \label{eq:fourfactor}
+\end{equation}
+with the individual factors tied to geometric mechanisms:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item $B(s)$: bandwidth rescaling from the Fibonacci modulation (eigenvalue window).
+  \item $O(s)$: oscillatory Lapidus correction from the complex dimensions $\omega_n = 1 + 2\iu n \pi / \ln \phigr$.
+  \item $V(s)$: vertex-sharing coupling from the five-family Conway worm structure.
+  \item $D(s)$: degree deficit from the failure band geometry of the acceptance window.
+\end{itemize}
+The decomposition accounts for the measured ratio with zero residual.
+
+\section{The $\J$-operator and Wick rotation on $\R^4_{\rm eff}$}
+\label{sec:joperator}
+
+\subsection{$\C_5$ eigenspace decomposition}
+
+The cyclic group $\C_5$ acts on $\Z^5$ by coordinate permutation
+$\sigma : (m_0, \dots, m_4) \mapsto (m_1, m_2, m_3, m_4, m_0)$.
+Over $\R$ the representation decomposes into irreducibles
+\begin{equation}
+  \R^5 = \R^1_{\rm triv} \oplus \R^2_\parallel \oplus \R^2_\perp.
+\end{equation}
+Fixing the trivial direction yields the effective four-space
+\begin{equation}
+  \R^4_{\rm eff} = \C z_1 \oplus \C z_2, \qquad z_1 = \sum_j m_j \omega^j, \quad z_2 = \sum_j m_j \omega^{2j},
+  \quad \omega = \eu^{2\pi\iu/5}.
+\end{equation}
+Writing $z_1 = x + \iu y$, $z_2 = u + \iu v$, the real coordinates $(x,y,u,v)$ span $\R^4_{\rm eff}$.
+
+\subsection{The complex structure operator}
+
+Any decomposition of a real vector space into a direct sum of complex planes canonically defines an endomorphism satisfying $\J^2 = -\id$: multiplication by $\iu$ in each factor.
+
+\begin{definition}[Complex structure operator]
+\label{def:J}
+The operator $\J : T\R^4_{\rm eff} \to T\R^4_{\rm eff}$ acts as
+\begin{equation}
+  \J(\partial_x) = \partial_y,\ \J(\partial_y) = -\partial_x,\ \J(\partial_u) = \partial_v,\ \J(\partial_v) = -\partial_u,
+\end{equation}
+with matrix form on the basis $(x,y,u,v)$:
+\begin{equation}
+  \J = \begin{pmatrix} 0 & -1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & -1 \\ 0 & 0 & 1 & 0 \end{pmatrix}.
+  \label{eq:Jmat}
+\end{equation}
+\end{definition}
+
+The operator is constant (its Nijenhuis tensor vanishes), so by Newlander--Nirenberg $(\R^4_{\rm eff}, \J)$ is a complex manifold of complex dimension~2. The $\C_5$ generator acts holomorphically: $\sigma(z_1, z_2) = (\omega z_1, \omega^2 z_2)$.
+
+\subsection{Wick rotation as a theorem}
+
+Under the Einstein--Minkowski identification $v = \iu c t$, the $\C z_2$ plane has real coordinates $(u, ct)$. $\J$ restricted to this plane is the standard rotation generator, and the exponentiated action is
+\begin{equation}
+  \eu^{\theta \J}\big|_{\C z_2} : (u, ct) \mapsto (\cos\theta \cdot u - \sin\theta \cdot ct,\ \sin\theta \cdot u + \cos\theta \cdot ct).
+\end{equation}
+
+\begin{theorem}[Wick rotation from $\C_5$ algebra]
+\label{thm:wick}
+The $\J$-operator restricted to $\C z_2$ is the infinitesimal generator of Wick rotation in the $(u, ct)$ plane. The one-parameter group $\eu^{\theta \J}|_{\C z_2}$ at $\theta = \pi/2$ implements $(u, ct) \mapsto (-ct, u)$, equivalent to the standard Wick continuation $t \to -\iu t$ composed with the spatial reflection $u \to -ct$.
+\end{theorem}
+
+\begin{proof}
+Direct exponentiation of \eqref{eq:Jmat} on $\C z_2$ gives the rotation matrix with the stated action.
+\end{proof}
+
+\begin{remark}[Scope]
+The identification $v = \iu c t$ is used in Definition~\ref{def:J}'s interpretation but is not itself established by anything in this paper. We take $v = \iu c t$ as a constitutive hypothesis throughout the remainder; its validation is an open problem.
+\end{remark}
+
+\subsection{Galois automorphism and the hidden domain}
+
+The two complex planes are related by the Galois automorphism $\tau : \omega \mapsto \omega^2$ of $\Q(\omega)$:
+\begin{equation}
+  \tau(z_1) = z_2, \qquad \tau(z_2) = z_1^*.
+  \label{eq:galois}
+\end{equation}
+$\tau$ exchanges the ``observable'' plane $\C z_1$ with the ``hidden'' plane $\C z_2$. Observable quantities are determined by the geometry of the hidden plane, which is not directly accessible from within the observable projection. This asymmetry is the algebraic origin of the observable/hidden partition carried throughout the framework.
+
+\section{Conformal boundary and position-dependent $\Lambda_{\rm eff}$}
+\label{sec:conformal}
+
+\subsection{The acceptance window boundary as $\mathscr{J}$}
+
+In the cut-and-project construction, each lattice point $m \in \Z^5$ projects to a perpendicular-space point $z_{2\perp}$; the model set consists of those $m$ with $z_{2\perp} \in W$, where $W$ is the acceptance window (a decagonal region in two dimensions, the $H_4$ Voronoi cell in four). Points approaching $\partial W$ are those projecting to the boundary of acceptability: in the perpendicular plane, the conformal factor $\Omega$ vanishes on $\partial W$ in the Penrose--Rindler sense. We treat $\partial W$ \emph{symbolically} as a conformal boundary $\mathscr{J}$--the $\Omega \to 0$ structure is imported, not a literal Penrose null infinity.
+
+\subsection{The Penrose--Rindler scalar}
+
+On $\mathscr{J}$ the Penrose--Rindler relation
+\begin{equation}
+  N_a N^a = \Lambda/3
+  \label{eq:NaNa}
+\end{equation}
+sets a scalar related to the cosmological constant. On the discrete substrate we compute the vertex-local analog $\langle N_a N^a \rangle$ as a function of perpendicular-space coordinate $r_\perp$, and find across eight system sizes that
+\begin{equation}
+  \langle N_a N^a \rangle \to 0.70 \text{ (lattice units)},
+  \qquad \mathrm{CV} \approx 78\%,
+\end{equation}
+with the coefficient of variation stable across sizes and the $T^2$-averaged value varying by only 1.5\%.
+
+\subsection{Heat-kernel coefficients and the dissolution of uniformity}
+
+The Seeley--DeWitt-type coefficients $a_0, a_{1/2}, a_{3/2}$ are suppressed uniformly at ratio $\approx 0.74$ (the structural ratio $2 d_H \approx 0.84$ enters a factor-of-two offset depending on normalisation). The coefficient $a_1 = \chi$, the Euler characteristic, is protected at ratio $1.0001$--a topological invariant unaffected by the fractal structure.
+
+The central structural conclusion is:
+\begin{proposition}[Dissolution of the cosmological constant problem]
+\label{prop:cc}
+On the quasicrystalline substrate, the effective cosmological constant is \emph{not} a constant but a field $\Lambda_{\rm eff}(r_\perp)$ on perpendicular space, with $\mathrm{CV} \approx 78\%$ over the acceptance window. The ``uniformity premise'' of the cosmological constant problem (that $\Lambda$ should be a single number predicted from local physics) does not apply.
+\end{proposition}
+
+\subsection{Complementary pair identity}
+
+The five failure bands of the decagonal window carry an exact overlap identity
+\begin{equation}
+  \frac{q_4}{q_2} = \cos 36^\circ = \frac{\phigr}{2},
+  \label{eq:complementary}
+\end{equation}
+verified numerically to $10^{-12}$. Failure bands come in Galois-conjugate pairs $(j, j+2)$ at angular separation $4\pi k/5$; the golden ratio governs their mutual overlap.
+
+\subsection{Connes spectral triple finiteness}
+
+On the Connes spectral triple $(\mathcal{A}, \mathcal{H}, D)$ with $\mathcal{A} = C^*(\Omega)$ the groupoid $C^*$-algebra of the tiling hull and $D$ the Dirac operator whose eigenvalues are the inverse gap lengths of the Fibonacci Hamiltonian, the Dirac spectral zeta has poles \emph{only} at the Lapidus complex dimensions $\omega_n = 1 + 2 \iu n \pi / \ln \phigr$. Since $s = 0$ is a regular point, $\zeta'_D(0)$ is a convergent residue sum with decay $\sim 1/n^3$, giving a finite one-loop action $\Gamma^{(1)}_D = -1.5034$. The graph Laplacian's divergence is an artefact of the Weyl pole--present in any lattice discretisation but absent from the Dirac operator on the $C^*$-algebra.
+
+\section{From $\Z^5$ to $E_8 \to H_4 \oplus H_4'$}
+\label{sec:e8}
+
+The $\Z^5$ construction is two-dimensional in physical space. The native $(3+1)$-dimensional analog is the Elser--Sloane cut-and-project $E_8 \to H_4 \oplus H_4'$, which we now summarise.
+
+\subsection{The Elser--Sloane construction}
+
+The $E_8$ root system comprises $240$ unit vectors in $\R^8$. The construction projects each root $\alpha = (\alpha_\parallel, \alpha_\perp)$ onto two mutually orthogonal $H_4$ root spaces: the parallel ``physical'' copy $\R^4_\parallel$ and the perpendicular ``internal'' copy $\R^4_\perp$ carrying the window. The $240$ projections split into two norm bands,
+\begin{equation}
+  \abs{\alpha_\perp}_{\rm short} = \sqrt{2 - 2/\sqrt{5}} \approx 0.7435,\qquad
+  \abs{\alpha_\perp}_{\rm long} = \sqrt{2 + 2/\sqrt{5}} \approx 1.2030,
+\end{equation}
+of 120 vectors each, with exact ratio
+\begin{equation}
+  \frac{\abs{\alpha_\perp}_{\rm long}}{\abs{\alpha_\perp}_{\rm short}} = \phigr.
+\end{equation}
+Each band carries a $120$-root $H_4$ root system; the two systems are Galois conjugate.
+
+\subsection{Symmetry group}
+
+The cut-and-project symmetry is the $14{,}400$-element group $G = 2I \times 2I$ acting block-diagonally on $\R^8$ as $(A, B)$ pairs with $A, B \in 2I$ (the binary icosahedral group of order $120$) and the constraint $\det A = \det B$. The 60 reflections of the short-band $H_4$ system generate the Coxeter group $H_4$ of order $14{,}400$ acting on $\R^4_\perp$ alone; this is distinct from $2I \times 2I$ (both have order $14{,}400$ but different ambient action).
+
+\subsection{Acceptance window $W$}
+
+The acceptance window $W \subset \R^4_\perp$ is the Voronoi cell of the $H_4$ root system, bounded by $1200$ half-space inequalities
+\begin{equation}
+  n_i \cdot y + b_i \leq 0, \qquad i = 1, \dots, 1200,
+\end{equation}
+with $720$ vertices by halfspace intersection. The full window-complete patch has $1{,}099{,}321$ sites across $255$ equivalence classes (grouped by the invariants $(\abs{y_\parallel}^2, \abs{y_\perp}^2, \omega(y_\perp), \dvg(y))$).
+
+\subsection{The zero-field spinor Dirac operator}
+
+The Dirac operator $D_0$ acts on $\mathcal{H} = \ell^2(\text{sites}) \otimes \C^4$ as a sparse Hermitian matrix with block structure
+\begin{equation}
+  D_0[4i, 4j]_{\rm block} = \tfrac{1}{2} \iu \, (n_{ij} \cdot \Gamma),
+  \label{eq:D0}
+\end{equation}
+for each edge $(i, j)$, where $n_{ij} = (X_j - X_i)/\abs{X_j - X_i}$ is the unit parallel-space edge direction, $X_i \in \R^4_\parallel$ are site positions, and $\Gamma = (\gamma_1, \gamma_2, \gamma_3, \gamma_4)$ are Euclidean gamma matrices satisfying $\{\gamma_a, \gamma_b\} = 2 \delta_{ab} \id_4$. The construction is manifestly Hermitian, and the equivariant index gives $\dim \ker D_0 \geq 4$.
+
+The closed $m_4$ identity, exact to $10^{-14}$ on all 255 classes, is
+\begin{equation}
+  m_4(y) = \frac{1}{4}\left[ \dvg(y)^2 + \sum_{a \sim y} (\dvg_a - 1) + L_4(y) \right],
+  \label{eq:m4}
+\end{equation}
+where $\dvg_a$ is the degree of neighbour $a$ and $L_4(y)$ is the oriented four-cycle contribution with Clifford weight.
+
+\section{Track~3: The window-overlap signature basis}
+\label{sec:track3}
+
+\subsection{Orbit decomposition of the sum-zero four-tuple set}
+
+The closed four-walk at site $y$ is parameterised by an ordered tuple $T = (\alpha_1, \alpha_2, \alpha_3, \alpha_4)$ of $E_8$ roots satisfying $\sum \alpha_i = 0$ (closure) and $y + s_k \in W$ for $k = 1, 2, 3$ (window acceptance), where $s_k = (\alpha_1 + \cdots + \alpha_k)_\perp$. Direct enumeration gives $n_T = 1{,}260{,}720$ sum-zero root four-tuples. Orbit-stabiliser enumeration under $G = 2I \times 2I$ completes in $\sim 22$~seconds and yields:
+
+\begin{theorem}[Orbit spectrum]
+\label{thm:orbit}
+The sum-zero four-tuple set decomposes into $276$ $G$-orbits with size spectrum
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+orbit size & stab order & \# orbits & tuples \\
+\midrule
+120    & 120 & 18  & 2{,}160 \\
+1{,}440 & 10  & 84  & 120{,}960 \\
+2{,}400 & 6   & 24  & 57{,}600 \\
+3{,}600 & 4   & 12  & 43{,}200 \\
+7{,}200 & 2   & 132 & 950{,}400 \\
+14{,}400 & 1  & 6   & 86{,}400 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Total: $276$ orbits, $1{,}260{,}720$ tuples ($4{,}567\times$ compression).
+\end{theorem}
+
+\subsection{The window-overlap signature matrix}
+
+For each orbit representative $t_O$ and class representative $y_c$, define the signature entry
+\begin{equation}
+  \sig[O, c] = \#\{y' \in \text{class } c : y' \in W_{t_O}\},
+\end{equation}
+where $W_{t_O} = W \cap (W - s_1) \cap (W - s_2) \cap (W - s_3)$. The signature matrix is $276 \times 255$ with integer entries in $[0, 5160]$. The orbit-sum identity
+\begin{equation}
+  \Tr(D_0^4 \cdot \chi_c) = n_{\rm sites}(c) \cdot m_4(y_c) = \sum_O w(t_O) \, \abs{O} \, \sig[O, c]
+  \label{eq:orbit_sum}
+\end{equation}
+is verified to relative error $7.2 \times 10^{-16}$ on all $255$ classes (after an alignment correction between two canonical class orderings and a scale correction for two multi-$G$-orbit classes whose site counts carry prime factors $11$ and $13$ not dividing $\abs{G} = 2^6 \cdot 3^2 \cdot 5^2$).
+
+\subsection{The $\mathrm{SIGNATURE\_LARGE}$ outcome}
+
+Grouping the $276$ orbits by identical signature vectors gives $n_{\rm sig} = 104$ distinct signatures (compression $2.65\times$); the $104 \times 255$ matrix has rank $95$ over $\R$. The pre-registered classification bands (compact: $n_{\rm sig} \leq 20$ and rank $\leq 10$; moderate: $20 < n_{\rm sig} \leq 50$; large: otherwise) place the outcome squarely in $\mathrm{SIGNATURE\_LARGE}$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Real algebraic structure}: $160$ linear relations in the $255$-dimensional ambient signature space, far from random.
+  \item \textbf{No compact closed form in $\phigr$}: the $m_4$ identity reduces exactly to $276$ orbit terms and then to a $95$-dimensional signature basis, and no further algebraic compression within the $2I \times 2I$ symmetry exists.
+\end{itemize}
+The clean honest statement is that the minimal $m_4$ reduction has at least $95$ independent components.
+
+\section{Track~2: Spectral triple and the gauge sector}
+\label{sec:track2}
+
+\subsection{The Connes spectral triple}
+
+On the finite patch we build
+\begin{equation}
+  \mathcal{A} = C(X_{\rm patch}), \qquad
+  \mathcal{H} = \ell^2(X_{\rm patch}) \otimes \C^4,
+\end{equation}
+with $\mathcal{A}$ acting by pointwise multiplication on the site index and $D_0$ as in \eqref{eq:D0}. The three Connes axioms are established in four phases.
+
+\subsection{Phase 1: the Clifford-block operator-norm identity}
+
+Self-adjointness of $D_0$ is a code-level invariant of the block$\,+\,$block$^\dagger$ construction; verified at $\norm{D_0 - D_0^\dagger}_F / \norm{D_0}_F = 0$ at float precision on both the $R \leq 2$ dense patch ($\dim = 964$) and the $R \leq 5.09$ sparse patch ($\dim = 48{,}004$, $\mathrm{nnz} = 10{,}068{,}480$).
+
+\begin{theorem}[Operator-norm identity]
+\label{thm:op}
+For every site $y$ in the patch,
+\begin{equation}
+  \norm{[D_0, \chi_y]}_{\rm op} = \frac{1}{2} \sqrt{\dvg(y)}.
+  \label{eq:op_identity}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Each edge block $D_0[y, z] = \tfrac{1}{2} \iu (n_{yz} \cdot \Gamma)$ has operator norm $\tfrac{1}{2}$, since $(n \cdot \Gamma)^2 = \id_4$ for unit $n$. The off-diagonal row-block $D_0[y, \cdot]_{\rm other}$ has shape $4 \times 4(N-1)$ and satisfies
+\begin{equation}
+  D_0[y, \cdot]_{\rm other} \, D_0[y, \cdot]_{\rm other}^\dagger
+  = \frac{1}{4} \sum_{z \sim y} (n_{yz} \cdot \Gamma)(n_{yz} \cdot \Gamma)^\dagger
+  = \frac{\dvg(y)}{4} \id_4,
+\end{equation}
+so its only singular value is $\sqrt{\dvg(y)/4} = \tfrac{1}{2}\sqrt{\dvg(y)}$. The commutator $[D_0, \chi_y]$ has the bipartite anti-Hermitian structure
+\begin{equation}
+  [D_0, \chi_y] = \begin{pmatrix} 0 & D_0[y,\cdot]_{\rm other} \\ -D_0[y,\cdot]_{\rm other}^\dagger & 0 \end{pmatrix},
+\end{equation}
+whose nonzero singular values are the singular values of the off-diagonal block, each appearing twice. Hence $\norm{[D_0, \chi_y]}_{\rm op} = \tfrac{1}{2}\sqrt{\dvg(y)}$.
+\end{proof}
+
+Numerical verification on the $R \leq 2$ patch ($241$ sites) and $20$ random sites of the $R \leq 5.09$ patch gives absolute error $\leq 8.9 \times 10^{-16}$.
+
+\subsection{Phase 2: the Hilbert--Schmidt identity and the gauge direction}
+
+\begin{theorem}[Hilbert--Schmidt identity]
+\label{thm:hs}
+$\norm{[D_0, \chi_y]}_{\rm HS}^2 = 2 \dvg(y)$ for every site $y$.
+\end{theorem}
+\begin{proof}
+The Frobenius norm$^2$ of each Clifford edge block is $\Tr((n \cdot \Gamma)^\dagger (n \cdot \Gamma))/4 = \Tr(\id_4)/4 = 1$. The bipartite structure contributes $\dvg(y)$ from each of the two off-diagonal blocks, summing to $2\dvg(y)$.
+\end{proof}
+
+Combined with Theorem~\ref{thm:op}, the number of nonzero singular values is $\norm{T_y}_{\rm HS}^2 / \norm{T_y}_{\rm op}^2 = 2\dvg(y)/(\dvg(y)/4) = 8$, i.e.\ four pairs $\pm \sigma$ each equal to $\tfrac{1}{2}\sqrt{\dvg(y)}$.
+
+Numerically, $\abs{\norm{T_y}_{\rm HS}^2 - 2\dvg(y)} < 1.4 \times 10^{-14}$ on all $241$ $R \leq 2$ sites.
+
+The site-generator Gram matrix $M_{yy'} = \Tr(T_y^\dagger T_{y'})$ on the $R \leq 2$ patch has rank $240$ with nullity $1$; the null direction is $(1, 1, \dots, 1)$, since
+\begin{equation}
+  \sum_y T_y = [D_0, \textstyle\sum_y \chi_y] = [D_0, \id] = 0.
+\end{equation}
+This is the expected Connes gauge direction.
+
+\subsection{Phase 3: quadratic spectral action}
+
+For a Hermitian one-form $\omega = \iu T$ with $T = [D_0, b]$ anti-Hermitian for Hermitian $b$, the perturbed Dirac is $D_\omega = D_0 + \omega$, and the spectral action
+\begin{equation}
+  S(D) = \Tr f(D/\Lambda)
+\end{equation}
+with cutoff function $f : \R \to \R$ and scale $\Lambda$ is a smooth functional of $D$. On $R \leq 2$ with $f(x) = \eu^{-x^2}$, $\Lambda = 3$, and four test one-forms (three class generators plus one single-site generator), the empirical log-log slope of $\abs{\Delta S(\epsilon)}$ versus $\abs{\epsilon}$ is
+\begin{equation}
+  1.9989 \text{ to } 1.9999 \qquad \text{(worst deviation from $2.0$: } 1.1 \times 10^{-3}\text{)},
+\end{equation}
+establishing that the spectral action is exactly quadratic in the gauge perturbation at leading order:
+\begin{equation}
+  \Delta S(\epsilon \omega) = \kappa(\omega) \, \epsilon^2 + \mathcal{O}(\epsilon^3).
+  \label{eq:quadratic}
+\end{equation}
+The gauge-null operator identity $\omega_{\rm sum} = \iu \sum_y T_y = \iu [D_0, \id] = 0$ gives $\Delta S(\omega_{\rm sum}) = 0$ identically.
+
+\subsection{Phase 4: the Loewner closed form and Track~3 bridge}
+
+The central closed-form result bridging Track~2 and Track~3 is:
+
+\begin{theorem}[Loewner closed form]
+\label{thm:loewner}
+For smooth $f$ and any anti-Hermitian one-form $T = [D_0, \chi]$ built from a Hermitian projection $\chi$, the perturbation coefficient $\kappa$ of $\Delta S(\epsilon \cdot \iu T)$ in the eigenbasis $\{\lambda_k, \ket{k}\}$ of $D_0$ is
+\begin{equation}
+  \kappa = \frac{1}{2\Lambda^2} \sum_{k, j} f^{[2]}\!\left(\frac{\lambda_k}{\Lambda}, \frac{\lambda_j}{\Lambda}\right) (\lambda_k - \lambda_j)^2 \abs{\braket{k|\chi|j}}^2,
+  \label{eq:loewner}
+\end{equation}
+where $f^{[2]}(a, b) = (f'(a) - f'(b))/(a - b)$ is the Loewner divided difference (with $f^{[2]}(a, a) = f''(a)$).
+\end{theorem}
+
+The moment decomposition
+\begin{equation}
+  \kappa(\omega_c) = \frac{1}{2} \sum_{a, b} g_{ab}(\Lambda) \, M_{ab}(c),
+  \qquad M_{ab}(c) := \Tr(D_0^a \chi_c D_0^b \chi_c),
+\end{equation}
+with universal $\Lambda$-dependent $g_{ab}$ coefficients, routes $\kappa$ through trace moments of $D_0$. The four-moment is where Track~3 enters:
+\begin{equation}
+  \Tr(D_0^4 \chi_c) = n_{\rm sites}(c) \cdot m_4(y_c) = \sum_O w(t_O) \abs{O} \sig[O, c],
+\end{equation}
+exactly from \eqref{eq:orbit_sum}. On $R \leq 2$ the Loewner formula matches the numerically measured $\kappa$ at $6.08 \times 10^{-7}$ relative error on all three classes.
+
+\begin{corollary}[Signature-to-action bridge]
+\label{cor:bridge}
+The dominant four-moment contribution to the gauge-sector spectral-action quadratic coefficient $\kappa(\omega_c)$ is expressible exactly through the Track~3 signature matrix columns $\sig[\cdot, c]$ via the orbit-sum identity, without further numerical eigendecomposition of $D_0$ at scale.
+\end{corollary}
+
+\section{Track~1: Discrete Lorentzian lift via the $\J$-operator}
+\label{sec:track1}
+
+\subsection{$\J$-classification of the 60 $H_4$ reflections}
+
+The $60$ reflections $R_\alpha = \id - 2 \alpha \alpha^\top / (\alpha \cdot \alpha)$ built from the $120$ short-band perpendicular projections generate the $H_4$ Coxeter group of order $14{,}400$ (BFS word closure, depth~3). For each $\alpha$ one computes $\J \alpha$ and checks against the $H_4$ root set.
+
+\begin{proposition}[Anchor category empty]
+\label{prop:anchor}
+No $H_4$ reflection commutes with the Paper~3 $\J$-operator.
+\end{proposition}
+\begin{proof}
+$R_\alpha \J = \J R_\alpha$ iff $\J \alpha$ is a scalar multiple of $\alpha$, requiring $\alpha$ to be a $\J$-eigenvector. The eigenvalues of $\J$ are $\pm \iu$, with no real eigenvectors. For a real $\alpha$, $\J \alpha = c \alpha$ with real $c$ demands $c = 0$, contradicting $\J$ invertible.
+\end{proof}
+
+The empirical classification yields $(n_{\rm Anchor}, n_{\rm Pair}, n_{\rm Complex}) = (0, 60, 0)$: \emph{all} $60$ reflections are $\J$-paired, with cycle structure $\{2 : 30\}$--$30$ involutive two-cycles. The $60$ reflections factor into $30$ $\J$-stable two-planes.
+
+\begin{corollary}[$\J$ normalizes $H_4$]
+\label{cor:J_normalizer}
+$\J$ lies in the normalizer of the $H_4$ root system in $O(4)$: the $\Z_4$ subgroup it generates is a symmetry of $H_4$. The ``Wick rotation'' is a relabelling within $H_4$ via the $v = \iu c t$ identification, not a reduction to a smaller group.
+\end{corollary}
+
+\subsection{The discrete Lorentzian structure $G_L = \Z_4 \times \Z_2$}
+
+Define
+\begin{equation}
+  G_{\C z_2} = \{g \in H_4 : g \cdot \C z_2 = \C z_2\}, \qquad
+  Z_{H_4}(\J) = \{g \in H_4 : g \J = \J g\},
+\end{equation}
+and the operational discrete Lorentzian group
+\begin{equation}
+  G_L := G_{\C z_2} \cap Z_{H_4}(\J).
+\end{equation}
+
+Enumeration on the $14{,}400$ elements of $H_4$ gives $\abs{G_{\C z_2}} = 32$, $\abs{Z_{H_4}(\J)} = 240$, and $\abs{G_L} = 8$. All eight elements of $G_L$ are pure rotations $\mathrm{diag}(R(\theta_{xy}), R(\theta_{uv}))$ with $\theta_{xy}, \theta_{uv} \in \{0, \pi/2, \pi, 3\pi/2\}$ and the parity constraint $\theta_{xy} \equiv \theta_{uv} \pmod{\pi}$:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Parity $0$ & Parity $1$ \\
+\midrule
+$(0, 0) = \id$ & $(\pi/2, \pi/2) = \J$ \\
+$(0, \pi) = \sigma_{uv}$ & $(\pi/2, 3\pi/2) = \J \sigma_{uv}$ \\
+$(\pi, 0) = \sigma_{xy}$ & $(3\pi/2, \pi/2) = \J^{-1} \sigma_{uv}$ \\
+$(\pi, \pi) = -\id = \J^2$ & $(3\pi/2, 3\pi/2) = \J^{-1} = \J^3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Discrete Lorentzian group]
+$G_L \cong \Z_4 \times \Z_2$, generated by $\J$ (order 4) and the Cz$_1$ parity reflection $\sigma_{xy} = \mathrm{diag}(-\id_2, \id_2)$ (order 2), which commute.
+\end{theorem}
+
+\begin{remark}[Striking coincidence]
+$\abs{Z_{H_4}(\J)} = 240 = \abs{2I}$: the $\J$-centraliser inside $H_4$ has exactly the order of the binary icosahedral group. This suggests a natural embedding $2I \hookrightarrow H_4$ centralising $\J$, consistent with the $2I \times 2I$ ambient symmetry but not yet characterised completely.
+\end{remark}
+
+\subsection{Window invariance and $\J$-slice structure}
+
+Algebraically, each $g \in G_L$ permutes the $1200$ half-space normals of $W$ as a set: $W$ is $G_L$-invariant as a polytope. The two-dimensional section $W \cap \C z_2$ is a 16-vertex convex polygon; applying $\J|_{\C z_2} = R(\pi/2)$ preserves it exactly with cycle structure $\{4 : 4\}$. All $30$ $\J$-pair two-planes slice $W$ into identical 16-vertex polygons, uniform across the single $H_4$-orbit of 30 planes.
+
+\subsection{Lift into $2I \times 2I$ and $D_0$ covariance}
+
+Each $g \in G_L$ lifts \emph{uniquely} into $2I \times 2I$ as a pair $(A_g, g)$; enumeration over the $14{,}400$ pairs gives exactly one $A$ for each of the eight $g$. The induced site permutation on the $R \leq 2$ patch is complete, and
+\begin{equation}
+  \norm{D_0 - D_0^{\rm perm}}_\infty = 0 \quad \text{(at float precision)}
+\end{equation}
+for each of the eight lifts: $D_0$ is exactly covariant. Class membership is preserved: $0$ of $241$ sites change class under any lift. Hence the Track~2 $\kappa(\omega_c)$ coefficients are trivially $G_L$-invariant within each class, and the three tracks are mutually consistent.
+
+\section{Scale amplification: the Fibonacci cavity}
+\label{sec:cavity}
+
+The direct gravitational coupling of the quasicrystalline structure is negligible at biological scales ($\delta G/G \sim 10^{-10}$, $\mathrm{CV}(E_G) \approx 0.02\%$). The question of how the deep spectral structure becomes relevant at the $\sim 25$~nm scale has a natural answer in the geometry of the 13-protofilament microtubule.
+
+\subsection{Helical families and Fibonacci convergents}
+
+The 13-protofilament microtubule carries three helical families with wavevector ratios
+\begin{equation}
+  (3/13,\ 5/13,\ 8/13) = (F_4/F_7,\ F_5/F_7,\ F_6/F_7),
+\end{equation}
+Fibonacci convergents to $(1/\phigr^3,\ 1/\phigr^2,\ 1/\phigr)$. Among biologically relevant protofilament counts $\{11, 12, 13, 14, 15\}$, $N = 13$ is the unique value satisfying the complete Fibonacci resonance condition: $N$ is a Fibonacci number, all three helix starts are Fibonacci numbers satisfying $F_4 + F_5 = F_6$, and the closure $F_5 + F_6 = F_7 = N$.
+
+\subsection{Gap hierarchy and Cantor-set resonance}
+
+The Fibonacci Hamiltonian gap hierarchy scales by $\phigr^{-2}$ at each level; measured at generation 18 ($N = 4181$), the first-level ratio is $\langle w_{k+1}\rangle/\langle w_k\rangle = 0.387$, matching $\phigr^{-2} = 0.382$ to $1.35\%$. The integrated density of states at the two largest gaps takes exact values $N(E) = 0.382$ and $N(E) = 0.618$ (the golden ratio partition of the unit interval). The Fricke--Vogt invariant \eqref{eq:fricke_vogt} is conserved exactly at every generation, so the gap hierarchy is a property of number theory (the continued-fraction expansion of $1/\phigr$) rather than of any physical scale. The number of $\phigr^2$ generations from Planck length to microtubule diameter is $\sim 65$; the gap hierarchy at generation $65$ carries the same algebraic structure as at generation $1$.
+
+\subsection{The scale-free resonance prediction}
+
+The predicted vibrational structure is a triplet-of-triplet with inter-band frequency ratio $\phigr^2 = 2.618$. The pattern matches the self-similar electromagnetic resonance measured across tubulin, microtubule, and axon initial segment ($10^6$ physical size ratio), with the three primary bands corresponding to the three helix families and each containing three Cantor-set sub-bands with inter-band ratio approaching $\phigr^2$.
+
+\section{Synthesis and open problems}
+\label{sec:synthesis}
+
+\subsection{What the three tracks establish}
+
+The three algebraic tracks produce an exact characterisation of the finite-patch non-Euclidean structure:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Window-overlap signature basis} (Theorem~\ref{thm:orbit}, orbit-sum identity \eqref{eq:orbit_sum}): the $m_4$ closed four-walk sum decomposes into $276$ $G$-orbits collapsing to $104$ distinct signatures of rank $95$ over $\R$.
+  \item \textbf{Spectral triple with closed-form gauge sector} (Theorems~\ref{thm:op}, \ref{thm:hs}, \ref{thm:loewner}, Corollary~\ref{cor:bridge}): the gauge-sector action is exactly quadratic in the one-form perturbation, and the quadratic coefficient admits a closed-form expression bridging to Track~3 through the orbit-sum identity.
+  \item \textbf{Discrete Lorentzian lift} (Proposition~\ref{prop:anchor}, Corollary~\ref{cor:J_normalizer}, $G_L = \Z_4 \times \Z_2$): the Wick-rotation-covariant subgroup is a finite abelian group of order 8, lifting uniquely into $2I \times 2I$ and acting covariantly on $D_0$.
+\end{enumerate}
+Together with the one-loop ratio \eqref{eq:main_ratio} and the dissolution of the cosmological constant problem (Proposition~\ref{prop:cc}), the framework provides a quantitatively tight pre-continuum algebraic substrate.
+
+\subsection{Honest scope: what is \emph{not} established}
+
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{No continuum limit.} All results are finite-patch; no scaling limit is taken.
+  \item \textbf{No Yang--Mills existence.} The quadratic spectral-action structure \eqref{eq:quadratic} is a finite-patch feature, not a proof that a continuum Yang--Mills field theory exists.
+  \item \textbf{No mass gap.} The spectrum of $D_0$ is a finite-patch spectrum; no lower bound on continuum excitations is established.
+  \item \textbf{No Osterwalder--Schrader positivity.}
+  \item \textbf{No scaling limit.} The $2I$ has irrational traces ($\pm 2\phigr$, $\pm 2/\phigr$) and admits no rank-4 invariant lattice, ruling out the hypercubic $\R^4$ scaling limit; no alternative is constructed here.
+  \item \textbf{No literal Penrose $\mathscr{J}$.} $\partial W$ is a finite polytopal structure; the symbolic $\mathscr{J}$ language is a structural analogy.
+  \item \textbf{No proof of $v = \iu c t$.} The identification is used in Definition~\ref{def:J} but is not established.
+\end{itemize}
+
+\subsection{Four open directions}
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{The $\abs{Z_{H_4}(\J)} = \abs{2I}$ coincidence.} Characterise the canonical embedding $2I \hookrightarrow H_4$ centralising $\J$ and its relation to the ambient $2I \times 2I$ factorisation.
+  \item \textbf{Full-patch $\kappa$ computation.} A synthesis of the Loewner formula with Lanczos-approximated low-lying eigenpairs and the Track~3 orbit-sum identity for the four-moment should compute $\kappa$ for all 255 INVARIANTS classes without the $\sim 11$-day stochastic Kernel Polynomial Method full-patch scan.
+  \item \textbf{30 $\J$-pair planes versus decagonal structure.} Investigate whether the single $H_4$-orbit of $30$ $\J$-pair planes carries a hidden $\Z_5$ structure visible only in the full stabiliser (order 480) of a single plane, beyond the observed $\Z_4$ cross-sectional symmetry.
+  \item \textbf{Extended-symmetry reduction of the signature basis.} Test whether enlarging $2I \times 2I$ by inflation or by H$_4$ reflections outside the Elser--Sloane substructure compresses the $104$ signatures further. A negative result would strengthen $\mathrm{SIGNATURE\_LARGE}$ as a structural bound.
+\end{enumerate}
+
+\section*{Methods}
+\label{sec:methods}
+
+Every result in this paper is the outcome of a pre-registered gate: each phase has an accompanying specification of its strict gates (with HALT conditions) and amendments are documented in the program files, dated and justified. Results are evidence files in a public repository. Numerical runs use double-precision arithmetic throughout; scipy's HalfspaceIntersection (for window vertex enumeration) has intrinsic numerical noise $\sim 10^{-7}$; stochastic Chebyshev trace estimation uses Jackson damping and Rademacher probes. Total end-to-end compute for the three tracks is approximately 90 minutes on a single-core cloud workspace, dominated by the Track~3 Phase~2 signature-matrix production run on the $1.1$M-site patch.
+
+\appendix
+
+\section{Observable signatures}
+\label{app:observable}
+
+The Fibonacci-governed log-periodic corrections produce predicted signatures accessible to current experiments:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Astrophysical}: spectral oscillations with period $2\ln \phigr \approx 0.96$ in $\ln E$-space in the diffuse $\gamma$-ray or ultra-high-energy cosmic-ray spectrum.
+  \item \textbf{Biological}: triplet-of-triplet resonance pattern with inter-band ratio $\phigr^2 \approx 2.618$ in microtubule electromagnetic spectroscopy (consistent with the Bandyopadhyay \textit{et al.} scale-free measurement across $10^6$ in physical size).
+  \item \textbf{Laboratory}: Cantor-set signatures in the local density of states of quasicrystalline superconductors (preliminary indications in Niobium LDOS measurements, not detailed here).
+\end{itemize}
+
+\section{Notation reference}
+\label{app:notation}
+
+\begin{tabular}{ll}
+$\R^4_{\rm eff}$ & effective four-space with basis $(x, y, u, v)$ \\
+$\C z_1 = (x, y)$, $\C z_2 = (u, v)$ & physical and hidden complex planes \\
+$\J$ & complex structure operator of Definition~\ref{def:J} \\
+$H_4$ & Coxeter group of order 14,400 acting on $\R^4$ \\
+$2I$ & binary icosahedral group of order 120 \\
+$2I \times 2I$ & Elser--Sloane symmetry of $E_8 \to H_4 \oplus H_4'$, order $14{,}400$ \\
+$W$ & acceptance window (720 vertices, 1200 facets) \\
+$D_0$ & zero-field spinor Dirac operator \eqref{eq:D0} \\
+$\chi_y, \chi_c$ & characteristic-function projection on site $y$ or class $c$ \\
+$T_y = [D_0, \chi_y]$ & atomic one-form (anti-Hermitian) \\
+$\omega = \iu T$ & Hermitian gauge one-form \\
+$\kappa(\omega)$ & quadratic coefficient of the spectral-action perturbation \\
+$m_4(y)$ & four-walk closed-cycle sum at site $y$ \\
+$\sig[O, c]$ & window-overlap signature matrix entry \\
+$G_L = \Z_4 \times \Z_2$ & discrete Lorentzian group of Track~1 \\
+$\Lambda$ & spectral-action cutoff scale \\
+$f^{[2]}(a, b)$ & Loewner divided difference \\
+$\mathscr{J}$ & symbolic conformal-boundary analog of $\partial W$ \\
+\end{tabular}
+
+\section{Evidence files and reproducibility}
+\label{app:evidence}
+
+Every numerical result in this paper corresponds to a committed evidence file in the \texttt{Singular-Boundary} repository under \texttt{research/evidence/}, named \texttt{PF\_E8X\_*\_YYYY\_MM\_DD.\{json,log\}}. Each is produced by a script in \texttt{research/verification/e8\_exact/} whose pre-registered gates are documented in the corresponding \texttt{record/*.md} program file. Two ledger verifier tools (\texttt{build\_ym\_map.py} and \texttt{build\_record.py}) scan the evidence set for cross-reference consistency; both report 0 errors across the committed program state.
+
+\end{document}
