@@ -1744,6 +1744,33 @@
     }
    ],
    "note": "Written by Claude; no human review. Pre-registered as Amendment A3 in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md (appended 2026-12-17). Step 2 Stage 1 of the three-step follow-up sequence; Stage 2 (full 6/8-tuple orbit-sum identity enumeration with Phase-2-analog gates P1/P2/P3) pre-registered in A3 but NOT run -- the combinatorial scale (~10^7 6-tuples, ~10^9 8-tuples before orbit reduction) is a local-run / larger-compute task."
+  },
+  {
+   "id": "E-E8XINHBASISQ468-A4",
+   "what": "E8-X-INH-BASIS-Q468 Amendment A4 (Step 3): direct SVD test of the pre-registered within-family F_sig + F_B0 dim-2 conjecture. For each >=3-class degree family, SVD of centered sig[:, c] projected against {const, x^2, y^2, omega}. Gate (i) F_SIG_RANK_1 fails on 28/33 families (5 passes all forced by dimensional saturation at n = 5). Effective rank = max(0, n - 4) in every family: within-family signature content is FULL-RANK. VERDICT F_SIG_RANK_GT1 (conjecture REFUTED). The within-family rank-2 ceiling observed empirically under B_1' and B_2 was a feature-engineering artifact, not an algebraic bound. PARTIAL_BASIS on q_6 / q_8 is NOT lower-bounded by a structural obstruction; it is bounded by the polynomial order of the feature families tested.",
+   "status": "recorded",
+   "how": "python3 scripts/verify_within_family_rank2.py --seed 20261216; needs numpy only; reads frozen inputs by SHA-256 pinned at run time; < 0.1 s on the cloud workspace (17 Dec 2026)",
+   "script": [
+    {
+     "path": "scripts/verify_within_family_rank2.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V5_RANK2_2026_12_17.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V5_RANK2_2026_12_17.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V5_RANK2_2026_12_17_VERDICT.md",
+     "ref": "main"
+    }
+   ],
+   "note": "Written by Claude; no human review. Pre-registered as Amendment A4 in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md. The pre-reg conjecture is refuted; the resulting negative but informative finding is recorded honestly rather than reframed. Step 2 Stage 2 (full 6/8-tuple orbit-sum identities) is the clear next test."
   }
  ]
 }

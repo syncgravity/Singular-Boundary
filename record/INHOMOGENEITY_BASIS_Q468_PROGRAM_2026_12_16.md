@@ -361,3 +361,88 @@ its gates are frozen before any local enumeration.
   `E-E8XINHBASISQ468-A3`.
 - The `WALK_CLOSURE_*` verdict label is reported alongside the standard
   `PARTIAL_BASIS / BASIS_COMPLETE_CANDIDATE / CONFOUNDED_NO_STRATA` label.
+
+---
+
+## Amendment A4 (2026-12-17): Step 3 / Option 3 — algebraic verification of the
+## within-family rank-2 ceiling under the F_sig + F_B0 decomposition
+
+**Motivation.** Steps 1 (A2) and Step 2 Stage 1 (A3) together establish the
+empirical finding:
+
+- Under B_1′ and B_2 (all features that factor as "signature-only" × "B_0-only"),
+  within-family extras after orthogonalization against B_0^fam = {const, x², y²}
+  collapse to **rank 2** in every ≥3-class family of the frozen enumeration.
+- Under B_3 (features that cross-multiply q_4 with within-family B_0^fam
+  coordinates, exercising the tensor product F_sig ⊗ F_B0), the ceiling
+  shatters — every family saturates its remaining degrees of freedom.
+
+Step 3 upgrades this from a repeated empirical observation to a precise,
+computationally-verifiable **algebraic statement** on the patch.
+
+### Precise statement
+
+For each degree `d` present in E8-X-GRAV-R2D with ≥ 3 classes, define:
+
+- **M_sig(d)** = the 276 × n_d matrix with columns `sig[:, c] − centroid_d`
+  (centered Track-3 signature columns of the d-family's classes), where
+  `centroid_d = mean over c in d-family of sig[:, c]`.
+
+- **M_B0(d)** = the 3 × n_d matrix with rows `x²(c) − mean, y²(c) − mean,
+  ω(c) − mean` across c in the d-family.
+
+**Patch-level claim.** For every ≥3-class degree family `d`:
+
+> (i) **F_sig restricted to family d has within-family rank 1:**
+>
+> rank(M_sig(d)) = 1 at computational precision — i.e. the matrix has
+> **one dominant singular value and the rest are at numerical noise**.
+> Pre-registered gate: `σ_2(M_sig(d)) / σ_1(M_sig(d)) ≤ 10^-8`.
+>
+> (ii) **F_B0 contributes exactly one additional direction orthogonal to
+> {const, x², y²}:**
+>
+> After orthogonalizing M_B0(d) against the span of `(x² − mean)` and
+> `(y² − mean)`, the residual direction (= `ω − proj_{x², y²}(ω)`) has
+> nonzero norm:
+> `‖resid_ω(d)‖_2 ≥ 10^-6 · ‖ω(d) − mean(d)‖_2`.
+>
+> (iii) **The two directions in (i) and (ii) are not collinear:**
+>
+> The angle between the F_sig top singular vector and the F_B0 residual
+> ω direction satisfies `|cos θ| ≤ 1 − 10^-4`.
+>
+> **Combined conclusion:** `dim(F_sig^fam + F_B0^fam  mod  B_0^fam) = 2` on
+> every ≥3-class family of the frozen E8-X-GRAV-R2D enumeration.
+
+### Verdict labels (pre-registered)
+
+- **F_SIG_RANK_1_VERIFIED** — (i) holds with `σ_2/σ_1 ≤ 10^-8` on every
+  ≥3-class family; (ii) and (iii) hold on every such family. The patch-level
+  F_sig + F_B0 dim-2 theorem is established computationally.
+- **F_SIG_RANK_1_APPROXIMATE** — (i) holds with `σ_2/σ_1 ≤ 10^-4` but
+  `> 10^-8` on at least one family; (ii) and (iii) hold on every family. The
+  rank-2 ceiling is confirmed to numerical precision; a tighter gate would
+  require higher-precision arithmetic.
+- **F_SIG_RANK_GT1** — `σ_2/σ_1 > 10^-4` on at least one family. The rank-2
+  conjecture fails on the patch.
+
+### Why this matters
+
+If F_SIG_RANK_1_VERIFIED, the PARTIAL_BASIS verdict on q_6 and q_8 is upgraded
+from "observation" to **structural obstruction with a definite source**: within
+each degree family on the patch, there are at most 2 degrees of freedom of
+class-moment-ratio variation that are reachable by any combination of
+signature-derived and B_0-derived scalars (without tensor products). The
+residual q_6 / q_8 variance that B_2 cannot explain (after walk closure in
+B_3 handles its share) is the part that lives outside F_sig + F_B0 on this
+patch — pointing directly at the Stage-2 orbit-sum identity enumeration for
+m_6, m_8 or at a feature outside the class-scalar frame entirely.
+
+### Deliverables (A4)
+
+- `scripts/verify_within_family_rank2.py` — the verifier. Numpy + scipy;
+  < 5 s on the cloud workspace.
+- `research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V5_RANK2_2026_12_17.{json,log,VERDICT.md}`.
+- In-place ledger amendment (A4 section on the existing row) and new evidence
+  item `E-E8XINHBASISQ468-A4`.
