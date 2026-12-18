@@ -257,10 +257,20 @@ def main():
         p3bpp_b = worst_herm < 1e-12
         P(f"  P3B''(b) Hermiticity (all {len(all_pairs)} pairs): worst ||om+ - h.c.||_1/dim = {worst_herm:.3e}  {'PASS' if p3bpp_b else 'FAIL'}  ({time.time() - t_herm:.1f}s)")
 
-        # Off-diagonal kappa measurements
-        kappa_pair = {}  # kappa(omega_c + omega_c')
+        # Off-diagonal kappa measurements with per-pair JSONL checkpoint.
+        # Resume support: read any pair already written to the checkpoint file.
+        checkpoint_path = "phase3bpp_stage2_checkpoint.jsonl"
+        kappa_pair = {}
+        if os.path.exists(checkpoint_path):
+            with open(checkpoint_path) as cf:
+                for line in cf:
+                    d = json.loads(line)
+                    kappa_pair[(int(d["c1"]), int(d["c2"]))] = float(d["kappa_sum"])
+            P(f"  Resuming from checkpoint: {len(kappa_pair)}/{len(all_pairs)} pairs already done")
+        pairs_remaining = [p for p in all_pairs if p not in kappa_pair]
+        P(f"  Pairs to compute: {len(pairs_remaining)}")
         t_off_sweep = time.time()
-        for i_pair, (c1, c2) in enumerate(all_pairs):
+        for i_pair, (c1, c2) in enumerate(pairs_remaining):
             om_sum_sp = omegas[c1] + omegas[c2]
             H_pert = H + EPS * om_sum_sp
             t_k = time.time()
@@ -268,6 +278,9 @@ def main():
             ds = tr_f_pert - tr_f_D0
             kappa_sum = float(ds / (EPS ** 2))
             kappa_pair[(c1, c2)] = kappa_sum
+            # Per-pair checkpoint: append to JSONL after each successful measurement
+            with open(checkpoint_path, "a") as cf:
+                cf.write(json.dumps(dict(c1=c1, c2=c2, kappa_sum=kappa_sum, elapsed=round(time.time() - t_k, 2))) + "\n")
             if (i_pair + 1) % 10 == 0 or i_pair == 0 or i_pair == len(all_pairs) - 1:
                 elapsed = time.time() - t_off_sweep
                 eta = elapsed * (len(all_pairs) - i_pair - 1) / max(i_pair + 1, 1)
