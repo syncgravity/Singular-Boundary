@@ -232,6 +232,20 @@ def enumerate_shard(args):
         print(f"[shard a1={a1_start}:{a1_stop}] a1={a1} done in "
               f"{time.time()-t_a1:.0f}s, running total tuples={n_tuples}",
               flush=True)
+        # Per-a1 JSONL checkpoint: incremental on-disk save so no progress
+        # is lost if the process is killed mid-shard.  The final pickle
+        # (below) is the authoritative output; this .jsonl is a recovery
+        # log you can tail, cat, or parse to inspect partial progress.
+        jsonl_path = str(checkpoint_path).replace(".pkl", "_progress.jsonl")
+        with open(jsonl_path, "a") as prog_f:
+            prog_f.write(json.dumps(dict(
+                a1=int(a1),
+                a1_range=(int(a1_start), int(a1_stop)),
+                n_tuples=int(n_tuples),
+                seconds_elapsed=round(time.time() - t0, 2),
+                seconds_this_a1=round(time.time() - t_a1, 2),
+                m6_accum_snapshot={str(k): float(v) for k, v in m6_accum.items() if abs(v) > 1e-14},
+            )) + "\n")
     with open(checkpoint_path, "wb") as f:
         pickle.dump(dict(m6_accum=m6_accum, n_tuples=n_tuples,
                           a1_range=(a1_start, a1_stop),

@@ -1,17 +1,30 @@
 # Stage 2 local-run package — 6-tuple and 8-tuple Track-3 orbit-sum identities
 
-## Status (2026-12-17 revision)
+## Status (2026-12-18 revision)
 
-Two fixes shipped from the initial version:
+Four fixes have shipped since the initial version. The first two were in the
+2026-12-17 revision; the last two are new today.
 
-- **BFS site enumeration** is now implemented and verified in-cloud (184,321 sites
-  at |x|² ≤ 100 exactly matches the main repo's R2D count). No more empty-array
-  crash.
-- **Clifford 6-tensor weight** is now vectorized over inner (a_5, a_6) pair batches
-  via precomputed γ-matrix products.
+- **BFS site enumeration** implemented and verified in-cloud (184,321 sites at
+  |x|² ≤ 100 exactly matches the main repo's R2D count). No more empty-array
+  crash on launch.
+- **Clifford 6-tensor weight** vectorized over inner (a_5, a_6) pair batches via
+  precomputed γ-matrix products.
+- **Per-a1 JSONL progress checkpoint** (NEW 2026-12-18): the 6-tuple shell now
+  appends a progress line to `<checkpoint-dir>/shard_NNN_progress.jsonl` after
+  each outer-loop a1 iteration completes, carrying `(a1, n_tuples, elapsed,
+  m6_accum_snapshot)`. The final `.pkl` is still the authoritative shard
+  output, but the JSONL lets you tail progress even if stdout is buffered
+  across multiprocessing workers (which was the silent-run-for-5-hours
+  failure mode in the previous attempt).
+- **8-tuple safety guard** (NEW 2026-12-18): `stage2_eighttuple_enumerate.py`
+  now refuses to run without the explicit `--i-know-this-takes-days` flag.
+  The 6-tuple and 8-tuple scripts sit side-by-side in the same directory with
+  adjacent names; the guard exists so that tabbing through and launching the
+  wrong script loses no overnight runs.
 
-The scripts are correct math-wise. But there is an honest compute-envelope
-problem I need to flag before you run them.
+The scripts are correct math-wise. But there is still an honest compute-envelope
+problem to flag before you run them.
 
 ## Compute envelope — the honest problem
 
@@ -148,10 +161,79 @@ python3 scripts/stage2_sixtuple_enumerate.py \
 If the shell complains about running out of memory, drop `--max-x2` to 50 (12
 classes, much smaller site arrays).
 
+## While it runs — tail the progress file
+
+Progress now writes to one JSONL per worker, under the checkpoint dir:
+
+```bash
+# in another terminal, while the run proceeds
+tail -f stage2_6tuple_run/shard_*_progress.jsonl
+```
+
+Each line records `(a1, n_tuples, elapsed, m6_accum_snapshot)` as of that
+a1 iteration completing. If stdout is buffered and nothing shows up on the
+console for an hour, the JSONLs will tell you whether workers are alive
+and advancing. If the JSONLs ALSO stop advancing for hours, the workers
+are stuck (kill and re-try).
+
+## Pre-flight sanity check (recommended before any overnight run)
+
+Before committing an overnight run, do a bounded dry run at origin-only to
+confirm the script loads inputs correctly, builds the site cache without
+errors, and the workers actually launch and produce progress lines. **A single
+a1 iteration at `--max-x2 0` takes roughly 10-15 minutes on a 4-core laptop**
+(the inner Clifford-weight computation runs on all 240^5 tuples regardless of
+`max_x2`; the restriction only trims the class-site accumulator, which is a
+small fraction of total work). Budget ~20 minutes for this check.
+
+```bash
+python3 scripts/stage2_sixtuple_enumerate.py \
+    --workers 1 \
+    --checkpoint-dir /tmp/stage2_dryrun \
+    --max-x2 0 \
+    --prefix-a1-stop 1 \
+    --time-limit-sec 1500
+```
+
+Expect (within the 1500 s limit):
+- `[bfs] done: 1 sites in 0s` (origin only).
+- `[shard a1=[0,1)] setup done in 0s`.
+- `[shard a1=0:1] a1=0 done in NNNs, running total tuples=M` with M on the
+  order of 1e8 (every tuple pair for a1=0 was examined).
+- `/tmp/stage2_dryrun/shard_000_progress.jsonl` contains one line with
+  `"a1": 0` and a non-empty `m6_accum_snapshot`. The origin's `m6_accum_snapshot`
+  value should be in the range of ~1e5 to ~1e6 at this prefix depth (a 1/240
+  slice of the full origin m_6 = 1,079,376.7).
+
+If this dry run finishes and shows a non-zero origin m6 snapshot, the
+overnight-sample run with `--prefix-a1-stop 10` on your real patch should
+also start cleanly. If the dry run hangs past 1500 s with no progress line
+in the JSONL, the inner loop is stuck (kill, send me the output, we
+debug before committing more compute).
+
+### Faster alternative (no compute)
+
+If you'd rather skip the ~20 minute dry run, you can validate the inputs
+themselves (E8 roots, γ matrices, window facets) match the main-repo
+INVARIANTS by running a direct matrix-power check:
+
+```python
+# ~5 seconds, confirms inputs are self-consistent with INVARIANTS
+# (not included as a script; see /tmp/claude-notes for the idea)
+# Compute m_2(origin), m_4(origin), m_6(origin) via Tr(D_0^k)[origin]
+# on the small R<=2 patch and compare to stored values
+# (m_2 = 120, m_4 = 10373.7, m_6 = 1079376.7 for origin).
+```
+
+This only tests the INPUT ARRAYS (R8, GAM, NW, bW) are consistent with the
+main repo's enumeration — it doesn't test the orbit-sum formula or the inner
+loop. The full dry-run is the only way to verify those on your hardware.
+
 ## What to send back
 
 - `stage2_6tuple_run/state.json`
 - `stage2_6tuple_run/per_class_m6.jsonl`
+- `stage2_6tuple_run/shard_*_progress.jsonl` (recoverable partial state if the run was interrupted)
 - Approximate wall-clock and machine specs
 - A note on whether the partial per-class sums look proportional to prefix
   coverage (10/240 ≈ 4 %)
