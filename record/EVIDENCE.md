@@ -79,6 +79,7 @@ As of 2026-12-17.
 | [E-E8XINHBASISQ468-A2](#e-e8xinhbasisq468-a2) | recorded | E8-X-INH-BASIS-Q468 Amendment A2 (B_2): extra-matrix extension outside the 276-orbit signature matrix -- INVARIANTS neighborhood/curvature columns, phi-inflation image & lineage descriptors, degree-family centroids, and non-signature shell descriptors (33 new cols; 65 kept / 7 dropped after column-pivoted-QR de-collinearization). Substantial pooled improvement over B_1': q_6 RMS 3.74e-2 -> 1.67e-2 (55% cut), q_8 RMS 1.79e-1 -> 8.30e-2 (54% cut). VERDICT PARTIAL_BASIS (same pre-reg rule). Within-family rank-2 ceiling persists under B_2 extras as well. |
 | [E-E8XINHBASISQ468-A3](#e-e8xinhbasisq468-a3) | recorded | E8-X-INH-BASIS-Q468 Amendment A3 (B_3, Step 2 Stage 1): walk-closure features through the Track-3 Phase-2 m_4 identity (polynomial in q_4, q_4 cross with B_0, Wick-like m_2 products -- 10 new columns on top of B_2). Strictly beats B_2 pooled: q_6 RMS 1.67e-2 -> 1.25e-2 (25% cut); q_8 8.30e-2 -> 6.06e-2 (27% cut). WALK_CLOSURE_PARTIAL -- strict gain, residual > 1e-6, pointing at genuinely connected 6/8-walk content and the Stage-2 orbit-sum identity enumeration (pre-registered in A3, not run in-session). Pure polynomial-in-q_4 saturates at order 2. Within-family rank-2 ceiling SHATTERS under B_3 cross-terms (F_sig x F_B0 products like q_4*x_2), sharpening the conjecture that F_sig + F_B0 modulo B_0^fam has dimension exactly 2 per family -- candidate for Step 3 (Option 3) proof. |
 | [E-E8XINHBASISQ468-A4](#e-e8xinhbasisq468-a4) | recorded | E8-X-INH-BASIS-Q468 Amendment A4 (Step 3): direct SVD test of the pre-registered within-family F_sig + F_B0 dim-2 conjecture. For each >=3-class degree family, SVD of centered sig[:, c] projected against {const, x^2, y^2, omega}. Gate (i) F_SIG_RANK_1 fails on 28/33 families (5 passes all forced by dimensional saturation at n = 5). Effective rank = max(0, n - 4) in every family: within-family signature content is FULL-RANK. VERDICT F_SIG_RANK_GT1 (conjecture REFUTED). The within-family rank-2 ceiling observed empirically under B_1' and B_2 was a feature-engineering artifact, not an algebraic bound. PARTIAL_BASIS on q_6 / q_8 is NOT lower-bounded by a structural obstruction; it is bounded by the polynomial order of the feature families tested. |
+| [E-E8XSPTRIPR5CHECKPOINT](#e-e8xsptripr5checkpoint) | recorded | E8-X-SPTRIP R<=5.09 scaling checkpoint milestone: stitches Phase 3B' (R<=2 dense), Phase 3B'' Stage 1 (R<=5.09 KPM diagonals), Phase 3B'' Stage 2 (R<=5.09 KPM 14x14 matrix with amended gate (d)), sigma class permutation on 255 INVARIANTS classes (66 defined with cycle structure {1:37, 2:7, 3:2, 4:1, 5:1}), and the M_1 inflation-transfer analysis (no literal operator equivariance; Q(phi) only asymptotic through sector decomposition). m^2_min_matrix(R<=2) = 1.252 -> m^2_min_matrix(R<=5.09) = 2.789, ratio 2.23x. Off-diagonal lift effect decays from +49% at R<=2 to -0.54% at R<=5.09. |
 
 ### E-LP
 
@@ -855,6 +856,23 @@ E8-X-INH-BASIS-Q468 Amendment A4 (Step 3): direct SVD test of the pre-registered
 - Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_V5_RANK2_2026_12_17.log](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V5_RANK2_2026_12_17.log)
 - Data or record: [PF_E8X_INHOMOGENEITY_BASIS_Q468_V5_RANK2_2026_12_17_VERDICT.md](../research/evidence/PF_E8X_INHOMOGENEITY_BASIS_Q468_V5_RANK2_2026_12_17_VERDICT.md)
 - Note: Written by Claude; no human review. Pre-registered as Amendment A4 in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md. The pre-reg conjecture is refuted; the resulting negative but informative finding is recorded honestly rather than reframed. Step 2 Stage 2 (full 6/8-tuple orbit-sum identities) is the clear next test.
+
+### E-E8XSPTRIPR5CHECKPOINT
+
+E8-X-SPTRIP R<=5.09 scaling checkpoint milestone: stitches Phase 3B' (R<=2 dense), Phase 3B'' Stage 1 (R<=5.09 KPM diagonals), Phase 3B'' Stage 2 (R<=5.09 KPM 14x14 matrix with amended gate (d)), sigma class permutation on 255 INVARIANTS classes (66 defined with cycle structure {1:37, 2:7, 3:2, 4:1, 5:1}), and the M_1 inflation-transfer analysis (no literal operator equivariance; Q(phi) only asymptotic through sector decomposition). m^2_min_matrix(R<=2) = 1.252 -> m^2_min_matrix(R<=5.09) = 2.789, ratio 2.23x. Off-diagonal lift effect decays from +49% at R<=2 to -0.54% at R<=5.09.
+
+- Status: `recorded`
+- How to re-run or obtain: Milestone synthesis document written 2026-12-18 covering the four merged PRs on main. All underlying evidence files already in-repo (see sources). The milestone doc itself is reviewable in <5 min; verifiers green (build_record --check 0 errors; verify_knowledge_graph PASS; verify_local_links PASS).
+- Script: [22b_spectral_triple_phase3b_prime.py](../research/verification/e8_exact/22b_spectral_triple_phase3b_prime.py)
+- Script: [22d_spectral_triple_phase3b_prime_prime.py](../research/verification/e8_exact/22d_spectral_triple_phase3b_prime_prime.py)
+- Script: [compute_m1_class_permutation.py](../scripts/compute_m1_class_permutation.py)
+- Data or record: [R5_SCALING_CHECKPOINT_2026_12_18.md](../record/R5_SCALING_CHECKPOINT_2026_12_18.md)
+- Data or record: [PF_E8X_SPECTRAL_TRIPLE_PHASE3B_PRIME_2026_12_17.json](../research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_PRIME_2026_12_17.json)
+- Data or record: [PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.json](../research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.json)
+- Data or record: [PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.VERDICT.md](../research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.VERDICT.md)
+- Data or record: [PF_E8X_M1_CLASS_PERMUTATION_2026_12_18.json](../research/evidence/PF_E8X_M1_CLASS_PERMUTATION_2026_12_18.json)
+- Data or record: [M1_INFLATION_TRANSFER_ANALYSIS_2026_12_17.md](../record/M1_INFLATION_TRANSFER_ANALYSIS_2026_12_17.md)
+- Note: Written by Claude; no human review. The underlying four PRs have their own evidence entries (if present). This item is the stitching deliverable. The 'script' and 'data' lists are abbreviated to the main production script and the milestone doc respectively; full file inventory is in the milestone doc section 9.
 
 ## Run of every verifier on `main`, 29 November
 
