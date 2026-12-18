@@ -1771,6 +1771,53 @@
     }
    ],
    "note": "Written by Claude; no human review. Pre-registered as Amendment A4 in record/INHOMOGENEITY_BASIS_Q468_PROGRAM_2026_12_16.md. The pre-reg conjecture is refuted; the resulting negative but informative finding is recorded honestly rather than reframed. Step 2 Stage 2 (full 6/8-tuple orbit-sum identities) is the clear next test."
+  },
+  {
+   "id": "E-E8XSPTRIPR5CHECKPOINT",
+   "what": "E8-X-SPTRIP R<=5.09 scaling checkpoint milestone: stitches Phase 3B' (R<=2 dense), Phase 3B'' Stage 1 (R<=5.09 KPM diagonals), Phase 3B'' Stage 2 (R<=5.09 KPM 14x14 matrix with amended gate (d)), sigma class permutation on 255 INVARIANTS classes (66 defined with cycle structure {1:37, 2:7, 3:2, 4:1, 5:1}), and the M_1 inflation-transfer analysis (no literal operator equivariance; Q(phi) only asymptotic through sector decomposition). m^2_min_matrix(R<=2) = 1.252 -> m^2_min_matrix(R<=5.09) = 2.789, ratio 2.23x. Off-diagonal lift effect decays from +49% at R<=2 to -0.54% at R<=5.09.",
+   "status": "recorded",
+   "how": "Milestone synthesis document written 2026-12-18 covering the four merged PRs on main. All underlying evidence files already in-repo (see sources). The milestone doc itself is reviewable in <5 min; verifiers green (build_record --check 0 errors; verify_knowledge_graph PASS; verify_local_links PASS).",
+   "script": [
+    {
+     "path": "research/verification/e8_exact/22b_spectral_triple_phase3b_prime.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/22d_spectral_triple_phase3b_prime_prime.py",
+     "ref": "main"
+    },
+    {
+     "path": "scripts/compute_m1_class_permutation.py",
+     "ref": "main"
+    }
+   ],
+   "data": [
+    {
+     "path": "record/R5_SCALING_CHECKPOINT_2026_12_18.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_PRIME_2026_12_17.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.VERDICT.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_M1_CLASS_PERMUTATION_2026_12_18.json",
+     "ref": "main"
+    },
+    {
+     "path": "record/M1_INFLATION_TRANSFER_ANALYSIS_2026_12_17.md",
+     "ref": "main"
+    }
+   ],
+   "note": "Written by Claude; no human review. The underlying four PRs have their own evidence entries (if present). This item is the stitching deliverable. The 'script' and 'data' lists are abbreviated to the main production script and the milestone doc respectively; full file inventory is in the milestone doc section 9."
   }
  ]
 }

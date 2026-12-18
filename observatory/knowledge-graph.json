@@ -12188,7 +12188,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 24
+      "arc": 26
     },
     {
       "id": "E8-P1",
@@ -12222,7 +12222,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 25
+      "arc": 27
     },
     {
       "id": "E8-P2",
@@ -12256,7 +12256,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 26
+      "arc": 28
     },
     {
       "id": "E8-P3",
@@ -12290,7 +12290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 27
+      "arc": 29
     },
     {
       "id": "E8-P4",
@@ -12324,7 +12324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 28
+      "arc": 30
     },
     {
       "id": "E8-P5-QUENCH",
@@ -12358,7 +12358,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 29
+      "arc": 31
     },
     {
       "id": "E8-P5-S1",
@@ -12392,7 +12392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 30
+      "arc": 32
     },
     {
       "id": "E8-P5-S2",
@@ -12426,7 +12426,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 31
+      "arc": 33
     },
     {
       "id": "E8-RG-M2",
@@ -12460,7 +12460,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 32
+      "arc": 34
     },
     {
       "id": "E8-DW-LADDER",
@@ -12494,7 +12494,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 36
+      "arc": 38
     },
     {
       "id": "E8-THESIS",
@@ -12528,7 +12528,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 23
+      "arc": 25
     },
     {
       "id": "Z8-PRODUCT",
@@ -12593,7 +12593,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 38
+      "arc": 40
     },
     {
       "id": "Z8-WILSON",
@@ -12813,7 +12813,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 13
+      "arc": 15
     },
     {
       "id": "E8-X-ZEROMODES",
@@ -12847,7 +12847,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 15
+      "arc": 17
     },
     {
       "id": "E8-X-WINDOW",
@@ -12881,7 +12881,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 14
+      "arc": 16
     },
     {
       "id": "E8-X-FIBINPUT",
@@ -12915,7 +12915,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 16
+      "arc": 18
     },
     {
       "id": "E8-X-SLICE",
@@ -12949,7 +12949,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 18
+      "arc": 20
     },
     {
       "id": "E8-X-EXTRAMODES",
@@ -12983,7 +12983,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 17
+      "arc": 19
     },
     {
       "id": "E8-X-Z5MATCH",
@@ -13017,7 +13017,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 19
+      "arc": 21
     },
     {
       "id": "E8-X-GRAV",
@@ -13290,7 +13290,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 41
+      "arc": 43
     },
     {
       "id": "E8-X-SCALING-CRITERIA",
@@ -13324,7 +13324,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 42
+      "arc": 44
     },
     {
       "id": "E8-X-GRAV-R2D",
@@ -13392,7 +13392,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 43
+      "arc": 45
     },
     {
       "id": "SRC-YM",
@@ -13426,7 +13426,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 40
+      "arc": 42
     },
     {
       "id": "E8-X-GRAV-R2E",
@@ -13494,7 +13494,7 @@
       "core": false,
       "route": null,
       "pillar": "3",
-      "arc": 44
+      "arc": 46
     },
     {
       "id": "E8-X-INVARIANTS",
@@ -13562,7 +13562,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 20
+      "arc": 22
     },
     {
       "id": "E8-X-TIE-ABLATION",
@@ -13732,7 +13732,7 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 21
+      "arc": 23
     },
     {
       "id": "E8-X-GALOIS-WALK",
@@ -13800,7 +13800,45 @@
       "core": false,
       "route": null,
       "pillar": "2",
-      "arc": 22
+      "arc": 24
+    },
+    {
+      "id": "E8-X-SPTRIP-R5-CHECKPOINT",
+      "title": "E8-X-SPTRIP-R5-CHECKPOINT: two-point R-scaling checkpoint for the gauge-sector Loewner bridge (R<=2 and R<=5.09); sign-definite at both scales, m^2_min grew 2.23x, off-diagonal lift effect decayed from +49% to -0.54% as patches grew",
+      "kind": "result",
+      "status": "finite",
+      "stage": "P0",
+      "summary": "Spectral-triple gauge sector of D_0 on finite patches R<=2 (dense eigh, 3x3 K) and R<=5.09 (correlated KPM, 14x14 K): m^2_min(R<=2) = 1.252 (Phase 3B-prime, PR #203), m^2_min(R<=5.09) = 2.789 (Phase 3B-double-prime Stage 2, PR #208), ratio 2.23x, sign-definite on both gauge-nontrivial subspaces. sigma permutation on 255 classes (PR #206) maps the three R<=2 classes into R<=5.09 with class-tracked kappa ratios {3.34, 4.25, 4.65}. M_1 is NOT literally equivariant on E8 roots (|M_1 alpha|^2 in {2 phi, 6-2 phi}, neither 2), so no clean Q(phi) sublattice for kappa at finite R; the Q(phi) structure enters asymptotically through sector decomposition D_0^inf ~ D_0^|| + D_0^perp + O(1/R) connectors. Does NOT establish a continuum mass gap -- two data points on a scaling diagnostic, R -> infinity limit is OPEN.",
+      "detail": "Spectral-triple gauge sector of D_0 on finite patches R<=2 (dense eigh, 3x3 K) and R<=5.09 (correlated KPM, 14x14 K): m^2_min(R<=2) = 1.252 (Phase 3B-prime, PR #203), m^2_min(R<=5.09) = 2.789 (Phase 3B-double-prime Stage 2, PR #208), ratio 2.23x, sign-definite on both gauge-nontrivial subspaces. sigma permutation on 255 classes (PR #206) maps the three R<=2 classes into R<=5.09 with class-tracked kappa ratios {3.34, 4.25, 4.65}. M_1 is NOT literally equivariant on E8 roots (|M_1 alpha|^2 in {2 phi, 6-2 phi}, neither 2), so no clean Q(phi) sublattice for kappa at finite R; the Q(phi) structure enters asymptotically through sector decomposition D_0^inf ~ D_0^|| + D_0^perp + O(1/R) connectors. Does NOT establish a continuum mass gap -- two data points on a scaling diagnostic, R -> infinity limit is OPEN.",
+      "checks": [
+        {
+          "label": "Pre-registered gates recorded in the script docstring",
+          "state": "met",
+          "note": "See ledger row"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Milestone",
+          "path": "record/R5_SCALING_CHECKPOINT_2026_12_18.md"
+        },
+        {
+          "title": "E8-THESIS ledger row",
+          "path": "record/LEDGER.md"
+        }
+      ],
+      "tags": [
+        "E8",
+        "quasicrystal",
+        "finite",
+        "2026-12",
+        "pillar-1"
+      ],
+      "importance": 3,
+      "core": false,
+      "route": null,
+      "pillar": "1",
+      "arc": 14
     }
   ],
   "edges": [
@@ -19554,6 +19592,48 @@
     {
       "from_id": "E8-X-L4-WINDOW",
       "to_id": "PILLAR-2",
+      "label": "member of",
+      "kind": "member-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SPTRIP-R5-CHECKPOINT",
+      "to_id": "E8-X-SPINOR-WALK",
+      "label": "uses exact m4 identity of",
+      "kind": "uses-exact-m4-identity-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SPTRIP-R5-CHECKPOINT",
+      "to_id": "E8-X-INFLATION",
+      "label": "studies finite patch action of",
+      "kind": "studies-finite-patch-action-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SPTRIP-R5-CHECKPOINT",
+      "to_id": "E8-X-GRAV-R2D",
+      "label": "scales against moments of",
+      "kind": "scales-against-moments-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SPTRIP-R5-CHECKPOINT",
+      "to_id": "E8-X-NONCRYST",
+      "label": "applies irrational trace implication of",
+      "kind": "applies-irrational-trace-implication-of",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SPTRIP-R5-CHECKPOINT",
+      "to_id": "E8-X-SCALING-CRITERIA",
+      "label": "contributes two finite points to",
+      "kind": "contributes-two-finite-points-to",
+      "status": "tracked"
+    },
+    {
+      "from_id": "E8-X-SPTRIP-R5-CHECKPOINT",
+      "to_id": "PILLAR-1",
       "label": "member of",
       "kind": "member-of",
       "status": "tracked"

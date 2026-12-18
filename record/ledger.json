@@ -4069,6 +4069,104 @@
     "E-E8XINHBASISQ468-A3",
     "E-E8XINHBASISQ468-A4"
    ]
+  },
+  {
+   "id": "E8-X-SPTRIP-R5-CHECKPOINT",
+   "track": "e8-quasicrystal",
+   "cls": "finite",
+   "title": "Two-point R-scaling checkpoint for the gauge-sector Loewner bridge (R<=2 and R<=5.09): sign-definite at both scales, m^2_min grew 2.23x, off-diagonal lift effect decayed from +49% to -0.54%",
+   "statement": "(Finite checkpoint stitching Phase 3B' at R<=2, Phase 3B'' Stage 1 and Stage 2 at R<=5.09, sigma class permutation on 255 INVARIANTS classes, and the M_1 inflation-transfer analysis.) DOMAIN. Spectral-triple gauge sector of D_0 on the E8 -> H_4 (+) H_4' model set, two finite patches: R <= 2 (241 sites, 964-dim D_0, dense eigvalsh) and R <= 5.09 (12,001 sites, 48,004-dim D_0, correlated-sampling KPM, nb=64, NM=250). SIGN CONVENTION. m^2(omega) := -kappa(omega), where kappa is the ec^2 coefficient of Delta S = Tr f((D_0 + epsilon omega)/Lambda) - Tr f(D_0/Lambda) for f(x) = e^{-x^2}, Lambda = 3; locked in Phase 3B' (PR #203). RESULT. m^2_min_matrix(R<=2) = 1.252 (Phase 3B', dense eigh); m^2_min_matrix(R<=5.09) = 2.789 (Phase 3B'' Stage 2, KPM polarization of 91 off-diagonals + 14 diagonals + 14x14 K eigendecomp). Ratio 2.23x. Sign-definiteness confirmed at both scales. OFF-DIAGONAL LIFT EFFECT. At R<=2 the matrix minimum sits +49% above the diagonal minimum (1.252 vs 0.839); at R<=5.09 the matrix minimum sits -0.54% from the diagonal minimum (2.789 vs 2.804). With 14 classes instead of 3, the softest gauge mode localizes nearly on the origin diagonal and off-diagonal mixing barely modulates it. SIGMA-TRACKED RATIOS. M_1-induced class permutation sigma on 255 classes (66 defined; the rest have x^2 > 250 images). All three R<=2 classes map into R<=5.09: origin fixed point; c=1 -> c=2; c=2 -> c=5. Kappa ratios at R<=5.09(sigma(c)) / kappa at R<=2(c) = {3.34, 4.25, 4.65}. GATES (Phase 3B''). KPM calibration vs Phase 3C: worst rel err 1.30e-08 PASS. Hermiticity of 91 polarized mixed perturbations: worst 0e+00 PASS. Polarization null (operator and kappa): both 0e+00 PASS. Null direction overlap with (1,...,1)/sqrt(14): 0.9552 PASS (threshold 0.90). Strict |null_eig|/|largest_eig| < 0.01: 1.000 FAIL -- gate-design false positive, see Phase 3B''-amendment-d (strict form discarded for KPM-measured matrices; dense eigh at R<=2 remains subject to the original strict form, where it was and remains satisfied). M_1 ANALYSIS. M_1 is an automorphism of the E8 lattice (det 1, char poly (x^2 - x - 1)^4) but NOT of the E8 root system: for a root alpha with |alpha|^2 = 2, |M_1 alpha|^2 in {2 phi ~ 3.236, 6 - 2 phi ~ 2.764}, neither 2. So M_1 permutes sites but not edges; D_0 is not M_1-equivariant. Q(phi) structure enters asymptotically through sector decomposition D_0^inf ~ D_0^|| + D_0^perp + O(1/R) connectors, not through per-R lattice membership. SCOPE. Pre-continuum. Does NOT establish a continuum mass gap: two data points on an R-scaling diagnostic; the R -> infinity limit is OPEN. Does NOT give a literal M_1 operator equivariance. Does NOT give an exact Q(phi)-sublattice for kappa. Does NOT prove m^2_min(R) >= c_0 > 0 uniformly in R. Does establish sign-definiteness at both tested scales, growth (not shrinkage) of m^2_min with patch size, and the scale-dependent decay of the off-diagonal lift effect. Workstream 2 (R2D N/R^4 ladder, etc.) unchanged.",
+   "check": "reported",
+   "sources": [
+    {
+     "path": "record/R5_SCALING_CHECKPOINT_2026_12_18.md",
+     "ref": "main"
+    },
+    {
+     "path": "record/SPECTRAL_TRIPLE_GAUGE_SECTOR_PROGRAM_2026_12_16.md",
+     "ref": "main"
+    },
+    {
+     "path": "record/M1_INFLATION_TRANSFER_ANALYSIS_2026_12_17.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_PRIME_2026_12_17.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_PRIME_2026_12_17.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_PRIME_2026_12_17.VERDICT.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_17.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_17.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_17.VERDICT.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.VERDICT.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_M1_CLASS_PERMUTATION_2026_12_18.json",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_M1_CLASS_PERMUTATION_2026_12_18.log",
+     "ref": "main"
+    },
+    {
+     "path": "research/evidence/PF_E8X_M1_CLASS_PERMUTATION_2026_12_18.VERDICT.md",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/22b_spectral_triple_phase3b_prime.py",
+     "ref": "main"
+    },
+    {
+     "path": "research/verification/e8_exact/22d_spectral_triple_phase3b_prime_prime.py",
+     "ref": "main"
+    },
+    {
+     "path": "scripts/compute_m1_class_permutation.py",
+     "ref": "main"
+    }
+   ],
+   "depends_on": [
+    "E8-X-GRAV-R2D",
+    "E8-THESIS",
+    "E8-X-SPINOR-WALK",
+    "E8-X-INFLATION",
+    "E8-X-ZEROMODES"
+   ],
+   "does_not_imply": [
+    "GOAL",
+    "P4",
+    "P5"
+   ],
+   "note": "Written by Claude; no human review. Milestone deliverable synthesizing PRs #203, #204, #205, #206, #207 and #208 into a single two-point R-scaling checkpoint. Phase 3B''-amendment-d (strict |null_eig|/|largest_eig| gate form discarded for KPM-measured matrices) is applied here; the overlap > 0.90 form remains in force. This row makes no claim that the current trend extrapolates to a continuum mass gap -- that is explicitly OPEN. Natural next steps recorded in the milestone doc: (A) third R-ladder data point, (B) infinite-patch orbit-sum identity via E8-X-INH-BASIS-Q468 Stage 2, (C) lock current state as a pre-continuum milestone and pause for review.",
+   "evidence": [
+    "E-E8XSPTRIPR5CHECKPOINT"
+   ]
   }
  ]
 }
