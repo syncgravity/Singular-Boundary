@@ -150,7 +150,11 @@ def build_class_sites_dict(classes, inputs):
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(
+        description="Stage 2b: 8-tuple orbit-sum enumeration. "
+                    "COMPUTE SCALE IS WORKSTATION-DAYS even in sample mode. "
+                    "REQUIRES --i-know-this-takes-days to actually run."
+    )
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--checkpoint-dir", required=True)
     ap.add_argument("--time-limit-sec", type=int, default=86400)
@@ -159,7 +163,32 @@ def main():
                     help="Enumerate only a bounded subset of (a1, a2) prefixes.")
     ap.add_argument("--prefix-pairs", type=int, default=None,
                     help="In sample mode, how many (a1, a2) prefix pairs to cover.")
+    ap.add_argument("--i-know-this-takes-days", action="store_true",
+                    help="REQUIRED safety flag.  The 8-tuple enumeration is "
+                         "~10^3x larger than the 6-tuple one and is a "
+                         "workstation-days task even in sample mode.  Pass "
+                         "this flag to confirm you intended to run this "
+                         "script and NOT the 6-tuple script, which is in the "
+                         "same directory with an adjacent name.")
     args = ap.parse_args()
+
+    # Safety guard: refuse to run without the explicit acknowledgment flag.
+    # This exists because the 6-tuple and 8-tuple scripts have adjacent names
+    # in the same directory; previous attempts accidentally launched this one
+    # thinking it was the 6-tuple shell, losing an overnight run before the
+    # user realised the mistake.
+    if not args.i_know_this_takes_days:
+        print("ERROR: Stage 2b (8-tuple enumeration) is a workstation-days task.",
+              file=sys.stderr)
+        print("Even in sample mode, expect 24-72 hours on 16+ cores.",
+              file=sys.stderr)
+        print("If you MEANT to run the 6-tuple shell instead, use:",
+              file=sys.stderr)
+        print("    stage2_sixtuple_enumerate.py", file=sys.stderr)
+        print("To proceed with the 8-tuple run anyway, re-invoke with",
+              file=sys.stderr)
+        print("    --i-know-this-takes-days", file=sys.stderr)
+        sys.exit(2)
     np.random.seed(SEED)
     t0 = time.time()
     ck = Path(args.checkpoint_dir)
