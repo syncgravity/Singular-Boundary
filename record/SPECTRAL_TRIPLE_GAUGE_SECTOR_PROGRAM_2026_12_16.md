@@ -169,9 +169,97 @@ Phase 3 computes the unperturbed baseline `Tr f(D_0/Λ)` AND the gauge-perturbed
 - Stage 3B (R ≤ 2 perturbed sweep): ~2 min (4 one-forms × 5 ε × exact eigh on 964-dim, with reuse where possible).
 - Stage 3C (R ≤ 5.09 KPM): ~1-2 min (reuse `16_r2_heat_kernel.py` scheme).
 
-### Phase 4 (deferred)
+### Phase 4 — Closed-form bridge from signature basis to κ(ω_c) (pre-registered 2026-12-16; Phase 3 having passed; option (c) per user direction after Phase 3C ceiling flagged)
 
-The signature-to-spectral-action bridge — matching the Track 3 Phase 2 signature matrix (104 signatures, rank 95) against the Phase 3 class-generator coefficients `κ(ω_c)` — is Phase 4, registered after Phase 3 passes.
+### Scope
+
+Phase 4 pursues **Option (c)** from the Phase 3C PR: derive κ(ω_c) as a function of the Track 3 Phase 2 signature matrix and the Phase 1-2-3 exact algebraic identities, *without* needing numerical κ for all 255 INVARIANTS classes (which is infeasible at ~11 days of KPM on the 1.1M-site patch). The route is a moment expansion, verified numerically against Phases 3 (R≤2, 3 classes) and 3C (R≤5.09, 5 classes).
+
+### The derivation (fixed before Phase 4 runs)
+
+Starting from the Loewner (divided-difference) formula for the second-order perturbation of a smooth spectral action:
+
+```
+Tr f((D_0 + εω)/Λ) − Tr f(D_0/Λ) = (ε²/2) Σ_{k,j} f^{[2]}(λ_k/Λ, λ_j/Λ) · |B_{kj}|² + O(ε³)
+```
+
+with `A = D_0/Λ` eigenbasis `{λ_k, |k⟩}` and `B = ω/Λ`. For ω = i·T_c = i·[D_0, χ_c]:
+
+- `|B_{kj}|² = (λ_k − λ_j)² · |⟨k|χ_c|j⟩|² / Λ²`
+
+so
+
+```
+κ(ω_c) = (1/2Λ²) · Σ_{k,j} f^{[2]}(λ_k/Λ, λ_j/Λ) · (λ_k − λ_j)² · |⟨k|χ_c|j⟩|²       (**)
+```
+
+This is the **EXACT closed form**. The question is what it reduces to in terms of Track 3 signatures.
+
+Expand `f^{[2]}(λ/Λ, μ/Λ) · (λ − μ)²` as a bivariate power series in (λ, μ). With `g(λ, μ) = f^{[2]}(λ/Λ, μ/Λ) · (λ − μ)² / Λ²`:
+
+```
+g(λ, μ) = Σ_{a, b ≥ 0} g_{ab}(Λ) · λ^a · μ^b
+```
+
+Then `(**)` becomes:
+
+```
+κ(ω_c) = (1/2) · Σ_{a, b} g_{ab}(Λ) · M_{ab}(c)
+M_{ab}(c) := Σ_{k,j} λ_k^a · λ_j^b · |⟨k|χ_c|j⟩|²  =  Tr(D_0^a · χ_c · D_0^b · χ_c)
+```
+
+So `κ(ω_c)` is a **universal spectral-action-dependent linear combination (via g_{ab})** of the **class-dependent moment matrix M_{ab}(c)**.
+
+For `f(x) = e^{-x²}`:
+
+```
+f'(x) = −2x · e^{-x²}
+f^{[2]}(λ, μ) = −2 · [λ · e^{-λ²} − μ · e^{-μ²}] / (λ − μ)
+             = −2 · Σ_{n ≥ 0} (−1)^n / n! · Σ_{k=0}^{2n} λ^{2n−k} μ^k
+```
+
+giving the leading Taylor expansion
+
+```
+f^{[2]}(λ, μ) · (λ − μ)² ≈ −2 · (λ − μ)² + 2 · (λ − μ)² · (λ² + λμ + μ²) + O(λ^4, μ^4)
+```
+
+so
+
+```
+g_{00}(Λ) = −2/Λ² · (λ − μ)² coeff  ⟶  2 moment_classes
+```
+
+(details computed and verified in the Phase 4 script; expressed as universal constants times `1/Λ²`, `1/Λ⁴`, ...).
+
+### Connection to Track 3
+
+The key identity bridging the moment expansion to Track 3 Phase 2 signatures is:
+
+```
+Tr(D_0^4 · χ_c) = n_sites(c) · m_4^{D_0}(y_c) = Σ_O w_{D_0}(t_O) · |O| · sig[O, c]
+```
+
+(the second equality is exactly the orbit-sum identity Track 3 Phase 2 verified at 7.2e-16 on all 255 classes after column rescaling). This lets us express the leading moments `M_{ab}(c)` directly in terms of the stored signature matrix columns without any numerical eigendecomposition at scale.
+
+### Gates (pre-registered)
+
+- **Q4A (Loewner formula verification).** On R ≤ 2 (dim 964), compute the exact eigendecomposition `(λ_k, |k⟩)` of `D_0` and apply formula `(**)` directly. Verify `κ(ω_c)` at `(f=gauss, Λ=3)` matches Phase 3's measured `κ(class_c)` for `c ∈ {0, 1, 2}` to relative error < 1% (small residual expected from finite-ε Phase 3 fit). **HALT on fail.**
+- **Q4B (moment expansion convergence).** Compute `M_{ab}(c)` for `(a, b) ∈ {(0,0), (0,2), (2,0), (1,1), (0,4), (4,0), (2,2), (4,4)}` exactly on R ≤ 2 (dense matrix powers). Truncate the closed-form expansion at increasing order and verify it converges to the Loewner-exact κ. Report the order at which 1% convergence is achieved for each class.
+- **Q4C (Track 3 signature bridge).** The identity `Tr(D_0^4 · χ_c) = n_sites(c) · m_4(y_c) = Σ_O w_{D_0}(t_O) · |O| · sig[O, c]` is a **full-window-patch** identity: it requires every 4-hop neighborhood of class-c sites to lie inside the patch, which fails on R ≤ 2 (boundary effects truncate 4-walks). The identity is already verified in Track 3 Phase 2 to **7.2e-16** on all 255 classes against INVARIANTS (`PF_E8X_L4_ORBIT_SIGNATURES_2026_12_16_CORRECTED.json`), which is the appropriate primitive for Phase 4. Q4C's role here is to confirm the two-sided consistency: (i) the Track 3 Phase 2 identity is the correct full-patch moment, and (ii) at R ≤ 2, the matrix trace `Tr(D_0^4 · χ_c)` differs from `n_sites_R2(c) · m_4(y_c)` **by exactly the boundary-exiting 4-walks** — verifiable as a strict upper bound (matrix ≤ full-patch value). **HALT if R≤2 matrix exceeds the full-patch bound** (would indicate a bug).
+
+  **AMENDMENT 2026-12-16 (before Q4C results claimed): Q4C reformulated from a R≤2 strict-equality gate (incorrectly posed) to an inherited-primitive-plus-bound gate. The underlying Track 3 identity is already verified at 7.2e-16; Phase 4 inherits it and checks R≤2 for the expected boundary-truncation (matrix < full) as a sanity gate.**
+- **Q4D (R ≤ 5.09 closed-form prediction).** For the 5 Phase 3C classes, compute closed-form κ via the Loewner formula + moment expansion on R ≤ 5.09. Compare to Phase 3C's KPM κ values. Report-only if within 10% (KPM stochastic + truncation).
+
+### Classification (pre-registered)
+
+- `SIGNATURE_BRIDGE_CLOSED` — Q4A, Q4B, Q4C all PASS; κ can be computed from signatures + spectrum without per-class KPM.
+- `SIGNATURE_BRIDGE_PARTIAL` — Q4A, Q4C pass but Q4B convergence slow; closed form is valid but requires high-order moments.
+- `HALT_Q4A` / `HALT_Q4C` — a strict gate fails; closed-form path doesn't land, fall back to Option (a) 14-class restriction.
+
+### Expected compute
+
+R ≤ 2 (dim 964, dense): < 30s total. Dense eigendecomposition + matrix power moments trivial at this scale.
 
 ## Amendment Phase 3B′ — full κ matrix on gauge-nontrivial subspace via polarization (pre-registered 2026-12-17; result recorded same day)
 

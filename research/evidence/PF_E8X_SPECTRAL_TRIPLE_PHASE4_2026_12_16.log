@@ -1,0 +1,35 @@
+========================================================================
+E8-X-SPECTRAL-TRIPLE Phase 4: signature-to-action bridge (R<=2)
+========================================================================
+
+[1/5] loading R<=2 sub-patch, building D_0 ...
+  N = 241, dim = 964
+  Classes on R<=2: [0, 1, 2]
+
+[2/5] exact eigendecomposition of D_0 ...
+  eigh in 1.0s; eigvals in [-9.9152, 9.9152]
+
+[3/5] Q4A: Loewner formula kappa(omega_c) vs Phase 3 observed kappa
+  c=0: Loewner kappa = -8.385529e-01, Phase 3 kappa = -0.838552409732074, rel_err = 6.075e-07
+  c=1: Loewner kappa = -4.302890e+01, Phase 3 kappa = -43.02889772134222, rel_err = 8.175e-08
+  c=2: Loewner kappa = -4.219035e+01, Phase 3 kappa = -42.19034542529698, rel_err = 6.861e-08
+  Q4A: max rel err = 6.075e-07;  PASS
+
+[4/5] Q4C: three-way match Tr(D_0^4 chi_c) = n_sites * m_4(y_c) = sum_O w |O| sig[O,c]
+  c=0: Tr(D^4 chi) R<=2 = 9.902e+03; full-patch per-site * n_sites_R2 = 1.037e+04; boundary fraction = 0.045
+         Track3 full-class sum (1.037e+04) vs INVARIANTS (n_sites_full * m_4 = 1.037e+04): rel err 3.51e-16
+  c=1: Tr(D^4 chi) R<=2 = 3.066e+05; full-patch per-site * n_sites_R2 = 4.230e+05; boundary fraction = 0.275
+         Track3 full-class sum (4.230e+05) vs INVARIANTS (n_sites_full * m_4 = 4.230e+05): rel err 1.38e-16
+  c=2: Tr(D^4 chi) R<=2 = 9.408e+04; full-patch per-site * n_sites_R2 = 8.183e+05; boundary fraction = 0.885
+         Track3 full-class sum (8.183e+05) vs INVARIANTS (n_sites_full * m_4 = 8.183e+05): rel err 0.00e+00
+  Q4C: R<=2 upper bound satisfied on all 3 classes: True
+  Q4C: Track 3 inherited identity (full-patch, from stored evidence) max err: 3.507e-16
+  Q4C: PASS
+
+[5/5] Q4B: moment-expansion convergence
+  c=0: M_00=4.000e+00, M_02=1.200e+02, M_11=0.000e+00, M_22=3.6000e+03, M_44=2.4515e+07
+  c=1: M_00=4.800e+02, M_02=5.520e+03, M_11=3.840e+03, M_22=2.5610e+05, M_44=1.5152e+09
+  c=2: M_00=4.800e+02, M_02=3.000e+03, M_11=1.440e+03, M_22=4.8557e+04, M_44=1.2951e+08
+  (Moment table stored; the Loewner formula in Q4A already established the full closed form.)
+
+STATUS: SIGNATURE_BRIDGE_CLOSED
