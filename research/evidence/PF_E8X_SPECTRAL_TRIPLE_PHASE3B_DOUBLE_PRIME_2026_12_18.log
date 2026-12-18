@@ -1,0 +1,92 @@
+========================================================================
+E8-X-SPECTRAL-TRIPLE Phase 3B'': 14x14 kappa matrix via polarization (R<=5.09, KPM)
+========================================================================
+
+  diagonals_only = False, pairs = all
+
+[1/6] loading R<=5.09 patch, building D_0 ...
+  N = 12001, edges = 314640, dim = 48004, nnz = 10068480
+
+[2/6] spectral bound + shared Rademacher probes ...
+  ||D_0||_op ~ 11.3256;  KPM scale = 11.8919;  (eigsh in 5.0s)
+  Shared probes: nb = 64, NM = 250, seed = 20261216 (same as Phase 3C)
+  Baseline Tr f(D_0 / Lambda=3.0) = 2.863240e+04  (KPM in 138.7s)
+
+[3/6] identifying classes + building omega_c generators ...
+  Site assignment: 12001 / 12001 assigned (unmatched: 0)
+  Classes present on R<=5.09: 14 / 255 total; class ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  Built 14 omega_c sparse matrices in 0.9s
+
+[4/6] Stage 1: 14 diagonal kappa(omega_c) via correlated-sampling KPM ...
+  c=  0  deg=120  n_sites(R5)=    1  kappa=-2.8044e+00  (86.1s)
+  c=  1  deg= 58  n_sites(R5)=  120  kappa=-7.4634e+01  (83.6s)
+  c=  2  deg= 88  n_sites(R5)=  120  kappa=-1.8270e+02  (85.4s)
+  c=  3  deg= 51  n_sites(R5)=  720  kappa=-5.4899e+02  (84.4s)
+  c=  4  deg= 68  n_sites(R5)=  600  kappa=-5.8664e+02  (82.4s)
+  c=  5  deg=108  n_sites(R5)=  120  kappa=-1.9612e+02  (81.6s)
+  c=  6  deg= 61  n_sites(R5)= 1200  kappa=-1.3478e+03  (81.0s)
+  c=  7  deg= 83  n_sites(R5)=  720  kappa=-7.8054e+02  (82.7s)
+  c=  8  deg= 49  n_sites(R5)= 2400  kappa=-2.7656e+03  (83.0s)
+  c=  9  deg= 46  n_sites(R5)=  120  kappa=-2.4088e+02  (78.5s)
+  c= 10  deg= 67  n_sites(R5)= 1440  kappa=-1.4251e+03  (79.7s)
+  c= 11  deg= 90  n_sites(R5)=  600  kappa=-8.2786e+02  (82.6s)
+  c= 12  deg= 53  n_sites(R5)= 2400  kappa=-1.7835e+03  (81.4s)
+  c= 13  deg= 68  n_sites(R5)= 1440  kappa=-1.4106e+03  (82.1s)
+  Stage 1 sweep done in 1155.5s
+  calibration c=0: new=-2.8044e+00 vs Phase3C=-2.8044e+00 rel_err=1.297e-08
+  calibration c=1: new=-7.4634e+01 vs Phase3C=-7.4634e+01 rel_err=4.874e-10
+  calibration c=2: new=-1.8270e+02 vs Phase3C=-1.8270e+02 rel_err=1.991e-10
+  calibration c=3: new=-5.4899e+02 vs Phase3C=-5.4899e+02 rel_err=0.000e+00
+  calibration c=4: new=-5.8664e+02 vs Phase3C=-5.8664e+02 rel_err=0.000e+00
+  P3B''(a) KPM calibration: worst rel_err = 1.297e-08  (threshold 1e-2)  PASS
+
+  m^2 = -kappa on diagonals: min = +2.8044e+00, max = +2.7656e+03
+  m^2_min_diagonal(R<=5.09) = +2.8044e+00
+
+[5/6] Stage 2: 91 off-diagonal polarizations via correlated-sampling KPM ...
+  P3B''(b) Hermiticity (all 91 pairs): worst ||om+ - h.c.||_1/dim = 0.000e+00  PASS  (2.2s)
+  Resuming from checkpoint: 4/91 pairs already done
+  Pairs to compute: 87
+  pair   1/91: (  0,  5) kappa(+)=-1.9890e+02 (82.1s, ETA 7393s)
+  pair  10/91: (  1,  2) kappa(+)=-1.7661e+02 (78.2s, ETA 6479s)
+  pair  20/91: (  1, 12) kappa(+)=-1.8579e+03 (76.7s, ETA 5640s)
+  pair  30/91: (  2, 11) kappa(+)=-1.0103e+03 (78.8s, ETA 4798s)
+  pair  40/91: (  3, 11) kappa(+)=-1.3771e+03 (74.8s, ETA 4002s)
+  pair  50/91: (  4, 12) kappa(+)=-2.3686e+03 (72.7s, ETA 3201s)
+  pair  60/91: (  6,  7) kappa(+)=-1.9017e+03 (77.9s, ETA 2417s)
+  pair  70/91: (  7, 11) kappa(+)=-1.6760e+03 (80.8s, ETA 1647s)
+  pair  80/91: (  9, 12) kappa(+)=-1.8904e+03 (79.1s, ETA 864s)
+  Stage 2 sweep done in 6825.5s
+
+[6/6] polarization -> 14x14 K matrix + eigendecomposition ...
+  P3B''(c) Polarization null: ||sum_c om_c||_1 = 0.000e+00  (expect 0)
+                              kappa(sum_c om_c) = 0.000e+00; normalized = 0.000e+00  (threshold 1e-6)  PASS
+
+  K matrix:
+    [-2.80e+00, +1.43e+00, +1.07e-01, -4.17e-03, +3.43e-02, +9.39e-03, -1.33e-02, +1.26e-03, -1.70e-03, -1.03e-04, +2.70e-03, +2.66e-05, -1.26e-02, +3.51e-03]
+    [+1.43e+00, -7.46e+01, +4.04e+01, +4.46e+01, +2.36e-02, +8.31e-02, +1.45e-01, +5.72e-02, -1.54e-01, +1.85e-02, +2.75e-02, +4.21e-02, +8.32e-02, +6.96e-02]
+    [+1.07e-01, +4.04e+01, -1.83e+02, +1.05e+02, +2.12e+01, +1.01e+00, +3.04e-01, -1.91e-01, -1.34e-01, -7.84e-03, +2.21e-02, +1.16e-01, -8.94e-02, -8.52e-03]
+    [-4.17e-03, +4.46e+01, +1.05e+02, -5.49e+02, +2.61e+02, +1.60e+01, +1.58e+02, -1.59e-01, +2.31e-01, +4.31e-02, +6.16e-02, -1.08e-01, +2.98e-01, -4.98e-02]
+    [+3.43e-02, +2.36e-02, +2.12e+01, +2.61e+02, -5.87e+02, +3.27e+01, +2.47e+02, +9.36e+01, +7.32e+01, -4.55e-02, -5.49e-01, -1.98e-01, +7.46e-01, +6.66e-01]
+    [+9.39e-03, +8.31e-02, +1.01e+00, +1.60e+01, +3.27e+01, -1.96e+02, +5.95e+01, +6.03e+00, +2.31e+01, +3.80e+00, +5.41e+00, +2.43e-01, -1.80e-02, -4.09e-01]
+    ... (8 more rows)
+
+  eigenvalues (ascending): ['-3.262e+03', '-2.259e+03', '-1.683e+03', '-1.265e+03', '-1.117e+03', '-8.648e+02', '-7.154e+02', '-3.460e+02', '-2.518e+02', '-1.979e+02', '-1.651e+02', '-5.697e+01', '-2.789e+00', '+1.303e+01']
+
+  Null-direction eigenvector: index 13, overlap with (1,...,1)/sqrt(14) = 0.9552
+  P3B''(d) Null direction: FAIL  (null_eig = +1.303e+01, largest_eig = +1.303e+01)
+
+  Non-null kappa eigenvalues (sorted): [-3261.7504870442385, -2259.1994137397855, -1683.413875745315, -1264.9761903677454, -1116.6726421783978]...
+  m^2 = -kappa on gauge-nontrivial subspace: min = +2.7892e+00, max = +3.2618e+03
+  m^2 sign pattern: ALL_POSITIVE
+
+  m^2_min_matrix(R<=5.09)   = +2.7892e+00
+  m^2_min_diagonal(R<=5.09) = +2.8044e+00
+  shift from diagonals      = -1.5161e-02  (-0.54 %)
+
+  Comparison to R <= 2 (from Phase 3B'):
+    m^2_min(R <= 2.00) = +1.2515e+00
+    m^2_min(R <= 5.09) = +2.7892e+00
+    ratio R5.09 / R2 = 2.229  (>1 means gap grew with patch size; <1 means shrank)
+
+  Classification: HALT_P3B_DOUBLE_PRIME

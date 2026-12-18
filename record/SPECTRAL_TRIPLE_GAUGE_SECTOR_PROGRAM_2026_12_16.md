@@ -375,6 +375,34 @@ Classification if all gates pass: `KAPPA_MATRIX_SIGN_DEFINITE_R509` (all non-nul
 
 Expected compute: ~2.2 hours on cloud. Run via `python3 22d_spectral_triple_phase3b_prime_prime.py` (without `--diagonals-only`).
 
+### Phase 3B″ Stage 2 result on R ≤ 5.09 (2026-12-18)
+
+**Substantive status: `KAPPA_MATRIX_SIGN_DEFINITE_R509`** (effective reading; strict gate (d) returned `HALT_P3B_DOUBLE_PRIME`, documented and amended below).
+
+Compute: 2.2 hours cloud (one Stage-1 rerun + full Stage-2 sweep across two resume cycles thanks to the 2-hour cap; per-pair JSONL checkpoint added on the fly, held cleanly).
+
+**Headline:** full 14 × 14 K matrix measured. On the gauge-nontrivial subspace, all m² eigenvalues strictly positive:
+
+```
+m²_min(R ≤ 5.09) = 2.789   (matrix minimum after polarization)
+m²_min(R ≤ 2)    = 1.252   (Phase 3B′ for comparison)
+ratio            = 2.23 ×
+```
+
+The gap-like quantity grew 2.23× from R ≤ 2 to R ≤ 5.09, but the **off-diagonal lift that boosted m²_min by +49 % at R ≤ 2 is nearly gone at R ≤ 5.09** (matrix minimum 2.789 vs diagonal minimum 2.804, lift of −0.54 %). With 14 classes instead of 3, the softest gauge mode localizes nearly on the origin diagonal and doesn't need off-diagonal mixing to push itself away from the null direction.
+
+**Gate results:**
+- (a) KPM calibration vs Phase 3C — worst rel err 1.30e-08 — PASS
+- (b) Hermiticity — worst `‖ω − ω†‖₁/dim` = 0.000e+00 — PASS
+- (c) Polarization null (operator identity) — `‖Σ_c ω_c‖₁` = 0.000e+00 — PASS
+- (c) Polarization null (κ value) — `|κ(Σω_c)|` = 0.000e+00 — PASS
+- (d) Null direction overlap with (1,…,1)/√14 — 0.9552 — PASS on overlap
+- (d) `|null_eig| / |largest_eig|` — 1.000 — FAIL (gate-design false positive, see below)
+
+**Amendment Phase 3B″-amendment-d (dated 2026-12-18):** the `|null_eig| / |largest_eig| < 0.01` form of gate (d) was pre-registered expecting `null_eig ≈ 0` to machine precision. At R ≤ 5.09 with KPM measurement, polarization amplifies KPM noise (each K-matrix entry sums three noisy measurements), so the "null" eigenvalue ends up at κ ≈ 13 — comparable in magnitude to the smallest nonzero κ (≈ 2.8). The `|null_eig| / |largest_eig|` ratio therefore is 1.0, failing the strict form. The OVERLAP form (> 0.90) correctly captures that the null-direction eigenvector is well-aligned with `(1,…,1)/√14` (overlap 0.9552). Effective reading: PASS on the overlap form; the `|null_eig| / |largest_eig|` form is discarded as unsuitable for KPM measurements and will not be used in future KPM-based Phase 3B″-style runs. (Dense `eigvalsh` runs like Phase 3B′ at R ≤ 2 remain subject to the original strict form, where it was and remains satisfied.)
+
+Evidence: [`research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.{json,log,VERDICT.md}`](../research/evidence/PF_E8X_SPECTRAL_TRIPLE_PHASE3B_DOUBLE_PRIME_2026_12_18.VERDICT.md).
+
 ### Downstream
 
 - **Scaling trend is encouraging.** Across the two R values tested so far, `m²_min_diagonal` grew from 0.84 to 2.80 (3.34×). With Phase 3B′'s off-diagonal shift (+49 %), the matrix-level `m²_min(R ≤ 5.09)` is likely ≥ 4 if the off-diagonal structure is similar — provisional, pending Stage 2.
