@@ -1,0 +1,82 @@
+{
+ "schema": "E8-X-STAGE2-CANONICAL-FORM-REDUCER/1",
+ "status": "CANONICAL_FORM_VALIDATED",
+ "gates_run": [
+  "G1",
+  "G2",
+  "G3",
+  "G4",
+  "G5",
+  "G6"
+ ],
+ "results": {
+  "G1": {
+   "pass_": true,
+   "mismatches": 0
+  },
+  "G2": {
+   "pass_": true,
+   "identity_count": 1
+  },
+  "G3": {
+   "pass_": true,
+   "per_k": {
+    "k=4": {
+     "passes": 20,
+     "samples": 20,
+     "pass_": true,
+     "fails": []
+    },
+    "k=6": {
+     "passes": 20,
+     "samples": 20,
+     "pass_": true,
+     "fails": []
+    },
+    "k=8": {
+     "passes": 20,
+     "samples": 20,
+     "pass_": true,
+     "fails": []
+    }
+   }
+  },
+  "G4": {
+   "pass_": true,
+   "per_k": {
+    "k=4_summary": {
+     "passes": 10,
+     "samples": 10,
+     "pass_": true
+    },
+    "k=6_summary": {
+     "passes": 10,
+     "samples": 10,
+     "pass_": true
+    },
+    "k=8_summary": {
+     "passes": 10,
+     "samples": 10,
+     "pass_": true
+    }
+   }
+  },
+  "G5": {
+   "pass_": true,
+   "n_orbits": 276,
+   "expected_orbits": 276,
+   "sum_sizes": 1260720,
+   "expected_sum": 1260720,
+   "seconds": 294.1
+  },
+  "G6": {
+   "pass_": true,
+   "cf_count": 500,
+   "bf_count": 500,
+   "n_tuples_sampled": 500,
+   "attempts": 23280
+  }
+ },
+ "perms_cache": "perms_14400x240.npy",
+ "seconds": 318.5
+}
