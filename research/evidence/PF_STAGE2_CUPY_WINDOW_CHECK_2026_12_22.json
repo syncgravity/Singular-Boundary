@@ -1,0 +1,53 @@
+{
+ "schema": "E8-X-STAGE2-CUPY-WINDOW-CHECK/1",
+ "status": "WINDOW_CHECK_VALIDATED",
+ "backend": "numpy",
+ "max_x2": 20.0,
+ "n_tuples": 50,
+ "k": 6,
+ "patch": {
+  "n_classes": 12,
+  "class_sizes_min_median_max": [
+   1,
+   600,
+   2400
+  ]
+ },
+ "results": {
+  "G1": {
+   "pass_": true,
+   "n_tuples": 50,
+   "n_mismatch": 0,
+   "ref_time_sec": 11.83,
+   "gpu_time_sec": 14.45,
+   "backend": "numpy"
+  },
+  "G2": {
+   "pass_": true,
+   "n_tuples": 50
+  },
+  "G3": {
+   "pass_": true,
+   "per_k": {
+    "k=6": {
+     "pass_": true,
+     "n_tuples": 50,
+     "cumul": 5,
+     "spot_checked": 5
+    },
+    "k=8": {
+     "pass_": true,
+     "n_tuples": 50,
+     "cumul": 7,
+     "spot_checked": 5
+    }
+   }
+  },
+  "G4": {
+   "pass_": null,
+   "skipped": true,
+   "reason": "cupy not installed"
+  }
+ },
+ "seconds": 98.0
+}
