@@ -1,8 +1,14 @@
 # stage2-offline — Runbook
 
-The target compute budget is a 12-day window on 2× NVIDIA Tesla P40.
-This runbook assumes the box is installed per `INSTALL.md` and the
-virtualenv at `~/stage2-venv` is active.
+The target compute budget is a 12-day window on 2× NVIDIA Tesla P40
+(or V100 — same commands, same venv, no code changes).
+For K20/K40 cards, see the performance table in `INSTALL_LEGACY.md`
+first — the 8-tuple production run likely overruns the 12-day budget
+on Kepler.
+
+This runbook assumes the box is installed per `INSTALL.md`
+(or `INSTALL_LEGACY.md` for Kepler) and the matching virtualenv is active
+(`~/stage2-venv` for P40/V100, `~/stage2-venv-kepler` for K20/K40).
 
 Everything below is offline. Every command runs from the stage2-offline
 root directory (the folder this file lives in).

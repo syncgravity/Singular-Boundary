@@ -2,14 +2,15 @@
 
 If the committed source tree needs to be re-packaged for USB (e.g. a
 future revision ships new scripts), here's the recipe to recreate
-`wheels/` + `SHA256SUMS.txt` + `stage2-offline.tar.gz`.
+`wheels/`, `wheels/legacy/`, `SHA256SUMS.txt`, and
+`stage2-offline.tar.gz`.
 
 Requires: internet access.
 
 ```bash
 cd stage2-offline
 
-# 1. Download the Python wheels (both 3.8 and 3.10 variants)
+# 1. Modern stack (P40 / V100) — driver 535 + CUDA 11.8 + CuPy 13.x
 mkdir -p wheels
 rm -f wheels/*.whl
 
@@ -24,6 +25,21 @@ pip download --dest wheels \
     --python-version 3.8 --platform manylinux2014_x86_64 \
     --only-binary=:all: --no-deps \
     "numpy==1.24.4" "scipy==1.10.1" cupy-cuda11x fastrlock
+
+# 1b. Legacy stack (K20 / K40) — driver 470 + CUDA 11.4 + CuPy 10.x
+mkdir -p wheels/legacy
+rm -f wheels/legacy/*.whl
+
+for pyver in 3.8 3.10; do
+    pip download --dest wheels/legacy \
+        --python-version $pyver --platform manylinux1_x86_64 \
+        --only-binary=:all: --no-deps \
+        "cupy-cuda114==10.6.0"
+    pip download --dest wheels/legacy \
+        --python-version $pyver --platform manylinux2014_x86_64 \
+        --only-binary=:all: --no-deps \
+        "numpy==1.23.5" "scipy==1.9.3" fastrlock
+done
 
 # 2. Build SHA256SUMS.txt for USB integrity verification
 find . -type f ! -name 'SHA256SUMS.txt' -exec sha256sum {} + \
@@ -44,6 +60,8 @@ bash tests/smoke_test.sh
 
 ## Why these specific wheel versions
 
+**Modern stack (`wheels/`, for P40 / V100):**
+
 - `numpy==1.26.4` + `scipy==1.13.1` for Python 3.10: the last numpy 1.x
   release, chosen for ABI stability with CuPy 13.x. CuPy 13.x technically
   supports numpy 2.x, but the 1.26 pin has bitten fewer edge cases in
@@ -56,6 +74,18 @@ bash tests/smoke_test.sh
   matching the 11.8 toolkit from `INSTALL.md §2`.
 - `fastrlock` is CuPy's only pure-C dependency; pip auto-resolves the
   right manylinux tag.
+
+**Legacy stack (`wheels/legacy/`, for K20 / K40):**
+
+- `cupy-cuda114==10.6.0`: the last CuPy minor version to fully support
+  Kepler sm_35, and the pre-unified per-CUDA-version wheel built against
+  the CUDA 11.4 runtime that driver 470 ships.  CuPy 13.x dropped
+  Kepler; CuPy 11.x / 12.x could technically work but were built against
+  CUDA 11.6+ runtimes and so need driver 520+ — not available for
+  Kepler.
+- `numpy==1.23.5` + `scipy==1.9.3`: the newest numpy/scipy versions
+  inside CuPy 10.x's declared compatibility range (numpy ≥1.18,
+  scipy ≥1.4) that still ship cp38 and cp310 wheels.
 
 If Python 3.11 or 3.12 become available, re-run the recipe with those
 version tags to add their wheels.
