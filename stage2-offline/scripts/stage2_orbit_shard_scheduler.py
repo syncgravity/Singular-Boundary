@@ -376,11 +376,18 @@ def assemble(checkpoint_dir, k, inv_table, inputs, log=print):
     shard_dirs = sorted(Path(checkpoint_dir).glob("shard_*"))
     mk_total = {}
     n_orbits_total = 0
-    shards_done = 0; shards_incomplete = []
+    shards_done = 0; shards_incomplete = []; shards_partial = []
     for sd in shard_dirs:
         done = sd / "done.marker"
         if not done.exists():
             shards_incomplete.append(sd.name)
+            continue
+        # Refuse shards that terminated early via --max-batches: their marker
+        # carries "partial=true".  A production assemble must not silently
+        # include them, since their m_k contribution is incomplete.
+        marker_txt = done.read_text()
+        if "partial=true" in marker_txt:
+            shards_partial.append(sd.name)
             continue
         state = json.load(open(sd / "state.json"))
         for c, v in state["mk_accum"].items():
@@ -391,6 +398,10 @@ def assemble(checkpoint_dir, k, inv_table, inputs, log=print):
     if shards_incomplete:
         log(f"  [assemble] WARNING {len(shards_incomplete)} shards incomplete: "
             f"{shards_incomplete[:5]}...")
+    if shards_partial:
+        log(f"  [assemble] REFUSED {len(shards_partial)} shards marked partial "
+            f"(--max-batches): {shards_partial[:5]}... "
+            f"(re-run them without --max-batches to include their m_k)")
 
     # Build per-class m_k array (255 classes)
     n_classes = len(inv_table)

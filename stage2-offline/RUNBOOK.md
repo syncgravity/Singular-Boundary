@@ -36,21 +36,35 @@ Expected tail output:
 Any `FAIL` or `SKIP (cupy not installed)` means your Python env is broken
 (step 3 of INSTALL.md). Fix before continuing.
 
-## Phase B — Calibration (~2 h per GPU, dual-GPU in parallel)
+## Phase B — Calibration (~30 min, dual-GPU in parallel)
 
 End-to-end orbit enumeration + Clifford weight + window check on a small
-patch (R² ≤ 25), running both GPUs in parallel, with the P2 gate verifying
-that the reduced-orbit sum reproduces the stored m_6 moment to relative
-error ≤ 1e-14.
+subpatch (R² ≤ 9, 5 classes, all 240 a₁ shards), running both GPUs in
+parallel, with the P2 gate verifying that the reduced-orbit sum reproduces
+the stored m_6 moment to relative error ≤ 1e-14 for every class that has
+sites in the subpatch.
 
 ```bash
 python3 scripts/stage2_calibration_run.py \
   --k 6 \
-  --max-x2 25 \
+  --max-x2 9 \
   --checkpoint-dir runs/calib_k6 \
   --dual-gpu \
   --out runs/calib_k6/VERDICT.md 2>&1 | tee runs/calib_k6/run.log
 ```
+
+Class coverage by max_x2 (from `inputs/PF_E8X_GRAV_R2D_CLASSES_2026_12_14.jsonl`):
+
+| max_x2 | classes | role |
+|---|---|---|
+| 4 | 3  | smoke-test subset |
+| 9 | 5  | calibration — exercises the full pipeline fast |
+| 16 | 10 | optional deeper calibration (~2-3 h) |
+| 25.9 | 14 | production full patch |
+
+If calibration at max_x2=9 verifies, skip max_x2=16 and go straight to
+production. If it fails, rerun at max_x2=4 first to isolate whether the
+issue is pipeline-level or class-specific.
 
 Expected verdict: `CALIBRATION_IDENTITY_VERIFIED`.
 
