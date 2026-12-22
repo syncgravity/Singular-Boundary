@@ -5,6 +5,28 @@ Tesla **K20**, **K20X**, or **K40** (NVIDIA Kepler, compute capability
 sm_35/sm_37). Do **not** use it for P40 or V100 — those cards get the
 modern stack in `INSTALL.md`.
 
+## 0. Unpack the Kepler wheels onto the USB
+
+The Kepler wheels ship as a separate tarball (`stage2-offline-kepler-wheels.tar.gz`,
+~259 MB) to keep the base bundle under the 500 MB delivery limit.  On
+the internet-connected machine where you prepared the USB, verify its
+checksum and unpack it ON TOP of the base `stage2-offline/` folder so
+`wheels/legacy/` lands inside the bundle:
+
+```bash
+cd /path/to/USB/stage2-offline/wheels/
+# Replace with the checksum reported alongside the tarball delivery
+sha256sum /path/to/stage2-offline-kepler-wheels.tar.gz
+
+tar xzf /path/to/stage2-offline-kepler-wheels.tar.gz
+# -> creates ./legacy/ with 8 wheels + its own SHA256SUMS.txt
+
+cd legacy
+sha256sum -c SHA256SUMS.txt       # all 8 entries must say "OK"
+```
+
+Then re-plug the USB into the server and continue below.
+
 ## Why Kepler needs a different stack
 
 - NVIDIA dropped Kepler data-center support after driver branch **470**.
