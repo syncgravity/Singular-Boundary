@@ -1,0 +1,35 @@
+========================================================================
+Stage 2 CuPy window check: validation gates
+========================================================================
+
+  backend = numpy
+
+[setup] loading E8 roots and building small-patch class sites...
+  patch classes: 12
+  class sizes (min/median/max): 1 / 600 / 2400
+
+[G1] identity on single tuples (k=6)
+  [G1] sampling 50 sum-zero 6-tuples...
+  [G1] got 50 tuples from 2430 attempts
+  [G1] s_all shape (50, 5, 4)
+  [G1] reference (numpy per-tuple) 11.83s, shape (50, 12)
+  [G1] GPUWindowChecker backend = numpy
+  [G1] GPUWindowChecker batched 14.45s, shape (50, 12)
+  [G1] PASS (0 mismatches out of 600)
+
+[G2] batch=1 equals batch=N (k=6)
+  [G2] PASS (batch=50 vs 1x50)
+
+[G3] cumul=5 vs cumul=7 shape (k=6 and k=8)
+  [G3 k=6] sampling 50 sum-zero 6-tuples...
+  [G3 k=6] PASS (checked 5/50 spot)
+  [G3 k=8] sampling 50 sum-zero 8-tuples...
+  [G3 k=8] PASS (checked 5/50 spot)
+
+[G4] xp-agnostic (numpy vs cupy, if available)
+  [G4] SKIP (cupy not installed on this box)
+
+[status] WINDOW_CHECK_VALIDATED
+
+[wrote] research/evidence/PF_STAGE2_CUPY_WINDOW_CHECK_2026_12_22.json
+[time]  98.0s
