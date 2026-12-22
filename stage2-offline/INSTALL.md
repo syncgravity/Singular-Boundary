@@ -106,12 +106,32 @@ nvcc --version      # should print "Cuda compilation tools, release 11.8"
 ## 3. Python environment + wheels (all offline, from this folder)
 
 Everything in this step is on the USB — no `pip install` reaches the network.
+You have two paths:
+
+**3a. Automatic (recommended)** — one command handles everything:
+
+```bash
+cd /path/to/stage2-offline
+bash scripts/bootstrap_python.sh
+# Picks the system's /usr/bin/python3.10 or 3.8 if present; otherwise
+# unpacks the shipped standalone CPython from python-standalone/ to
+# ~/stage2-python-standalone/, creates ~/stage2-venv, and pip-installs
+# numpy, scipy, cupy-cuda11x, fastrlock from ./wheels/.
+# Prints "BOOTSTRAP_OK <python_bin> <venv>" on success.
+```
+
+The shipped standalone CPython (41 MB for 3.10, 26 MB for 3.8) is the
+reason you can do this without a working system Python. It's a complete
+self-contained Python distribution from the `python-build-standalone`
+project — no system packages to install, no `apt`/`yum` network calls.
+
+**3b. Manual** — if you want to use a specific Python yourself:
 
 ```bash
 # Check Python version — must be 3.8 or 3.10
 python3 --version
 
-# Create a virtualenv in your work directory
+# Create a virtualenv
 python3 -m venv ~/stage2-venv
 source ~/stage2-venv/bin/activate
 
@@ -119,12 +139,13 @@ source ~/stage2-venv/bin/activate
 pip install --no-index --find-links=./wheels numpy scipy cupy-cuda11x fastrlock
 ```
 
-The wheels folder holds both Python 3.8 and 3.10 variants of every dependency.
-`pip` auto-picks the right one for your interpreter.
+Either way, the wheels folder holds both Python 3.8 and 3.10 variants of
+every dependency; `pip` auto-picks the right one for your interpreter.
 
 Confirm CuPy sees both GPUs:
 
 ```bash
+source ~/stage2-venv/bin/activate
 python3 -c "import cupy; cupy.show_config(); print('n_gpus =', cupy.cuda.runtime.getDeviceCount())"
 # Expect: cuDNN runtime OK, CUDA Runtime Version: 11080, n_gpus = 2
 ```

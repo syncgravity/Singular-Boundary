@@ -242,12 +242,25 @@ def run_shard(a1, k, max_x2, R8, G, perms, checker, pair_sum_table, inputs,
             continue
 
         B = len(batch)
-        # Canonical form per tuple
+        # Canonical form per tuple.
+        #
+        # Shard ownership rule (CRITICAL for correctness):
+        #   canonical_form() returns the LEX-MIN of all 14,400 group images,
+        #   so canonical_form[0] is the globally smallest first-element value
+        #   in the orbit, which is a unique integer per orbit.  Each orbit is
+        #   "owned by" the shard whose a_1 equals that value; all other shards
+        #   skip it.  Without this filter, shards whose a_1 hits a non-canonical
+        #   first-element of the orbit would independently process the same
+        #   orbit (each shard's `seen` set is per-shard only), inflating m_k
+        #   by a factor equal to the number of distinct first-elements in the
+        #   orbit (up to 240x).
         canonical_batch = np.zeros_like(batch)
         orbit_sizes = np.zeros(B, dtype=np.int64)
         new_mask = np.zeros(B, dtype=bool)
         for i in range(B):
             cf = REDUCER.canonical_form(batch[i], perms)
+            if int(cf[0]) != a1:
+                continue  # orbit owned by shard a1=cf[0], not this one
             cf_tup = tuple(int(x) for x in cf)
             if cf_tup in seen:
                 continue

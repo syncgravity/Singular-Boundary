@@ -2,13 +2,31 @@
 
 If the committed source tree needs to be re-packaged for USB (e.g. a
 future revision ships new scripts), here's the recipe to recreate
-`wheels/`, `wheels/legacy/`, `SHA256SUMS.txt`, and
-`stage2-offline.tar.gz`.
+`wheels/`, `wheels/legacy/`, `python-standalone/`, `SHA256SUMS.txt`,
+and `stage2-offline.tar.gz`.
 
 Requires: internet access.
 
 ```bash
 cd stage2-offline
+
+# 0. Standalone CPython builds (so bootstrap_python.sh works even when
+#    the target server has no system Python).  ~67 MB total.
+mkdir -p python-standalone
+rm -f python-standalone/*.tar.gz
+
+# Python 3.10.18 from release 20250918 (last python-build-standalone
+# release that still ships a 3.10 artifact)
+curl -L -o python-standalone/cpython-3.10.18-x86_64-linux.tar.gz \
+    "https://github.com/astral-sh/python-build-standalone/releases/download/20250918/cpython-3.10.18%2B20250918-x86_64-unknown-linux-gnu-install_only.tar.gz"
+# SHA256: a6b9950cee5467d3a0a35473b3e848377912616668968627ba2254e5da4a1d1e
+
+# Python 3.8.19 from release 20240415 (last release with any 3.8 artifact)
+curl -L -o python-standalone/cpython-3.8.19-x86_64-linux.tar.gz \
+    "https://github.com/astral-sh/python-build-standalone/releases/download/20240415/cpython-3.8.19%2B20240415-x86_64-unknown-linux-gnu-install_only.tar.gz"
+# SHA256: b33feb5ce0d7f9c4aca8621a9d231dfd9d2f6e26eccb56b63f07041ff573d5a5
+
+sha256sum python-standalone/*.tar.gz
 
 # 1. Modern stack (P40 / V100) — driver 535 + CUDA 11.8 + CuPy 13.x
 mkdir -p wheels

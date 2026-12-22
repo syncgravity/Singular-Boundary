@@ -147,6 +147,19 @@ nvcc --version      # should print "Cuda compilation tools, release 11.4"
 
 ## 3. Python environment + legacy wheels (all offline)
 
+The bootstrap helper handles both the modern and legacy stacks — pass
+the legacy wheels directory as its second argument:
+
+```bash
+cd /path/to/stage2-offline
+bash scripts/bootstrap_python.sh "$HOME/stage2-venv-kepler" ./wheels/legacy
+# Picks system Python 3.8/3.10 if present, else uses the shipped
+# standalone CPython in python-standalone/. Installs numpy 1.23.5,
+# scipy 1.9.3, cupy-cuda114 10.6.0, and fastrlock from wheels/legacy/.
+```
+
+Or do it manually:
+
 ```bash
 python3 --version              # must be 3.8 or 3.10
 
