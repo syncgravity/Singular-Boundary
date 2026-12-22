@@ -1,0 +1,54 @@
+========================================================================
+Stage 2 canonical-form orbit reducer: validation gates
+========================================================================
+
+[setup] loading E8 roots and building permutation table...
+  R8: shape (240, 8)
+  [find_stab] enumerating (A, B) pairs...
+  [find_stab] 14400 pairs in 4s
+  [cache] saved permutation table to perms_14400x240.npy
+  perms: shape (14400, 240), dtype int32
+
+[G1] permutation-table correctness vs 18_l4_window_tuple_orbits.py
+  [G1] running 18's build_permutation_table for cross-check...
+  find_stab: 14400 (A,B) pairs (4s)
+  permutation table built (10s)
+  [G1] PASS (exact match, 14400 x 240 entries)
+
+[G2] identity check
+  [G2] PASS (identity count = 1, expected 1)
+
+[G3] orbit-size divisibility (|orbit| divides 14400)
+  [G3 k=4] 20/20 PASS
+  [G3 k=6] 20/20 PASS
+  [G3 k=8] 20/20 PASS
+
+[G4] G-invariance of canonical_form
+  [G4 k=4] 10/10 PASS
+  [G4 k=6] 10/10 PASS
+  [G4 k=8] 10/10 PASS
+
+[G5] self-consistency against 4-tuple ground truth (18's 276 orbits)
+  [G5] enumerating 1,260,720 sum-zero 4-tuples...
+  [G5] 1260720 tuples enumerated in 1s
+  [G5] computing canonical forms (this takes a few minutes)...
+  [G5]   processed 200000 / 1260720 (42s, 276 orbits so far)
+  [G5]   processed 400000 / 1260720 (89s, 276 orbits so far)
+  [G5]   processed 600000 / 1260720 (142s, 276 orbits so far)
+  [G5]   processed 800000 / 1260720 (191s, 276 orbits so far)
+  [G5]   processed 1000000 / 1260720 (235s, 276 orbits so far)
+  [G5]   processed 1200000 / 1260720 (280s, 276 orbits so far)
+  [G5] orbits: 276 (expected 276) PASS
+  [G5] sum of orbit sizes: 1260720 (expected 1260720) PASS
+
+[G6] 6-tuple sanity (canonical-form dedupe = brute-force dedupe)
+  [G6] sampling 500 sum-zero 6-tuples...
+  [G6] got 500 sum-zero 6-tuples from 23280 attempts
+  [G6] brute-force orbit grouping (14400 images per tuple)...
+  [G6] brute-force: 500 orbits (0s)
+  [G6] canonical-form: 500 orbits
+  [G6] PASS
+
+[status] CANONICAL_FORM_VALIDATED
+[time]   318.5s
+[wrote]  research/evidence/PF_STAGE2_CANONICAL_FORM_REDUCER_2026_12_18.json
