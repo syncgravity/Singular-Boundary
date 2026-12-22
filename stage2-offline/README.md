@@ -7,9 +7,13 @@ server with no internet access.
 ## Quick start
 
 1. Read `docs/whats_in_scope.md` for the one-page summary.
-2. Follow `INSTALL.md` to install NVIDIA driver 535.288.01, CUDA 11.8,
-   and the Python environment from the `wheels/` directory — all offline
-   once the NVIDIA runfiles are on your USB.
+2. Install the stack for your GPU family:
+   - **P40 or V100** (Pascal / Volta): follow `INSTALL.md` — driver 535.288.01,
+     CUDA 11.8, wheels from `wheels/`.
+   - **K20 or K40** (Kepler): follow `INSTALL_LEGACY.md` instead — driver
+     470.256.02, CUDA 11.4, wheels from `wheels/legacy/`.  Reread the
+     performance table there first; Kepler may not finish the 8-tuple
+     run in the 12-day window.
 3. Run `bash tests/smoke_test.sh` — ~30 s on GPU, must print
    `SMOKE_TEST_OK` before you launch anything bigger.
 4. Follow `RUNBOOK.md` for the production sequence:

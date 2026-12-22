@@ -1,6 +1,15 @@
 # stage2-offline — Install from USB, no internet
 
-Target: a Linux box with 2× NVIDIA Tesla P40 (24 GB each), x86_64.
+Target: a Linux box with NVIDIA Tesla **P40** or **V100** GPUs, x86_64.
+Both cards share the exact same install stack — driver 535.288.01,
+CUDA 11.8, and the wheels in `wheels/` — because V100 (Volta sm_70)
+and P40 (Pascal sm_61) are both supported by driver 535 and CuPy 13.x.
+A mixed P40 + V100 configuration works too; CuPy picks each card's
+compute capability automatically.
+
+For legacy **Kepler** cards (Tesla **K20** / **K40**), see
+`INSTALL_LEGACY.md` — they need a separate stack
+(driver 470, CUDA 11.4, CuPy 10) and the wheels in `wheels/legacy/`.
 
 **Nothing in this procedure touches the network.** Everything required is either
 in this folder (Python wheels, scripts, inputs) or on the two NVIDIA runfiles

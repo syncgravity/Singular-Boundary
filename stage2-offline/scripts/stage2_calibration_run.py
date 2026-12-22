@@ -77,6 +77,9 @@ def main():
                     help="Number of a_1 shards to run (default: run all 240; "
                          "for small calibration try 5-20)")
     ap.add_argument("--gpu-id", type=int, default=-1)
+    ap.add_argument("--gpu-mem-budget-mb", type=int, default=None,
+                    help="Forwarded to the scheduler.  Lower (e.g. 1024) for "
+                         "K20's 5 GB VRAM; default 4096 is right for P40/V100/K40.")
     ap.add_argument("--dual-gpu", action="store_true",
                     help="Spawn two subprocesses, one per GPU, splitting shards")
     ap.add_argument("--out", type=str, default=None)
@@ -121,6 +124,9 @@ def main():
                  "--max-x2", str(args.max_x2),
                  "--checkpoint-dir", args.checkpoint_dir,
                  "--gpu-id", "1", "--shard-list", shards_b_str]
+        if args.gpu_mem_budget_mb is not None:
+            budget_flag = ["--gpu-mem-budget-mb", str(args.gpu_mem_budget_mb)]
+            cmd_a += budget_flag; cmd_b += budget_flag
         P(f"  spawning GPU0: {' '.join(cmd_a)}")
         P(f"  spawning GPU1: {' '.join(cmd_b)}")
         proc_a = subprocess.Popen(cmd_a, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -148,13 +154,18 @@ def main():
             P(f"  WARNING: subprocess exit codes GPU0={rc_a} GPU1={rc_b}")
     else:
         # Single-process in-line run
-        SCH.main_with_args(args.k, args.max_x2, args.checkpoint_dir,
-                            args.gpu_id, shard_list) if hasattr(SCH, 'main_with_args') else \
-            subprocess.check_call([sys.executable, str(SCHEDULER), "--k", str(args.k),
-                                    "--max-x2", str(args.max_x2),
-                                    "--checkpoint-dir", args.checkpoint_dir,
-                                    "--gpu-id", str(args.gpu_id),
-                                    "--shard-list", ",".join(str(s) for s in shard_list)])
+        if hasattr(SCH, 'main_with_args'):
+            SCH.main_with_args(args.k, args.max_x2, args.checkpoint_dir,
+                                args.gpu_id, shard_list)
+        else:
+            _single_cmd = [sys.executable, str(SCHEDULER), "--k", str(args.k),
+                            "--max-x2", str(args.max_x2),
+                            "--checkpoint-dir", args.checkpoint_dir,
+                            "--gpu-id", str(args.gpu_id),
+                            "--shard-list", ",".join(str(s) for s in shard_list)]
+            if args.gpu_mem_budget_mb is not None:
+                _single_cmd += ["--gpu-mem-budget-mb", str(args.gpu_mem_budget_mb)]
+            subprocess.check_call(_single_cmd)
     phase1_sec = time.time() - phase1_start
     P(f"\n[phase 1] enumeration done in {phase1_sec:.0f}s")
 

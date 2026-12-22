@@ -198,7 +198,8 @@ def parse_shard_list(s):
 
 
 def run_shard(a1, k, max_x2, R8, G, perms, checker, pair_sum_table, inputs,
-               shard_dir, batch_size=4096, log=print, max_batches=None):
+               shard_dir, batch_size=4096, log=print, max_batches=None,
+               gpu_mem_budget_mb=None):
     """Enumerate one shard (fixed a_1), orbit-reduce, compute Clifford weight,
     compute window counts, accumulate m_k[c].  Checkpoint per batch.
     """
@@ -262,7 +263,8 @@ def run_shard(a1, k, max_x2, R8, G, perms, checker, pair_sum_table, inputs,
             new_sizes = orbit_sizes[new_mask]
             weights = clifford_weights(new_tuples, G)                   # (n_new,)
             s_batch = np.cumsum(RP[new_tuples], axis=1)[:, :k - 1, :]    # (n_new, k-1, 4)
-            counts = checker.check_batch(s_batch.astype(np.float64))     # (n_new, n_cls)
+            counts = checker.check_batch(s_batch.astype(np.float64),
+                                          mem_budget_mb=gpu_mem_budget_mb)     # (n_new, n_cls)
             # Accumulate: m_k[c] += orbit_size * w * count
             contrib = (new_sizes[:, None] * weights[:, None] * counts)   # (n_new, n_cls)
             per_class = contrib.sum(axis=0)
@@ -376,11 +378,18 @@ def assemble(checkpoint_dir, k, inv_table, inputs, log=print):
     shard_dirs = sorted(Path(checkpoint_dir).glob("shard_*"))
     mk_total = {}
     n_orbits_total = 0
-    shards_done = 0; shards_incomplete = []
+    shards_done = 0; shards_incomplete = []; shards_partial = []
     for sd in shard_dirs:
         done = sd / "done.marker"
         if not done.exists():
             shards_incomplete.append(sd.name)
+            continue
+        # Refuse shards that terminated early via --max-batches: their marker
+        # carries "partial=true".  A production assemble must not silently
+        # include them, since their m_k contribution is incomplete.
+        marker_txt = done.read_text()
+        if "partial=true" in marker_txt:
+            shards_partial.append(sd.name)
             continue
         state = json.load(open(sd / "state.json"))
         for c, v in state["mk_accum"].items():
@@ -391,6 +400,10 @@ def assemble(checkpoint_dir, k, inv_table, inputs, log=print):
     if shards_incomplete:
         log(f"  [assemble] WARNING {len(shards_incomplete)} shards incomplete: "
             f"{shards_incomplete[:5]}...")
+    if shards_partial:
+        log(f"  [assemble] REFUSED {len(shards_partial)} shards marked partial "
+            f"(--max-batches): {shards_partial[:5]}... "
+            f"(re-run them without --max-batches to include their m_k)")
 
     # Build per-class m_k array (255 classes)
     n_classes = len(inv_table)
@@ -447,6 +460,10 @@ def main():
     ap.add_argument("--max-batches", type=int, default=None,
                     help="Smoke-test only: end each shard after N batches with "
                          "partial coverage (done.marker gets 'partial=true').")
+    ap.add_argument("--gpu-mem-budget-mb", type=int, default=None,
+                    help="Override the GPU memory budget passed to "
+                         "GPUWindowChecker.check_batch. Default: 4096 on GPU, "
+                         "512 on CPU. Lower (e.g. 1024) for K20's 5 GB VRAM.")
     ap.add_argument("--assemble", action="store_true",
                     help="Instead of running shards, assemble completed ones")
     ap.add_argument("--out", type=str, default="mk_result.json")
@@ -519,7 +536,8 @@ def main():
         run_shard(a1, args.k, args.max_x2, R8, G_per_root, perms, checker,
                    pair_sum_table, inputs_pack, shard_dir,
                    batch_size=args.batch_size,
-                   max_batches=args.max_batches)
+                   max_batches=args.max_batches,
+                   gpu_mem_budget_mb=args.gpu_mem_budget_mb)
 
 
 if __name__ == "__main__":

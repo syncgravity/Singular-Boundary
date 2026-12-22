@@ -62,6 +62,9 @@ def main():
     ap.add_argument("--n-gpus", type=int, default=2,
                     help="Number of GPUs to use (shard round-robin)")
     ap.add_argument("--batch-size", type=int, default=4096)
+    ap.add_argument("--gpu-mem-budget-mb", type=int, default=None,
+                    help="Forwarded to the scheduler.  Lower (e.g. 1024) for "
+                         "K20's 5 GB VRAM; default 4096 is right for P40/V100/K40.")
     ap.add_argument("--n-shards", type=int, default=240,
                     help="Enumerate only first N a_1 shards (debug; default 240 = full)")
     ap.add_argument("--out", type=str, default=None)
@@ -88,6 +91,8 @@ def main():
                "--gpu-id", str(gpu_id),
                "--shard-list", shards_str,
                "--batch-size", str(args.batch_size)]
+        if args.gpu_mem_budget_mb is not None:
+            cmd += ["--gpu-mem-budget-mb", str(args.gpu_mem_budget_mb)]
         log_path = ck / f"gpu_{gpu_id}.log"
         print(f"[spawn GPU{gpu_id}] -> {log_path}", flush=True)
         p = subprocess.Popen(cmd, stdout=open(log_path, "ab"), stderr=subprocess.STDOUT)
