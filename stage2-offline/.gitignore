@@ -1,0 +1,12 @@
+# Offline deployment package: wheels are 287 MB and are downloaded fresh
+# with `pip download` as needed (see docs/build_bundle.md).  They are
+# bundled into the USB tarball but not committed to the repo.
+wheels/
+
+# Scratch files written during local smoke runs
+perms_*.npy
+*.tar.gz
+runs/
+__pycache__/
+*.pyc
+SHA256SUMS.txt
