@@ -25,9 +25,28 @@ echo "[smoke] SMOKE_WORK  = $SMOKE_WORK"
 echo
 
 # ---------------------------------------------------------------------------
-# 0. Python dependencies
+# 0a. Bootstrap script is present and syntactically valid
 # ---------------------------------------------------------------------------
-echo "[smoke] 0. Python dependency check"
+echo "[smoke] 0a. bootstrap_python.sh"
+if [ ! -x scripts/bootstrap_python.sh ]; then
+    echo "[smoke] FAIL: scripts/bootstrap_python.sh missing or not executable"
+    exit 1
+fi
+bash -n scripts/bootstrap_python.sh \
+    || { echo "[smoke] FAIL: bootstrap_python.sh syntax error"; exit 1; }
+# At least one Python standalone tarball is present
+PY_STANDALONE_COUNT=$(ls python-standalone/cpython-*-x86_64-linux.tar.gz 2>/dev/null | wc -l)
+if [ "$PY_STANDALONE_COUNT" -lt 1 ]; then
+    echo "[smoke] FAIL: no cpython-*-x86_64-linux.tar.gz under python-standalone/"
+    exit 1
+fi
+echo "[smoke] bootstrap present, $PY_STANDALONE_COUNT standalone Python tarball(s) shipped ... PASS"
+echo
+
+# ---------------------------------------------------------------------------
+# 0b. Python dependencies in the current interpreter
+# ---------------------------------------------------------------------------
+echo "[smoke] 0b. Python dependency check (current interpreter)"
 python3 -c "import numpy, scipy; print('numpy', numpy.__version__, 'scipy', scipy.__version__)" \
     || { echo "[smoke] FAIL: numpy/scipy not importable"; exit 1; }
 python3 -c "import cupy; print('cupy', cupy.__version__, 'cuda', cupy.cuda.runtime.runtimeGetVersion()); print('n_gpus =', cupy.cuda.runtime.getDeviceCount())" \
@@ -67,6 +86,19 @@ if [ "$STATUS" != "WINDOW_CHECK_VALIDATED" ]; then
     echo "[smoke] FAIL: window status = $STATUS"; exit 1
 fi
 echo "[smoke] gate window ... PASS"
+echo
+
+# ---------------------------------------------------------------------------
+# 2b. Shard-ownership correctness (every orbit processed by exactly 1 shard)
+# ---------------------------------------------------------------------------
+echo "[smoke] 2b. shard-ownership rule"
+python3 tests/verify_shard_ownership.py > "$SMOKE_WORK/shard_ownership.log" 2>&1
+tail -5 "$SMOKE_WORK/shard_ownership.log"
+if ! grep -q "SHARD_OWNERSHIP_OK" "$SMOKE_WORK/shard_ownership.log"; then
+    echo "[smoke] FAIL: shard ownership rule violated; m_k would be over-counted."
+    exit 1
+fi
+echo "[smoke] shard ownership ... PASS"
 echo
 
 # ---------------------------------------------------------------------------
